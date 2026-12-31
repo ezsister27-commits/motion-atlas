@@ -115,6 +115,22 @@ select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10p
 .toast.on{opacity:1;transform:translateX(-50%)}
 .log{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 26px;margin-bottom:16px}
 .log h4{font-size:16px;margin-bottom:6px}.log p,.log li{color:var(--ink2);font-size:14px}.log ul{padding-left:18px}
+/* ---- 新增风格弹窗 ---- */
+.add-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.add-field{display:flex;flex-direction:column;gap:5px}
+.add-field.full{grid-column:1/-1}
+.add-field label{font-size:12.5px;font-weight:700;color:var(--ink2)}
+.add-field input[type=text],.add-field input[type=url],.add-field select,.add-field textarea{border:1px solid var(--line);border-radius:9px;padding:8px 11px;font:inherit;font-size:13.5px;background:#F8FAFC;outline:none}
+.add-field input:focus,.add-field select:focus,.add-field textarea:focus{border-color:var(--brand);background:#fff}
+.add-field textarea{min-height:72px;resize:vertical}
+.prod-checks{display:flex;gap:8px;flex-wrap:wrap}
+.prod-checks label{display:inline-flex;align-items:center;gap:4px;font-weight:500;background:#F1F5F9;padding:4px 10px;border-radius:999px;cursor:pointer;font-size:12.5px;color:var(--ink)}
+.color-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.color-pick{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding:3px 7px;background:#fff}
+.color-pick input[type=color]{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer}
+.color-pick span{font-family:var(--mono);font-size:12px;color:var(--ink2)}
+.btn.brand{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.brand:hover{background:#1D4ED8}
 </style>
 <!-- 动效积木的 CSS 由 data.js 注入 -->
 <style id="motion-css"></style>
@@ -124,6 +140,7 @@ select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10p
   <div class="logo">视觉与动效图鉴<small>Motion Atlas</small></div>
   <nav class="tabs" id="tabs"></nav>
   <label class="search">🔍<input id="q" placeholder="搜索风格、术语、产品或色值"><kbd>/</kbd></label>
+  <button class="btn brand" id="addStyleBtn">+ 新增风格</button>
   <button class="btn" id="favBtn">★ 收藏</button>
 </div></header>
 
@@ -147,12 +164,93 @@ select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10p
   <div class="mb" id="mb"></div>
   <div class="mf"><button class="link" id="mclose">关闭</button><button class="link" id="mcopyAll">复制全套</button><button class="btn dark" id="mcopy">复制当前分栏</button></div>
 </div></div>
+<div class="mask" id="addMask"><div class="modal" style="width:min(760px,100%)">
+  <div class="mh"><h3>新增视觉风格 / 个人喜好</h3><button class="x" id="addX">✕</button></div>
+  <div class="mb">
+    <div class="add-grid">
+      <div class="add-field">
+        <label>归入分栏</label>
+        <select id="fTarget">
+          <option value="personal">个人喜好（推荐，AI 优先参考）</option>
+          <option value="styles">视觉风格（整套视觉系统）</option>
+        </select>
+      </div>
+      <div class="add-field">
+        <label>风格分类标签</label>
+        <input type="text" id="fCat" placeholder="如：高转化海报 / 极简杂志 / 3D科技" value="在线收录">
+      </div>
+      <div class="add-field">
+        <label>风格名称（中文）*</label>
+        <input type="text" id="fName" placeholder="如：暖米复古卡片风">
+      </div>
+      <div class="add-field">
+        <label>英文名（可选）</label>
+        <input type="text" id="fEn" placeholder="如：Warm Retro Card">
+      </div>
+      <div class="add-field full">
+        <label>适配产品（可多选，不选默认全产品）</label>
+        <div class="prod-checks" id="fProds"></div>
+      </div>
+      <div class="add-field full">
+        <label>主色板（点击取色）</label>
+        <div class="color-row">
+          <span class="color-pick"><input type="color" id="fc1" value="#0F172A"><span>主底</span></span>
+          <span class="color-pick"><input type="color" id="fc2" value="#FFFFFF"><span>卡片</span></span>
+          <span class="color-pick"><input type="color" id="fc3" value="#2563EB"><span>主色</span></span>
+          <span class="color-pick"><input type="color" id="fc4" value="#F59E0B"><span>强调</span></span>
+        </div>
+      </div>
+      <div class="add-field full">
+        <label>样图上传（可选，自动压缩为 JPG）</label>
+        <input type="file" id="fImg" accept="image/*">
+      </div>
+      <div class="add-field full">
+        <label>一句话视觉总结 *</label>
+        <textarea id="fSummary" placeholder="描述这个风格的配色、排版结构、画面氛围或动效感觉..."></textarea>
+      </div>
+      <div class="add-field full">
+        <label>核心亮点 / 备注（可选）</label>
+        <textarea id="fNote" placeholder="你最喜欢它的哪一点？准备怎么用到投放视频里？"></textarea>
+      </div>
+      <div class="add-field full">
+        <label>参考原链接（可选，如小红书 / Dribbble / 网站链接）</label>
+        <input type="url" id="fUrl" placeholder="https://...">
+      </div>
+    </div>
+  </div>
+  <div class="mf">
+    <span id="addStatus" style="margin-right:auto;font-size:12.5px;color:var(--ink2)"></span>
+    <button class="link" id="addTokenBtn" style="display:none">设置 GitHub Token</button>
+    <button class="link" id="addCancel">取消</button>
+    <button class="btn brand" id="addSaveBtn">保存并同步</button>
+  </div>
+</div></div>
+
 <div class="toast" id="toast"></div>
 
 <script src="data.js"></script>
+<script src="custom_entries.js"></script>
 <script>
 (function(){
 const A = window.ATLAS;
+// 合并自定义/线上新增条目（双向同步独立文件，零冲突）
+(function mergeCustom(){
+  const custom = Array.isArray(window.ATLAS_CUSTOM) ? window.ATLAS_CUSTOM : [];
+  const existIds = new Set([...A.styles, ...(A.personal||[]), ...A.refs].map(x => x.id));
+  for (const item of custom) {
+    if (!item || !item.id || existIds.has(item.id)) continue;
+    existIds.add(item.id);
+    if (item.target === "styles") {
+      if (!item.prompts && typeof A.buildStylePrompts === "function") {
+        item.prompts = A.buildStylePrompts(item);
+      }
+      A.styles.push(item);
+    } else {
+      if (!A.personal) A.personal = [];
+      A.personal.push(item);
+    }
+  }
+})();
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PROD = Object.fromEntries(A.products.map(p => [p.id, p]));
@@ -402,6 +500,207 @@ document.addEventListener("keydown", e => {
 const h = location.hash.slice(1); if(TABS[h]) state.tab = h;
 window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if(TABS[k] && k !== state.tab){ state.tab = k; state.chip = "全部"; render(); } });
 renderProdSel(); render();
+
+/* ===== 新增风格弹窗（本地直写 / 线上直写 GitHub 双向同步） ===== */
+const GH_OWNER = "ezsister27-commits";
+const GH_REPO = "motion-atlas";
+const GH_TOKEN_KEY = "motion-atlas-gh-token";
+const IS_LOCAL = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+
+$("#fProds").innerHTML = A.products.map(p => `<label><input type="checkbox" value="${esc(p.id)}">${esc(p.name)}</label>`).join("");
+if (!IS_LOCAL) $("#addTokenBtn").style.display = "inline-block";
+
+function openAddModal(){
+  $("#addStatus").textContent = IS_LOCAL ? "本地模式：保存后写入本地并自动同步到线上" : "线上模式：保存后写入 GitHub，公司电脑将自动同步到本地";
+  $("#addMask").classList.add("on");
+}
+function closeAddModal(){ $("#addMask").classList.remove("on"); }
+
+$("#addStyleBtn").onclick = openAddModal;
+$("#addX").onclick = closeAddModal;
+$("#addCancel").onclick = closeAddModal;
+$("#addMask").onclick = e => { if(e.target === $("#addMask")) closeAddModal(); };
+
+$("#addTokenBtn").onclick = () => {
+  const cur = localStorage.getItem(GH_TOKEN_KEY) || "";
+  const val = prompt("请输入你的 GitHub Personal Access Token（仅保存在当前浏览器本地，用于线上新增风格写入仓库）：", cur);
+  if (val !== null) {
+    if (val.trim()) { localStorage.setItem(GH_TOKEN_KEY, val.trim()); toast("GitHub Token 已保存 ✓"); }
+    else { localStorage.removeItem(GH_TOKEN_KEY); toast("已清除 GitHub Token"); }
+  }
+};
+
+function compressImageToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const maxDim = 1600;
+      let w = img.width, h = img.height;
+      if (w > maxDim || h > maxDim) {
+        const s = maxDim / Math.max(w, h);
+        w = Math.round(w * s); h = Math.round(h * s);
+      }
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      const ctx = cv.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(img, 0, 0, w, h);
+      const dataUrl = cv.toDataURL("image/jpeg", 0.88);
+      resolve(dataUrl.split(",", 2)[1]);
+    };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+
+function utf8ToB64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function b64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\s+/g, ""));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+async function ghApi(path, token, method = "GET", body = null) {
+  const res = await fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/${path}`, {
+    method,
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json",
+      ...(body ? { "Content-Type": "application/json" } : {})
+    },
+    ...(body ? { body: JSON.stringify(body) } : {})
+  });
+  if (!res.ok) {
+    const txt = await res.text();
+    throw new Error(`GitHub API ${res.status}: ${txt.slice(0, 140)}`);
+  }
+  return await res.json();
+}
+
+$("#addSaveBtn").onclick = async () => {
+  const name = $("#fName").value.trim();
+  const summary = $("#fSummary").value.trim();
+  if (!name || !summary) { toast("请填写「风格名称」和「一句话视觉总结」"); return; }
+
+  const target = $("#fTarget").value;
+  const cat = $("#fCat").value.trim() || "在线收录";
+  const en = $("#fEn").value.trim() || name;
+  const prods = [...document.querySelectorAll("#fProds input:checked")].map(x => x.value);
+  const products = prods.length ? prods : ["all"];
+  const palette = [
+    { hex: $("#fc1").value.toUpperCase(), role: "主底" },
+    { hex: $("#fc2").value.toUpperCase(), role: "卡片" },
+    { hex: $("#fc3").value.toUpperCase(), role: "主色" },
+    { hex: $("#fc4").value.toUpperCase(), role: "强调" }
+  ];
+  const note = $("#fNote").value.trim();
+  const url = $("#fUrl").value.trim();
+  const now = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  const dateStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  const stamp = `${String(now.getFullYear()).slice(-2)}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+  const id = (target === "styles" ? "sty-custom-" : "fav-custom-") + stamp;
+
+  const imgFile = $("#fImg").files[0] || null;
+  let imgB64 = "";
+  let imgPath = "";
+  if (imgFile) {
+    $("#addStatus").textContent = "正在压缩样图...";
+    imgB64 = await compressImageToBase64(imgFile);
+    imgPath = `assets/custom_${stamp}.jpg`;
+  }
+
+  const entry = {
+    id, target, name, en, category: cat, tier: "A", date: dateStr, batch: 99,
+    products, palette, summary,
+    highlights: note || summary,
+    userNote: note,
+    url,
+    image: imgPath,
+    fonts: "Inter / Microsoft YaHei / PingFang SC",
+    texture: summary,
+    phone: "现代无边框全面屏（按目标系统严格隔离 iOS / Android）",
+    layout: { v: "9:16 竖版大主视觉", h: "16:9 横版左右分栏", s: "1:1 方版居中聚焦" },
+    timeline: [["0-3s","Hook 强视觉入场"],["3-12s","核心功能真机清晰演示"],["12-16s","卖点总结与行动号召"]],
+    avoid: "严禁机型穿帮或文字溢出",
+    preview: { bg: palette[0].hex, ink: palette[1].hex, label: en, phone: `background:${palette[1].hex};color:${palette[0].hex};border-radius:14px` },
+    prompts: {
+      overview: `【${target === "styles" ? "视觉风格" : "个人喜好"}】${name}（${id}）\n【一句话】${summary}\n【色板】${palette.map(c => c.role + " " + c.hex).join(" | ")}\n【亮点】${note || summary}${url ? "\n【参考链接】" + url : ""}`,
+      imagePrompt: `Mobile app ad visual in "${en}" style. ${summary}. Palette: ${palette.map(c => c.hex).join(", ")}.`,
+      videoPrompt: `按「${name}（${id}）」风格制作投放视频，锁定色板：${palette.map(c => c.hex).join(", ")}。${note || summary}`,
+      codeSnippet: `:root {\n  --bg: ${palette[0].hex};\n  --card: ${palette[1].hex};\n  --primary: ${palette[2].hex};\n  --accent: ${palette[3].hex};\n}`
+    }
+  };
+
+  $("#addSaveBtn").disabled = true;
+  try {
+    if (IS_LOCAL) {
+      $("#addStatus").textContent = "正在写入本地工作台并触发云端同步...";
+      const r = await fetch("/api/atlas/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entry, image_b64: imgB64 })
+      }).then(x => x.json());
+      if (!r.ok) throw new Error(r.error || "本地保存失败");
+    } else {
+      let token = localStorage.getItem(GH_TOKEN_KEY) || "";
+      if (!token) {
+        token = (prompt("首次在线新增需要输入你的 GitHub Token（仅存本浏览器）：", "") || "").trim();
+        if (!token) { $("#addSaveBtn").disabled = false; return; }
+        localStorage.setItem(GH_TOKEN_KEY, token);
+      }
+      if (imgB64 && imgPath) {
+        $("#addStatus").textContent = "正在上传样图到 GitHub...";
+        await ghApi(`contents/${imgPath}`, token, "PUT", {
+          message: `Add style image ${imgPath}`,
+          content: imgB64,
+          branch: "main"
+        });
+      }
+      $("#addStatus").textContent = "正在写入 custom_entries.js ...";
+      let list = [];
+      let sha = null;
+      try {
+        const cur = await ghApi("contents/custom_entries.js?ref=main", token);
+        sha = cur.sha;
+        const txt = b64ToUtf8(cur.content);
+        const m = txt.match(/window\.ATLAS_CUSTOM\s*=\s*(\[[\s\S]*\])/);
+        if (m) list = JSON.parse(m[1]);
+      } catch (_) {}
+      list.push(entry);
+      const newJs = `window.ATLAS_CUSTOM = ${JSON.stringify(list, null, 2)};\n`;
+      await ghApi("contents/custom_entries.js", token, "PUT", {
+        message: `Add style: ${name}`,
+        content: utf8ToB64(newJs),
+        branch: "main",
+        ...(sha ? { sha } : {})
+      });
+    }
+
+    if (target === "styles") A.styles.push(entry);
+    else { if (!A.personal) A.personal = []; A.personal.push(entry); }
+    state.tab = target;
+    state.chip = "全部";
+    renderTabs(); render();
+    closeAddModal();
+    $("#fName").value = ""; $("#fEn").value = ""; $("#fSummary").value = ""; $("#fNote").value = ""; $("#fUrl").value = ""; $("#fImg").value = "";
+    toast(IS_LOCAL ? "已保存并自动同步到线上 ✓" : "已发布到线上！公司电脑会自动同步到本地 ✓");
+  } catch (e) {
+    $("#addStatus").textContent = "保存失败：" + e.message;
+    toast("保存失败：" + e.message);
+  } finally {
+    $("#addSaveBtn").disabled = false;
+  }
+};
 })();
 </script>
 </body>
