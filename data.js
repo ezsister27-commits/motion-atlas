@@ -1,0 +1,3796 @@
+/* =====================================================================
+ * 视觉与动效图鉴 · Motion Atlas —— 数据文件
+ * ---------------------------------------------------------------------
+ * 本文件是工作台唯一数据源（index.html 通过 <script src> 直接加载，双击即可打开）。
+ * AI 定时调研 / 做视频前都读写这里。新增条目时：
+ *   1. 追加到对应数组（styles / motions / terms / refs），id 全局唯一，date 用 YYYY-MM-DD；
+ *   2. 样图放到 assets/，image 字段写相对路径 "assets/xxx.jpg"；
+ *   3. 在 logs 追加一期调研记录；
+ *   4. 写完运行 tools/check.py 做语法与渲染校验。
+ * 风格条目可只填 token 字段，prompts 会由 buildStylePrompts() 自动生成；也可手写 prompts 覆盖。
+ * ===================================================================== */
+(function () {
+  const TODAY_SEED = "2026-12-27"; // 第 0 期种子库入库日
+
+  const products = [
+    { id: "clicker",   name: "点击器",        en: "GC Auto Click",     note: "仅做 16:9 横版；严禁游戏/社媒点赞/领金币等暗示" },
+    { id: "screen",    name: "屏幕控制",      en: "Screen Control",    note: "专注/戒刷屏/睡眠；情绪偏安静克制" },
+    { id: "couple",    name: "情侣倒数日",    en: "Couple Countdown",  note: "纪念日/恋爱天数/小组件；温暖、浪漫" },
+    { id: "watermark", name: "水印相机",      en: "Timestamp Camera",  note: "时间/GPS 水印防伪；外勤、工程、旅行" },
+    { id: "prompter",  name: "提词器",        en: "Teleprompter",      note: "口播/录制/声控滚动；创作者效率" },
+    { id: "cleaner",   name: "新排水/扬声器清洁", en: "Speaker Cleaner", note: "声波排水、音量增强；声波可视化" },
+    { id: "hotspot",   name: "个人热点",      en: "Personal Hotspot",  note: "一键热点/多设备共享/扫码秒连/旅途办公不断网" }
+  ];
+
+  /* ------------------------------------------------------------------
+   * 风格 Prompt 自动生成
+   * ------------------------------------------------------------------ */
+  function buildStylePrompts(s) {
+    const pal = s.palette.map(c => `${c.role} ${c.hex}`).join(" | ");
+    const tl = (s.timeline || []).map(([t, d]) => `- ${t}｜${d}`).join("\n");
+    const overview =
+`【风格】${s.name}（${s.id}）· ${s.en}
+【一句话】${s.summary}
+【适配产品】${s.products.map(p => (products.find(x => x.id === p) || {}).name || p).join(" / ")}
+
+一、Design Tokens
+- 色彩层级：${pal}
+- 字体排版：${s.fonts}
+- 质感装饰：${s.texture}
+- 手机样机：${s.phone}
+
+二、三尺寸独立构图
+- 9:16 竖版：${s.layout.v}
+- 16:9 横版：${s.layout.h}
+- 1:1 方版：${s.layout.s}
+
+三、推荐分镜时间轴（15–20s，按真实功能演示自然展开）
+${tl}
+
+四、动效与镜头
+- 动效积木：${(s.motions || []).join("、")}
+- 运镜光影：${(s.terms || []).join("、")}
+
+五、避雷
+${s.avoid}`;
+
+    const imagePrompt = s.imagePrompt ||
+`Vertical 9:16 mobile app advertising key visual in "${s.en}" style. ${s.imgDesc}
+Color palette strictly: ${s.palette.map(c => c.hex).join(", ")}.
+A modern smartphone mockup showing a clean app UI (placeholder screen, front-facing, readable, not heavily tilted).
+Typography: ${s.fontsEn || "bold modern sans-serif headline, small uppercase eyebrow label"}.
+Commercial, premium, high detail, balanced negative space, no watermark, no store badges, no random text gibberish.`;
+
+    const videoPrompt = s.videoPrompt ||
+`按「${s.name}（${s.id}）」风格制作投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 先把下方 CSS 变量写入 :root，全片只用这套色板，强调色只给 CTA / 关键数字 / 高亮框。
+2. 字体：${s.fonts}
+3. 质感：${s.texture}
+4. 构图：9:16 → ${s.layout.v}；16:9 → ${s.layout.h}；1:1 → ${s.layout.s}
+5. 动效：优先组合 ${(s.motions || []).join("、")}（见工作台「常用动效」），入场 0.4–0.6s，ease-out，避免全片同一种入场。
+6. 镜头：${(s.terms || []).join("、")}（见「运镜与光影」）。
+7. 时间轴参考：
+${tl}
+8. 避雷：${s.avoid}
+9. 真实产品截图必须清晰正面可读；系统机型严格匹配 iOS / Android（遵循 Google视频 技能第三节）。`;
+
+    const codeSnippet = s.codeSnippet ||
+`:root{
+${s.palette.map((c, i) => `  --c${i + 1}: ${c.hex}; /* ${c.role} */`).join("\n")}
+}
+${s.css || ""}`;
+    return { overview, imagePrompt, videoPrompt, codeSnippet };
+  }
+
+  /* ------------------------------------------------------------------
+   * 视觉风格（种子 14 套，后续由定时调研持续追加）
+   * ------------------------------------------------------------------ */
+  const styles = [
+    {
+      id: "sty-apple-keynote", name: "苹果发布会 · 暗场聚光", en: "Apple Keynote Dark", category: "高端发布", tier: "S", date: TODAY_SEED,
+      products: ["screen", "prompter", "watermark", "clicker"],
+      palette: [{ hex: "#000000", role: "纯黑底" }, { hex: "#F5F5F7", role: "主字白" }, { hex: "#2997FF", role: "苹果蓝强调" }, { hex: "#86868B", role: "辅字灰" }],
+      fonts: "超大粗体无衬线主标题（96–140px，字距 -0.02em），一屏只说一句话；辅字 28px 灰色",
+      texture: "纯黑无纹理，靠顶部柔光聚光与产品边缘轮廓光（rim light）制造体积感；大量留白",
+      phone: "居中正面手机，占画面高度 55–65%，屏幕自发光，机身边缘一道冷白轮廓光",
+      layout: { v: "上 1/3 大字标题，下 2/3 手机居中，字与机分开出场", h: "左 40% 大字 + 右 60% 手机 / 或全屏大字后推近手机", s: "大字压在手机上方，手机下沿出画" },
+      timeline: [["0–2s", "黑场中一句超大字逐词亮起（blur-in）"], ["2–5s", "聚光从顶部扫下，手机从暗处推近（push-in）"], ["5–12s", "屏幕内真实功能演示，关键处局部放大 1.8×"], ["12–16s", "单句卖点大字 + 数字滚动定格"], ["16–18s", "图标 + 产品名 + 蓝色 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-stagger-up", "mo-number-roll", "mo-shimmer-cta"], terms: ["cam-push-in", "lt-rim", "lt-spotlight", "rh-hold"],
+      avoid: "不要加花哨装饰与多色；不要让手机大角度倾斜；字不要多于两行；苹果蓝只用于 CTA。",
+      summary: "纯黑舞台 + 超大单句标题 + 顶部聚光推出产品，一屏一句话的极简高级感。",
+      scenes: "Pro 会员转化、核心功能首发、品牌形象片",
+      imgDesc: "Pitch black stage, a single soft top spotlight, the phone emerges from darkness with a thin cool-white rim light, huge minimal white headline above.",
+      source: { name: "Apple 产品页 / Keynote 视觉语言", url: "https://www.apple.com/" },
+      preview: { bg: "#000", ink: "#F5F5F7", label: "KEYNOTE · DARK", title: "Just Focus.", sub: "纯黑舞台 + 顶部聚光 + 单句大字", ctaText: "Get Pro", cta: "background:#2997FF;color:#fff", phone: "border:1.5px solid #3a3a3c;border-radius:16px;background:#111;color:#86868B;box-shadow:0 0 30px rgba(255,255,255,.08)", deco: "spot", dc: "rgba(255,255,255,.18)" },
+      css: ".hero{font-size:120px;font-weight:700;letter-spacing:-.02em;color:var(--c2)}\n.spot{background:radial-gradient(50% 60% at 50% 0%,rgba(255,255,255,.16),transparent 70%)}"
+    },
+    {
+      id: "sty-stripe-mesh", name: "流体极光 Mesh 白卡", en: "Stripe Mesh Gradient", category: "现代科技", tier: "S", date: TODAY_SEED,
+      products: ["couple", "screen", "prompter", "cleaner"],
+      palette: [{ hex: "#635BFF", role: "靛紫" }, { hex: "#FF7A59", role: "珊瑚橙" }, { hex: "#00D4FF", role: "天蓝" }, { hex: "#FFFFFF", role: "白卡" }, { hex: "#0A2540", role: "深海蓝字" }],
+      fonts: "几何无衬线（Segoe UI / Inter 600），主标题 72px 深海蓝，卡内字 24–32px",
+      texture: "缓慢流动的多色网格渐变背景（每 6s 色团漂移一圈），上面托起高质感纯白悬浮卡片（圆角 28px + 大柔阴影）",
+      phone: "手机与 2–3 张白色功能卡片错层悬浮，卡片带轻微视差",
+      layout: { v: "渐变背景 + 中部手机，上下各一张悬浮白卡", h: "左文案右手机，背后渐变斜切 -12°（Stripe 斜带）", s: "手机居中，四角漂浮小卡" },
+      timeline: [["0–2s", "渐变色团流入，白卡弹出痛点句"], ["2–6s", "手机从下方浮起，卡片错峰进入（视差）"], ["6–13s", "真实功能演示，白卡同步标注步骤"], ["13–17s", "三个卖点卡片堆叠洗牌"], ["17–19s", "CTA 白底胶囊 + 渐变描边"]],
+      motions: ["mo-spring-pop", "mo-card-stack", "mo-phone-float", "mo-stagger-up"], terms: ["cam-parallax", "lt-soft-shadow", "rh-beat-sync"],
+      avoid: "渐变不要超过 4 色；文字不要直接压在高饱和渐变上（放白卡里）；避免渐变闪烁过快。",
+      summary: "靛紫-珊瑚-天蓝流体渐变托起纯白悬浮卡，大厂 SaaS 级现代审美。",
+      scenes: "多数据展示、功能列表、情侣倒数日小组件、清新科技感",
+      imgDesc: "Flowing soft mesh gradient background of indigo, coral and sky blue, a diagonal gradient band, clean white floating UI cards with large soft shadows around a phone.",
+      source: { name: "Stripe.com 首页 Mesh Gradient", url: "https://stripe.com/" },
+      preview: { bg: "linear-gradient(125deg,#635BFF 0%,#FF7A59 55%,#00D4FF 100%)", ink: "#fff", label: "MESH · SAAS", title: "Fluid Glow.", sub: "多色流体渐变 + 悬浮白卡", ctaText: "Get Free", cta: "background:#fff;color:#0A2540", phone: "background:#fff;border-radius:16px;color:#635BFF;box-shadow:0 20px 40px rgba(10,37,64,.3)" },
+      css: ".mesh{background:radial-gradient(at 20% 20%,#635BFF 0,transparent 50%),radial-gradient(at 80% 30%,#FF7A59 0,transparent 50%),radial-gradient(at 50% 90%,#00D4FF 0,transparent 55%),#fff}\n.card{background:#fff;border-radius:28px;box-shadow:0 30px 60px -20px rgba(10,37,64,.35)}"
+    },
+    {
+      id: "sty-linear-glow", name: "Linear 暗夜微光", en: "Linear Dark Glow", category: "暗场科技", tier: "S", date: TODAY_SEED,
+      products: ["clicker", "prompter", "screen"],
+      palette: [{ hex: "#08090A", role: "近黑底" }, { hex: "#5E6AD2", role: "靛蓝光" }, { hex: "#F7F8F8", role: "主字" }, { hex: "#8A8F98", role: "辅字" }, { hex: "#1C1D21", role: "卡片" }],
+      fonts: "Inter Display 风格中粗体，主标题 64–80px，标题文字带从白到灰的竖向渐变",
+      texture: "近黑底 + 顶部一束靛蓝柔光；卡片 1px 半透明白描边（rgba(255,255,255,.08)）+ 内发光；细网格若隐若现",
+      phone: "手机正面，屏幕外围一圈靛蓝外发光；周围用 1px 细线框标注 UI 区块",
+      layout: { v: "顶部标题渐变字，中部手机，底部三枚细描边特性标签", h: "左侧标题+特性列表，右侧大面积 UI 画布（可放大截图局部）", s: "手机居中，四周细线连接标注卡" },
+      timeline: [["0–2s", "靛蓝光从顶部亮起，渐变字上浮"], ["2–6s", "细线框逐条描绘（highlight-box），手机淡入"], ["6–14s", "真实操作演示，关键按钮外发光脉冲"], ["14–17s", "特性标签错峰出现"], ["17–19s", "图标 + CTA（描边按钮 hover 光）"]],
+      motions: ["mo-highlight-box", "mo-stagger-up", "mo-blur-in", "mo-tap-ripple"], terms: ["lt-glow", "lt-rim", "cam-rack-focus"],
+      avoid: "强调色只用一种靛蓝；不要大面积纯色块；描边保持 1px，粗了就廉价。",
+      summary: "近黑底 + 靛蓝顶光 + 1px 细描边玻璃卡，开发者工具级精致暗色。",
+      scenes: "点击器效率/自动化流程、提词器专业版、工具类高级感",
+      imgDesc: "Near-black background with a subtle indigo glow from the top, thin 1px translucent outlined glass cards, white-to-grey gradient headline, faint grid lines.",
+      source: { name: "Linear.app 官网视觉", url: "https://linear.app/" },
+      preview: { bg: "radial-gradient(70% 60% at 50% -10%,rgba(94,106,210,.55),transparent 70%),#08090A", ink: "#F7F8F8", label: "LINEAR · GLOW", title: "Built for Flow.", sub: "近黑 + 靛蓝顶光 + 1px 细描边", ctaText: "Start", cta: "border:1px solid rgba(255,255,255,.25);color:#fff", phone: "border:1px solid rgba(255,255,255,.14);border-radius:16px;background:#1C1D21;color:#8A8F98;box-shadow:0 0 40px rgba(94,106,210,.45)", deco: "grid", dc: "rgba(255,255,255,.035)" },
+      css: ".title{background:linear-gradient(180deg,#F7F8F8,#8A8F98);-webkit-background-clip:text;color:transparent}\n.glass{border:1px solid rgba(255,255,255,.08);background:rgba(28,29,33,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}"
+    },
+    {
+      id: "sty-neo-brutal", name: "新粗野主义 · 黑框亮黄", en: "Neo Brutalism", category: "高燃排版", tier: "A", date: TODAY_SEED,
+      products: ["clicker", "cleaner", "screen"],
+      palette: [{ hex: "#FDE047", role: "亮黄底" }, { hex: "#111318", role: "黑框/黑字" }, { hex: "#FFFFFF", role: "白卡" }, { hex: "#FF5C8A", role: "跳色粉" }],
+      fonts: "超粗无衬线（Arial Black / 900），全大写短句，字号极大，可倾斜 -3°",
+      texture: "2.5–3px 纯黑粗边框 + 实心黑色硬投影（6px 6px 0 #111，无模糊）；纯平色块",
+      phone: "手机带粗黑框与硬投影，像贴纸一样贴在版面上",
+      layout: { v: "顶部巨型痛点问句，下方手机贴纸 + 箭头标注", h: "左右两张对比卡（Before/After）硬投影并排", s: "四宫格色块，中心手机" },
+      timeline: [["0–1.5s", "巨型问句砸入（spring-pop + 屏幕抖动）"], ["1.5–5s", "手机贴纸弹出，箭头标注痛点"], ["5–13s", "功能演示，按钮按下时硬投影归零（按压感）"], ["13–16s", "Before/After 对比卡"], ["16–18s", "黑底黄字 CTA"]],
+      motions: ["mo-spring-pop", "mo-glitch", "mo-tap-ripple", "mo-marquee"], terms: ["cam-whip-pan", "rh-beat-sync", "cam-snap-zoom"],
+      avoid: "颜色最多 3 个主色；阴影必须硬边无模糊；不要用圆润渐变按钮。",
+      summary: "高饱和亮黄底 + 粗黑边框 + 实心硬投影，街头海报式视觉冲击，强力截停滑动。",
+      scenes: "强痛点反问 Hook、高点击首帧、促销转化",
+      imgDesc: "Neo-brutalist poster: saturated yellow background, thick black outlines, solid hard drop shadows with no blur, giant bold uppercase headline, sticker-like phone.",
+      source: { name: "Neo-Brutalism UI 趋势（Gumroad / Figma 社区）", url: "https://gumroad.com/" },
+      preview: { bg: "#FDE047", ink: "#111318", label: "NEO · BRUTAL", title: "STOP NOW!", sub: "亮黄 + 粗黑框 + 硬投影", ctaText: "Fix It!", cta: "background:#111318;color:#FDE047;border-radius:4px", phone: "background:#fff;border:3px solid #111318;border-radius:10px;box-shadow:6px 6px 0 #111318;color:#111318", font: "display" },
+      css: ".brutal{border:3px solid #111318;box-shadow:6px 6px 0 #111318;border-radius:10px}\n.brutal:active{transform:translate(6px,6px);box-shadow:0 0 0 #111318}"
+    },
+    {
+      id: "sty-bento", name: "Bento 便当格 · 功能总览", en: "Bento Grid", category: "现代科技", tier: "S", date: TODAY_SEED,
+      products: ["couple", "watermark", "screen", "clicker", "prompter", "cleaner"],
+      palette: [{ hex: "#F5F5F7", role: "浅灰底" }, { hex: "#FFFFFF", role: "格子卡" }, { hex: "#1D1D1F", role: "主字" }, { hex: "#0A84FF", role: "系统蓝" }, { hex: "#FF9F0A", role: "橙点缀" }],
+      fonts: "系统无衬线 600，格子内大数字 / 短标题，层级清晰",
+      texture: "大小不一的圆角格子（24px）拼成网格，每格一个卖点（数字、图标、截图局部、小动画）",
+      phone: "手机作为 Bento 中最大的一格，或真机截图被切成多个格子局部",
+      layout: { v: "2 列不等高格子，手机占左上 2×2", h: "4×2 宽屏格子，手机居中 2×2，两侧卖点格", s: "3×3 格子，中心手机" },
+      timeline: [["0–2s", "标题 + 空格子骨架出现"], ["2–8s", "格子错峰填充：数字滚动、图标弹出、截图滑入"], ["8–14s", "镜头推近其中一格做真实操作演示"], ["14–17s", "拉回全景，所有格子同时微动"], ["17–19s", "CTA"]],
+      motions: ["mo-stagger-up", "mo-number-roll", "mo-spring-pop", "mo-zoom-through"], terms: ["cam-push-in", "cam-pull-out", "rh-beat-sync"],
+      avoid: "格子内容必须是真实功能；不要每格都放大段文字；格子间距统一（16–20px）。",
+      summary: "苹果式 Bento 网格把多个卖点一次铺开，信息量大但秩序感极强。",
+      scenes: "多功能总览、小组件展示、横版宽屏（尤其适合点击器 16:9）",
+      imgDesc: "Apple-style bento grid layout on light grey, rounded white tiles of different sizes, each tile shows one feature (big number, icon, UI crop), the largest tile holds a phone.",
+      source: { name: "Apple 产品页 Bento / bentogrids.com", url: "https://bentogrids.com/" },
+      preview: { bg: "#F5F5F7", ink: "#1D1D1F", label: "BENTO · GRID", title: "All in One.", sub: "大小格子一次铺开多卖点", ctaText: "Explore", cta: "background:#0A84FF;color:#fff", phone: "background:#fff;border-radius:18px;color:#0A84FF;box-shadow:0 10px 30px rgba(0,0,0,.08)" },
+      css: ".bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:18px}\n.bento>div{background:#fff;border-radius:24px;padding:28px}"
+    },
+    {
+      id: "sty-liquid-glass", name: "液态玻璃 · iOS 新拟态", en: "Liquid Glass", category: "现代科技", tier: "S", date: TODAY_SEED,
+      products: ["couple", "screen", "watermark"],
+      palette: [{ hex: "#E8EEF7", role: "雾蓝底" }, { hex: "#FFFFFF", role: "玻璃高光" }, { hex: "#1C1C1E", role: "主字" }, { hex: "#7C5CFF", role: "紫强调" }, { hex: "#FF6FAE", role: "粉强调" }],
+      fonts: "SF / Segoe UI 600，圆润，标题 64px",
+      texture: "半透明磨砂玻璃面板（backdrop-filter: blur(24px) saturate(180%)）+ 边缘高光折射 + 背后柔和彩色光斑缓慢移动",
+      phone: "手机前方漂浮玻璃小组件（倒数日卡 / 专注计时），玻璃下能看到模糊的色斑",
+      layout: { v: "背景彩斑 + 手机，前景 2 枚玻璃组件压在手机边缘", h: "左文案玻璃面板，右手机+组件", s: "手机居中，玻璃组件环绕" },
+      timeline: [["0–2s", "彩色光斑流动，玻璃面板从模糊到清晰"], ["2–6s", "手机浮入，组件玻璃卡依次贴合"], ["6–13s", "真实功能演示"], ["13–17s", "组件数字滚动 / 进度环填充"], ["17–19s", "玻璃胶囊 CTA"]],
+      motions: ["mo-blur-in", "mo-phone-float", "mo-progress-fill", "mo-spring-pop"], terms: ["lt-refraction", "cam-parallax", "lt-soft-shadow"],
+      avoid: "iOS 风格仅用于 iOS 投放（Android 投放改用 Material You 圆角与色彩）；玻璃后必须有色彩才看得出质感。",
+      summary: "苹果 Liquid Glass 式半透明折射玻璃组件 + 流动彩斑，轻盈通透。",
+      scenes: "小组件、情侣倒数日、专注计时（iOS 投放首选）",
+      imgDesc: "Translucent frosted liquid-glass widgets with edge refraction highlights floating in front of a phone, soft colorful blurred light blobs behind, airy pastel atmosphere.",
+      source: { name: "Apple Liquid Glass 设计语言", url: "https://developer.apple.com/design/" },
+      preview: { bg: "radial-gradient(40% 50% at 25% 30%,#C4B5FD,transparent),radial-gradient(40% 50% at 80% 70%,#FBCFE8,transparent),#E8EEF7", ink: "#1C1C1E", label: "LIQUID · GLASS", title: "Feel Light.", sub: "磨砂玻璃 + 折射高光 + 流动彩斑", ctaText: "Try Now", cta: "background:rgba(255,255,255,.55);border:1px solid #fff;color:#1C1C1E", phone: "background:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.9);border-radius:18px;color:#7C5CFF;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(124,92,255,.2)" },
+      css: ".glass{background:rgba(255,255,255,.35);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 20px 40px rgba(31,38,135,.12);border-radius:28px}"
+    },
+    {
+      id: "sty-swiss-grid", name: "瑞士国际主义网格", en: "Swiss International", category: "印刷版画", tier: "A", date: TODAY_SEED,
+      products: ["prompter", "watermark", "clicker"],
+      palette: [{ hex: "#F2F0EB", role: "纸白底" }, { hex: "#111111", role: "黑字" }, { hex: "#E30613", role: "瑞士红" }],
+      fonts: "Helvetica / Arial Bold 左对齐，超大字号与小字号强对比，编号 01/02/03",
+      texture: "严格 12 栏网格，可见细参考线；红色色块/圆形做唯一强调；无阴影无渐变",
+      phone: "手机严格贴网格线放置，旁边小号编号与说明文字",
+      layout: { v: "左对齐大字占上半，手机靠右下贴栏线", h: "12 栏：左 5 栏文字编号，右 7 栏手机与截图", s: "红色大圆 + 手机 + 编号" },
+      timeline: [["0–2s", "网格线描出，红块切入"], ["2–5s", "大字按栏逐行遮罩揭示（mask-wipe）"], ["5–13s", "手机滑到栏线，功能分 01/02/03 步演示"], ["13–16s", "编号步骤汇总"], ["16–18s", "红色 CTA 方块"]],
+      motions: ["mo-mask-wipe", "mo-stagger-up", "mo-highlight-box"], terms: ["cam-static-lock", "rh-hold", "cam-match-cut"],
+      avoid: "不要居中对称；只用一个红色；不要加圆角大阴影卡片。",
+      summary: "纸白底 + 黑色粗体左对齐 + 唯一瑞士红，网格秩序感，理性专业。",
+      scenes: "步骤教程类、提词器专业感、水印相机防伪说明",
+      imgDesc: "Swiss international typographic style poster, off-white paper, strict grid with thin guide lines, huge left-aligned bold black Helvetica headline, one red circle accent, numbered steps.",
+      source: { name: "Josef Müller-Brockmann 网格系统", url: "https://www.swissted.com/" },
+      preview: { bg: "#F2F0EB", ink: "#111", label: "SWISS · GRID", title: "01 Clear.", sub: "12 栏网格 + 黑字 + 唯一瑞士红", ctaText: "Start", cta: "background:#E30613;color:#fff;border-radius:0", phone: "background:#fff;border:1.5px solid #111;border-radius:6px;color:#E30613", deco: "grid", dc: "rgba(0,0,0,.05)" },
+      css: ".swiss{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;font-family:Helvetica,Arial,sans-serif;text-align:left}"
+    },
+    {
+      id: "sty-kinetic-type", name: "动态大字 · 节奏排版", en: "Kinetic Typography", category: "高燃排版", tier: "S", date: TODAY_SEED,
+      products: ["prompter", "cleaner", "screen", "couple"],
+      palette: [{ hex: "#0B0B0B", role: "黑底" }, { hex: "#FFFFFF", role: "白字" }, { hex: "#FF3B30", role: "红高亮" }, { hex: "#FFD60A", role: "黄高亮" }],
+      fonts: "超粗紧凑字体，单词撑满画面宽度（自适应字号），关键词换色",
+      texture: "纯色底，文字即画面；单词随口播节拍逐个砸入/缩放/替换；偶尔负形文字遮罩露出手机",
+      phone: "手机在第 2 段从文字的负形（镂空字）中露出",
+      layout: { v: "每屏 1–3 个巨字竖排堆叠", h: "单行巨字横贯全屏，手机穿插右侧", s: "3 行巨字方阵" },
+      timeline: [["0–3s", "口播关键词逐词砸入，跟随节拍（beat sync）"], ["3–5s", "镂空大字遮罩里露出手机"], ["5–12s", "功能演示，字幕关键词放大高亮"], ["12–16s", "三个卖点词快速轮换"], ["16–18s", "品牌名大字定格"]],
+      motions: ["mo-kinetic-swap", "mo-spring-pop", "mo-zoom-through", "mo-typewriter"], terms: ["rh-beat-sync", "cam-snap-zoom", "cam-match-cut"],
+      avoid: "多语言版本要给长词种（德/葡/西）动态缩字号；节奏必须对齐口播，否则很乱。",
+      summary: "文字就是画面：关键词跟随口播节拍逐个砸入、缩放、替换，强节奏抓眼。",
+      scenes: "口播类、强卖点 Hook、提词器（文字天然契合）",
+      imgDesc: "Bold kinetic typography poster, giant condensed white words filling the frame on black, one keyword highlighted in red, a phone revealed through a knocked-out letter.",
+      source: { name: "Kinetic Type 趋势（Motion Design School）", url: "https://motiondesign.school/" },
+      preview: { bg: "#0B0B0B", ink: "#fff", label: "KINETIC · TYPE", title: "SAY IT BIG.", sub: "关键词随节拍砸入", ctaText: "Record", cta: "background:#FF3B30;color:#fff", phone: "border:2px solid #FFD60A;border-radius:14px;color:#FFD60A", font: "display", tc: "#fff" },
+      css: ".word{font:900 180px/0.9 'Arial Black',sans-serif;text-transform:uppercase;letter-spacing:-.03em}\n.word em{color:var(--c3);font-style:normal}"
+    },
+    {
+      id: "sty-soft-clay", name: "软萌 3D 黏土", en: "Soft 3D Clay", category: "温暖生活", tier: "A", date: TODAY_SEED,
+      products: ["couple", "cleaner", "screen"],
+      palette: [{ hex: "#FDF2F8", role: "奶粉底" }, { hex: "#A0E7E5", role: "薄荷" }, { hex: "#FFAEBC", role: "樱粉" }, { hex: "#B4A7FF", role: "淡紫" }, { hex: "#3D2C4E", role: "深紫字" }],
+      fonts: "圆体 / 圆角粗体（Nunito 800 风格），标题 64px",
+      texture: "哑光黏土质感 3D 小物（爱心、日历、喇叭、水滴、月亮），柔和漫反射、无硬阴影；按钮也像软糖",
+      phone: "圆润手机被 3D 黏土小物环绕，轻微弹跳",
+      layout: { v: "手机居中，3D 小物上下飘浮", h: "左 3D 主物件大特写，右手机", s: "手机 + 环绕 4 个小物" },
+      timeline: [["0–2s", "3D 小物弹跳落地（spring）"], ["2–6s", "手机弹出，小物绕手机轨道运动"], ["6–13s", "功能演示，完成时小物欢呼弹跳"], ["13–16s", "卖点胶囊标签"], ["16–18s", "软糖 CTA 按压回弹"]],
+      motions: ["mo-spring-pop", "mo-orbit", "mo-phone-float"], terms: ["lt-soft-shadow", "cam-orbit"],
+      avoid: "3D 物件需 AI 生图后抠图使用，风格要统一；不要混入写实照片。",
+      summary: "马卡龙色哑光黏土 3D 小物 + 软糖按钮，可爱治愈、亲和力强。",
+      scenes: "情侣倒数日、扬声器清洁（水滴/喇叭）、年轻女性向",
+      imgDesc: "Soft matte 3D clay render, pastel mint pink and lavender, cute clay objects (heart, calendar, water drop, speaker) floating around a rounded phone, soft diffuse lighting, no harsh shadows.",
+      source: { name: "Dribbble 3D Clay 趋势 / Spline 社区", url: "https://spline.design/" },
+      preview: { bg: "linear-gradient(160deg,#FDF2F8,#E0F7F6)", ink: "#3D2C4E", label: "SOFT 3D CLAY", title: "So Easy.", sub: "黏土 3D 小物 + 软糖按钮", ctaText: "Try It", cta: "background:#FFAEBC;color:#3D2C4E;box-shadow:0 4px 0 #e98ea0", phone: "background:#fff;border-radius:22px;color:#B4A7FF;box-shadow:0 14px 28px rgba(180,167,255,.35)" },
+      css: ".clay{border-radius:32px;background:#fff;box-shadow:inset -6px -6px 12px rgba(0,0,0,.06),inset 6px 6px 12px rgba(255,255,255,.9),0 18px 30px rgba(180,167,255,.3)}"
+    },
+    {
+      id: "sty-terminal", name: "极客终端绿光", en: "Terminal Hacker", category: "暗场科技", tier: "A", date: TODAY_SEED,
+      products: ["clicker", "prompter"],
+      palette: [{ hex: "#0A0E0C", role: "终端黑" }, { hex: "#22C55E", role: "荧光绿" }, { hex: "#E2E8F0", role: "主字" }, { hex: "#64748B", role: "注释灰" }],
+      fonts: "等宽字体（JetBrains Mono / Consolas），参数与数字全部等宽",
+      texture: "终端窗口 + 光标闪烁 + 逐行打印；扫描线（极淡）；绿色只用于成功状态与 CTA",
+      phone: "手机旁边并排终端窗口，实时打印手机里的操作参数（间隔 100ms、次数 x20）",
+      layout: { v: "上终端窗口，下手机", h: "左终端日志 / 右手机，双屏同步", s: "终端窗口作为背景，手机居中" },
+      timeline: [["0–2s", "光标闪烁，逐字打出痛点命令"], ["2–6s", "手机出现，终端同步打印配置参数"], ["6–13s", "自动执行演示，日志逐行滚动 + 进度条"], ["13–16s", "✔ DONE 汇总"], ["16–18s", "绿色 Execute CTA"]],
+      motions: ["mo-typewriter", "mo-progress-fill", "mo-number-roll"], terms: ["lt-glow", "cam-static-lock"],
+      avoid: "点击器禁止暗示游戏外挂/刷量；终端里的参数必须是真实功能里存在的配置项。",
+      summary: "终端黑底 + 荧光绿等宽逐行打印 + 进度条，硬核极客的效率感。",
+      scenes: "点击器自动执行参数、提词器极客风、效率自动化演示",
+      imgDesc: "Dark terminal window with neon green monospace log lines and blinking cursor beside a phone showing an automation app, faint scanlines, hacker efficiency vibe.",
+      source: { name: "Developer Tool Launch 视频（Warp / Vercel）", url: "https://www.warp.dev/" },
+      preview: { bg: "#0A0E0C", ink: "#E2E8F0", label: "TERMINAL · HACK", title: "> run --auto", sub: "终端逐行打印参数", ctaText: "Execute", cta: "background:#22C55E;color:#0A0E0C;border-radius:4px", phone: "border:1.5px solid #22C55E;border-radius:12px;color:#22C55E;box-shadow:0 0 20px rgba(34,197,94,.35)", font: "mono", tc: "#22C55E", deco: "scan", dc: "rgba(34,197,94,.05)" },
+      css: ".term{font-family:'JetBrains Mono',Consolas,monospace;color:#E2E8F0;background:#0A0E0C}\n.ok{color:#22C55E}.cursor{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}"
+    },
+    {
+      id: "sty-warm-editorial", name: "暖白杂志编辑风", en: "Warm Editorial", category: "温暖生活", tier: "A", date: TODAY_SEED,
+      products: ["couple", "watermark", "prompter"],
+      palette: [{ hex: "#FAF6F0", role: "暖白纸" }, { hex: "#1F1B16", role: "墨黑字" }, { hex: "#C2410C", role: "赤陶强调" }, { hex: "#A8A29E", role: "暖灰" }],
+      fonts: "衬线大标题（Playfair / 思源宋体 斜体），正文无衬线小字，杂志式栏目编号",
+      texture: "纸张细噪点颗粒，真实照片带白边相框微倾斜叠放，手写体日期章",
+      phone: "手机与真实照片（情侣/外勤/旅行）叠放，像杂志拼贴页",
+      layout: { v: "上衬线大标题 + 中照片叠放 + 下手机局部", h: "杂志跨页：左照片拼贴，右标题与手机", s: "照片 + 手机 + 衬线大字三角构图" },
+      timeline: [["0–2s", "纸张底 + 衬线标题斜体淡入"], ["2–6s", "照片一张张落下叠放（带白边）"], ["6–13s", "手机演示功能，照片与界面数据联动"], ["13–16s", "手写日期章盖下"], ["16–18s", "赤陶色 CTA"]],
+      motions: ["mo-card-stack", "mo-blur-in", "mo-stagger-up"], terms: ["lt-film-grain", "cam-slow-drift", "lt-golden-hour"],
+      avoid: "照片要真实高清且无第三方水印；衬线字体在非拉丁语种要换成对应语言的衬线字体或无衬线。",
+      summary: "暖白纸感 + 衬线斜体大标题 + 照片白边叠放，杂志编辑式的温暖故事感。",
+      scenes: "情侣纪念日故事、水印相机旅行/记录、品牌温度",
+      imgDesc: "Warm editorial magazine layout, off-white paper texture with subtle grain, elegant italic serif headline, real photos with white borders slightly tilted and stacked, terracotta accent.",
+      source: { name: "Kinfolk / Cereal 杂志版式", url: "https://www.kinfolk.com/" },
+      preview: { bg: "#FAF6F0", ink: "#1F1B16", label: "EDITORIAL · WARM", title: "Our Story.", sub: "衬线斜体 + 白边照片叠放", ctaText: "Begin", cta: "background:#C2410C;color:#fff", phone: "background:#fff;border:6px solid #fff;border-radius:6px;color:#C2410C;box-shadow:0 10px 24px rgba(31,27,22,.18);transform:rotate(-4deg)", font: "serif", deco: "noise" },
+      css: ".serif{font-family:'Playfair Display',Georgia,serif;font-style:italic}\n.photo{background:#fff;padding:12px 12px 36px;box-shadow:0 10px 24px rgba(31,27,22,.18);transform:rotate(-3deg)}"
+    },
+    {
+      id: "sty-dopamine", name: "多巴胺高饱和撞色", en: "Dopamine Pop", category: "高燃排版", tier: "A", date: TODAY_SEED,
+      products: ["couple", "cleaner", "clicker"],
+      palette: [{ hex: "#FF5FA2", role: "多巴胺粉" }, { hex: "#FFD23F", role: "柠檬黄" }, { hex: "#3BCEAC", role: "薄荷绿" }, { hex: "#7B61FF", role: "电光紫" }, { hex: "#1A1A2E", role: "深色字" }],
+      fonts: "圆润超粗无衬线，标题带描边或错位阴影",
+      texture: "大面积撞色色块分屏切换，贴纸、星星、波浪线等小装饰；每 1–1.5s 换一次底色",
+      phone: "手机在不断切换的撞色背景上保持不动（锚点），制造节奏",
+      layout: { v: "上下两色分屏，手机骑在分界线", h: "三色竖条分屏", s: "四色象限" },
+      timeline: [["0–2s", "底色快速三连切 + 标题弹出"], ["2–6s", "手机作为锚点出现，背景继续卡点换色"], ["6–13s", "功能演示，完成时贴纸爆开"], ["13–16s", "卖点贴纸依次贴上"], ["16–18s", "CTA"]],
+      motions: ["mo-spring-pop", "mo-marquee", "mo-orbit"], terms: ["rh-beat-sync", "cam-whip-pan"],
+      avoid: "撞色区域里的文字必须高对比；切色节奏要对 BGM，避免频闪（>3 次/秒）。",
+      summary: "粉黄绿紫高饱和撞色 + 卡点切底色 + 贴纸装饰，年轻活力、能量感强。",
+      scenes: "年轻用户、节日活动、轻松趣味型卖点",
+      imgDesc: "Dopamine pop design, bold color-blocking in hot pink, lemon yellow, mint and electric purple, playful stickers and squiggles, a phone anchored in the center.",
+      source: { name: "Dopamine Design 趋势（Behance）", url: "https://www.behance.net/" },
+      preview: { bg: "linear-gradient(90deg,#FF5FA2 0 33%,#FFD23F 33% 66%,#3BCEAC 66%)", ink: "#1A1A2E", label: "DOPAMINE · POP", title: "Yay! Done.", sub: "撞色分屏 + 贴纸装饰", ctaText: "Let's Go", cta: "background:#7B61FF;color:#fff", phone: "background:#fff;border:3px solid #1A1A2E;border-radius:18px;color:#7B61FF" },
+      css: ".pop-title{-webkit-text-stroke:3px #1A1A2E;text-shadow:6px 6px 0 #7B61FF;color:#FFD23F}"
+    },
+    {
+      id: "sty-hud-data", name: "HUD 数据仪表 · 坐标定位", en: "HUD Data Interface", category: "暗场科技", tier: "S", date: TODAY_SEED,
+      products: ["watermark", "screen", "cleaner"],
+      palette: [{ hex: "#050B14", role: "深蓝黑底" }, { hex: "#38BDF8", role: "冰青线" }, { hex: "#F59E0B", role: "琥珀锚点" }, { hex: "#E2E8F0", role: "主字" }],
+      fonts: "等宽数字（tabular-nums）+ 细眉标大写字距 0.18em；坐标、时间、分贝等读数全部等宽",
+      texture: "细线 HUD 框、刻度尺、雷达扫描环、定位脉冲环；点阵地球 / 声波读数；冰青线 + 琥珀锚点双色",
+      phone: "手机屏幕外延伸出 HUD 读数线（GPS 坐标 / 时间戳 / 分贝 / 专注时长）",
+      layout: { v: "手机居中，四周 HUD 读数卡用引线连接", h: "左侧大雷达/地球，右侧手机 + 读数列表", s: "雷达环套住手机" },
+      timeline: [["0–2s", "雷达扫描环展开，读数快速跳动"], ["2–5s", "定位脉冲锁定（琥珀锚点）"], ["5–13s", "手机功能演示，引线读数同步变化"], ["13–16s", "关键读数放大定格（数字滚动）"], ["16–18s", "CTA"]],
+      motions: ["mo-number-roll", "mo-orbit", "mo-highlight-box", "mo-typewriter"], terms: ["lt-glow", "cam-push-in", "rh-hold"],
+      avoid: "读数需真实合理（坐标/时间格式按目标地区）；线条保持 1–1.5px，太粗会像游戏 UI。",
+      summary: "深蓝黑底 + 冰青细线 HUD + 琥珀定位锚点，数据可信、专业防伪感。",
+      scenes: "水印相机 GPS/时间防伪、扬声器清洁分贝读数、专注时长数据",
+      imgDesc: "Dark navy HUD interface, thin ice-cyan lines, radar sweep rings and amber location pulse, tabular coordinate readouts connected by leader lines to a phone screen.",
+      source: { name: "Magic UI Globe / HUD 设计", url: "https://magicui.design/" },
+      preview: { bg: "radial-gradient(50% 60% at 30% 50%,rgba(56,189,248,.18),transparent),#050B14", ink: "#E2E8F0", label: "HUD · 37.77° N", title: "Verified.", sub: "冰青细线 + 琥珀锚点读数", ctaText: "Locate", cta: "background:#F59E0B;color:#050B14", phone: "border:1px solid #38BDF8;border-radius:14px;color:#38BDF8;box-shadow:0 0 0 6px rgba(56,189,248,.08),0 0 0 12px rgba(56,189,248,.05)", font: "mono", deco: "grid", dc: "rgba(56,189,248,.06)" },
+      css: ".readout{font-variant-numeric:tabular-nums;letter-spacing:.18em;font-family:'JetBrains Mono',monospace;color:#38BDF8}\n.anchor{background:#F59E0B;border-radius:50%;box-shadow:0 0 0 8px rgba(245,158,11,.25)}"
+    },
+    {
+      id: "sty-zen-matcha", name: "日系抹茶极简治愈", en: "Zen Matcha", category: "温暖生活", tier: "A", date: TODAY_SEED,
+      products: ["screen", "couple"],
+      palette: [{ hex: "#EEF2EC", role: "雾绿米白" }, { hex: "#3F624D", role: "抹茶绿" }, { hex: "#1F2933", role: "墨色字" }, { hex: "#D9C7A7", role: "原木" }],
+      fonts: "细圆体 / Light 字重，大字距，大量留白，标题 56px",
+      texture: "低饱和雾绿 + 米白，纤细圆角卡片，自然光影（窗影/叶影投射）缓慢移动",
+      phone: "手机安静放在留白中央，叶影从画面掠过",
+      layout: { v: "上方大留白 + 一句轻标题，手机下沉", h: "左 1/3 留白标题，右手机 + 一枚细卡", s: "手机居中，四周留白" },
+      timeline: [["0–3s", "叶影缓慢掠过，标题淡入（慢节奏）"], ["3–7s", "手机浮现"], ["7–14s", "功能演示（专注/睡眠），节奏舒缓"], ["14–17s", "进度环缓慢填满"], ["17–20s", "抹茶绿 CTA"]],
+      motions: ["mo-blur-in", "mo-progress-fill", "mo-stagger-up"], terms: ["lt-dappled", "cam-slow-drift", "rh-hold"],
+      avoid: "节奏不能快；不要高饱和色；BGM 选舒缓钢琴/环境音。",
+      summary: "低饱和雾绿米白 + 叶影光斑 + 大量留白，传递安静松弛不焦虑。",
+      scenes: "屏幕控制（戒刷屏/睡眠/专注）、生活打卡、治愈系",
+      imgDesc: "Japanese zen minimal design, misty sage green and off-white, soft dappled leaf shadows across the scene, a phone placed calmly with lots of negative space, thin rounded cards.",
+      source: { name: "日系极简生活美学（MUJI 视觉）", url: "https://www.muji.com/" },
+      preview: { bg: "#EEF2EC", ink: "#1F2933", label: "ZEN · MATCHA", title: "Quiet Mind.", sub: "雾绿米白 + 叶影 + 大留白", ctaText: "Focus", cta: "background:#3F624D;color:#fff", phone: "background:#fff;border-radius:18px;color:#3F624D;box-shadow:0 8px 24px rgba(63,98,77,.12)" },
+      css: ".leaf-shadow{background:url(leaf.png) center/cover;mix-blend-mode:multiply;opacity:.18;animation:drift 12s ease-in-out infinite alternate}"
+    },
+    /* ---------- 第 1 期定时调研（2026-12-28）新增 ---------- */
+    {
+      id: "sty-glossy-keycap", name: "玻璃键帽 · 暗夜工作台", en: "Glossy Keycap Dark", category: "暗场科技", tier: "S", date: "2026-12-28",
+      products: ["clicker", "prompter"],
+      palette: [{ hex: "#07080A", role: "蓝调近黑底" }, { hex: "#FF6363", role: "珊瑚红强调" }, { hex: "#F4F4F5", role: "主字" }, { hex: "#9CA3AF", role: "辅字灰" }, { hex: "#16181D", role: "键帽/卡片深灰" }],
+      fonts: "Inter 600 主标题 64–88px，字距 +0.01em；快捷键、参数、点位编号用 GeistMono / JetBrains Mono 等宽小字",
+      texture: "蓝调近黑底 + 高光泽 3D 机械键帽（顶部棚拍高光 + 底部 AO 软影 + 多层阴影）；UI 卡片 1px rgba(255,255,255,.08) 描边与内高光；背景一道 -18° 珊瑚红斜向光带",
+      phone: "Android 挖孔直屏手机正面，屏幕为点位列表 + 间隔参数 + 珊瑚红开始键；3–4 枚键帽在手机周围错层漂浮，其中一枚珊瑚红键帽是“开始”",
+      layout: { v: "（点击器不投竖版，仅提词器等可用）上标题，中手机，键帽围绕手机上下错层漂浮", h: "左 45% 标题 + 一排可按压键帽（Start / Interval / Repeat），右 55% 手机正面演示；斜向红光带贯穿全画面", s: "手机居中，四角各一枚键帽，按压其中一枚触发屏幕动作" },
+      timeline: [["0–2s", "黑场中一枚珊瑚红键帽从上方落下并被按下（按压回弹），手机屏幕随之点亮"], ["2–5s", "键帽排成一行逐个按下，对应手机里依次添加点位（数字圆点 1/2/3 出现）"], ["5–12s", "真实功能演示：设置间隔 / 次数 / 开始，参数用等宽字同步显示在键帽上"], ["12–16s", "三枚键帽翻面露出卖点短句"], ["16–18s", "红色键帽 CTA 按下 + 图标产品名，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-tap-ripple", "mo-stagger-up", "mo-shimmer-cta"], terms: ["lt-rim", "lt-soft-shadow", "cam-parallax", "rh-hold"],
+      avoid: "点击器只做 16:9，严禁游戏/刷量/领金币/社媒点赞暗示；键帽上的字只写真实功能参数；红色只给开始键与 CTA；不要做成电竞 RGB 键盘风。",
+      summary: "蓝调近黑底 + 高光泽 3D 键帽按压 + 一道珊瑚红斜光，键盘优先的效率工具质感。",
+      scenes: "点击器 16:9 横版功能演示、提词器快捷键/遥控翻页、效率工具 Pro 转化",
+      imgDesc: "Blue-tinted near-black studio background, glossy dark 3D mechanical keycaps with studio reflections floating around an Android phone, one coral red keycap with a cursor icon, a thin diagonal coral light stripe, 1px translucent outlined UI cards.",
+      source: { name: "Raycast 官网视觉（3D 键帽 / 暗色 macOS 质感）", url: "https://www.raycast.com/" },
+      preview: { bg: "linear-gradient(160deg,transparent 52%,rgba(255,99,99,.35) 53%,transparent 56%),#07080A", ink: "#F4F4F5", label: "KEYCAP · DARK", title: "Tap. Repeat.", sub: "高光泽键帽 + 珊瑚红斜光", ctaText: "Start", cta: "background:#FF6363;color:#07080A;border-radius:10px;box-shadow:0 4px 0 #b84545", phone: "border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#16181D;color:#9CA3AF;box-shadow:0 20px 40px rgba(0,0,0,.6)", font: "mono", deco: "dots", dc: "rgba(255,255,255,.05)" },
+      image: "assets/research_261228_01.jpg",
+      css: ".keycap{background:linear-gradient(180deg,#2a2d35,#16181D);border-radius:14px;border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 0 #0b0c0f,0 18px 30px rgba(0,0,0,.55)}\n.keycap.press{transform:translateY(5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 #0b0c0f,0 8px 16px rgba(0,0,0,.5)}"
+    },
+    {
+      id: "sty-scrapbook", name: "结构化手账拼贴", en: "Structured Scrapbook", category: "温暖生活", tier: "S", date: "2026-12-28",
+      products: ["couple", "watermark"],
+      palette: [{ hex: "#F6EFE3", role: "奶油牛皮纸底" }, { hex: "#E5533D", role: "番茄红强调" }, { hex: "#F4B6C2", role: "樱粉胶带" }, { hex: "#9DB89A", role: "鼠尾草绿胶带" }, { hex: "#2B2420", role: "墨色字" }],
+      fonts: "手写马克笔体标题（Caveat / Gochi Hand 风格）+ 无衬线正文小字；天数等关键数字用粗体圆体",
+      texture: "牛皮纸 / 笔记本纸扫描质感，半透明和纸胶带、撕纸毛边、拍立得白边照片、邮票与模切贴纸、圆珠笔涂鸦箭头与小爱心；所有元素对齐隐形网格（结构化拼贴，不凌乱）",
+      phone: "Android 挖孔直屏手机像被两条和纸胶带贴在手账页面中央，正面可读，屏幕显示恋爱天数爱心进度环",
+      layout: { v: "上手写标题，中手机被两条胶带固定，左上与右下各一张拍立得微倾 ±4°，空白处邮票与涂鸦箭头指向屏幕", h: "手账跨页：左页照片拼贴 + 右页手机与天数大字", s: "手机居中，四角分别放照片 / 贴纸 / 邮票 / 涂鸦" },
+      timeline: [["0–2s", "胶带“撕—贴”音效，拍立得照片一张张贴上（轻微回弹）"], ["2–5s", "手机被胶带贴到页面中央，屏幕亮起恋爱天数"], ["5–12s", "真实功能演示：添加纪念日 → 天数滚动 → 桌面小组件，圆珠笔涂鸦箭头描出指向关键处"], ["12–16s", "三张卖点贴纸依次“啪”地贴上"], ["16–18s", "番茄红邮票式 CTA 盖章，停稳 ≥2s"]],
+      motions: ["mo-card-stack", "mo-spring-pop", "mo-number-roll", "mo-highlight-box"], terms: ["lt-film-grain", "lt-golden-hour", "cam-slow-drift", "rh-beat-sync"],
+      avoid: "照片必须是授权图或 AI 生成且无第三方水印；拼贴元素必须对齐网格，避免杂乱；手写字体在非拉丁语种换成对应语言手写体；不出现婚恋交友暗示。",
+      summary: "奶油牛皮纸 + 和纸胶带 + 拍立得与贴纸的结构化手账拼贴，有人味、反 AI 冰冷感。",
+      scenes: "情侣倒数日纪念日故事、小组件展示、情人节/周年节点；水印相机旅行手账",
+      imgDesc: "Structured scrapbook collage on warm cream kraft paper, polaroid photos held by pink and sage washi tape, torn paper edges, a heart postage stamp sticker, ballpoint doodles, an Android phone taped in the center showing a days-together counter.",
+      source: { name: "Structured Scrapbook 拼贴趋势（Kittl 设计趋势报告）", url: "https://www.kittl.com/blogs/" },
+      preview: { bg: "#F6EFE3", ink: "#2B2420", label: "SCRAPBOOK · LOVE", title: "Every Day.", sub: "胶带 + 拍立得 + 贴纸手账", ctaText: "Count Days", cta: "background:#E5533D;color:#fff;border-radius:4px;transform:rotate(-2deg)", phone: "background:#fff;border-radius:16px;color:#E5533D;box-shadow:0 8px 20px rgba(43,36,32,.18);transform:rotate(2deg)", font: "serif", deco: "noise" },
+      image: "assets/research_261228_03.jpg",
+      css: ".tape{position:absolute;width:120px;height:34px;background:rgba(244,182,194,.7);transform:rotate(-8deg)}\n.polaroid{background:#fff;padding:10px 10px 40px;box-shadow:0 8px 18px rgba(43,36,32,.2);transform:rotate(-4deg)}\n.hand{font-family:'Caveat','Gochi Hand',cursive}"
+    },
+    {
+      id: "sty-lyric-glow", name: "歌词式逐词点亮", en: "Lyric Glow", category: "高燃排版", tier: "S", date: "2026-12-28",
+      products: ["prompter", "couple"],
+      palette: [{ hex: "#2A1B3D", role: "深梅紫底" }, { hex: "#C2417A", role: "洋红色流" }, { hex: "#F2A65A", role: "琥珀色流" }, { hex: "#FFFFFF", role: "激活行白" }, { hex: "#B8AFC4", role: "未激活行灰紫" }],
+      fonts: "超粗圆润无衬线（Inter 800 / SF Pro Display Heavy）40–64px，左对齐多行，行距 1.15；激活行 100% 白，其余行 35% 透明度",
+      texture: "从画面主色取色的流体渐变 + 重度高斯模糊（blur 80px）缓慢流动（≥8s 一圈）；激活行逐词左→右填充高光；过去行上移并模糊 1–2px，未来行低透明度等待",
+      phone: "Android 挖孔直屏手机立在迷你三脚架上，屏幕显示提词器滚动稿件，激活行逐词点亮；画面大字与屏幕内文字同步",
+      layout: { v: "上 55% 歌词式巨字三行（中间行点亮），下 45% 手机提词器界面 + 创作者半身", h: "左 50% 歌词式大字竖向滚动，右手机 + 创作者半身", s: "巨字以 35% 透明度铺满背景，手机居中，激活行压在手机上沿" },
+      timeline: [["0–2s", "模糊色流淡入，第一句口播按逐词填充点亮（Hook：录视频总忘词？）"], ["2–5s", "镜头拉出露出三脚架上的手机，屏幕内同一句在滚动"], ["5–12s", "真实功能演示：导入稿件 → 调节滚动速度 → 开始录制，激活行随语速逐词点亮"], ["12–16s", "三个卖点像歌词一样逐行上滚、逐词点亮"], ["16–18s", "白色胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-karaoke-fill", "mo-blur-in", "mo-kinetic-swap", "mo-stagger-up"], terms: ["cam-pull-out", "cam-rack-focus", "rh-beat-sync"],
+      avoid: "只借鉴歌词视觉语言，不出现任何音乐 App 图标/界面与版权音乐暗示；“声控跟读”等功能须为本品真实存在才可展示；色流不能快；长词语种要动态缩字号。",
+      summary: "模糊色流背景 + 歌词式逐词点亮的巨字滚动，把提词器“跟着读不忘词”直接可视化。",
+      scenes: "提词器口播 Hook、滚动速度/跟读演示、创作者效率；情侣倒数日情话文案",
+      imgDesc: "Blurred color-wash background of deep plum, magenta and amber, huge lyric-style bold lines with the active line glowing white and the others dimmed, a creator holding an Android phone on a mini tripod showing a teleprompter with the active line highlighted.",
+      source: { name: "Apple Music Sing 逐词歌词视觉语言", url: "https://www.apple.com/apple-music/" },
+      preview: { bg: "radial-gradient(60% 50% at 20% 20%,#C2417A,transparent),radial-gradient(60% 50% at 85% 80%,#F2A65A,transparent),#2A1B3D", ink: "#fff", label: "LYRIC · GLOW", title: "Speak.", sub: "模糊色流 + 逐词点亮", ctaText: "Start Reading", cta: "background:#fff;color:#2A1B3D", phone: "background:rgba(0,0,0,.35);border-radius:18px;color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.15)", font: "display" },
+      image: "assets/research_261228_05.jpg",
+      css: ".lyric{font:800 56px/1.15 'Inter',sans-serif;color:rgba(255,255,255,.35)}\n.lyric.on{background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,.35) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent}\n.bgwash{filter:blur(80px) saturate(140%)}"
+    },
+    {
+      id: "sty-dot-matrix", name: "点阵工业 · 信号红", en: "Dot Matrix Industrial", category: "现代科技", tier: "S", date: "2026-12-28",
+      products: ["cleaner", "screen", "clicker"],
+      palette: [{ hex: "#F2F2F0", role: "工业灰白底" }, { hex: "#0A0A0A", role: "纯黑" }, { hex: "#D71921", role: "信号红" }, { hex: "#8C8C8C", role: "中灰" }, { hex: "#FFFFFF", role: "白" }],
+      fonts: "点阵字体（可商用替代：Doto / DotGothic16）做标题与读数；正文用等宽或窄体无衬线小字，全大写，字距 0.08em",
+      texture: "细点阵网格底；黑白为主、唯一信号红点缀；点阵同心声波环、点阵数字读数；工业细节（编号 01/02、规格小字、细引线）",
+      phone: "Android 挖孔直屏手机正面，屏幕黑底点阵 UI：圆形点阵声波 + Hz 读数 + 红色圆形开始键；底部扬声器处水滴被声波推出",
+      layout: { v: "上点阵大标题，中手机，手机底部外扩点阵声波环与飞溅水滴", h: "左点阵标题 + 参数规格表，右手机与外扩声波环", s: "点阵同心环套住手机，四角规格小字" },
+      timeline: [["0–2s", "点阵逐点亮起拼出痛点（扬声器声音发闷？）配 8-bit 提示音"], ["2–5s", "手机出现，按下红色开始键（点击涟漪）"], ["5–12s", "真实功能演示：点阵频率读数跳动，点阵声波环外扩，水滴从扬声器被推出"], ["12–16s", "点阵进度 0→100% 填满，CLEAR 点阵定格"], ["16–18s", "红点 CTA，停稳 ≥2s"]],
+      motions: ["mo-eq-bars", "mo-progress-fill", "mo-tap-ripple", "mo-number-roll"], terms: ["lt-caustics", "cam-snap-zoom", "rh-beat-sync"],
+      avoid: "不出现 Nothing 品牌标识，点阵字体用可商用替代；不承诺修复硬件损坏、不写 100%/最快；红色只给开始键与关键读数；点阵不要过密以免缩略图发糊。",
+      summary: "灰白点阵网格 + 黑白工业 + 唯一信号红，用点阵声波与读数把“声波排水”讲得硬核可信。",
+      scenes: "扬声器清洁声波排水演示、音量增强读数、屏幕控制极简数据、科技极简品牌片",
+      imgDesc: "Off-white background with fine dot grid, dot-matrix headline, an Android phone with a black dot-matrix sound-wave UI and a red round button, concentric dotted sound rings in black and one red, water droplets ejected from the bottom speaker.",
+      source: { name: "Nothing 品牌设计语言（Ndot 点阵字体 / Glyph）", url: "https://nothing.tech/" },
+      preview: { bg: "#F2F2F0", ink: "#0A0A0A", label: "DOT · MATRIX", title: "WATER OUT", sub: "点阵声波 + 信号红读数", ctaText: "● Start", cta: "background:#D71921;color:#fff;border-radius:999px", phone: "background:#0A0A0A;border-radius:18px;color:#fff", font: "mono", deco: "dots", dc: "rgba(0,0,0,.14)" },
+      image: "assets/research_261228_06.jpg",
+      css: ".dot-bg{background-image:radial-gradient(#0A0A0A 1.2px,transparent 1.4px);background-size:12px 12px;opacity:.12}\n.dot-type{font-family:'Doto','DotGothic16',monospace;letter-spacing:.08em;text-transform:uppercase}\n.signal{color:#D71921}"
+    },
+    /* ---------- 第 2 期定时调研（2026-12-28）新增 ---------- */
+    {
+      id: "sty-blueprint-cad", name: "工程蓝图 · 坐标制图", en: "Blueprint CAD", category: "印刷版画", tier: "S", date: "2026-12-28",
+      products: ["clicker", "watermark"],
+      palette: [{ hex: "#0E4B8A", role: "工程蓝图底" }, { hex: "#F1F5F9", role: "制图白线/主字" }, { hex: "#38BDF8", role: "冰蓝细网格" }, { hex: "#F97316", role: "信号橙启动键" }, { hex: "#082F59", role: "深蓝图纸框" }],
+      fonts: "等宽工程体或粗体几何无衬线全大写主标题（SET IT. TAP IT. REPEAT.），尺寸与坐标全部用等宽数字（tabular-nums）配细白引线",
+      texture: "普鲁士蓝工程图纸底 + 细密坐标网格 + 四周刻度尺与对位准星 + 手机线框与 1/2/3 坐标靶点引线 + 左下角 REV/SCALE 图纸标题栏",
+      phone: "Android 居中挖孔直屏线框化样机，屏幕内清晰展示 1/2/3 点击点位坐标、Interval / Repeat 参数与橙色 START 按钮（点击器仅做 16:9 横版）",
+      layout: { v: "仅用于水印相机等竖版产品：上蓝图大标题，中手机线框，下坐标参数栏", h: "点击器标准 16:9 横版：左 45% 巨型三行标语 + 左下角工程图纸标题栏，右 55% 手机蓝图 + X/Y 坐标引线与点位圈", s: "手机居中线框，四角引出 X/Y 坐标读数与刻度边框" },
+      timeline: [["0–2s", "蓝图网格线与刻度尺逐条描出，三行大字按节拍砸入"], ["2–5s", "右侧手机线框绘制完成，1/2/3 坐标靶点与 X/Y 引线依次弹出"], ["5–13s", "切入本品真实录屏演示自动点击顺序，界面外蓝图参数同步高亮（Interval / Repeat）"], ["13–16s", "橙色 START 按钮流光 + 效率对比读数定格"], ["16–18s", "图纸标题栏与产品图标、CTA 停稳 ≥2s"]],
+      motions: ["mo-highlight-box", "mo-tap-ripple", "mo-typewriter", "mo-number-roll"], terms: ["cam-static-lock", "cam-push-in", "rh-beat-sync"],
+      avoid: "点击器项目严格只做 16:9 横版；严禁出现游戏画面、社媒点赞、领金币等违规暗示；蓝图线条保持 1px 细白，避免过粗变杂乱；橙色只给 START/CTA。",
+      summary: "工程普鲁士蓝图纸 + 细白网格坐标引线 + 唯一橙色启动键，把自动点击的精确感做成硬核工程蓝图。",
+      scenes: "点击器 16:9 横版功能演示、多点坐标路径说明、水印相机工程/测绘防伪",
+      imgDesc: "Horizontal 16:9 technical CAD blueprint key visual on deep Prussian blue drafting grid paper with ruler ticks and crosshairs. Left side bold uppercase white typography and engineering title block. Right side clean Android punch-hole smartphone blueprint showing numbered tap targets 1, 2, 3 with X/Y coordinate leader lines, interval/repeat settings, and a bright orange START button.",
+      source: { name: "Engineering Blueprint / CAD Motion Design 趋势", url: "https://www.behance.net/search/projects/blueprint%20motion%20design" },
+      preview: { bg: "#0E4B8A", ink: "#F1F5F9", label: "REV 02 · CAD", title: "SET IT.", sub: "蓝图网格 + X/Y 坐标引线", ctaText: "START", cta: "background:#F97316;color:#fff;border-radius:4px", phone: "border:1.5px solid #F1F5F9;border-radius:14px;background:rgba(8,47,89,.6);color:#38BDF8", font: "mono", deco: "grid", dc: "rgba(241,245,249,.12)" },
+      image: "assets/research_261228_07.jpg",
+      css: ".bp{background:#0E4B8A;background-image:linear-gradient(rgba(241,245,249,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(241,245,249,.12) 1px,transparent 1px);background-size:24px 24px;color:#F1F5F9}\n.bp-cta{background:#F97316;color:#fff;font-family:'JetBrains Mono',monospace}"
+    },
+    {
+      id: "sty-risograph-duo", name: "孔版双色印刷 · Risograph", en: "Risograph Duotone", category: "印刷版画", tier: "S", date: "2026-12-28",
+      products: ["couple", "watermark"],
+      palette: [{ hex: "#F4EFE6", role: "再生纸米白" }, { hex: "#FF48B0", role: "孔版荧光粉" }, { hex: "#1D4ED8", role: "孔版钴蓝" }, { hex: "#6B21A8", role: "双色叠印紫" }],
+      fonts: "紧凑粗体无衬线主标题，叠加 2–3px 偏移的荧光粉重影（模拟油墨错版套印）；正文钴蓝简洁清晰",
+      texture: "再生纸微颗粒底 + 荧光粉与钴蓝双色半调网点（halftone）+ 轻微套印错位（multiply 叠印出紫色）+ 细星芒与手绘双色线条插画",
+      phone: "Android 挖孔直屏手机正面居中，屏幕内同样保持米白纸感 + 粉蓝双色心形倒数日与纪念日卡片，背后衬网点大爱心",
+      layout: { v: "上双色错版大标题，中手机 + 背后半调网点心形，底部双色插画手势托举", h: "左错版大标题 + 纪念日网点卡，右手机与粉蓝双色贴纸", s: "大网点爱心居中衬托手机，标题跨顶" },
+      timeline: [["0–2s", "米白纸面展开，荧光粉与钴蓝两版依次落下套印（轻微错位弹入）"], ["2–5s", "网点大爱心扩散，手机居中弹起"], ["5–13s", "演示真实倒数日与小组件功能，天数滚动定格（520 days）"], ["13–16s", "纪念日提醒卡片叠印弹出"], ["16–18s", "钴蓝底荧光粉边 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-number-roll", "mo-stagger-up", "mo-mask-wipe"], terms: ["lt-film-grain", "cam-slow-drift", "rh-hold"],
+      avoid: "严格控制在 2 种油墨主色（粉+蓝，叠印自然产生紫），不要加第 3 种高饱和色；错版偏移 ≤3px，避免影响正文可读性。",
+      summary: "再生纸底 + 荧光粉/钴蓝双色孔版套印与半调网点，独立艺术杂志级的浪漫辨识度。",
+      scenes: "情侣倒数日纪念日/情人节投放、文艺质感记录类、反同质化信息流首帧",
+      imgDesc: "Vertical 9:16 Risograph two-ink print style mobile ad on textured cream recycled paper, fluorescent pink and royal blue halftone dots with subtle 2px misregistration, bold duotone headline above an Android phone showing a 520 days together heart countdown UI.",
+      source: { name: "Risograph 双色孔版印刷美学（Stencil.wiki）", url: "https://www.stencil.wiki/" },
+      preview: { bg: "#F4EFE6", ink: "#1D4ED8", label: "RISO · TWO INKS", title: "520 Days.", sub: "荧光粉 + 钴蓝双色错版套印", ctaText: "Count", cta: "background:#FF48B0;color:#fff;box-shadow:3px 3px 0 #1D4ED8", phone: "background:#F4EFE6;border:2.5px solid #1D4ED8;border-radius:16px;color:#FF48B0;box-shadow:4px 4px 0 #FF48B0", deco: "dots", dc: "rgba(255,72,176,.22)" },
+      image: "assets/research_261228_09.jpg",
+      css: ".riso-title{color:#1D4ED8;text-shadow:3px 2px 0 rgba(255,72,176,.75);font-weight:900}\n.riso-halftone{background-image:radial-gradient(#FF48B0 1.5px,transparent 1.7px);background-size:8px 8px;mix-blend-mode:multiply}"
+    },
+    {
+      id: "sty-direct-flash", name: "夜拍直闪 · 35mm 胶片日期印", en: "Direct Flash 35mm", category: "温暖生活", tier: "S", date: "2026-12-28",
+      products: ["watermark", "couple"],
+      palette: [{ hex: "#0B0B0C", role: "夜拍炭黑底" }, { hex: "#F8FAFC", role: "直闪纯白字" }, { hex: "#FF6B2C", role: "LED 橘红日期印" }, { hex: "#C2410C", role: "胶片漏光琥珀" }],
+      fonts: "干净紧凑无衬线白色主标题带轻微外发光；照片右下角固定橘红数码管等宽字体（如 2026 12 28 21:30 与经纬度）",
+      texture: "暗黑细颗粒胶片底 + 右上角暖橙胶片漏光（Light Leak）+ 机顶直闪高反差实拍照片 + 两侧微倾白边相片叠放",
+      phone: "Android 挖孔直屏正面居中，满屏展示直闪夜拍照片与清晰橘红时间戳/GPS 坐标水印，两侧探出两张白边成片",
+      layout: { v: "上白色大标题，中手机满屏实拍 + 两侧微倾白边照片，右上角暖橙漏光", h: "左标题 + 两张白边直闪成片叠放，右大尺寸手机实拍演示", s: "手机居中，左右各探出半张白边夜拍相片，底部时间戳放大" },
+      timeline: [["0–2s", "闪光灯白闪 2 帧 + 快门声，夜拍照片定格并亮起橘红日期印"], ["2–5s", "暖橙漏光掠过，主标题淡入，两侧白边成片滑出"], ["5–13s", "演示真实水印相机拍照落印时间与 GPS 坐标（无黑屏启动空帧）"], ["13–16s", "右下角橘红时间戳局部放大特写 1.6s"], ["16–18s", "产品名 + 干净 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-card-stack", "mo-typewriter", "mo-stagger-up"], terms: ["lt-light-leak", "lt-halation", "lt-film-grain", "cam-snap-zoom"],
+      avoid: "实拍照片须真实自然无第三方水印；漏光只放边角，不要遮挡手机屏幕与水印读数；时间戳格式需贴合目标地区习惯。",
+      summary: "夜拍炭黑颗粒 + 暖橙漏光 + 机顶直闪实拍与橘红 LED 日期印，把时间戳水印做成潮流胶片记忆。",
+      scenes: "水印相机旅行/生活/外勤打卡、情侣夜拍回忆、复古胶片风投放",
+      imgDesc: "Vertical 9:16 35mm direct-flash disposable camera aesthetic mobile ad on dark grainy black with a warm orange light leak in the top right, bold white headline, an Android phone displaying a direct-flash night trail photo with glowing orange LED timestamp and GPS coordinates, flanked by two tilted white-bordered flash prints.",
+      source: { name: "35mm Direct Flash / Lomography 胶片日期印美学", url: "https://www.lomography.com/" },
+      preview: { bg: "radial-gradient(50% 60% at 95% 15%,rgba(255,107,44,.42),transparent 65%),#0B0B0C", ink: "#F8FAFC", label: "35MM · FLASH", title: "Dated.", sub: "直闪夜拍 + 橘红 LED 时间戳", ctaText: "Snap", cta: "background:#FF6B2C;color:#0B0B0C", phone: "background:#18181B;border:2px solid #3F3F46;border-radius:14px;color:#FF6B2C", font: "sans", deco: "noise" },
+      image: "assets/research_261228_10.jpg",
+      css: ".led-date{font-family:'JetBrains Mono',monospace;color:#FF6B2C;text-shadow:0 0 8px rgba(255,107,44,.75);letter-spacing:.08em}\n.leak{background:radial-gradient(60% 60% at 100% 0%,rgba(255,107,44,.45),transparent 65%);mix-blend-mode:screen}"
+    },
+    {
+      id: "sty-liquid-chrome", name: "液态铬银 · Y2K 流体金属", en: "Liquid Chrome Y2K", category: "现代科技", tier: "S", date: "2026-12-28",
+      products: ["cleaner", "couple"],
+      palette: [{ hex: "#E0DDF7", role: "雾紫银浅底" }, { hex: "#D4DCE8", role: "液态铬银" }, { hex: "#FFFFFF", role: "镜面高光白" }, { hex: "#60A5FA", role: "声波冰蓝" }, { hex: "#0F172A", role: "深屏对比底" }],
+      fonts: "顶部膨胀液态铬银 3D 金属大字（SOUND CLEAR）；屏内读数用干净现代无衬线 + 等宽 Hz 数值",
+      texture: "浅紫蓝-银白柔光渐变背景 + 高反射液态水银/铬金属飞溅水花 + 镜面星芒高光 + 地面水波扩散涟漪",
+      phone: "Android 挖孔银色直屏轻微倾斜 6°（保持屏幕清晰可读），深色屏内展示 165 Hz 声波同心环、金属电源键与排水进度，底部扬声器孔喷出液态银水花",
+      layout: { v: "上液态金属 3D 大标题，中手机 + 底部扬声器喷溅流体水花与地面声波涟漪", h: "左液态金属标题 + 声波频率读数，右手机居中喷溅银色水花", s: "手机微倾居中，液态水花环绕并托出底部涟漪" },
+      timeline: [["0–2s", "银色液态水珠汇成 3D 标题，低频声波嗡鸣起势"], ["2–5s", "手机切入，按下冰蓝金属电源键（点击涟漪）"], ["5–13s", "165 Hz 声波环脉冲扩散，底部扬声器喷出水花，进度条 0→100% 推进"], ["13–16s", "水花散去恢复清澈高频音效，CLEAR 读数定格"], ["16–18s", "金属质感 CTA 胶囊流光扫过，停稳 ≥2s"]],
+      motions: ["mo-breathe-ring", "mo-tap-ripple", "mo-progress-fill", "mo-shimmer-cta"], terms: ["lt-caustics", "cam-dolly-zoom", "rh-beat-sync"],
+      avoid: "金属反光只做背景和装饰，屏幕内文字与按钮保持深色高对比可读；不承诺修复进水硬件损坏，不写 100%/最快。",
+      summary: "浅紫银柔光 + 液态铬银 3D 大字与扬声器水花飞溅，把声波排水做成极具冲击力的 Y2K 质感大片。",
+      scenes: "扬声器清洁声波排水 Hook、高频/低频视觉化、潮流年轻向科技工具",
+      imgDesc: "Vertical 9:16 Y2K liquid chrome metallic key visual on soft pastel lavender-silver gradient, inflated 3D liquid chrome headline SOUND CLEAR at top, sleek silver Android phone showing a dark 165 Hz acoustic wave UI and metallic power button, dynamic liquid mercury water splashes ejecting from the bottom speaker onto glowing water ripples.",
+      source: { name: "Awwwards Y2K Liquid Chrome 3D 视觉趋势", url: "https://www.awwwards.com/" },
+      preview: { bg: "linear-gradient(155deg,#E2E8F0 0%,#DDD6FE 100%)", ink: "#0F172A", label: "Y2K · CHROME", title: "CLEAR.", sub: "液态铬银 + 扬声器水花声波", ctaText: "Eject", cta: "background:linear-gradient(135deg,#0F172A,#334155);color:#fff", phone: "background:#0F172A;border:2px solid #CBD5E1;border-radius:16px;color:#60A5FA;box-shadow:0 16px 32px rgba(96,165,250,.35)" },
+      image: "assets/research_261228_12.jpg",
+      css: ".chrome-text{background:linear-gradient(180deg,#fff 0%,#94A3B8 48%,#E2E8F0 52%,#64748B 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 12px rgba(15,23,42,.2))}"
+    },
+    /* ---------- 第 3 期定时调研（2026-12-28）新增 ---------- */
+    {
+      id: "sty-braun-tactile", name: "工业硬件面板 · 博朗实体旋钮", en: "Braun Tactile Hardware", category: "现代科技", tier: "S", date: "2026-12-28",
+      products: ["clicker", "prompter"],
+      palette: [{ hex: "#E8E6E1", role: "哑光铝灰底" }, { hex: "#1F2022", role: "炭黑铭文" }, { hex: "#FF5A1F", role: "博朗信号橙" }, { hex: "#B8B4AC", role: "硬件刻度线" }, { hex: "#FFFFFF", role: "按键高光" }],
+      fonts: "Dieter Rams / Helvetica 极简无衬线粗体左对齐主标题 + 等宽大写激光蚀刻面板铭文（CH 01 / INTERVAL / MODE: AUTO）",
+      texture: "哑光暖灰阳极氧化铝面板底 + 四角极细十字螺丝 + 实体按压感机械按键与旋钮阴影 + 精密网格刻度线",
+      phone: "Android 居中挖孔直屏无缝嵌入工业面板右侧，点击器标准 16:9 横版展示 1/2 点位与橙色实体 START 键",
+      layout: { v: "仅用于提词器等竖版产品：上面板标题与拨杆，下手机居中", h: "点击器标准 16:9 横版：左 45% 极简大字 + 实体橙色旋钮与拨杆，右 55% 真机演示与激光蚀刻参数表", s: "硬件面板居中嵌手机，四周蚀刻参数标签" },
+      timeline: [["0–2s", "铝灰面板亮起，实体橙色旋钮咔哒旋至 AUTO 档，主标题左对齐浮现"], ["2–5s", "右侧真机切入，目标点 1/2 与间隔 120ms 参数以硬件铭文形式逐行亮起"], ["5–13s", "按下橙色实体 START 键（按压阴影内陷），演示真实自动点击流程"], ["13–16s", "计数器精准递增停稳 1.6s"], ["16–18s", "博朗橙胶囊 CTA 与产品图标，停稳 ≥2s"]],
+      motions: ["mo-tap-ripple", "mo-highlight-box", "mo-number-roll", "mo-stagger-up"], terms: ["cam-static-lock", "lt-soft-shadow", "rh-hold"],
+      avoid: "点击器严格只做 16:9 横版；严禁游戏、社媒点赞、领金币暗示；只保留一种信号橙强调色，避免花哨渐变。",
+      summary: "博朗 / Teenage Engineering 哑光铝灰工业面板 + 实体橙色旋钮与机械按压质感，极客但不冰冷的工具高级感。",
+      scenes: "点击器 16:9 横版功能演示、提词器速度旋钮调节、效率工具品牌片",
+      imgDesc: "Horizontal 16:9 Teenage Engineering and Braun tactile industrial hardware key visual on matte warm light grey anodized aluminum faceplate with fine grid lines, corner precision screws, laser-etched monospace labels, a physical orange rotary knob on the left, and a front-facing Android punch-hole phone on the right displaying a clean auto-clicker utility UI with orange START button.",
+      source: { name: "Braun (Dieter Rams) × Teenage Engineering 工业 UI 美学", url: "https://teenage.engineering/" },
+      preview: { bg: "#E8E6E1", ink: "#1F2022", label: "CH 01 · BRAUN", title: "Tactile.", sub: "哑光铝灰面板 + 博朗橙旋钮", ctaText: "START", cta: "background:#FF5A1F;color:#fff;border-radius:6px", phone: "background:#F5F4F0;border:2px solid #1F2022;border-radius:14px;color:#FF5A1F;box-shadow:0 12px 24px rgba(0,0,0,.12)", font: "mono", deco: "grid", dc: "rgba(31,32,34,.08)" },
+      css: ".braun-panel{background:#E8E6E1;color:#1F2022;font-family:'JetBrains Mono',monospace}\n.braun-btn{background:#FF5A1F;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 4px 0 #C23B0E}"
+    },
+    {
+      id: "sty-ticket-stub", name: "复古车票 · 纪念日票根", en: "Vintage Ticket Stub", category: "温暖生活", tier: "S", date: "2026-12-28",
+      products: ["couple", "watermark"],
+      palette: [{ hex: "#F5EFE2", role: "棉纸奶油底" }, { hex: "#1B4332", role: "铁路墨绿" }, { hex: "#D64045", role: "印章朱红" }, { hex: "#D4C9B4", role: "齿孔折痕" }],
+      fonts: "复古印刷无衬线/等宽票号（TICKET NO. 0520）+ 纪念日印章体；行程码采用 FIRST MEET → FOREVER",
+      texture: "暖奶油棉纸纤维底 + 上下半圆齿孔虚线撕边 + 朱红油墨日期章 + 底部极简条形码与编号",
+      phone: "Android 挖孔直屏居中化作票夹，屏内以登机牌/车票样式呈现恋爱天数（520 DAYS TOGETHER）与下次纪念日倒计时",
+      layout: { v: "上票头编号与朱红日期章，中真机票夹，下齿孔撕边与条形码", h: "左右两联车票：左主联大字与行程码，右副联真机与日期印章", s: "车票居中横向展开，真机压在票面中央" },
+      timeline: [["0–2.2s", "复古车票滑入，朱红日期章「咚」一声盖下，票根沿虚线微弹（mo-ticket-tear）"], ["2.2–5s", "真机从票夹中升起，展示恋爱天数滚动定格"], ["5–13s", "演示真实倒数日、桌面小组件与纪念日提醒功能"], ["13–16s", "「FIRST MEET → FOREVER」与下次纪念日票联定格 1.6s"], ["16–18s", "墨绿底奶油字 CTA 票根，停稳 ≥2s"]],
+      motions: ["mo-ticket-tear", "mo-number-roll", "mo-spring-pop", "mo-stagger-up"], terms: ["lt-film-grain", "cam-slow-drift", "rh-hold"],
+      avoid: "纸张纹理保持清淡不脏；条形码与票号作为装饰不要抢占屏幕主体；多语言版需把行程码与票头 100% 本地化。",
+      summary: "暖奶油棉纸 + 齿孔撕边 + 墨绿/朱红日期印章，把恋爱倒数日做成一张值得珍藏的专属车票。",
+      scenes: "情侣倒数日纪念日/异地恋/周年节点、水印相机旅行打卡回忆",
+      imgDesc: "Vertical 9:16 vintage Japanese railway ticket and boarding pass stub key visual on warm cream cotton paper with perforation lines, red ink date stamp, bottom barcode strip, deep forest green and vermilion typography, and a front-facing Android punch-hole phone displaying a 520 DAYS TOGETHER boarding-pass countdown card.",
+      source: { name: "日系复古车票 / 登机牌平面设计趋势", url: "https://www.behance.net/search/projects/boarding%20pass%20design" },
+      preview: { bg: "#F5EFE2", ink: "#1B4332", label: "NO. 0520 · PASS", title: "520 Days.", sub: "齿孔票根 + 朱红日期印章", ctaText: "Board", cta: "background:#D64045;color:#fff;border-radius:4px", phone: "background:#FAF6ED;border:2px dashed #1B4332;border-radius:12px;color:#D64045", font: "mono", deco: "noise" },
+      css: ".ticket{background:#F5EFE2;border:2px dashed #1B4332;border-radius:12px;color:#1B4332}\n.stamp{border:2px solid #D64045;color:#D64045;transform:rotate(-6deg);font-family:monospace}"
+    },
+    {
+      id: "sty-cinema-osd", name: "电影监视器 · 导演取景框", en: "Cinema Monitor OSD", category: "暗场科技", tier: "S", date: "2026-12-28",
+      products: ["prompter", "watermark"],
+      palette: [{ hex: "#0D0F12", role: "监视器深炭" }, { hex: "#F8FAFC", role: "取景框纯白" }, { hex: "#EF4444", role: "REC 警示红" }, { hex: "#38BDF8", role: "变形宽银幕蓝光" }],
+      fonts: "ARRI / Blackmagic 监视器等宽 OSD 字体（SMPTE 时间码 00:01:24:18、24FPS · ISO 800 · 5600K），主标题锐利粗体白字",
+      texture: "四角细白取景安全框 + 三分法参考线 + 顶部青蓝色变形宽银幕拉丝光斑（Anamorphic Flare）+ 右侧电平 VU 表",
+      phone: "Android 挖孔直屏正面居中，展示提词器高清录制界面：创作者直视镜头 + 顶部清晰滚动台词 + 侧边收音电平",
+      layout: { v: "四角 OSD 安全框与时间码包边，上大标题，中真机录制屏，底相机参数栏", h: "宽银幕 2.39:1 监视器框架：左大字与实时收音电平，右大尺寸提词真机", s: "取景框套住真机，顶部 REC 与时间码左右呼应" },
+      timeline: [["0–2s", "四角安全框展开，● REC 亮起，时间码开始跳动，拉丝光斑掠过顶部"], ["2–5s", "主标题「ONE TAKE. ZERO STUMBLE.」利落切入，真机推近"], ["5–13s", "演示本品真实提词滚动、语速调节与边看词边录像效果，电平表随人声起伏"], ["13–16s", "「一条过」核心卖点条幅（mo-lower-third）滑出定格 1.6s"], ["16–18s", "信号红点 CTA 与产品图标，停稳 ≥2s"]],
+      motions: ["mo-karaoke-fill", "mo-lower-third", "mo-typewriter", "mo-stagger-up"], terms: ["lt-anamorphic-flare", "cam-rack-focus", "rh-hold"],
+      avoid: "OSD 参数文字保持小巧精致贴边放置，绝对不要遮挡手机提词界面与人脸；REC 闪烁频率 ≤1Hz。",
+      summary: "ARRI / Blackmagic 电影监视器取景框 + SMPTE 时间码 + 变形宽银幕拉丝光斑，给提词器拉满导演级专业质感。",
+      scenes: "提词器口播一条过演示、创作者专业录制工具、水印相机专业拍摄",
+      imgDesc: "Vertical 9:16 professional cinema camera monitor viewfinder OSD key visual on deep charcoal (#0D0F12) with thin white corner framing brackets, blinking red REC dot, monospace SMPTE timecode, bottom camera metadata, subtle cyan anamorphic lens flare streak at top, and a front-facing Android phone showing a creator teleprompter recording screen.",
+      source: { name: "ARRI / Blackmagic 电影监视器 OSD 界面美学", url: "https://www.blackmagicdesign.com/" },
+      preview: { bg: "#0D0F12", ink: "#F8FAFC", label: "● REC · 00:01:24", title: "One Take.", sub: "电影取景框 + SMPTE 时间码", ctaText: "Record", cta: "background:#EF4444;color:#fff", phone: "background:#16191F;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;color:#38BDF8", font: "mono", deco: "grid", dc: "rgba(255,255,255,.04)" },
+      css: ".osd{background:#0D0F12;color:#F8FAFC;font-family:'JetBrains Mono',monospace}\n.rec{color:#EF4444;animation:blink 1s steps(1) infinite}"
+    },
+    {
+      id: "sty-oscilloscope", name: "声学示波器 · 荧光波形仪", en: "Acoustic Oscilloscope", category: "暗场科技", tier: "S", date: "2026-12-28",
+      products: ["cleaner", "prompter"],
+      palette: [{ hex: "#06110E", role: "实验室墨绿黑" }, { hex: "#22F3B8", role: "示波荧光青" }, { hex: "#E2FCEF", role: "主字亮白" }, { hex: "#134E3A", role: "校准细网格" }],
+      fonts: "精准科技等宽/几何字体，频率数值（165 Hz）突出放大且使用 tabular-nums",
+      texture: "墨绿暗场示波器校准网格 + 边缘刻度尺 + 发光荧光青正弦声波曲线（带柔光辉晕）+ 底部扬声器微水珠声波震出",
+      phone: "Android 挖孔直屏正面居中，屏内暗色示波器波形与 165 Hz 读数清晰可见，底部扬声器孔向外扩散同心荧光声波弧与细水珠",
+      layout: { v: "上频率大标题，背后横向示波曲线贯穿，中真机 + 底部扬声器水珠声波弧", h: "左大尺寸示波器波形与频率参数读数，右真机演示与排水弧线", s: "示波曲线横穿画布，真机居中" },
+      timeline: [["0–2s", "示波网格亮起，低沉闷声对应的杂乱低幅波形出现（痛点 Hook）"], ["2–5s", "点击 Clean Speaker，波形瞬间转为整齐高亮的 165 Hz 正弦波（mo-oscilloscope）"], ["5–13s", "演示本品真实声波排水与频率调节，底部扬声器同步弹出清脆微水珠"], ["13–16s", "波形恢复清澈高频，进度 100% 与 CLEAR 定格 1.6s"], ["16–18s", "荧光青 CTA 胶囊流光，停稳 ≥2s"]],
+      motions: ["mo-oscilloscope", "mo-progress-fill", "mo-tap-ripple", "mo-number-roll"], terms: ["lt-glow", "cam-push-in", "rh-beat-sync"],
+      avoid: "不承诺修复硬件进水损坏、不写 100%/最快；示波曲线发光柔和不刺眼，避免与屏幕按钮文字重叠。",
+      summary: "实验室墨绿校准网格 + 荧光青正弦示波波形，用精密仪器感把声波排水原理一眼讲透。",
+      scenes: "扬声器清洁声波排水、音量增强频率演示、提词器收音波形可视化",
+      imgDesc: "Vertical 9:16 precision acoustic oscilloscope key visual on deep dark emerald-charcoal (#06110E) with phosphor-green calibration grid and a glowing cyan-mint sine soundwave sweeping behind a front-facing Android phone showing a 165 Hz speaker-cleaner UI, with glowing water micro-droplets vibrated out from the bottom speaker.",
+      source: { name: "精密示波器 / Web Audio 频谱可视化美学", url: "https://codepen.io/tag/oscilloscope" },
+      preview: { bg: "#06110E", ink: "#E2FCEF", label: "165 HZ · SCOPE", title: "Pure Wave.", sub: "荧光青示波网格 + 正弦声波", ctaText: "Clean", cta: "background:#22F3B8;color:#06110E", phone: "background:#091B16;border:1.5px solid #22F3B8;border-radius:14px;color:#22F3B8;box-shadow:0 0 28px rgba(34,243,184,.28)", font: "mono", deco: "grid", dc: "rgba(34,243,184,.08)" },
+      css: ".scope{background:#06110E;background-image:linear-gradient(rgba(34,243,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(34,243,184,.08) 1px,transparent 1px);background-size:24px 24px}\n.wave{stroke:#22F3B8;filter:drop-shadow(0 0 8px rgba(34,243,184,.8))}"
+    },
+    /* ---------- 第 4 期定时调研（2026-12-28）新增 ---------- */
+    {
+      id: "sty-node-flow", name: "节点工作流 · 光束连线画布", en: "Node Flow Canvas", category: "暗场科技", tier: "S", date: "2026-12-28",
+      products: ["clicker", "prompter"],
+      palette: [{ hex: "#0B0F19", role: "黑曜石画布" }, { hex: "#FF6D5A", role: "珊瑚橙光束" }, { hex: "#38BDF8", role: "电光青节点" }, { hex: "#F8FAFC", role: "主字白" }, { hex: "#161D2F", role: "磨砂节点卡" }],
+      fonts: "极简粗体几何无衬线全大写主标题（BUILD YOUR TAP FLOW.），节点卡片内采用清晰 UI 字体 + 参数标签（Trigger / Tap Point 1 / Delay 100ms）",
+      texture: "黑曜石点阵无限画布 + 半透明深色玻璃节点卡片 + 发光平滑三次贝塞尔连线（珊瑚橙与电光青双色流动光束）",
+      phone: "Android 居中挖孔直屏放在画布右侧，节点连线光束直接注入手机边缘，屏内清晰展示 1/2/3 点击点位与珊瑚橙 START 按钮（点击器仅做 16:9 横版）",
+      layout: { v: "仅用于提词器等竖版产品：上节点连线图，下手机居中", h: "点击器标准 16:9 横版：左 55% 主标题 + 3 枚串联玻璃节点与发光贝塞尔连线，右 45% 真机演示点位与 START", s: "节点环绕手机左侧，光束汇入真机" },
+      timeline: [["0–2s", "黑曜石点阵画布展开，主标题左对齐浮现，首枚 Trigger 节点亮起"], ["2–5.5s", "发光贝塞尔光束依次穿过 Tap Point 1 与 Delay 100ms 节点（mo-bezier-beam）并注入右侧真机"], ["5.5–13s", "切入本品真实录屏演示多点顺序点击与间隔设定，左侧对应节点同步点亮反馈"], ["13–16s", "效率对比读数与珊瑚橙 START 高亮定格"], ["16–18s", "产品图标与珊瑚橙 CTA 胶囊，停稳 ≥2s"]],
+      motions: ["mo-bezier-beam", "mo-tap-ripple", "mo-highlight-box", "mo-stagger-up"], terms: ["lt-glow", "cam-push-in", "rh-beat-sync"],
+      avoid: "点击器严格只做 16:9 横版；严禁游戏画面、社媒点赞、领金币暗示；节点控制在 3–4 个，避免连线交叉混乱。",
+      summary: "n8n / AI 工作流式黑曜石点阵画布 + 发光贝塞尔连线节点直通真机，直观讲清自动点击的逻辑编排。",
+      scenes: "点击器 16:9 横版自动化流程演示、多点位步骤说明、高效工具品牌片",
+      imgDesc: "Horizontal 16:9 n8n node-based workflow canvas key visual on deep dark obsidian navy dotted grid with glowing coral-orange and electric cyan cubic Bezier light beams connecting three translucent dark glass nodes (Trigger, Tap Point 1, Delay 100ms) into a front-facing Android punch-hole phone displaying numbered tap targets and a coral-orange START button.",
+      source: { name: "n8n / Node Workflow Canvas 动效美学", url: "https://n8n.io/" },
+      preview: { bg: "#0B0F19", ink: "#F8FAFC", label: "FLOW · NODES", title: "Tap Flow.", sub: "贝塞尔发光连线 + 玻璃节点", ctaText: "START", cta: "background:#FF6D5A;color:#fff;border-radius:6px", phone: "background:#161D2F;border:1.5px solid #38BDF8;border-radius:14px;color:#FF6D5A;box-shadow:0 0 28px rgba(56,189,248,.28)", deco: "dots", dc: "rgba(248,250,252,.1)" },
+      image: "assets/research_261228_13.jpg",
+      css: ".canvas{background:#0B0F19;background-image:radial-gradient(rgba(248,250,252,.12) 1px,transparent 1.2px);background-size:20px 20px}\n.beam{stroke:#FF6D5A;filter:drop-shadow(0 0 6px rgba(255,109,90,.85))}"
+    },
+    {
+      id: "sty-eink-paper", name: "电子墨水屏 · 极简纯纸感", en: "E-Ink Paper Minimal", category: "印刷版画", tier: "S", date: "2026-12-28",
+      products: ["screen", "prompter"],
+      palette: [{ hex: "#F4F1EA", role: "电子纸暖白" }, { hex: "#1A1A1A", role: "纯墨黑字/线" }, { hex: "#737373", role: "铅灰辅字" }, { hex: "#E5E0D5", role: "浅纸灰格" }],
+      fonts: "经典人文衬线大标题（Quiet the noise.）配极简无衬线 UI 标签；数字用等宽细体，全片零彩色干扰",
+      texture: "哑光微颗粒电子纸底 + 1px 极细纯黑外框 + 仿电子墨水抖动网点（dithered）进度条 + 零渐变零阴影",
+      phone: "哑光黑 Android 居中挖孔直屏，屏幕与背景无缝融为一体的纸感单色专注计时（45:00 Deep Work）与黑白描边开关",
+      layout: { v: "细黑外框内上衬线大字 + 电子墨水进度格，下居中哑光黑真机", h: "细黑外框内左 45% 衬线大字与进度格，右 55% 纸感单色真机与开关说明", s: "外框居中，上字下机平衡留白" },
+      timeline: [["0–2.5s", "纸面静静展开，1px 细黑外框绘出，衬线标题「Quiet the noise.」缓慢显现"], ["2.5–5.5s", "抖动网点进度条逐格填充，真机温和淡入"], ["5.5–13s", "演示本品真实专注计时与分心应用开关切换（切屏带 1 帧极轻墨水屏刷新反闪）"], ["13–16s", "「Deep Work」专注成果单色卡片停稳 1.6s"], ["16–18s", "纯黑实心胶囊 CTA 与极简图标，停稳 ≥2s"]],
+      motions: ["mo-mask-wipe", "mo-progress-fill", "mo-stagger-up"], terms: ["cam-static-lock", "lt-film-grain", "rh-hold"],
+      avoid: "全片坚持单色克制（黑白灰+暖纸底），不要混入高饱和亮色按钮；节奏要慢而稳，BGM 选极简白噪音或轻柔钢琴。",
+      summary: "reMarkable / Daylight Computer 式单色电子纸美学，剥离一切色彩刺激，用绝对安静传递戒刷屏价值。",
+      scenes: "屏幕控制深度专注/戒刷屏/睡前远离手机、提词器极简稿纸模式",
+      imgDesc: "Vertical 9:16 monochrome e-ink paper minimal UI key visual inspired by reMarkable and Daylight Computer on matte warm off-white textured paper (#F4F1EA) with thin 1px black border, editorial serif headline 'Quiet the noise.', dithered monochrome progress bar grid, and a front-facing matte-black Android punch-hole phone displaying a monochrome 45:00 Deep Work timer and black-outlined toggles.",
+      source: { name: "reMarkable / Daylight Computer 电子纸极简美学", url: "https://daylightcomputer.com/" },
+      preview: { bg: "#F4F1EA", ink: "#1A1A1A", label: "E-INK · CALM", title: "Quiet.", sub: "单色电子纸 + 1px 黑框 + 零干扰", ctaText: "Focus", cta: "background:#1A1A1A;color:#F4F1EA", phone: "background:#F4F1EA;border:2px solid #1A1A1A;border-radius:14px;color:#1A1A1A", font: "serif", deco: "noise" },
+      image: "assets/research_261228_14.jpg",
+      css: ".eink{background:#F4F1EA;color:#1A1A1A;border:1px solid #1A1A1A}\n.eink-pill{border:1.5px solid #1A1A1A;border-radius:999px;background:transparent}"
+    },
+    {
+      id: "sty-industrial-tag", name: "工业检验标牌 · 警示黄模板", en: "Industrial Field Tag", category: "高燃排版", tier: "S", date: "2026-12-28",
+      products: ["watermark", "clicker"],
+      palette: [{ hex: "#D8DADB", role: "建筑水泥灰" }, { hex: "#FACC15", role: "工业警示黄" }, { hex: "#0F1115", role: "喷漆模板黑" }, { hex: "#FFFFFF", role: "白高光" }],
+      fonts: "粗体工业镂空模板体（Stencil）主标题「SITE PROOF. VERIFIED.」+ 等宽检验编号（FIELD LOG // 2026-12-28）与底部条形码",
+      texture: "哑光水泥灰纸板底 + 左侧通贯警示黄粗边条 + 四周标尺刻度与十字对位线 + 底部工业条形码序列号",
+      phone: "Android 居中挖孔直屏居中，满屏展示清晰白天工地/巡检实拍照片，底部叠放高对比黄底黑字时间戳与经纬度水印",
+      layout: { v: "左侧警示黄竖条，上喷漆模板大字，中真机实拍，底条形码序列号", h: "左侧警示黄竖条 + 大字与检验参数单，右大尺寸真机现场打卡演示", s: "左黄条压边，右上大字，下真机" },
+      timeline: [["0–2s", "左侧警示黄边条纵向刷出，喷漆模板大字「SITE PROOF. VERIFIED.」盖章落定"], ["2–5s", "真机推入，展示高清白天工地/外勤实拍照片"], ["5–13s", "演示本品真实拍照自动落印不可篡改时间、经纬度与地点水印"], ["13–16s", "底部黄底黑字时间戳条局部放大特写 1.6s"], ["16–18s", "警示黄底黑字 CTA 与条形码落款，停稳 ≥2s"]],
+      motions: ["mo-lower-third", "mo-spring-pop", "mo-typewriter", "mo-highlight-box"], terms: ["cam-snap-zoom", "cam-static-lock", "rh-hold"],
+      avoid: "工地/外勤照片须白天高清且无第三方水印；只保留黑+灰+警示黄三色，不要混入其他鲜艳色。",
+      summary: "建筑水泥灰 + 左侧警示黄边条 + 喷漆模板大字，把水印相机做成硬核可信的工程/外勤实证档案。",
+      scenes: "水印相机工程施工/物业巡检/物流配送/外勤考勤打卡",
+      imgDesc: "Vertical 9:16 industrial field inspection tag key visual on matte concrete grey with a bold vertical safety-yellow left stripe, black stencil headline 'SITE PROOF. VERIFIED.', monospace 'FIELD LOG', ruler ticks and bottom barcode, and a front-facing Android punch-hole phone displaying a daytime construction inspection photo with yellow-and-black timestamp and GPS watermark.",
+      source: { name: "工业安全标牌 / Off-White 模板印刷美学", url: "https://www.behance.net/search/projects/industrial%20typography" },
+      preview: { bg: "linear-gradient(90deg,#FACC15 0 8%,#D8DADB 8%)", ink: "#0F1115", label: "FIELD LOG // OK", title: "VERIFIED.", sub: "水泥灰 + 警示黄边条 + 模板大字", ctaText: "Log Now", cta: "background:#FACC15;color:#0F1115;border-radius:4px", phone: "background:#18181B;border:2px solid #0F1115;border-radius:14px;color:#FACC15", font: "display" },
+      image: "assets/research_261228_16.jpg",
+      css: ".tag-bg{background:linear-gradient(90deg,#FACC15 0 48px,#D8DADB 48px);color:#0F1115}\n.tag-stamp{background:#FACC15;color:#0F1115;font-family:'JetBrains Mono',monospace;font-weight:800}"
+    },
+    {
+      id: "sty-iso-sound", name: "2.5D 等距声学台 · 清澈水波", en: "Isometric Sound Lab", category: "现代科技", tier: "S", date: "2026-12-28",
+      products: ["cleaner", "screen"],
+      palette: [{ hex: "#EBF5FF", role: "冰蓝浅底" }, { hex: "#FFFFFF", role: "纯白共振台" }, { hex: "#0F172A", role: "深海蓝主字" }, { hex: "#38BDF8", role: "声波清澈蓝" }],
+      fonts: "清爽几何粗体深海蓝主标题（CRYSTAL CLEAR SOUND.）+ 顶部青蓝细框眉标（ACOUSTIC LAB · 165 HZ）",
+      texture: "冰蓝→纯白清爽渐变 + 细等距几何网格 + 2.5D 白色圆盘共振台 + 透亮高光水珠与半透明水蓝同心涟漪",
+      phone: "银色 Android 居中挖孔直屏轻倾悬于 2.5D 声学共振台上方，清晰展示 165 Hz 声波按钮，底部扬声器孔震出晶莹水珠落入同心水波",
+      layout: { v: "上眉标与大字，中下银色真机悬停在 2.5D 圆形水波共振台上", h: "左眉标、大字与 165 Hz 波形参数，右 2.5D 声学台与真机排水特写", s: "声学圆盘居中托起真机，标题贴顶" },
+      timeline: [["0–2s", "冰蓝等距网格展开，2.5D 白色声学圆盘弹起，眉标与主标题上浮"], ["2–5s", "银色真机落位共振台上方，点击屏幕中央声波按钮（点击涟漪）"], ["5–13s", "165 Hz 声波脉冲启动，扬声器底部震出透亮水珠，在圆盘激起同心水蓝涟漪"], ["13–16s", "水珠散尽、清脆高频测试音收尾，CLEAR 读数定格 1.6s"], ["16–18s", "清爽天蓝 CTA 胶囊流光扫过，停稳 ≥2s"]],
+      motions: ["mo-tap-ripple", "mo-breathe-ring", "mo-progress-fill", "mo-shimmer-cta"], terms: ["cam-isometric", "lt-caustic-rim", "lt-soft-shadow"],
+      avoid: "不承诺修复进水硬件损坏、不写 100%/最快；手机微倾角度 ≤12° 保证屏幕 UI 清晰可读。",
+      summary: "冰蓝白清爽等距实验室 + 2.5D 白色共振圆盘 + 晶莹水珠与同心水波，明亮通透的声波排水视觉。",
+      scenes: "扬声器清洁声波排水、大众清爽明亮向科技工具、音量增强",
+      imgDesc: "Vertical 9:16 crisp 2.5D isometric acoustic lab key visual on airy pale ice-blue to white gradient with subtle isometric grid, deep-navy headline 'CRYSTAL CLEAR SOUND.' and cyan pill 'ACOUSTIC LAB · 165 HZ', a silver Android punch-hole phone hovering over a circular white-and-cyan isometric resonance platform with glistening water droplets bouncing from the bottom speaker onto concentric cyan ripples.",
+      source: { name: "Spline 2.5D Isometric Product Showcase 趋势", url: "https://spline.design/" },
+      preview: { bg: "linear-gradient(180deg,#EBF5FF,#FFFFFF)", ink: "#0F172A", label: "ISO · 165 HZ", title: "Crystal.", sub: "2.5D 声学圆盘 + 晶莹水波涟漪", ctaText: "Clean", cta: "background:#0284C7;color:#fff", phone: "background:#fff;border:2px solid #38BDF8;border-radius:16px;color:#0284C7;box-shadow:0 18px 36px rgba(56,189,248,.28)", deco: "grid", dc: "rgba(56,189,248,.12)" },
+      image: "assets/research_261228_18.jpg",
+      css: ".iso-bg{background:linear-gradient(180deg,#EBF5FF 0%,#FFFFFF 100%);color:#0F172A}\n.iso-disc{border-radius:50%;background:#fff;box-shadow:0 24px 48px rgba(14,165,233,.22),inset 0 0 0 12px #E0F2FE}"
+    },
+    /* ---------- 第 5 期定时调研（2026-12-29）新增 ---------- */
+    {
+      id: "sty-chrono-deck", name: "机械仪表盘 · 拉力赛计数器", en: "Chrono Deck", category: "暗场科技", tier: "S", date: "2026-12-29", batch: 5,
+      products: ["clicker", "watermark"],
+      palette: [{ hex: "#111214", role: "哑光碳黑面板" }, { hex: "#F59E0B", role: "仪表琥珀金" }, { hex: "#F8FAFC", role: "刻度纯白" }, { hex: "#272A30", role: "拉丝金属框" }],
+      fonts: "锐利几何粗体全大写主标题（PRECISION AT SPEED.）+ 顶部琥珀金等宽眉标（CHRONO DECK // 100MS）；机械计数器固定等宽数字",
+      texture: "哑光碳黑阳极金属面板 + 四角内六角螺丝 + 实体机械滚轮里程计数器（0042）+ 金属拨动开关 ON/OFF + 圆形转速刻度盘",
+      phone: "Android 居中挖孔直屏嵌入右侧圆形刻度盘中央，屏内极简暗色自动点击界面（1/2 琥珀靶环 + Interval 100ms + 琥珀金 START 键，点击器仅做 16:9 横版）",
+      layout: { v: "仅用于水印相机等竖版产品：上机械计数表头，下真机居中", h: "点击器标准 16:9 横版：左 48% 大字 + 实体滚轮计数器与拨动开关，右 52% 圆形刻度盘托起真机演示", s: "圆形刻度盘居中嵌真机，下方横置机械计数器" },
+      timeline: [["0–2s", "金属拨动开关「咔哒」拨至 ON，琥珀指示灯亮起，大字左对齐切入"], ["2–5s", "机械滚轮计数器清零待命，右侧真机点位 1/2 琥珀靶环同步亮起"], ["5–13s", "演示本品真实自动点击录屏，左侧实体机械计数器同步滚动递增（0001→0042）"], ["13–16s", "Interval 100ms 刻度游标与计数成果定格 1.6s"], ["16–18s", "琥珀金 START/CTA 按钮流光，停稳 ≥2s"]],
+      motions: ["mo-number-roll", "mo-tap-ripple", "mo-highlight-box", "mo-shimmer-cta"], terms: ["cam-static-lock", "lt-rim", "rh-beat-sync"],
+      avoid: "点击器严格只做 16:9 横版；严禁游戏画面、社媒点赞、领金币暗示；只保留碳黑+白+琥珀金三色，保持精密机械质感。",
+      summary: "碳黑拉力赛仪表盘 + 实体机械滚轮计数器 + 金属拨动开关，把自动点击的毫秒精准度做成硬核机械美学。",
+      scenes: "点击器 16:9 横版计数/间隔精准演示、效率工具极客向品牌片",
+      imgDesc: "Horizontal 16:9 motorsport rally chronometer cockpit instrument deck key visual on matte carbon-black dashboard with white/amber calibration dials, left-side bold white headline 'PRECISION AT SPEED.', mechanical flip-wheel counter '0042' and metallic toggle switch, right-side front-facing Android punch-hole phone displaying clean auto-clicker UI with amber START button.",
+      source: { name: "Motorsports Chronometer / 精密机械仪表 UI 美学", url: "https://www.behance.net/search/projects/dashboard%20ui%20tactile" },
+      preview: { bg: "#111214", ink: "#F8FAFC", label: "CHRONO · 100MS", title: "0042.", sub: "碳黑机械仪表 + 滚轮计数器", ctaText: "START", cta: "background:#F59E0B;color:#111214;border-radius:6px", phone: "background:#181A1F;border:2px solid #F59E0B;border-radius:14px;color:#F59E0B", font: "mono" },
+      image: "assets/research_261229_01.jpg",
+      css: ".chrono{background:#111214;color:#F8FAFC;font-family:'JetBrains Mono',monospace}\n.chrono-wheel{background:linear-gradient(180deg,#090A0C,#272A30 50%,#090A0C);border:1px solid #3F434C;color:#F59E0B}"
+    },
+    {
+      id: "sty-terracotta-calm", name: "莫兰迪陶土 · 极简建筑拱门", en: "Terracotta Architectural Calm", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 5,
+      products: ["screen", "couple"],
+      palette: [{ hex: "#D9B99B", role: "暖沙陶土墙" }, { hex: "#F7F3EC", role: "奶油拱门龛" }, { hex: "#2D241E", role: "深焙咖啡字" }, { hex: "#C28E6B", role: "柔和陶红弧" }],
+      fonts: "低对比优雅人文无衬线主标题（Reclaim your quiet.）+ 大字距小眉标（MINDFUL SCREEN），字重克制不生硬",
+      texture: "哑光石灰陶土墙面肌理 + 奶油色极简地中海建筑拱门壁龛 + 斜向柔光百叶窗影（lt-architectural-shadow）缓慢移动",
+      phone: "Android 居中挖孔直屏静置在奶油拱门底座上，屏内暖米白极简专注圆环（30:00 Calm Mode）与沙色小卡片融为一体",
+      layout: { v: "上陶土墙面与标题，中下奶油拱门壁龛托起真机，斜向窗影掠过", h: "左 44% 陶土光影墙与舒缓大字，右 56% 建筑拱门托起真机演示", s: "拱门居中偏下，真机居中，斜影贯通" },
+      timeline: [["0–2.6s", "斜向暖阳窗影缓缓掠过陶土墙面，主标题「Reclaim your quiet.」柔淡显现"], ["2.6–5.5s", "拱门内真机清晰聚焦，30:00 专注圆环优雅划出"], ["5.5–13s", "演示本品真实专注时段、屏蔽通知与睡前冷静模式录屏"], ["13–16s", "今日远离刷屏安静时长卡片定格 1.6s"], ["16–18s", "深焙咖啡色胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-progress-fill", "mo-stagger-up"], terms: ["lt-architectural-shadow", "cam-slow-drift", "rh-hold"],
+      avoid: "禁止高饱和荧光色与急促快切；全片保持柔和自然光影与舒缓 BGM（原声吉他/环境氛围乐）。",
+      summary: "暖沙陶土墙 + 奶油建筑拱门 + 斜向午后窗影，Aesop 级生活方式美学把戒刷屏做成高级静心享受。",
+      scenes: "屏幕控制戒刷屏/睡眠/正念专注、高品质女性/都市白领向投放",
+      imgDesc: "Vertical 9:16 minimalist Mediterranean architectural key visual on sunlit matte terracotta plaster wall with diagonal window-blind shadows, espresso-brown headline 'Reclaim your quiet.', cream arched alcove holding a front-facing Android punch-hole phone displaying a warm minimal '30:00 Calm Mode' screen.",
+      source: { name: "Aesop / 极简陶土建筑光影美学", url: "https://www.aesop.com/" },
+      preview: { bg: "#D9B99B", ink: "#2D241E", label: "MINDFUL · ARCH", title: "Quiet.", sub: "暖沙陶土 + 奶油拱门 + 午后窗影", ctaText: "Calm", cta: "background:#2D241E;color:#F7F3EC", phone: "background:#F7F3EC;border:2px solid #2D241E;border-radius:18px;color:#C28E6B", deco: "noise" },
+      image: "assets/research_261229_02.jpg",
+      css: ".arch{background:#F7F3EC;border-radius:999px 999px 12px 12px;box-shadow:inset 0 24px 40px rgba(45,36,30,.12)}"
+    },
+    {
+      id: "sty-contact-sheet", name: "35mm 胶片印相表 · 红蜡笔圈选", en: "35mm Contact Sheet", category: "印刷版画", tier: "S", date: "2026-12-29", batch: 5,
+      products: ["couple", "watermark"],
+      palette: [{ hex: "#0E0E10", role: "暗房胶片黑" }, { hex: "#F5F5F0", role: "相纸纯白字" }, { hex: "#D9A86C", role: "胶片边码金" }, { hex: "#EF4444", role: "蜡笔圈选红" }],
+      fonts: "极简编辑无衬线主标题（Every frame, together.）+ 胶片边缘等宽暗房代码（KODAK 400 · 12A · 13A）",
+      texture: "暗房纯黑 35mm 胶片底 + 矩形齿孔与金色边码 + 2×2 实拍情侣连拍格 + 手绘红蜡笔重点圈选那一帧（与打勾批注）",
+      phone: "Android 居中挖孔直屏叠放在胶片印相表下半部，满屏展示被选中的情侣合照倒数日（520 Days Together · Anniversary Dec 28）",
+      layout: { v: "上暗房大字，中 2×2 胶片条与红蜡笔圈选，下居中真机叠放展示", h: "左 54% 胶片连拍条横向过片（mo-film-advance）+ 红蜡笔圈选，右 46% 真机倒数日演示", s: "胶片条满铺底层，真机居中偏下压住" },
+      timeline: [["0–2.4s", "35mm 胶片条横向顿挫过片（mo-film-advance），主标题「Every frame, together.」淡入"], ["2.4–5s", "手绘红蜡笔快速圈出最甜蜜一格并打勾，真机从下方升起放大这一帧"], ["5–13s", "演示本品真实恋爱天数统计、纪念日卡片与相册回忆录屏"], ["13–16s", "「520 Days Together」定格，胶片边码微闪 1.6s"], ["16–18s", "蜡笔红点缀白底 CTA，停稳 ≥2s"]],
+      motions: ["mo-film-advance", "mo-number-roll", "mo-stagger-up", "mo-highlight-box"], terms: ["cam-overhead-flatlay", "lt-film-grain", "rh-hold"],
+      avoid: "胶片内照片保持自然生活感连拍（同一对情侣穿搭一致）；红蜡笔圈选只给 1 格，不要满屏乱画。",
+      summary: "暗房 35mm 接触印相表 + 齿孔边码 + 手绘红蜡笔圈选心头好，极具电影叙事感的情侣回忆美学。",
+      scenes: "情侣倒数日周年/恋爱日记、水印相机胶片打卡合集",
+      imgDesc: "Vertical 9:16 35mm darkroom film contact sheet key visual on matte black with sprocket holes, amber KODAK 400 edge markings, a 2x2 grid of warm candid couple film frames with a hand-drawn red wax grease-pencil circle on one frame, white editorial headline 'Every frame, together.', and a front-facing Android punch-hole phone displaying '520 Days Together'.",
+      source: { name: "35mm Contact Sheet 暗房编辑平面美学", url: "https://contactsheetstudio.com/" },
+      preview: { bg: "#0E0E10", ink: "#F5F5F0", label: "KODAK 400 · 12A", title: "Every Frame.", sub: "35mm 齿孔印相表 + 红蜡笔圈选", ctaText: "Keep It", cta: "background:#EF4444;color:#fff", phone: "background:#1C1C20;border:2px solid #D9A86C;border-radius:14px;color:#D9A86C", font: "mono", deco: "noise" },
+      image: "assets/research_261229_03.jpg",
+      css: ".film-strip{background:#0E0E10;border-block:14px dashed rgba(245,245,240,.22);color:#D9A86C;font-family:monospace}"
+    },
+    {
+      id: "sty-cymatics", name: "克拉尼声波图 · 物理共振几何", en: "Cymatics Resonance", category: "暗场科技", tier: "S", date: "2026-12-29", batch: 5,
+      products: ["cleaner", "screen"],
+      palette: [{ hex: "#070912", role: "黑曜石共振板" }, { hex: "#F5D08A", role: "香槟金砂粒" }, { hex: "#38BDF8", role: "声波冰蓝" }, { hex: "#FFFFFF", role: "主字纯白" }],
+      fonts: "高对比几何粗体全大写白字（SOUND THAT CLEANS.）+ 香槟金等宽频段眉标（CYMATICS // 165 HZ RESONANCE）",
+      texture: "黑曜石暗场共振板 + 香槟金与冰蓝细砂在 165 Hz 驻波下形成的对称克拉尼几何曼陀罗 + 手机底部扬声器震出的晶莹微水珠",
+      phone: "Android 居中挖孔直屏静置在声波几何中心偏下，深色屏内展示 165 Hz 与同心金色/冰蓝双色声波环，底边水花四溅",
+      layout: { v: "上频率眉标与巨字，背后辐射对称克拉尼金蓝几何图，下居中真机与底边水珠", h: "左频率大字与驻波参数，右对称克拉尼声波几何居中托起真机", s: "对称曼陀罗满铺，真机压在中心" },
+      timeline: [["0–2.4s", "细砂在共振板上瞬间受激排成对称金蓝克拉尼几何（mo-cymatics-pulse），大字浮现"], ["2.4–5s", "真机切入，165 Hz 声波环同步共振呼吸"], ["5–13s", "演示本品真实声波排水与频率扫频，随频率切换底图几何变密、底边扬声器持续震出水珠"], ["13–16s", "声波收束恢复清澈，CLEAR 与频率读数定格 1.6s"], ["16–18s", "香槟金描边 CTA 胶囊流光，停稳 ≥2s"]],
+      motions: ["mo-cymatics-pulse", "mo-number-roll", "mo-tap-ripple", "mo-shimmer-cta"], terms: ["lt-glow", "lt-caustic-rim", "cam-push-in"],
+      avoid: "不承诺修复进水硬件损坏、不写 100%/最快；背后几何粒子保持柔和景深，不要抢占手机屏幕清晰度。",
+      summary: "黑曜石共振板 + 香槟金/冰蓝克拉尼驻波几何，把看不见的 165 Hz 声波排水变成震撼的物理艺术。",
+      scenes: "扬声器清洁高频/低频物理可视化、高级科技感声波 Hook",
+      imgDesc: "Vertical 9:16 Cymatics Chladni standing-wave acoustic resonance key visual on deep obsidian indigo-black plate covered in luminous champagne-gold and ice-cyan fine sand forming a symmetrical geometric mandala pattern, white headline 'SOUND THAT CLEANS.' and gold eyebrow 'CYMATICS // 165 HZ RESONANCE', front-facing Android phone displaying dark 165 Hz wave ring UI with illuminated micro water droplets vibrating from the bottom speaker.",
+      source: { name: "Cymatics 克拉尼声波物理学视觉艺术", url: "https://en.wikipedia.org/wiki/Cymatics" },
+      preview: { bg: "radial-gradient(60% 60% at 50% 55%,rgba(245,208,138,.22),transparent 70%),#070912", ink: "#FFFFFF", label: "CYMATICS · 165HZ", title: "Resonate.", sub: "香槟金/冰蓝克拉尼驻波几何", ctaText: "Eject", cta: "background:#F5D08A;color:#070912", phone: "background:#0B0F1D;border:1.5px solid #F5D08A;border-radius:16px;color:#38BDF8;box-shadow:0 0 30px rgba(56,189,248,.28)", font: "mono" },
+      image: "assets/research_261229_06.jpg",
+      css: ".cym-ring{border:2px solid #F5D08A;border-radius:50%;box-shadow:0 0 24px rgba(56,189,248,.45)}"
+    },
+    /* ---------- 第 6 期定时调研（2026-12-29 · 全亮彩专场）新增 ---------- */
+    {
+      id: "sty-bauhaus-blocks", name: "包豪斯原色撞色 · 模块积木", en: "Bauhaus Color Blocks", category: "高燃排版", tier: "S", date: "2026-12-29", batch: 6,
+      products: ["clicker", "screen"],
+      palette: [{ hex: "#FAFAFA", role: "暖白画布底" }, { hex: "#1D4ED8", role: "包豪斯钴蓝" }, { hex: "#F43F5E", role: "活力珊瑚红" }, { hex: "#FACC15", role: "明亮柠檬黄" }, { hex: "#0F172A", role: "深墨标题" }],
+      fonts: "高对比几何粗体深墨主标题（TAP SMARTER. NOT HARDER.）+ 钴蓝胶囊眉标 + 三色模块化步骤块（1. SET → 2. TAP → 3. DONE）",
+      texture: "纯净暖白画布 + 纯平四分之一圆/矩形/条纹包豪斯原色色块，高明度零暗场，信息流截停力极强",
+      phone: "Android 居中挖孔直屏叠放在右侧蓝黄几何拱形之上，亮色极简自动点击界面（1/2 靶心虚线路径 + Interval 100ms + 珊瑚红 START 键，点击器仅做 16:9 横版）",
+      layout: { v: "仅用于非点击器竖版：上三色步骤积木与大字，下亮色真机居中", h: "点击器标准 16:9 横版：左 48% 钴蓝眉标、双行巨字与三色步骤块，右 52% 原色几何拱形托起亮色真机", s: "四角原色几何图形包边，居中亮色真机" },
+      timeline: [["0–2s", "钴蓝/珊瑚红/柠檬黄三道色带斜向扫屏切入（mo-color-wipe），主标题落定"], ["2–5s", "1.SET / 2.TAP / 3.DONE 三枚撞色步骤块弹性弹出，右侧真机浮现"], ["5–13s", "演示本品真实自动点击顺序与 100ms 间隔设定，左侧步骤块同步高亮反馈"], ["13–16s", "珊瑚红 START 按钮流光 + 效率成果定格 1.6s"], ["16–18s", "钴蓝与珊瑚红双色 CTA 停稳 ≥2s"]],
+      motions: ["mo-color-wipe", "mo-spring-pop", "mo-tap-ripple", "mo-stagger-up"], terms: ["rh-beat-sync", "cam-static-lock", "rh-hold"],
+      avoid: "点击器严格只做 16:9 横版；严禁游戏、社媒点赞、领金币暗示；色块坚持纯平高明度，不加浑浊灰阴影。",
+      summary: "暖白画布 + 钴蓝/珊瑚红/柠檬黄包豪斯原色几何积木，彻底告别暗黑模板，清爽高能截停滑动。",
+      scenes: "点击器 16:9 横版亮色高效演示、步骤清晰型工具买量首帧",
+      imgDesc: "Horizontal 16:9 vibrant modern Bauhaus geometric color-block key visual on crisp warm-white canvas with cobalt blue, coral red, and lemon yellow shapes, bold headline 'TAP SMARTER. NOT HARDER.' and 3 colored step blocks on left, front-facing Android punch-hole phone on right displaying bright light-mode auto-clicker UI with coral-red START button.",
+      source: { name: "Modern Bauhaus Geometric UI / 亮色撞色趋势", url: "https://www.behance.net/search/projects/bauhaus%20ui" },
+      preview: { bg: "#FAFAFA", ink: "#0F172A", label: "BAUHAUS · 100MS", title: "Tap Smart.", sub: "钴蓝 + 珊瑚红 + 柠檬黄几何块", ctaText: "START", cta: "background:#F43F5E;color:#fff;border-radius:8px", phone: "background:#fff;border:3px solid #1D4ED8;border-radius:16px;color:#F43F5E;box-shadow:8px 8px 0 #FACC15" },
+      image: "assets/research_261229_07.jpg",
+      css: ".bh-blue{background:#1D4ED8}.bh-red{background:#F43F5E}.bh-yellow{background:#FACC15}"
+    },
+    {
+      id: "sty-sky-serenity", name: "晴空云朵 · 日光棱镜清透", en: "Sky Gradient Serenity", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 6,
+      products: ["screen", "couple"],
+      palette: [{ hex: "#38BDF8", role: "晴空蔚蓝" }, { hex: "#BAE6FD", role: "柔粉天蓝" }, { hex: "#FFF7ED", role: "晨光暖白" }, { hex: "#FFFFFF", role: "云朵纯白" }],
+      fonts: "清透现代圆润无衬线纯白主标题（Clear sky. Clear mind.）配柔和阴影 + 顶部半透明毛玻璃胶囊眉标",
+      texture: "明澈晴空蓝→晨光奶油白渐变 + 柔软立体日光白云 + 右上角一道极淡七彩棱镜光晕（lt-sunbeam-prism）",
+      phone: "银白 Android 居中挖孔直屏轻盈悬于白云之上，屏内通透浅色专注圆环（25:00 Clear Focus）与纯净白卡",
+      layout: { v: "上晴空大字与毛玻璃眉标，中下银白真机漂浮在蓬松云朵之间", h: "左 45% 晴空大字与棱镜光晕，右 55% 云朵托起银白真机演示", s: "白云环抱真机底座，标题置顶" },
+      timeline: [["0–2.5s", "晴空蓝天与柔云缓慢漂移，一道彩虹棱镜光斑掠过，白色标题柔和浮现"], ["2.5–5.5s", "银白真机从云端轻盈升起，25:00 天蓝专注圆环平滑填充"], ["5.5–13s", "演示本品真实专注开启、Pause 与屏蔽分心应用录屏"], ["13–16s", "「Clear Focus」专注成果白卡停稳 1.6s"], ["16–18s", "晴空蓝白胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-phone-float", "mo-progress-fill", "mo-stagger-up"], terms: ["lt-sunbeam-prism", "cam-slow-drift", "lt-soft-shadow"],
+      avoid: "保持高明度通透空气感，不要把天空压暗；白色文字需加极柔阴影保证在亮空上清晰可读。",
+      summary: "晴空蓝天 + 蓬松白云 + 日光棱镜微光，把屏幕控制做出心旷神怡的清透呼吸感。",
+      scenes: "屏幕控制早间专注/戒刷屏/学习打卡、清透治愈向投放",
+      imgDesc: "Vertical 9:16 bright airy sky-blue daylight serenity key visual with cerulean-to-cream sky gradient, fluffy sunlit clouds, subtle top-right rainbow prism refraction, crisp white headline 'Clear sky. Clear mind.', and a floating white-silver Android punch-hole phone displaying a bright light-mode 25:00 Clear Focus UI.",
+      source: { name: "Daylight Sky Gradient / 清透治愈 UI 趋势", url: "https://dribbble.com/tags/sky-gradient" },
+      preview: { bg: "linear-gradient(180deg,#38BDF8 0%,#BAE6FD 55%,#FFF7ED 100%)", ink: "#FFFFFF", label: "SCREEN · CALM", title: "Clear Mind.", sub: "晴空蓝 + 白云 + 棱镜微光", ctaText: "Focus", cta: "background:#fff;color:#0284C7", phone: "background:#fff;border-radius:18px;color:#38BDF8;box-shadow:0 18px 36px rgba(2,132,199,.22)" },
+      image: "assets/research_261229_08.jpg",
+      css: ".sky-bg{background:linear-gradient(180deg,#38BDF8 0%,#BAE6FD 55%,#FFF7ED 100%)}"
+    },
+    {
+      id: "sty-pastel-sorbet", name: "草莓奶油 · 马卡龙甜品风", en: "Pastel Sorbet Cream", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 6,
+      products: ["couple", "screen"],
+      palette: [{ hex: "#FFE4EC", role: "草莓牛奶粉" }, { hex: "#FFD6C9", role: "蜜桃雪葩橘" }, { hex: "#FFFDF9", role: "香草奶油白" }, { hex: "#BE185D", role: "莓果玫红字" }],
+      fonts: "圆润俏皮莓果玫红大字（Sweetest days together.）+ 奶油白圆角眉标，高亲和力少女感",
+      texture: "草莓粉→蜜桃橘→香草白柔和马卡龙晕染（lt-soft-pastel-bloom）+ 软萌立体 3D 粉色爱心、马卡龙与星芒贴纸",
+      phone: "珍珠白 Android 居中挖孔直屏，屏内心形边框情侣合照 + 莓果红「520 Days Together」+ 蜜桃色纪念日胶囊",
+      layout: { v: "上甜美双行大字与立体小物，下珍珠白真机居中展示心形合照倒数日", h: "左 46% 甜美标题与 3D 爱心/马卡龙漂浮，右 54% 真机与小组件实演", s: "立体小爱心环绕珍珠白真机" },
+      timeline: [["0–2.4s", "草莓粉与蜜桃色柔雾晕开，小爱心与星芒弹性弹出，莓果红标题登场"], ["2.4–5.5s", "珍珠白真机浮起，心形情侣合照展开，520 Days 数字滚动定格"], ["5.5–13s", "演示本品真实纪念日设置、心形相框主题与桌面小组件录屏"], ["13–16s", "「Next Anniversary · 12 Days」胶囊脉冲停稳 1.6s"], ["16–18s", "莓果粉 CTA 胶囊流光，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-number-roll", "mo-orbit", "mo-shimmer-cta"], terms: ["lt-soft-pastel-bloom", "lt-soft-shadow", "rh-hold"],
+      avoid: "粉橘色明度保持轻盈干净，不要加暗灰阴影；文字统一用深莓果红保证高对比可读。",
+      summary: "草莓牛奶粉 + 蜜桃橘 + 软萌 3D 爱心马卡龙，甜而不腻的高明度情侣纪念日视觉。",
+      scenes: "情侣倒数日情人节/七夕/纪念日、年轻女性高点击买量素材",
+      imgDesc: "Vertical 9:16 sweet pastel sorbet and strawberry cream mobile ad key visual blending strawberry-milk pink, peach sorbet, and vanilla cream with glossy 3D pastel hearts and macarons, berry-rose headline 'Sweetest days together.', and a pearl-white Android punch-hole phone displaying a heart-framed couple photo and '520 Days Together'.",
+      source: { name: "Pastel Sorbet 3D / 马卡龙治愈视觉趋势", url: "https://dribbble.com/tags/pastel-3d" },
+      preview: { bg: "linear-gradient(155deg,#FFE4EC 0%,#FFD6C9 55%,#FFFDF9 100%)", ink: "#BE185D", label: "PASTEL · SORBET", title: "520 Days.", sub: "草莓粉 + 蜜桃橘 + 3D 爱心", ctaText: "Love It", cta: "background:#BE185D;color:#fff", phone: "background:#FFFDF9;border:2px solid #F9A8D4;border-radius:20px;color:#BE185D;box-shadow:0 16px 32px rgba(190,24,93,.15)" },
+      image: "assets/research_261229_09.jpg",
+      css: ".sorbet{background:linear-gradient(155deg,#FFE4EC 0%,#FFD6C9 55%,#FFFDF9 100%);color:#BE185D}"
+    },
+    {
+      id: "sty-citrus-splash", name: "鲜果汽水泡 · 青柠冰蓝激爽", en: "Citrus Soda Splash", category: "高燃排版", tier: "S", date: "2026-12-29", batch: 6,
+      products: ["cleaner", "couple"],
+      palette: [{ hex: "#67E8F9", role: "冰透苏打蓝" }, { hex: "#D9F99D", role: "鲜活青柠绿" }, { hex: "#FFFFFF", role: "高光气泡白" }, { hex: "#0F172A", role: "深靛青主字" }],
+      fonts: "高冲击粗体深靛青主标题（FIZZ OUT THE WATER!）+ 白底青柠描边胶囊眉标（165 HZ · SPEAKER CLEAN）",
+      texture: "冰蓝→纯白→鲜青柠渐变 + 上升透亮汽水气泡（mo-bubble-pop）+ 角落鲜青柠片点缀 + 手机底边激爽水花飞溅",
+      phone: "银色 Android 居中挖孔直屏居中，屏内清透冰蓝 165 Hz 声波按钮，底部扬声器孔喷出清澈水花与发光气泡",
+      layout: { v: "上胶囊眉标与双行撞击大字，中下真机配底边清澈水花与上升汽水泡", h: "左 46% 激爽大字与汽水气泡，右 54% 真机居中激溅水花演示", s: "气泡四溢环绕真机，底边水花托底" },
+      timeline: [["0–2s", "冰蓝青柠汽水气泡喷涌上升（mo-bubble-pop），「FIZZ OUT THE WATER!」弹跳砸入"], ["2–5s", "银色真机切入，按下冰蓝声波按钮（点击涟漪）"], ["5–13s", "演示本品真实声波排水，随 165 Hz 脉冲底边水花与气泡持续震出"], ["13–16s", "清脆高频测试音收尾，CLEAR 亮卡定格 1.6s"], ["16–18s", "深靛青底青柠字 CTA，停稳 ≥2s"]],
+      motions: ["mo-bubble-pop", "mo-spring-pop", "mo-tap-ripple", "mo-shimmer-cta"], terms: ["lt-caustic-rim", "rh-beat-sync", "cam-snap-zoom"],
+      avoid: "不承诺修复进水硬件损坏、不写 100%/最快；保持高明度通透清爽感，避免颜色发暗变脏。",
+      summary: "冰透苏打蓝 + 鲜活青柠绿 + 晶莹汽水气泡飞溅，把声波排水做成夏日冰镇汽水般激爽的亮彩大片。",
+      scenes: "扬声器清洁夏日/泳池/海边进水痛点、年轻高点击清爽买量",
+      imgDesc: "Vertical 9:16 vibrant citrus-lime and sparkling turquoise soda splash pop mobile ad on aqua-to-white-to-lime bubbly gradient, deep-teal headline 'FIZZ OUT THE WATER!', silver Android punch-hole phone displaying 165 Hz cyan wave UI while crystal water droplets and soda bubbles splash out from the bottom speaker.",
+      source: { name: "Vibrant Beverage Pop / 亮彩气泡广告美学", url: "https://www.behance.net/search/projects/beverage%20motion%20design" },
+      preview: { bg: "linear-gradient(155deg,#67E8F9 0%,#FFFFFF 50%,#D9F99D 100%)", ink: "#0F172A", label: "165 HZ · FIZZ", title: "Fizz Out!", sub: "苏打冰蓝 + 青柠绿 + 汽水气泡", ctaText: "Clean", cta: "background:#0F172A;color:#D9F99D", phone: "background:linear-gradient(180deg,#A5F3FC,#fff);border:2px solid #06B6D4;border-radius:16px;color:#0F172A" },
+      image: "assets/research_261229_12.jpg",
+      css: ".fizz{background:linear-gradient(155deg,#67E8F9 0%,#FFFFFF 52%,#D9F99D 100%);color:#0F172A}"
+    },
+    /* ---------- 第 7 期定时调研（2026-12-29 · 个人热点专场）新增 ---------- */
+    {
+      id: "sty-wifi-cafe", name: "咖啡馆移动办公 · 暖拿铁信号绿", en: "Café Remote Hotspot", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 7,
+      products: ["hotspot", "screen"],
+      palette: [{ hex: "#F7F1E5", role: "暖拿铁米白" }, { hex: "#10B981", role: "连接翡翠绿" }, { hex: "#2C221E", role: "咖啡深棕字" }, { hex: "#FFFFFF", role: "洁白设备卡" }],
+      fonts: "干净现代无衬线深棕主标题（Work anywhere. Stay online.）+ 翡翠绿圆角胶囊眉标（1-TAP HOTSPOT）",
+      texture: "阳光木桌暖拿铁背景 + 背后柔和翡翠绿 Wi-Fi 扇形扩散波（mo-wifi-arcs）+ 极简线条笔记本/平板虚线连线",
+      phone: "Android 居中挖孔直屏立于咖啡木桌前，屏内亮白个人热点 UI：醒目翡翠绿大电源开关 ON + Hotspot Active + 3 Devices Connected",
+      layout: { v: "上绿胶囊与双行深棕大字，中左右笔记本/平板虚线连向真机，下真机立于木桌", h: "左 46% 标题与笔记本/平板连线动效，右 54% 真机一键开热点实演", s: "翡翠信号扇形波居中扩散，真机居中偏下" },
+      timeline: [["0–2.4s", "暖阳咖啡桌背景展开，痛点切入后大字「Work anywhere. Stay online.」浮现"], ["2.4–5.5s", "手指轻点真机翡翠绿大开关（mo-tap-ripple），背后 Wi-Fi 弧逐层点亮（mo-wifi-arcs）"], ["5.5–13s", "演示本品真实一键开热点、连接笔记本与平板多设备列表录屏（mo-device-link）"], ["13–16s", "「3 Devices Connected」状态卡片停稳 1.6s"], ["16–18s", "翡翠绿胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-wifi-arcs", "mo-device-link", "mo-tap-ripple", "mo-stagger-up"], terms: ["lt-signal-ripple", "lt-architectural-shadow", "rh-hold"],
+      avoid: "不承诺免费流量或突破运营商限速；保持自然阳光生活感，避免生硬暗底。",
+      summary: "暖拿铁阳光木桌 + 翡翠绿 Wi-Fi 扇形信号波 + 笔记本/平板虚线秒连，精准打透移动办公断网救星场景。",
+      scenes: "个人热点咖啡馆/远程办公/多设备共享买量",
+      imgDesc: "Vertical 9:16 warm sunlit café remote-work Personal Hotspot ad on creamy latte beige with emerald-green radiating Wi-Fi arcs connecting floating laptop and tablet icons to a front-facing Android punch-hole phone displaying a bright emerald ON toggle switch, 'Hotspot Active', and '3 Devices Connected'.",
+      source: { name: "Lifestyle Remote Work / 移动办公场景买量美学", url: "https://dribbble.com/tags/wifi-app" },
+      preview: { bg: "#F7F1E5", ink: "#2C221E", label: "1-TAP · HOTSPOT", title: "Stay Online.", sub: "暖拿铁 + 翡翠绿信号波 + 多设备", ctaText: "Turn On", cta: "background:#10B981;color:#fff", phone: "background:#fff;border:2px solid #10B981;border-radius:16px;color:#10B981" },
+      image: "assets/research_261229_13.jpg",
+      css: ".cafe-bg{background:#F7F1E5;color:#2C221E}.wifi-green{color:#10B981}"
+    },
+    {
+      id: "sty-signal-pop", name: "极速脉冲波 · 亮紫电光黄", en: "Electric Violet Signal Pop", category: "高燃排版", tier: "S", date: "2026-12-29", batch: 7,
+      products: ["hotspot", "cleaner"],
+      palette: [{ hex: "#F8FAFC", role: "纯净亮白底" }, { hex: "#7C3AED", role: "活力电光紫" }, { hex: "#FDE047", role: "高能柠檬黄" }, { hex: "#0F172A", role: "深墨大字" }],
+      fonts: "高能粗体深墨全大写主标题（INSTANT WI-FI. ANYWHERE.）+ 亮紫圆角胶囊眉标（FAST HOTSPOT SHARE）",
+      texture: "纯净亮白底 + 中心爆发的电光紫与柠檬黄放射状几何光线、半调网点与巨型紫色 Wi-Fi 信号弧",
+      phone: "银色 Android 居中挖孔直屏居中，屏内发光紫色大 Wi-Fi 图标、ON · 5GHz Ready 状态与亮紫 Share Network 按钮",
+      layout: { v: "上亮紫胶囊与撞击大字，中下放射紫黄脉冲波托起亮色真机", h: "左 46% 巨字与紫色信号脉冲，右 54% 亮色真机实演共享网络", s: "放射紫黄波满铺，真机居中" },
+      timeline: [["0–2s", "紫黄放射信号波炸开，主标题「INSTANT WI-FI. ANYWHERE.」弹性砸入"], ["2–5s", "真机弹出，中央亮紫 Wi-Fi 按钮按下触发同心脉冲波"], ["5–13s", "演示本品真实热点开启、5GHz 切换与流量统计界面录屏"], ["13–16s", "「ON · 5GHz Ready」高亮停稳 1.6s"], ["16–18s", "亮紫底白字 CTA 胶囊流光，停稳 ≥2s"]],
+      motions: ["mo-wifi-arcs", "mo-spring-pop", "mo-color-wipe", "mo-shimmer-cta"], terms: ["lt-signal-ripple", "rh-beat-sync", "cam-snap-zoom"],
+      avoid: "不虚标具体下载速率（如禁止编造 1000Mbps）；放射几何线保持在手机背后，不干扰屏幕文字。",
+      summary: "纯净白底 + 电光紫与柠檬黄放射信号波，高能量高截停力的个人热点爆款买量视觉。",
+      scenes: "个人热点强截停首帧、年轻用户极速分享网络买量",
+      imgDesc: "Vertical 9:16 high-energy bright vibrant pop Personal Hotspot ad on off-white canvas with electric violet and lemon yellow radiating Wi-Fi fan waves, bold headline 'INSTANT WI-FI. ANYWHERE.', silver Android punch-hole phone displaying glowing violet Wi-Fi icon, 'ON · 5GHz Ready', and 'Share Network' button.",
+      source: { name: "Vibrant Pop Signal Graphics / 高截停信息流美学", url: "https://www.behance.net/search/projects/wifi%20motion" },
+      preview: { bg: "#F8FAFC", ink: "#0F172A", label: "FAST · 5GHZ", title: "Instant Wi-Fi.", sub: "亮白 + 电光紫 + 柠檬黄放射波", ctaText: "Share", cta: "background:#7C3AED;color:#fff", phone: "background:#fff;border:2.5px solid #7C3AED;border-radius:16px;color:#7C3AED;box-shadow:0 16px 32px rgba(124,58,237,.22)" },
+      image: "assets/research_261229_14.jpg",
+      css: ".sig-purple{background:#7C3AED;color:#fff}.sig-yellow{color:#FDE047}"
+    },
+    {
+      id: "sty-airport-board", name: "机场登机口 · 旅途不断网", en: "Airport Terminal Signage", category: "现代科技", tier: "S", date: "2026-12-29", batch: 7,
+      products: ["hotspot", "watermark"],
+      palette: [{ hex: "#EEF2F6", role: "航空银白底" }, { hex: "#0284C7", role: "国际航空蓝" }, { hex: "#F59E0B", role: "登机牌警示黄" }, { hex: "#0F172A", role: "航站深墨字" }],
+      fonts: "机场导视系统无衬线粗体（SKIP SLOW AIRPORT WI-FI.）+ 黄底黑字登机口眉标（TRAVEL HOTSPOT · GATE A1）",
+      texture: "清爽航空银白底 + 顶部国际航空蓝导视横条 + 细刻度网格 + 悬浮状态卡（Laptop Connected / Data Limit: 2 GB）",
+      phone: "Android 居中挖孔直屏居中，屏内浅色 Private Hotspot ON 界面与清晰信号强度格，左右悬浮已连接设备与流量限额卡",
+      layout: { v: "顶航空蓝导视条，上登机黄眉标与大字，下真机配两张错层状态卡", h: "左 46% 导视大字与痛点对比分屏（cam-split-screen），右 54% 真机与流量限额卡片", s: "导视条置顶，真机居中配左右状态卡" },
+      timeline: [["0–2.4s", "痛点对比开场（公共 Wi-Fi 转圈 vs 私人热点秒连），机场导视大字切入"], ["2.4–5.5s", "真机亮屏开启 Private Hotspot ON，左右弹出 Laptop Connected 与 Data Limit: 2 GB 卡片"], ["5.5–13s", "演示本品真实热点开启、流量限额设定与自动关闭计时录屏"], ["13–16s", "「Data Limit」可控流量安全感卖点定格 1.6s"], ["16–18s", "登机黄底深墨字 CTA，停稳 ≥2s"]],
+      motions: ["mo-stagger-up", "mo-device-link", "mo-progress-fill", "mo-lower-third"], terms: ["cam-split-screen", "cam-static-lock", "rh-hold"],
+      avoid: "机场痛点仅表达公共 Wi-Fi 慢/不稳定，不夸大黑客攻击恐吓；流量限额功能以本品真实具备为准。",
+      summary: "航空银白 + 国际航空蓝 + 登机黄导视牌美学，直击差旅/机场公共 Wi-Fi 卡顿痛点。",
+      scenes: "个人热点差旅/机场/高铁场景、流量限额与多设备管理卖点",
+      imgDesc: "Vertical 9:16 bright airport terminal signage Personal Hotspot ad on aviation silver-white with international blue header bar, yellow tag 'TRAVEL HOTSPOT · GATE A1', bold dark-navy headline 'SKIP SLOW AIRPORT WI-FI.', front-facing Android phone displaying light-mode 'Private Hotspot ON' UI with floating 'Laptop Connected' and 'Data Limit: 2 GB' cards.",
+      source: { name: "Airport Wayfinding Signage / 航空导视系统设计", url: "https://www.behance.net/search/projects/airport%20signage%20design" },
+      preview: { bg: "#EEF2F6", ink: "#0F172A", label: "GATE A1 · TRAVEL", title: "Skip Slow Wi-Fi.", sub: "航空银白 + 航空蓝 + 登机黄", ctaText: "Connect", cta: "background:#F59E0B;color:#0F172A;border-radius:6px", phone: "background:#fff;border:2px solid #0284C7;border-radius:14px;color:#0284C7", deco: "grid", dc: "rgba(2,132,199,.07)" },
+      image: "assets/research_261229_15.jpg",
+      css: ".air-bar{background:#0284C7;color:#fff}.air-tag{background:#F59E0B;color:#0F172A;font-weight:800}"
+    },
+    {
+      id: "sty-cyber-radar", name: "全息信号雷达 · 极速夜航", en: "Holographic Signal Radar", category: "暗场科技", tier: "S", date: "2026-12-29", batch: 7,
+      products: ["hotspot", "cleaner"],
+      palette: [{ hex: "#071324", role: "深海午夜蓝" }, { hex: "#06B6D4", role: "全息雷达青" }, { hex: "#F8FAFC", role: "主字纯白" }, { hex: "#0F2942", role: "遥测网格线" }],
+      fonts: "硬核全大写纯白标题（FULL SPEED. EVERY DEVICE.）+ 等宽发光青色眉标（HOTSPOT RADAR // 5GHZ）",
+      texture: "深海午夜蓝遥测底 + 同心发光青色雷达扫描环 + 轨道设备光点，科技极速感拉满（本期唯一暗色备选）",
+      phone: "Android 居中挖孔直屏正面居中，深色屏内青色圆形信号/速度仪表盘、Active · 5GHz Band 状态与已连接设备列表",
+      layout: { v: "上雷达眉标与大字，中下同心全息雷达环托起深色真机", h: "左 46% 雷达大字与设备节点拓扑，右 54% 真机实时连接演示", s: "青色雷达环满铺居中，真机压阵" },
+      timeline: [["0–2.4s", "青色雷达扇形扫描一圈点亮 3 枚设备光点，大字「FULL SPEED. EVERY DEVICE.」浮现"], ["2.4–5.5s", "真机推近，屏幕圆形青色仪表环平滑填满"], ["5.5–13s", "演示本品真实热点开关、频段选择与已连接设备管理录屏"], ["13–16s", "稳定连接状态与设备数定格 1.6s"], ["16–18s", "发光青色 CTA 胶囊，停稳 ≥2s"]],
+      motions: ["mo-orbit", "mo-progress-fill", "mo-wifi-arcs", "mo-number-roll"], terms: ["lt-glow", "cam-push-in", "rh-hold"],
+      avoid: "演示速率读数须符合实际网络环境或采用通用信号强度，严禁编造不实网速承诺。",
+      summary: "深海午夜蓝 + 发光青色全息雷达环 + 设备轨道光点，适合个人热点科技感/多设备稳定管理方向。",
+      scenes: "个人热点硬核科技向、5GHz 稳定连接与设备监控卖点",
+      imgDesc: "Vertical 9:16 holographic signal radar Personal Hotspot ad on deep midnight ocean blue with glowing cyan concentric radar sweep rings, white headline 'FULL SPEED. EVERY DEVICE.', and a front-facing Android phone displaying a dark cyan circular dial and 'Active · 5GHz Band' UI.",
+      source: { name: "Telemetry Radar HUD / 科技仪表视觉趋势", url: "https://dribbble.com/tags/radar-ui" },
+      preview: { bg: "radial-gradient(60% 60% at 50% 55%,rgba(6,182,212,.22),transparent 70%),#071324", ink: "#F8FAFC", label: "RADAR · 5GHZ", title: "Full Speed.", sub: "深海午夜蓝 + 青色全息雷达环", ctaText: "Launch", cta: "background:#06B6D4;color:#071324", phone: "background:#0B1E36;border:1.5px solid #06B6D4;border-radius:16px;color:#06B6D4;box-shadow:0 0 28px rgba(6,182,212,.3)", font: "mono" },
+      image: "assets/research_261229_18.jpg",
+      css: ".radar{background:#071324;color:#F8FAFC}.radar-ring{border:1.5px solid rgba(6,182,212,.45);border-radius:50%}"
+    },
+    /* ---------- 第 8 期定时调研（2026-12-29）新增 ---------- */
+    {
+      id: "sty-camp-signal", name: "露营房车 · 户外满格信号", en: "Off-Grid Camp Signal", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 8,
+      products: ["hotspot", "watermark"],
+      palette: [{ hex: "#D8F3DC", role: "森林薄荷天空" }, { hex: "#FFFDF7", role: "暖阳奶油底" }, { hex: "#FF7B54", role: "营地暖阳橘" }, { hex: "#1B4332", role: "深松林绿字" }],
+      fonts: "明快饱满深松林绿无衬线主标题（Full signal. Even off-grid.）+ 暖阳橘圆角胶囊眉标（CAMP & ROAD HOTSPOT）",
+      texture: "扁平插画风露营场景（松林、远山、暖橘帐篷、房车）+ 拱形双色绿橘 Wi-Fi 信号弧跨越帐篷上方",
+      phone: "银色 Android 居中挖孔直屏居中置底，亮色屏内展示 Hotspot ON · Strong Signal、大尺寸暖橘信号键与 2 Devices Connected",
+      layout: { v: "上橘胶囊与深绿大字，中露营插画与巨型信号弧，下居中真机", h: "左 46% 露营插画、信号弧与标题，右 54% 真机一键开热点实演", s: "露营场景满铺背景，真机压在草地前景" },
+      timeline: [["0–2.4s", "户外露营插画层层展开，暖橘绿 Wi-Fi 信号弧从帐篷顶逐层亮起（mo-wifi-arcs）"], ["2.4–5.5s", "真机升起，点击暖橘信号键开启 Strong Signal"], ["5.5–13s", "演示本品真实个人热点开启、多设备连接与信号状态录屏"], ["13–16s", "「2 Devices Connected」设备列表定格 1.6s"], ["16–18s", "暖阳橘 CTA 胶囊，停稳 ≥2s"]],
+      motions: ["mo-wifi-arcs", "mo-device-link", "mo-spring-pop", "mo-stagger-up"], terms: ["lt-signal-ripple", "cam-slow-drift", "rh-hold"],
+      avoid: "不承诺在无运营商基站信号区域凭空上网，文案聚焦“户外旅途/露营随时共享稳定热点”。",
+      summary: "薄荷森绿 + 暖阳橘露营插画 + 拱形信号弧，高情绪价值切中自驾游/露营不断网场景。",
+      scenes: "个人热点户外/露营/自驾游买量、水印相机户外旅行",
+      imgDesc: "Vertical 9:16 outdoor camping & road-trip lifestyle flat-vector Personal Hotspot ad on mint-sage to cream sky with pine trees, warm-orange tent, camper van, green-orange Wi-Fi arcs, forest-green headline 'Full signal. Even off-grid.', and a silver Android punch-hole phone showing 'Hotspot ON · Strong Signal' and '2 Devices Connected'.",
+      source: { name: "Outdoor Flat Vector Illustration / 露营生活插画趋势", url: "https://dribbble.com/tags/camping-illustration" },
+      preview: { bg: "linear-gradient(180deg,#D8F3DC,#FFFDF7)", ink: "#1B4332", label: "CAMP · HOTSPOT", title: "Full Signal.", sub: "薄荷森绿 + 暖橘帐篷 + 信号弧", ctaText: "Turn On", cta: "background:#FF7B54;color:#fff", phone: "background:#fff;border:2px solid #1B4332;border-radius:16px;color:#FF7B54" },
+      image: "assets/research_261229_19.jpg",
+      css: ".camp-sky{background:linear-gradient(180deg,#D8F3DC 0%,#FFFDF7 100%);color:#1B4332}"
+    },
+    {
+      id: "sty-candy-module", name: "糖果积木块 · 模块化流水线", en: "Candy Modular Blocks", category: "现代科技", tier: "S", date: "2026-12-29", batch: 8,
+      products: ["clicker", "screen"],
+      palette: [{ hex: "#F9FAFB", role: "纯净乳白底" }, { hex: "#38BDF8", role: "糖果天蓝块" }, { hex: "#FB923C", role: "活力蜜橘块" }, { hex: "#A78BFA", role: "薰衣草紫块" }, { hex: "#0F172A", role: "深墨大字" }],
+      fonts: "超大深墨几何粗体左对齐三行标语（SNAP. CLICK. DONE.）+ 天蓝胶囊眉标 + 积木块正面清晰白字步骤",
+      texture: "纯净乳白棚拍空间 + 3 枚高光泽 3D 拼插式糖果色乐高积木块（1. Target → 2. 100ms → 3. Repeat），触感 Q 弹明快",
+      phone: "Android 居中挖孔直屏位于右侧，纯净白底点阵画布展示 1/2 天蓝与薰衣草紫靶心、Interval 100ms 与蜜橘 START 按钮（点击器仅做 16:9 横版）",
+      layout: { v: "仅用于非点击器竖版：上三枚糖果积木拼插，下亮白真机", h: "点击器标准 16:9 横版：左 48% 巨字 + 3 枚拼插糖果积木块，右 52% 亮白真机演示点击靶点与 START", s: "积木块托底，真机居中偏右" },
+      timeline: [["0–2.2s", "3 枚糖果积木块从上方弹性落位咔哒拼合（mo-spring-pop），三行大字逐行出现"], ["2.2–5s", "右侧亮白真机浮现，对应 1/2 号彩色靶心按积木顺序点亮"], ["5–13s", "演示本品真实自动点击与 100ms 间隔配置录屏"], ["13–16s", "蜜橘 START 按钮流光 + 流畅执行成果定格 1.6s"], ["16–18s", "糖果三色点缀 CTA 停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-tap-ripple", "mo-stagger-up", "mo-shimmer-cta"], terms: ["lt-soft-shadow", "cam-static-lock", "rh-beat-sync"],
+      avoid: "点击器严格只做 16:9 横版；严禁游戏、社媒点赞、领金币暗示；保持棚拍亮白洁净，不压暗底。",
+      summary: "纯净乳白棚拍 + 天蓝/蜜橘/薰衣草紫 3D 拼插积木块，把自动点击步骤变得像拼积木一样简单亲切。",
+      scenes: "点击器 16:9 横版极简教学与大众买量、多步骤工具可视化",
+      imgDesc: "Horizontal 16:9 bright candy-colored tactile modular building-block Auto Clicker ad on pearl-white canvas, bold headline 'SNAP. CLICK. DONE.' and three glossy 3D interlocking blocks (sky blue '1. Target', tangerine '2. 100ms', lavender '3. Repeat') on left, front-facing Android phone on right displaying bright light-mode auto-clicker UI.",
+      source: { name: "3D Tactile Modular Blocks / 糖果色立体 UI 趋势", url: "https://dribbble.com/tags/3d-blocks" },
+      preview: { bg: "#F9FAFB", ink: "#0F172A", label: "MODULAR · 100MS", title: "Snap & Tap.", sub: "天蓝 + 蜜橘 + 薰衣草紫积木块", ctaText: "START", cta: "background:#FB923C;color:#fff;border-radius:8px", phone: "background:#fff;border:2px solid #38BDF8;border-radius:16px;color:#A78BFA;box-shadow:0 16px 32px rgba(56,189,248,.18)" },
+      image: "assets/research_261229_20.jpg",
+      css: ".lego-b{background:#38BDF8}.lego-o{background:#FB923C}.lego-p{background:#A78BFA}"
+    },
+    {
+      id: "sty-papercut-hills", name: "剪纸层叠山峦 · 晨雾纸艺", en: "Layered Papercut Hills", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 8,
+      products: ["screen", "couple"],
+      palette: [{ hex: "#E0F2FE", role: "晨雾浅天蓝" }, { hex: "#A7F3D0", role: "鼠尾草纸绿" }, { hex: "#FEF3C7", role: "暖杏前景纸" }, { hex: "#1E293B", role: "静谧深岩字" }],
+      fonts: "舒缓精致深岩蓝无衬线主标题（Unplug. Breathe easy.）+ 鼠尾草绿大字距眉标（SCREEN BALANCE）",
+      texture: "手工哑光彩纸层层叠放的 3D 剪纸山峦，每层边缘自带柔和立体纸艺投影（lt-paper-drop），呈现极致松弛景深",
+      phone: "哑光白 Android 居中挖孔直屏轻柔嵌在暖杏色前景纸山之间，屏内极简 40:00 Mindful Break 鼠尾草绿圆环",
+      layout: { v: "上晨雾蓝天与舒缓大字，中下 4 层剪纸山峦柔和环抱真机", h: "左 45% 剪纸山峦视差与标题，右 55% 纸山前景托起真机演示", s: "剪纸山谷居中嵌真机，留足上方晨雾呼吸空间" },
+      timeline: [["0–2.6s", "4 层彩色剪纸山峦错峰视差滑入（mo-paper-parallax），主标题柔淡浮现"], ["2.6–5.5s", "哑光白真机从暖杏纸山后缓缓升起，40:00 专注圆环优雅填充"], ["5.5–13s", "演示本品真实屏幕平衡、定时休息与免打扰设置录屏"], ["13–16s", "今日专注平衡时长卡片停稳 1.6s"], ["16–18s", "鼠尾草绿胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-paper-parallax", "mo-progress-fill", "mo-blur-in", "mo-stagger-up"], terms: ["lt-paper-drop", "cam-parallax", "rh-hold"],
+      avoid: "纸张色调保持低饱和柔和过渡，切忌高饱和刺眼色；动效节奏舒缓不跳切。",
+      summary: "手工多层彩色剪纸山峦 + 细腻纸艺投影，打造治愈高级、自带空间纵深的亮色屏幕控制美学。",
+      scenes: "屏幕控制戒刷屏/正念休息/睡前放松、治愈生活类品牌片",
+      imgDesc: "Vertical 9:16 delicate 3D layered matte pastel papercut hills key visual transitioning from pale sky-mist blue through sage-mint hills to warm apricot-cream foreground paper layers with soft directional shadows, headline 'Unplug. Breathe easy.', and a matte-white Android phone displaying '40:00 Mindful Break' sage ring.",
+      source: { name: "3D Layered Papercut Art / 手工纸艺视觉趋势", url: "https://www.behance.net/search/projects/paper%20cut%20illustration" },
+      preview: { bg: "linear-gradient(180deg,#E0F2FE 0%,#A7F3D0 55%,#FEF3C7 100%)", ink: "#1E293B", label: "SCREEN · PAPER", title: "Breathe.", sub: "多层彩色剪纸山峦 + 纸艺投影", ctaText: "Unplug", cta: "background:#1E293B;color:#FEF3C7", phone: "background:#FFFDF9;border:2px solid #86EFAC;border-radius:18px;color:#1E293B" },
+      image: "assets/research_261229_21.jpg",
+      css: ".paper-layer{filter:drop-shadow(0 -8px 14px rgba(30,41,59,.12))}"
+    },
+    {
+      id: "sty-podcast-neon", name: "霓虹播客棚 · 紫青双色棚灯", en: "Neon Podcast Studio", category: "暗场科技", tier: "S", date: "2026-12-29", batch: 8,
+      products: ["prompter", "cleaner"],
+      palette: [{ hex: "#120B1E", role: "深邃播客紫黑" }, { hex: "#EC4899", role: "霓虹品红棚灯" }, { hex: "#06B6D4", role: "电光青声波" }, { hex: "#FFFFFF", role: "台词纯白" }],
+      fonts: "高冲击粗体纯白标题（NEVER LOSE YOUR LINE.）+ 发光品红胶囊眉标（PODCAST & REELS）",
+      texture: "播客录音棚暗紫底 + 两侧品红/电光青双色柔雾棚灯轮廓光 + 远景吸音棉微纹（本期唯一深色备选）",
+      phone: "Android 居中挖孔直屏居中展示戴耳机博主口播录制，顶部清晰白字提词滚动 + 底部青色动态声波条",
+      layout: { v: "上品红胶囊与巨字，中下真机播客录制界面配两侧紫青棚灯光晕", h: "左 46% 巨字与动态青色声波，右 54% 真机播客提词实演", s: "双色棚灯氛围满铺，真机居中" },
+      timeline: [["0–2.2s", "紫青棚灯亮起，电光青声波随开场语跳动，大字「NEVER LOSE YOUR LINE.」切入"], ["2.2–5.5s", "真机推近，博主戴耳机从容直视镜头跟读顶部清晰白字台词"], ["5.5–13s", "演示本品真实悬浮提词、语速调节与声控滚动录屏"], ["13–16s", "「一条过」口播效率卖点定格 1.6s"], ["16–18s", "品红青渐变描边 CTA，停稳 ≥2s"]],
+      motions: ["mo-karaoke-fill", "mo-eq-bars", "mo-lower-third", "mo-shimmer-cta"], terms: ["lt-glow", "lt-rim", "rh-beat-sync"],
+      avoid: "霓虹光晕只留在手机外围氛围，屏幕内提词文字保持纯白高对比易读。",
+      summary: "深紫黑录音棚 + 品红/电光青双色氛围棚灯 + 动态声波，精准切中短视频/播客创作者人群。",
+      scenes: "提词器播客/短视频/口播达人投放、音频工具科技夜场",
+      imgDesc: "Vertical 9:16 modern neon-lit podcast studio Teleprompter ad on deep plum-black illuminated by magenta-pink and electric-cyan dual rim studio lights, white headline 'NEVER LOSE YOUR LINE.', front-facing Android phone showing a smiling podcast creator with headphones, crisp white scrolling script lines, and glowing cyan audio bar.",
+      source: { name: "Creator Podcast Studio / 霓虹双色棚灯美学", url: "https://dribbble.com/tags/podcast-ui" },
+      preview: { bg: "radial-gradient(50% 60% at 15% 40%,rgba(236,72,153,.35),transparent),radial-gradient(50% 60% at 85% 60%,rgba(6,182,212,.35),transparent),#120B1E", ink: "#FFFFFF", label: "PODCAST · REELS", title: "On Script.", sub: "紫青双色棚灯 + 实时声波提词", ctaText: "Record", cta: "background:#EC4899;color:#fff", phone: "background:#1C122E;border:1.5px solid #06B6D4;border-radius:16px;color:#06B6D4" },
+      css: ".pod-bg{background:radial-gradient(circle at 20% 35%,rgba(236,72,153,.35),transparent 50%),radial-gradient(circle at 80% 65%,rgba(6,182,212,.35),transparent 50%),#120B1E}"
+    },
+    /* ---------- 第 9 期定时调研（2026-12-29 · 纯视觉风格专场 6 套）新增 ---------- */
+    {
+      id: "sty-nordic-quilt", name: "北欧织物拼块 · 暖亚麻几何", en: "Nordic Geometric Quilt", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 9,
+      products: ["hotspot", "couple", "screen"],
+      palette: [{ hex: "#FAF5EB", role: "奶油亚麻底" }, { hex: "#0E7490", role: "峡湾青" }, { hex: "#EAB308", role: "芥末黄" }, { hex: "#DC2626", role: "砖红点缀" }, { hex: "#134E4A", role: "深松青字" }],
+      fonts: "圆润克制深松青无衬线主标题（Share Wi-Fi in style.）+ 芥末黄胶囊眉标（NORDIC HOTSPOT）",
+      texture: "暖奶油亚麻底 + 北欧中世纪风格纯平几何拼块（半圆、拱形、圆角方块）错落拼接，温暖高级不俗气",
+      phone: "珍珠白 Android 居中挖孔直屏居中叠放，屏内暖白个人热点 UI 配峡湾青 ON 开关与 3 Devices Connected",
+      layout: { v: "上芥末黄眉标与深青大字，背后北欧几何拼块环抱，下居中真机", h: "左 46% 北欧几何拼块与标题，右 54% 亮白真机多设备共享演示", s: "几何拼块铺底四边，真机居中" },
+      timeline: [["0–2.4s", "奶油亚麻底展开，峡湾青/芥末黄/砖红几何块错峰滑入拼合，标题浮现"], ["2.4–5.5s", "珍珠白真机升起，一键打开峡湾青热点开关（mo-wifi-arcs）"], ["5.5–13s", "演示本品真实个人热点开启与多设备连接管理录屏"], ["13–16s", "「3 Devices Connected」暖白状态卡停稳 1.6s"], ["16–18s", "峡湾青 CTA 胶囊，停稳 ≥2s"]],
+      motions: ["mo-stagger-up", "mo-wifi-arcs", "mo-spring-pop", "mo-device-link"], terms: ["cam-static-lock", "lt-soft-shadow", "rh-hold"],
+      avoid: "拼块保持哑光柔和色调，避免荧光高饱和破坏北欧温润质感。",
+      summary: "奶油亚麻 + 峡湾青/芥末黄/砖红北欧几何拼布，把工具类 App 做出斯堪的纳维亚设计馆审美。",
+      scenes: "个人热点品质生活向、情侣/屏幕控制高颜值品牌片",
+      imgDesc: "Vertical 9:16 Scandinavian Nordic quilt geometric pattern Personal Hotspot ad on warm cream linen with fjord teal, mustard yellow, and brick coral geometric half-circles and arches, deep-teal headline 'Share Wi-Fi in style.', pearl-white Android punch-hole phone displaying teal ON toggle and '3 Devices Connected'.",
+      source: { name: "Scandinavian Mid-Century Geometric Quilt 美学", url: "https://dribbble.com/tags/scandinavian-pattern" },
+      preview: { bg: "#FAF5EB", ink: "#134E4A", label: "NORDIC · QUILT", title: "In Style.", sub: "亚麻白 + 峡湾青 + 芥末黄几何拼块", ctaText: "Share", cta: "background:#0E7490;color:#fff", phone: "background:#fff;border:2px solid #0E7490;border-radius:16px;color:#0E7490" },
+      image: "assets/research_261229_22.jpg",
+      css: ".nordic{background:#FAF5EB;color:#134E4A}"
+    },
+    {
+      id: "sty-court-score", name: "网球场记分板 · 草地荧光黄", en: "Tennis Court Scoreboard", category: "高燃排版", tier: "S", date: "2026-12-29", batch: 9,
+      products: ["clicker", "hotspot"],
+      palette: [{ hex: "#15803D", role: "温网草地绿" }, { hex: "#FFFFFF", role: "球场白边线" }, { hex: "#D9F99D", role: "网球荧光黄" }, { hex: "#0F172A", role: "记分牌深黑" }],
+      fonts: "锐利运动几何粗体纯白大字（SET THE PACE. HIT EVERY BEAT.）+ 等宽网球记分牌读数（INTERVAL 100MS · COUNT 040）",
+      texture: "明快阳光草地绿底 + 极简白色球场几何边线 + 荧光网球黄记分牌眉标，清爽利落、节拍感十足",
+      phone: "Android 居中挖孔直屏位于右侧，亮白自动点击 UI 配 1/2 靶心、Interval 100ms 与草地绿 START 键（点击器仅做 16:9 横版）",
+      layout: { v: "仅用于非点击器竖版：上记分牌读数与大字，下真机居中", h: "点击器标准 16:9 横版：左 48% 荧光黄眉标、巨字与等宽记分牌，右 52% 球场白线托起亮白真机", s: "球场白线居中构图，真机压阵" },
+      timeline: [["0–2s", "球场白线利落划出，荧光黄眉标与大字按节拍砸入"], ["2–5s", "左侧等宽记分牌跳动就绪，右侧真机 1/2 靶心依次亮起"], ["5–13s", "演示本品真实自动点击与 100ms 间隔执行，左侧 COUNT 同步跳增（mo-number-roll）"], ["13–16s", "「INTERVAL 100MS · COUNT 040」记分牌定格 1.6s"], ["16–18s", "荧光黄底深墨字 CTA，停稳 ≥2s"]],
+      motions: ["mo-number-roll", "mo-tap-ripple", "mo-mask-wipe", "mo-shimmer-cta"], terms: ["rh-beat-sync", "cam-static-lock", "rh-hold"],
+      avoid: "点击器严格只做 16:9 横版；严禁任何游戏画面、社媒点赞、领金币暗示，仅用运动计时器与球场几何线条。",
+      summary: "温网草地绿 + 球场白线 + 网球荧光黄记分牌，把点击器的精准节拍做出阳光明快的运动极简风。",
+      scenes: "点击器 16:9 横版节拍/计数演示、个人热点极速流畅卖点",
+      imgDesc: "Horizontal 16:9 Wimbledon grass-court emerald green and lime-yellow scoreboard Auto Clicker key visual with crisp white court boundary lines, headline 'SET THE PACE. HIT EVERY BEAT.', 'INTERVAL 100MS · COUNT 040' readout on left, front-facing Android punch-hole phone on right displaying bright light-mode auto-clicker UI.",
+      source: { name: "Tennis Court Minimalism / 运动记分板平面美学", url: "https://www.behance.net/search/projects/tennis%20branding" },
+      preview: { bg: "#15803D", ink: "#FFFFFF", label: "COURT · 100MS", title: "Hit Every Beat.", sub: "温网草地绿 + 白边线 + 荧光黄记分", ctaText: "START", cta: "background:#D9F99D;color:#0F172A;border-radius:6px", phone: "background:#fff;border:2px solid #D9F99D;border-radius:14px;color:#15803D", font: "mono" },
+      image: "assets/research_261229_23.jpg",
+      css: ".court{background:#15803D;color:#fff}.score{background:#D9F99D;color:#0F172A;font-family:'JetBrains Mono',monospace}"
+    },
+    {
+      id: "sty-watercolor-wash", name: "水彩晨露 · 湿画法柔晕", en: "Watercolor Morning Wash", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 9,
+      products: ["screen", "couple"],
+      palette: [{ hex: "#FFFFFF", role: "冷压水彩纸" }, { hex: "#DDD6FE", role: "淡薰衣草紫" }, { hex: "#CFFAFE", role: "晨露浅青" }, { hex: "#FCE7F3", role: "樱花粉晕" }, { hex: "#312E81", role: "深靛青字" }],
+      fonts: "轻盈雅致深靛青人文无衬线主标题（Soften your screen time.）+ 大字距极细眉标（GENTLE FOCUS）",
+      texture: "纹理冷压白水彩纸 + 湿画法透明水彩渗色（淡紫、晨露青、樱花粉柔和交融），自带手工艺术呼吸感",
+      phone: "珍珠白 Android 居中挖孔直屏轻悬在水彩晕染中央，屏内浅色 30:00 Calm Session 淡紫进度环",
+      layout: { v: "上留白水彩晕染与标题，中下珍珠白真机轻盈悬浮", h: "左 46% 水彩晕染标题与情绪句，右 54% 珍珠白真机专注演示", s: "水彩团块居中晕开，真机居中" },
+      timeline: [["0–2.6s", "三团透明水彩在纸面缓缓晕开（lt-soft-pastel-bloom），深靛标题柔和浮现"], ["2.6–5.5s", "珍珠白真机温和淡入，30:00 淡紫圆环平滑闭合"], ["5.5–13s", "演示本品真实专注时段与柔和屏控提醒录屏"], ["13–16s", "「Calm Session」完成画面停稳 1.6s"], ["16–18s", "深靛青柔和胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-progress-fill", "mo-phone-float"], terms: ["lt-soft-pastel-bloom", "cam-slow-drift", "rh-hold"],
+      avoid: "水彩边保持透明柔淡，不加重暗底；主体文字锁定深靛青确保高对比可读。",
+      summary: "冷压白水彩纸 + 淡紫/晨露青/樱花粉湿画法渗色，极致温柔治愈的艺术感亮色视觉。",
+      scenes: "屏幕控制温柔防沉迷/睡前护眼、情侣纪念日治愈系",
+      imgDesc: "Vertical 9:16 delicate wet-on-wet pastel watercolor wash Screen Control ad on textured cold-press white watercolor paper washed with pale lavender, morning-dew aqua, and blush sakura blooms, dark-indigo headline 'Soften your screen time.', floating pearl-white Android punch-hole phone displaying '30:00 Calm Session'.",
+      source: { name: "Wet-on-Wet Watercolor Editorial / 手工水彩平面趋势", url: "https://dribbble.com/tags/watercolor-ui" },
+      preview: { bg: "radial-gradient(50% 50% at 25% 30%,#DDD6FE,transparent),radial-gradient(50% 50% at 75% 70%,#CFFAFE,transparent),#FFFFFF", ink: "#312E81", label: "WATERCOLOR · CALM", title: "Soften Time.", sub: "冷压水彩纸 + 淡紫/浅青湿画渗色", ctaText: "Focus", cta: "background:#312E81;color:#fff", phone: "background:#fff;border:1.5px solid #DDD6FE;border-radius:18px;color:#312E81" },
+      image: "assets/research_261229_24.jpg",
+      css: ".wc-paper{background:radial-gradient(circle at 20% 25%,rgba(221,214,254,.65),transparent 50%),radial-gradient(circle at 80% 75%,rgba(207,250,254,.75),transparent 55%),#fff}"
+    },
+    {
+      id: "sty-french-cherry", name: "法式樱桃波点 · 奶油甜品盒", en: "French Cherry Patisserie", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 9,
+      products: ["couple", "watermark"],
+      palette: [{ hex: "#FEF9C3", role: "法式奶油黄" }, { hex: "#E11D48", role: "复古樱桃红" }, { hex: "#FFFDF7", role: "蕾丝奶油白" }, { hex: "#BE123C", role: "深玫红主字" }],
+      fonts: "浪漫复古衬线大标题（Cherish every day.）+ 奶油白椭圆眉标（OUR STORY）",
+      texture: "法式奶油黄波点底 + 四周蕾丝花边框 + 立体光泽红樱桃与小爱心贴纸，甜美精致的巴黎甜品礼盒感",
+      phone: "珍珠白 Android 居中挖孔直屏，屏内花边奶油相框装入微笑情侣合照 + 樱桃红 520 Days Together 与纪念日胶囊",
+      layout: { v: "蕾丝花边框包边，上樱桃红衬线大字，下珍珠白真机居中", h: "左 46% 奶油波点与大字/樱桃贴纸，右 54% 真机与花边纪念日小组件", s: "波点底满铺，真机居中" },
+      timeline: [["0–2.4s", "奶油黄波点与花边框展开，小红樱桃弹跳登场，衬线大字浮现"], ["2.4–5.5s", "珍珠白真机升起，花边情侣合照卡片弹出，天数滚定 520 Days"], ["5.5–13s", "演示本品真实恋爱纪念日、主题皮肤与桌面小组件录屏"], ["13–16s", "「Anniversary · 12 Days」胶囊轻弹停稳 1.6s"], ["16–18s", "樱桃红胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-number-roll", "mo-stagger-up", "mo-shimmer-cta"], terms: ["lt-soft-shadow", "cam-overhead-flatlay", "rh-hold"],
+      avoid: "波点保持细小疏朗，避免密集眩晕；文字统一用深樱桃红保证高对比。",
+      summary: "法式奶油黄 + 樱桃红波点与蕾丝花边框，浪漫复古、辨识度拉满的巴黎甜品盒情侣风。",
+      scenes: "情侣倒数日节日/恋爱打卡、水印相机复古可爱打卡",
+      imgDesc: "Vertical 9:16 charming French patisserie cherry-red and butter-cream polka dot Couple Countdown ad on butter-cream yellow with scalloped lace border, glossy cherries and hearts, cherry-red serif headline 'Cherish every day.', pearl-white Android phone displaying a scalloped cream frame couple photo and '520 Days Together'.",
+      source: { name: "French Patisserie Packaging / 复古波点礼盒平面设计", url: "https://dribbble.com/tags/patisserie" },
+      preview: { bg: "#FEF9C3", ink: "#BE123C", label: "OUR STORY · CHERRY", title: "Cherish.", sub: "奶油黄波点 + 樱桃红 + 花边框", ctaText: "Count", cta: "background:#E11D48;color:#fff", phone: "background:#FFFDF7;border:2px solid #E11D48;border-radius:18px;color:#E11D48", font: "serif", deco: "dots", dc: "rgba(225,29,72,.28)" },
+      image: "assets/research_261229_25.jpg",
+      css: ".cherry-dots{background-color:#FEF9C3;background-image:radial-gradient(#E11D48 2px,transparent 2.2px);background-size:24px 24px}"
+    },
+    {
+      id: "sty-botanical-archive", name: "植物标本图鉴 · 博物学档案", en: "Botanical Fieldbook Archive", category: "印刷版画", tier: "S", date: "2026-12-29", batch: 9,
+      products: ["watermark", "screen"],
+      palette: [{ hex: "#FBF8F1", role: "古籍博物白" }, { hex: "#365314", role: "森林橄榄绿" }, { hex: "#D6CFC0", role: "压花纸纹" }, { hex: "#1A2E05", role: "深苔墨字" }],
+      fonts: "典雅博物学衬线大标题（Field notes, dated.）+ 等宽图版编号（PLATE NO. 042 / SPECIMEN LOG // GPS）",
+      texture: "暖白古籍档案纸 + 极细双层橄榄绿边框 + 四角手绘植物标本线稿（蕨叶/银杏），极具博物馆典藏公信力",
+      phone: "银色 Android 居中挖孔直屏居中，满屏清晰展示阳光森林小径实拍 + 底部精致橄榄绿双框时间/坐标铭牌",
+      layout: { v: "双层橄榄绿细框包边，上衬线大字与标本线稿，下真机实拍居中", h: "左 46% 博物学图版大字、编号与线稿，右 54% 真机户外实拍水印演示", s: "双细框居中，上字下机" },
+      timeline: [["0–2.4s", "双层橄榄绿细框绘出，手绘植物线稿显现，衬线大字「Field notes, dated.」落定"], ["2.4–5.5s", "真机浮现，展示高清白天自然/户外实拍照片与底部标本铭牌水印"], ["5.5–13s", "演示本品真实拍照落印日期、经纬度与地点水印录屏"], ["13–16s", "底部橄榄绿时间坐标铭牌局部放大停稳 1.6s"], ["16–18s", "森林橄榄绿 CTA 胶囊，停稳 ≥2s"]],
+      motions: ["mo-mask-wipe", "mo-stagger-up", "mo-highlight-box"], terms: ["lt-film-grain", "cam-push-in", "rh-hold"],
+      avoid: "植物线稿保持极淡细线留白，绝对不压手机画面；实拍照片选自然光清晰风景或外勤场景。",
+      summary: "博物学暖白档案纸 + 森林橄榄绿双细框 + 手绘植物标本线稿，把水印相机做出自然博物馆图鉴质感。",
+      scenes: "水印相机户外徒步/自然记录/田野调查/旅行打卡",
+      imgDesc: "Vertical 9:16 vintage botanical fieldbook archive Timestamp Camera ad on archival cream paper with forest-olive double rules, 'PLATE NO. 042', delicate pressed-leaf illustrations, serif headline 'Field notes, dated.', silver Android phone showing a sunlit forest trail photo with olive-and-cream timestamp & GPS stamp.",
+      source: { name: "Botanical Specimen Plate / 博物学图鉴排版美学", url: "https://www.behance.net/search/projects/botanical%20editorial" },
+      preview: { bg: "#FBF8F1", ink: "#1A2E05", label: "PLATE NO. 042", title: "Field Notes.", sub: "博物白纸 + 橄榄绿双框 + 标本线稿", ctaText: "Stamp", cta: "background:#365314;color:#FBF8F1", phone: "background:#fff;border:1.5px solid #365314;border-radius:14px;color:#365314", font: "serif", deco: "noise" },
+      image: "assets/research_261229_26.jpg",
+      css: ".botan-frame{background:#FBF8F1;border:2px solid #365314;outline:1px solid #365314;outline-offset:-8px;color:#1A2E05}"
+    },
+    {
+      id: "sty-vinyl-sleeve", name: "黑胶唱片封套 · 复古 Hi-Fi", en: "Retro Vinyl Record Sleeve", category: "印刷版画", tier: "S", date: "2026-12-29", batch: 9,
+      products: ["prompter", "cleaner"],
+      palette: [{ hex: "#EA580C", role: "落日橘封套" }, { hex: "#181414", role: "黑胶深墨" }, { hex: "#FFFFFF", role: "瑞士大字白" }, { hex: "#FB923C", role: "电平暖橘" }],
+      fonts: "瑞士风格超粗纯白专辑大字（CRYSTAL VOICE. PURE SOUND.）+ 等宽唱片边标（HI-FI // SIDE A）",
+      texture: "经典落日橘与深墨拼色 12 寸唱片封套 + 顶部探出半边的光泽黑胶唱片纹路 + 复古细刻度线（本期唯一深色系）",
+      phone: "Android 居中挖孔直屏居中压在封套上，深色屏内呈现清晰白字口播提词与底部暖橘音频频谱表",
+      layout: { v: "上探出半张黑胶唱片，中瑞士大字封套，下居中真机展示台词与声波", h: "左 46% 唱片封套与大字，右 54% 黑胶探出背景托起真机音频/提词演示", s: "方形唱片封套天然契合 1:1，黑胶自顶部探出" },
+      timeline: [["0–2.4s", "光泽黑胶唱片从落日橘封套顶部优雅滑出旋转，专辑大字砸入"], ["2.4–5.5s", "真机落位封套前方，底部暖橘音频电平表随人声起跳"], ["5.5–13s", "演示本品真实提词滚动录制或扬声器清澈声波还原录屏"], ["13–16s", "清晰音质/顺畅口播核心句定格 1.6s"], ["16–18s", "落日橘底白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-eq-bars", "mo-karaoke-fill", "mo-mask-wipe", "mo-stagger-up"], terms: ["lt-film-grain", "rh-beat-sync", "rh-hold"],
+      avoid: "唱片封套线条保持干净瑞士网格感，避免过度做旧变脏；提词屏内文字保证高对比纯白可读。",
+      summary: "落日橘×深墨瑞士风格唱片封套 + 探出半边的光泽黑胶，极具辨识度的音频/口播文化大片感。",
+      scenes: "提词器播客/口播录制、扬声器清洁 Hi-Fi 音质还原",
+      imgDesc: "Vertical 9:16 retro Swiss hi-fi vinyl record sleeve key visual in sunset-tangerine and espresso-black with a glossy 12-inch vinyl record sliding halfway out the top, bold white headline 'CRYSTAL VOICE. PURE SOUND.', 'HI-FI // SIDE A', and a front-facing Android punch-hole phone displaying dark teleprompter lines and tangerine audio meter.",
+      source: { name: "Swiss Jazz / Blue Note 唱片封套设计美学", url: "https://www.behance.net/search/projects/vinyl%20sleeve%20design" },
+      preview: { bg: "linear-gradient(135deg,#EA580C 0 50%,#181414 50%)", ink: "#FFFFFF", label: "HI-FI · SIDE A", title: "Pure Sound.", sub: "落日橘封套 + 光泽黑胶唱片", ctaText: "Play", cta: "background:#EA580C;color:#fff;border-radius:4px", phone: "background:#181414;border:2px solid #EA580C;border-radius:14px;color:#FB923C", font: "display" },
+      image: "assets/research_261229_27.jpg",
+      css: ".vinyl-sleeve{background:#181414;border-top:6px solid #EA580C;color:#fff}"
+    },
+    /* ---------- 第 10 期定时调研（2026-12-29 · 纯视觉风格专场 6 套）新增 ---------- */
+    {
+      id: "sty-terrazzo", name: "意式水磨石 · 彩石家居风", en: "Italian Terrazzo Studio", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 10,
+      products: ["hotspot", "screen", "couple"],
+      palette: [{ hex: "#F8F6F2", role: "象牙水磨石底" }, { hex: "#2563EB", role: "钴蓝彩石" }, { hex: "#EA580C", role: "赤陶彩石" }, { hex: "#84CC16", role: "开心果绿" }, { hex: "#1E293B", role: "深炭主字" }],
+      fonts: "俐落现代深炭无衬线主标题（Connect with craft.）+ 钴蓝胶囊眉标（PERSONAL HOTSPOT）",
+      texture: "暖象牙水磨石台面底 + 散落几何彩石碎块（钴蓝、赤陶、开心果绿、鹅黄）+ 自然柔和桌面投影",
+      phone: "银色 Android 居中挖孔直屏居中置放，亮白屏内展示个人热点 ON 开关、Wi-Fi 弧与 3 Devices Online 列表",
+      layout: { v: "上钴蓝胶囊与双行大字，水磨石彩石环绕，下居中银色真机", h: "左 46% 标题与水磨石彩石特写，右 54% 真机多设备在线演示", s: "水磨石满铺，真机居中" },
+      timeline: [["0–2.4s", "象牙水磨石台面展开，彩石碎块轻盈视差落位，主标题浮现"], ["2.4–5.5s", "银色真机浮现，打开钴蓝 ON 开关，Wi-Fi 弧逐层点亮（mo-wifi-arcs）"], ["5.5–13s", "演示本品真实热点开启与多设备在线列表录屏"], ["13–16s", "「3 Devices Online」清晰列表停稳 1.6s"], ["16–18s", "钴蓝胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-wifi-arcs", "mo-stagger-up", "mo-device-link"], terms: ["cam-overhead-flatlay", "lt-soft-shadow", "rh-hold"],
+      avoid: "彩石碎块保持疏朗留白，避免过密喧宾夺主；界面内保持纯白干净高对比。",
+      summary: "暖象牙水磨石 + 钴蓝/赤陶/开心果绿几何彩石，兼具建筑质感与生活松弛感的高级亮色风。",
+      scenes: "个人热点家居/咖啡馆共享、屏幕控制品质生活向",
+      imgDesc: "Vertical 9:16 modern Italian terrazzo speckled stone Personal Hotspot ad on warm ivory terrazzo with cobalt blue, terracotta, pistachio green, and yellow chips, charcoal headline 'Connect with craft.', silver Android punch-hole phone displaying cobalt-blue ON toggle and '3 Devices Online'.",
+      source: { name: "Italian Terrazzo Architecture / 现代水磨石平面美学", url: "https://dribbble.com/tags/terrazzo" },
+      preview: { bg: "#F8F6F2", ink: "#1E293B", label: "TERRAZZO · STUDIO", title: "With Craft.", sub: "象牙水磨石 + 钴蓝/赤陶彩石", ctaText: "Connect", cta: "background:#2563EB;color:#fff", phone: "background:#fff;border:2px solid #2563EB;border-radius:16px;color:#2563EB", deco: "dots", dc: "rgba(37,99,235,.2)" },
+      image: "assets/research_261229_28.jpg",
+      css: ".terrazzo{background:#F8F6F2;color:#1E293B}"
+    },
+    {
+      id: "sty-transit-map", name: "国际地铁线路图 · 站点路径", en: "Metro Transit Diagram", category: "现代科技", tier: "S", date: "2026-12-29", batch: 10,
+      products: ["clicker", "hotspot"],
+      palette: [{ hex: "#FFFFFF", role: "纯白地图底" }, { hex: "#0284C7", role: "地铁主线蓝" }, { hex: "#F97316", role: "换乘线路橙" }, { hex: "#10B981", role: "快线翡翠绿" }, { hex: "#0F172A", role: "深墨标题" }],
+      fonts: "瑞士交通导视粗体全大写（MAP YOUR TAPS. RUN NON-STOP.）+ 翡翠绿胶囊 + 等宽图例（100MS · LOOP）",
+      texture: "纯白画布 + 严格 45°/90° 交汇的蓝/橙/绿地铁粗线路 + 白芯黑边圆形站点编号（01 / 02 / 03），天生契合多点顺序路径",
+      phone: "Android 居中挖孔直屏位于右侧，屏内以地铁站点连线方式直观呈现 1→2 点击路径、Interval 100ms 与橙色 START（点击器仅做 16:9 横版）",
+      layout: { v: "仅用于非点击器竖版：上地铁线路图与大字，下真机", h: "点击器标准 16:9 横版：左 48% 路线大字与三色图例，右 52% 交汇地铁线穿引亮白真机实演", s: "三色地铁线路穿屏交汇，真机压阵" },
+      timeline: [["0–2.2s", "蓝/橙/绿三条地铁线沿 45° 轨道高速绘制，01/02/03 站点依次弹出"], ["2.2–5s", "主标题与图例落定，右侧真机亮出 1→2 蓝色箭头路径"], ["5–13s", "演示本品真实多点顺序点击与循环间隔设定录屏"], ["13–16s", "「100MS · LOOP」图例与橙色 START 停稳 1.6s"], ["16–18s", "橙色圆角 CTA，停稳 ≥2s"]],
+      motions: ["mo-bezier-beam", "mo-tap-ripple", "mo-highlight-box", "mo-stagger-up"], terms: ["cam-static-lock", "rh-beat-sync", "rh-hold"],
+      avoid: "点击器严格只做 16:9 横版；严禁任何游戏画面、社媒点赞、领金币暗示；线条严格遵守 45°/90° 折角保持交通图秩序感。",
+      summary: "纯白底 + 蓝/橙/绿 45° 国际地铁换乘线路与站点节点，把自动点击的多点路径讲得一眼秒懂。",
+      scenes: "点击器 16:9 横版多点路径顺序演示、个人热点多设备路由",
+      imgDesc: "Horizontal 16:9 Swiss metro transit subway map Auto Clicker ad on pure white canvas with 45-degree blue, orange, and emerald route lines and circular '01'/'02'/'03' station nodes, headline 'MAP YOUR TAPS. RUN NON-STOP.', front-facing Android phone on right displaying numbered tap route '1'->'2', 'Interval 100ms', and orange START button.",
+      source: { name: "Tokyo / London Metro Transit Diagram 导视设计", url: "https://www.behance.net/search/projects/transit%20map%20design" },
+      preview: { bg: "#FFFFFF", ink: "#0F172A", label: "ROUTE · 100MS", title: "Map Taps.", sub: "纯白底 + 蓝橙绿地铁站点线路", ctaText: "START", cta: "background:#F97316;color:#fff;border-radius:999px", phone: "background:#fff;border:2px solid #0284C7;border-radius:16px;color:#0284C7" },
+      image: "assets/research_261229_29.jpg",
+      css: ".metro-line{stroke-width:10;stroke-linecap:round;stroke-linejoin:round;fill:none}"
+    },
+    {
+      id: "sty-acrylic-layers", name: "透光亚克力拼片 · 彩色折射", en: "Translucent Acrylic Sheets", category: "现代科技", tier: "S", date: "2026-12-29", batch: 10,
+      products: ["screen", "couple", "hotspot"],
+      palette: [{ hex: "#FFFFFF", role: "纯白日光台面" }, { hex: "#38BDF8", role: "晴蓝亚克力" }, { hex: "#FB7185", role: "珊瑚粉亚克力" }, { hex: "#FDE047", role: "柠檬黄亚克力" }, { hex: "#0F172A", role: "深墨标题" }],
+      fonts: "干净锐利深墨无衬线主标题（Filter out the clutter.）+ 半透明晴蓝胶囊眉标（SCREEN CLARITY）",
+      texture: "阳光棚拍纯白台面 + 叠放的晴蓝/珊瑚粉/柠檬黄半透明有机玻璃片，在白桌上投出清澈彩色折射光影",
+      phone: "珍珠白 Android 居中挖孔直屏轻倚在彩色亚克力片之间，屏内极简 35:00 Focus Clear 蓝色圆环",
+      layout: { v: "上晴蓝眉标与简洁标题，中下三片彩色亚克力交错烘托珍珠白真机", h: "左 46% 标题与透光亚克力折射特写，右 54% 真机专注界面实演", s: "彩色亚克力斜插构图，真机居中" },
+      timeline: [["0–2.4s", "阳光穿过蓝/粉/黄三片半透明亚克力投出彩色光影，标题利落浮现"], ["2.4–5.5s", "珍珠白真机在亚克力层间清晰聚焦，35:00 圆环平滑绘出"], ["5.5–13s", "演示本品真实专注过滤、屏蔽分心通知与定时解锁录屏"], ["13–16s", "「Focus Clear」安静专注状态停稳 1.6s"], ["16–18s", "晴蓝半透明质感 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-progress-fill", "mo-phone-float"], terms: ["lt-sunbeam-prism", "lt-refraction", "cam-parallax"],
+      avoid: "彩色亚克力须保持通透高明度，不要变浑浊；真机屏内保持纯净白底确保高可读性。",
+      summary: "纯白棚拍 + 蓝/粉/黄半透明亚克力有机玻璃与彩色桌面折射影，极具当代美术馆级通透轻盈感。",
+      scenes: "屏幕控制过滤干扰/极简专注、高颜值现代科技品牌片",
+      imgDesc: "Vertical 9:16 sunlit studio translucent colored acrylic plexiglass sheets Screen Control ad on pure white surface with overlapping sky-blue, coral-pink, and lemon-yellow acrylic layers casting colorful caustics, charcoal headline 'Filter out the clutter.', pearl-white Android phone displaying '35:00 Focus Clear'.",
+      source: { name: "Translucent Acrylic Studio Photography / 透光折射美学", url: "https://dribbble.com/tags/acrylic" },
+      preview: { bg: "#FFFFFF", ink: "#0F172A", label: "ACRYLIC · CLEAR", title: "Filter Out.", sub: "晴蓝/粉/黄透光亚克力彩色折射", ctaText: "Focus", cta: "background:#38BDF8;color:#fff", phone: "background:#fff;border:2px solid #38BDF8;border-radius:16px;color:#0F172A;box-shadow:10px 10px 0 rgba(251,113,133,.28)" },
+      image: "assets/research_261229_30.jpg",
+      css: ".acrylic{background:rgba(56,189,248,.28);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.7)}"
+    },
+    {
+      id: "sty-alpine-patch", name: "阿尔卑斯刺绣徽章 · 探险帆布", en: "Alpine Embroidered Patch", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 10,
+      products: ["watermark", "hotspot"],
+      palette: [{ hex: "#F5F2EB", role: "粗织探险帆布" }, { hex: "#15803D", role: "松林刺绣绿" }, { hex: "#DC2626", role: "罗盘信号红" }, { hex: "#14532D", role: "深松标题绿" }],
+      fonts: "硬朗窄体松绿大写标题（MARK EVERY SUMMIT.）+ 等宽探险日志眉标（ALPINE LOG // GPS）",
+      texture: "暖米白粗织帆布底 + 顶部两枚立体刺绣锁边布贴（雪山徽章 + 红色指南针），实体手工触感拉满",
+      phone: "银色 Android 居中挖孔直屏居中置放，满屏呈现高清阳光雪山徒步实拍 + 左下角时间、海拔与经纬度水印",
+      layout: { v: "顶左右两枚刺绣布贴，上大字与眉标，下居中真机户外实拍", h: "左 46% 帆布刺绣徽章与大字，右 54% 真机户外打卡与水印放大演示", s: "徽章贴左上/右上角，真机居中" },
+      timeline: [["0–2.4s", "粗织帆布底展开，雪山与罗盘两枚刺绣徽章先后弹性贴上，标题浮现"], ["2.4–5.5s", "银色真机登场，满屏展示晴朗雪山实拍与清晰海拔/GPS 水印"], ["5.5–13s", "演示本品真实拍照落印时间、海拔、经纬度与地图水印录屏"], ["13–16s", "左下角「2,180M · 46.54°N」水印放大特写停稳 1.6s"], ["16–18s", "松林绿底白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-stagger-up", "mo-highlight-box"], terms: ["cam-overhead-flatlay", "cam-push-in", "rh-hold"],
+      avoid: "帆布纹保持浅淡自然不脏；实拍照片选清晰白天户外/外勤场景，避免暗淡灰蒙。",
+      summary: "暖米白探险帆布 + 立体刺绣雪山/罗盘布贴，把水印相机户外海拔与坐标打卡做出精致露营杂志感。",
+      scenes: "水印相机户外徒步/登山/旅行/工程外勤打卡、个人热点户外旅途",
+      imgDesc: "Vertical 9:16 vintage Swiss Alpine embroidered woven patch Timestamp Camera ad on warm off-white expedition canvas with stitched forest-green mountain and signal-red compass patches at top, pine-green headline 'MARK EVERY SUMMIT.', silver Android phone showing sunlit Alpine trail photo with timestamp and elevation GPS watermark.",
+      source: { name: "Outdoor Embroidered Patch / 复古登山布贴美学", url: "https://dribbble.com/tags/embroidered-patch" },
+      preview: { bg: "#F5F2EB", ink: "#14532D", label: "ALPINE · GPS", title: "Summit.", sub: "探险帆布 + 刺绣雪山/罗盘布贴", ctaText: "Stamp", cta: "background:#15803D;color:#fff", phone: "background:#fff;border:2px solid #15803D;border-radius:14px;color:#DC2626", deco: "noise" },
+      image: "assets/research_261229_32.jpg",
+      css: ".patch{border:3px dashed #15803D;border-radius:14px;box-shadow:0 6px 16px rgba(20,83,45,.18)}"
+    },
+    {
+      id: "sty-azulejo-tile", name: "葡萄牙彩绘花砖 · 蓝白釉面", en: "Portuguese Azulejo Tile", category: "印刷版画", tier: "S", date: "2026-12-29", batch: 10,
+      products: ["couple", "watermark"],
+      palette: [{ hex: "#FFFFFF", role: "光泽白釉面" }, { hex: "#1D4ED8", role: "地中海钴蓝" }, { hex: "#FACC15", role: "阳光柠檬黄" }, { hex: "#1E3A8A", role: "深青花主字" }],
+      fonts: "优雅地中海衬线深蓝主标题（Timeless days together.）+ 柠檬黄胶囊眉标（COUPLE COUNTDOWN）",
+      texture: "纯净光泽白釉底 + 四周对称手绘蓝白几何花卉花砖边框 + 柠檬黄釉彩点缀，浪漫清爽又极富异域识别度",
+      phone: "珍珠白 Android 居中挖孔直屏居中，屏内阳光情侣合照配钴蓝 520 Days Together 与纪念日提醒",
+      layout: { v: "四周蓝白手绘花砖包边，上柠檬黄眉标与衬线大字，下真机居中", h: "左 46% 花砖纹样与衬线标题，右 54% 真机纪念日与小组件实演", s: "对称蓝白花砖边框天然契合 1:1 方版，真机居中" },
+      timeline: [["0–2.4s", "蓝白釉面花砖边框从四角依次拼合，衬线大字柔和浮现"], ["2.4–5.5s", "珍珠白真机升起，阳光情侣合照与 520 Days 数字滚动定格"], ["5.5–13s", "演示本品真实纪念日设置、浪漫主题与桌面小组件录屏"], ["13–16s", "「Anniversary · 12 Days」柠檬黄点缀卡停稳 1.6s"], ["16–18s", "钴蓝底白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-mask-wipe", "mo-number-roll", "mo-stagger-up"], terms: ["cam-frame-in-frame", "lt-soft-shadow", "rh-hold"],
+      avoid: "花砖图案仅做外围边框留白，中央核心区保持纯白清爽，确保照片与文字清晰。",
+      summary: "纯净白釉 + 地中海钴蓝手绘几何花砖边框 + 柠檬黄点缀，自带欧洲浪漫度假辨识度的亮色情侣风。",
+      scenes: "情侣倒数日欧洲/拉美/全球浪漫买量、水印相机度假旅行",
+      imgDesc: "Vertical 9:16 sunlit Portuguese Azulejo hand-painted ceramic tile Couple Countdown ad on glossy white framed with cobalt-blue geometric floral tile borders and lemon-yellow accents, cobalt-blue serif headline 'Timeless days together.', pearl-white Android phone displaying couple photo and '520 Days Together'.",
+      source: { name: "Portuguese Azulejo Ceramic Pattern / 地中海花砖美学", url: "https://dribbble.com/tags/azulejo" },
+      preview: { bg: "#FFFFFF", ink: "#1E3A8A", label: "AZULEJO · TILE", title: "Timeless.", sub: "白釉底 + 钴蓝手绘花砖 + 柠檬黄", ctaText: "Count", cta: "background:#1D4ED8;color:#fff", phone: "background:#fff;border:3px double #1D4ED8;border-radius:16px;color:#1D4ED8", font: "serif", deco: "grid", dc: "rgba(29,78,216,.1)" },
+      css: ".azulejo{background:#fff;border:12px double #1D4ED8;color:#1E3A8A}"
+    },
+    {
+      id: "sty-laser-wave", name: "激光等高声浪 · 青红线框", en: "Laser Soundwave Wireframe", category: "暗场科技", tier: "S", date: "2026-12-29", batch: 10,
+      products: ["cleaner", "prompter"],
+      palette: [{ hex: "#090814", role: "黑曜靛暗场" }, { hex: "#22D3EE", role: "激光电光青" }, { hex: "#F43F5E", role: "激光霓虹红" }, { hex: "#FFFFFF", role: "主字纯白" }],
+      fonts: "锐利几何粗体纯白全大写（LASER-PURE AUDIO.）+ 发光电光青等宽眉标（165 HZ // WAVE EJECT）",
+      texture: "黑曜靛深空底 + 锐利 3D 发光青红双色激光等高线声浪波纹（本期唯一深色系），极客科技冲击力强",
+      phone: "Android 居中挖孔直屏居中，深色屏内青红激光频率波形与 165 Hz 电源键，底边扬声器震出晶莹微水珠",
+      layout: { v: "上发光眉标与巨字，背后青红激光等高声浪贯穿，下居中真机与水珠", h: "左 46% 巨字与激光等高波形，右 54% 真机声波排水特写", s: "激光声浪横贯中央，真机压阵" },
+      timeline: [["0–2.2s", "青红双色 3D 激光等高线随低频嗡鸣起伏，主标题「LASER-PURE AUDIO.」切入"], ["2.2–5s", "真机推近，按下发光青色电源键触发 165 Hz 扫频"], ["5–13s", "演示本品真实声波排水与频率模式，激光线波幅同步脉动、底边水珠震出"], ["13–16s", "高频清澈音收尾，CLEAR 读数定格 1.6s"], ["16–18s", "青红霓虹描边 CTA，停稳 ≥2s"]],
+      motions: ["mo-oscilloscope", "mo-tap-ripple", "mo-number-roll", "mo-shimmer-cta"], terms: ["lt-glow", "cam-dolly-zoom", "rh-beat-sync"],
+      avoid: "不承诺修复进水硬件损坏、不写 100%/最快；激光线保持细锐不糊成一片。",
+      summary: "黑曜靛暗场 + 青红双色 3D 激光等高线声浪，极具赛博科技张力的声波清洁/音频视觉。",
+      scenes: "扬声器清洁科技极客向、提词器音频可视化",
+      imgDesc: "Vertical 9:16 neon laser topographic soundwave wireframe Speaker Cleaner ad on deep midnight obsidian indigo with razor-sharp glowing 3D cyan and magenta laser contour waves, white headline 'LASER-PURE AUDIO.', front-facing Android phone showing dark 165 Hz laser wave UI and illuminated water droplets ejecting from bottom speaker.",
+      source: { name: "3D Laser Wireframe Wave / 声波线框动效美学", url: "https://codepen.io/tag/waveform" },
+      preview: { bg: "#090814", ink: "#FFFFFF", label: "165 HZ · LASER", title: "Laser Pure.", sub: "黑曜靛 + 青红 3D 激光等高声浪", ctaText: "Eject", cta: "background:#22D3EE;color:#090814", phone: "background:#111024;border:1.5px solid #22D3EE;border-radius:16px;color:#F43F5E;box-shadow:0 0 24px rgba(34,211,238,.3)", font: "mono", deco: "grid", dc: "rgba(34,211,238,.08)" },
+      css: ".laser-bg{background:#090814;color:#fff}.laser-cyan{color:#22D3EE;text-shadow:0 0 12px rgba(34,211,238,.7)}"
+    },
+    /* ---------- 第 11 期定时调研（2026-12-29 · 小红书工具类 App 爆款视觉 20 套专场）新增 ---------- */
+    {
+      id: "sty-xhs-cream-desk", name: "小红书奶油桌面 · 极简燕麦暖白", en: "XHS Cream Desk Minimal", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 11,
+      products: ["hotspot", "screen", "prompter"],
+      palette: [{ hex: "#FAF7F2", role: "奶油暖白底" }, { hex: "#E6DDD0", role: "燕麦米卡片" }, { hex: "#3D342C", role: "焦糖深棕字" }, { hex: "#D97706", role: "暖琥珀强调" }],
+      fonts: "圆润温柔深棕标题（告别焦躁、质感拉满），副标题极细字重，大量留白",
+      texture: "小红书高赞 ins 奶油风桌面肌理 + 柔和燕麦圆角卡片 + 极淡暖阳桌影",
+      phone: "珍珠白/米金正面真机置于奶油桌面中央，屏内低饱和暖白界面，高亲和力",
+      layout: { v: "上留白大字与暖琥珀胶囊，中下奶油桌面上真机与 2 张圆角燕麦卡", h: "左 46% 温柔大字与卖点白卡，右 54% 奶油桌面真机演示", s: "燕麦圆角卡托底，真机居中" },
+      timeline: [["0–2.4s", "奶油暖白画布柔和展开，焦糖棕标题错峰上浮"], ["2.4–5.5s", "真机轻盈升起，燕麦色卖点卡片依次弹出"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "核心结果数据白卡停稳 1.6s"], ["16–18s", "焦糖棕/暖琥珀胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-stagger-up", "mo-blur-in", "mo-phone-float"], terms: ["lt-architectural-shadow", "lt-soft-shadow", "rh-hold"],
+      avoid: "拒绝高饱和刺眼色；全片保持低饱和奶油暖调，文字用深焦糖棕保证清晰可读。",
+      summary: "小红书爆款 ins 奶油燕麦风：柔和暖白 + 燕麦圆角卡 + 焦糖棕字，极度耐看的高颜值工具质感。",
+      scenes: "个人热点品质办公、屏幕控制自律日常、提词器生活博主",
+      imgDesc: "Vertical 9:16 Xiaohongshu popular cream-beige minimalist desk aesthetic mobile ad for a Personal Hotspot utility app on warm cream oat-milk background (#FAF7F2) with soft oat cards (#E6DDD0), caramel-brown headline 'Stay connected, calmly.', and a sleek pearl-white Android punch-hole phone displaying a warm minimal ON hotspot UI.",
+      source: { name: "小红书爆款奶油风效率桌面视觉趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FAF7F2", ink: "#3D342C", label: "XHS · CREAM DESK", title: "Cream Calm.", sub: "燕麦奶油白 + 焦糖棕圆角卡", ctaText: "Try Now", cta: "background:#D97706;color:#fff", phone: "background:#fff;border:2px solid #E6DDD0;border-radius:18px;color:#3D342C;box-shadow:0 14px 28px rgba(61,52,44,.1)", deco: "noise" },
+      image: "assets/research_261229_34.jpg",
+      css: ".xhs-cream{background:#FAF7F2;color:#3D342C}.xhs-oat{background:#E6DDD0;border-radius:20px}"
+    },
+    {
+      id: "sty-xhs-apple-note", name: "小红书备忘录清单 · 苹果黄线笔记", en: "XHS Checklist Memo", category: "印刷版画", tier: "S", date: "2026-12-29", batch: 11,
+      products: ["clicker", "prompter", "screen"],
+      palette: [{ hex: "#FFFEFA", role: "备忘录纸白" }, { hex: "#F59E0B", role: "备忘录金黄" }, { hex: "#1F2937", role: "清单墨黑字" }, { hex: "#E5E7EB", role: "虚线分隔线" }],
+      fonts: "极简系统粗黑主标题 + 金黄高亮圆点勾选清单（☑ Step 1 / ☑ Step 2 / ☑ Step 3），原生真实感拉满",
+      texture: "仿系统备忘录纸纹底 + 顶部金黄导航字 + 虚线分隔的勾选清单列表，在信息流里像真实干货笔记",
+      phone: "正面真机与清单列表并列，演示步骤时对应清单项依次打上金黄对勾",
+      layout: { v: "上备忘录大标题与 3 条勾选清单，下居中真机", h: "左 46% 备忘录标题与逐条打勾清单，右 54% 真机演示（适配点击器 16:9）", s: "清单靠左，真机靠右紧凑呼应" },
+      timeline: [["0–2.2s", "备忘录纸面展开，顶部金黄日期与痛点清单标题打出（mo-typewriter）"], ["2.2–5.5s", "真机切入，第 1 条清单打上金黄对勾"], ["5.5–13s", "演示本品真实功能步骤，每完成一步对应清单亮勾"], ["13–16s", "全部 3 项完成勾选定格 1.6s"], ["16–18s", "备忘录金黄底黑字 CTA，停稳 ≥2s"]],
+      motions: ["mo-typewriter", "mo-stagger-up", "mo-tap-ripple"], terms: ["cam-static-lock", "rh-hold"],
+      avoid: "投 Android 时严禁出现苹果图标或 iOS 状态栏；仅借鉴清晰备忘录清单排版视觉。",
+      summary: "小红书高收藏率备忘录清单风：暖白笔记纸 + 金黄勾选清单 + 虚线排版，原生干货信任感极强。",
+      scenes: "点击器步骤清单、提词器大纲、屏幕控制自律打卡",
+      imgDesc: "Horizontal 16:9 clean memo checklist utility app ad on warm note paper (#FFFEFA) with golden-amber checkboxes, dashed dividers, bold charcoal headline '3 STEPS TO AUTO TAP.', and a front-facing Android punch-hole phone on the right.",
+      source: { name: "小红书爆款备忘录排版干货趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FFFEFA", ink: "#1F2937", label: "MEMO · CHECKLIST", title: "☑ All Set.", sub: "备忘录纸白 + 金黄勾选清单", ctaText: "Start", cta: "background:#F59E0B;color:#1F2937", phone: "background:#fff;border:1.5px solid #F59E0B;border-radius:14px;color:#F59E0B", deco: "scan", dc: "rgba(0,0,0,.04)" },
+      css: ".memo{background:#FFFEFA;color:#1F2937;border-top:4px solid #F59E0B}"
+    },
+    {
+      id: "sty-xhs-grid-diary", name: "小红书方格手账本 · 荧光笔标注", en: "XHS Grid Notebook Highlighter", category: "印刷版画", tier: "A", date: "2026-12-29", batch: 11,
+      products: ["screen", "prompter", "clicker"],
+      palette: [{ hex: "#FFFFFF", role: "5mm方格白纸" }, { hex: "#A7F3D0", role: "薄荷荧光笔" }, { hex: "#FDE047", role: "柠檬荧光笔" }, { hex: "#111827", role: "手写墨黑" }],
+      fonts: "干净黑体主标题 + 关键词背后刷出薄荷绿/柠檬黄荧光笔底色（mo-marker-highlight）",
+      texture: "5mm 浅灰细方格笔记本底纹 + 荧光笔半透明涂抹高亮条 + 极简手绘下划线与星号",
+      phone: "正面真机置于方格纸中央，旁边用荧光笔高亮点出 2 个核心功能词",
+      layout: { v: "满铺 5mm 方格纸，上荧光笔高亮标题，下居中真机", h: "左 46% 方格纸荧光笔重点笔记，右 54% 真机演示", s: "方格纸底，真机居中配荧光词条" },
+      timeline: [["0–2.4s", "方格纸展开，主标题文字浮现后刷出薄荷/柠檬双色荧光笔高亮"], ["2.4–5.5s", "真机落位，关键按钮旁弹出荧光标注词"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "核心卖点荧光划线定格 1.6s"], ["16–18s", "墨黑底柠檬黄字 CTA，停稳 ≥2s"]],
+      motions: ["mo-marker-highlight", "mo-stagger-up", "mo-highlight-box"], terms: ["cam-overhead-flatlay", "rh-hold"],
+      avoid: "荧光笔高亮每屏最多 2 处，不要全段涂满导致眼花。",
+      summary: "小红书学霸/效率党最爱 5mm 方格手账本 + 薄荷/柠檬双色荧光笔划重点，直观抓眼又清爽。",
+      scenes: "屏幕控制学习专注、提词器划重点、点击器教程",
+      imgDesc: "Vertical 9:16 5mm grid notebook paper utility ad with mint-green and lemon-yellow highlighter marker strokes behind bold black keywords, front-facing Android punch-hole phone.",
+      source: { name: "小红书方格手账本干货笔记美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FFFFFF", ink: "#111827", label: "5MM · GRID NOTE", title: "Highlight.", sub: "5mm 方格纸 + 薄荷/柠檬荧光笔", ctaText: "Focus", cta: "background:#A7F3D0;color:#111827", phone: "background:#fff;border:2px solid #111827;border-radius:14px;color:#111827;box-shadow:5px 5px 0 #FDE047", deco: "grid", dc: "rgba(17,24,39,.07)" },
+      css: ".grid5{background:#fff;background-image:linear-gradient(rgba(17,24,39,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(17,24,39,.06) 1px,transparent 1px);background-size:20px 20px}"
+    },
+    {
+      id: "sty-xhs-glass-widget", name: "小红书神仙桌面 · 半透小组件墙", en: "XHS Glass Widget Wall", category: "现代科技", tier: "S", date: "2026-12-29", batch: 11,
+      products: ["hotspot", "couple", "screen"],
+      palette: [{ hex: "#F1F5F9", role: "柔雾浅灰底" }, { hex: "#FFFFFF", role: "磨砂白组件" }, { hex: "#6366F1", role: "电光靛紫点缀" }, { hex: "#0F172A", role: "深墨标题" }],
+      fonts: "干净现代无衬线标题 + 小组件内大号数字/图标层级分明",
+      texture: "柔雾渐变浅底 + 2×2 / 4×2 圆角磨砂白小组件卡片有序排布，复刻小红书爆火“神仙手机桌面美化”",
+      phone: "真机居中展示同色系桌面小组件，周围延伸出 3 枚放大半透明悬浮组件卡",
+      layout: { v: "上标题，中下真机配四周错层半透小组件卡", h: "左 48% 2×2 放大组件墙，右 52% 真机桌面实演", s: "组件墙围绕真机铺展" },
+      timeline: [["0–2.4s", "柔雾浅底展开，标题浮现，3 枚磨砂小组件弹性弹出"], ["2.4–5.5s", "真机升起，展示桌面一键开启/查看效果"], ["5.5–13s", "演示本品真实小组件添加与快捷功能操作录屏"], ["13–16s", "多组件联动展示定格 1.6s"], ["16–18s", "靛紫胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-stagger-up", "mo-phone-float"], terms: ["cam-parallax", "lt-refraction", "lt-soft-shadow"],
+      avoid: "小组件文字必须 100% 本地化；仅展示本品真实支持的小组件或快捷开关。",
+      summary: "小红书高赞“神仙桌面美化”视觉：柔雾浅灰 + 磨砂白圆角组件墙 + 靛紫点缀，一眼种草。",
+      scenes: "个人热点桌面快捷开关、情侣倒数日小组件、屏幕控制专注组件",
+      imgDesc: "Vertical 9:16 Xiaohongshu aesthetic widget wall on soft misty grey-blue with translucent frosted-white 2x2 rounded widget cards and indigo accents around a front-facing Android punch-hole phone.",
+      source: { name: "小红书高颜值桌面小组件美化趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "linear-gradient(155deg,#EEF2FF,#F1F5F9)", ink: "#0F172A", label: "WIDGET · WALL", title: "Clean Home.", sub: "柔雾底 + 磨砂白小组件墙", ctaText: "Add Now", cta: "background:#6366F1;color:#fff", phone: "background:rgba(255,255,255,.85);border:1.5px solid #fff;border-radius:18px;color:#6366F1;box-shadow:0 16px 32px rgba(99,102,241,.16)" },
+      css: ".wcard{background:rgba(255,255,255,.78);backdrop-filter:blur(16px);border-radius:24px;border:1px solid #fff}"
+    },
+    {
+      id: "sty-xhs-notion-card", name: "小红书白板卡片 · 灰白高阶极简", en: "XHS Minimal Whiteboard Cards", category: "现代科技", tier: "A", date: "2026-12-29", batch: 11,
+      products: ["clicker", "hotspot", "prompter"],
+      palette: [{ hex: "#F7F7F5", role: "白板柔灰底" }, { hex: "#FFFFFF", role: "纯净白卡" }, { hex: "#2F3437", role: "石墨主字" }, { hex: "#2563EB", role: "理性蓝标签" }],
+      fonts: "高阶效率感无衬线标题 + 浅灰底胶囊属性标签（Tag / Status / Speed），逻辑清晰",
+      texture: "Notion 式微暖灰白底 + 1px 极细浅灰描边纯白卡片 + 克制蓝色状态徽章，职场高知效率风",
+      phone: "正面真机嵌入白板卡片右侧，左侧清晰列出 3 条结构化功能卖点卡",
+      layout: { v: "上标题与蓝色属性标签，中下真机配 2 条细边卖点白卡", h: "左 46% 3 条结构化白卡列表，右 54% 真机演示（极适点击器 16:9）", s: "白卡与真机左右对称排布" },
+      timeline: [["0–2.2s", "白板灰底展开，蓝色属性胶囊与石墨主标题滑入"], ["2.2–5s", "3 张细边白卡依次错峰浮现，真机切入"], ["5–13s", "演示本品真实功能流程，左侧白卡逐项高亮"], ["13–16s", "清晰结果总结卡定格 1.6s"], ["16–18s", "理性蓝胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-stagger-up", "mo-highlight-box", "mo-tap-ripple"], terms: ["cam-static-lock", "lt-soft-shadow", "rh-hold"],
+      avoid: "严禁堆砌密密麻麻小字；每张白卡不超过 6–8 个词，留足呼吸白边。",
+      summary: "小红书高知职场爆款白板卡片风：暖灰底 + 1px 细边纯白卡 + 理性蓝标签，专业且零花哨。",
+      scenes: "点击器效率流程、个人热点职场办公、提词器大纲整理",
+      imgDesc: "Horizontal 16:9 clean Notion-style minimalist whiteboard card layout on warm off-white (#F7F7F5) with 1px bordered pure white cards, rational blue status pills, and a front-facing Android phone.",
+      source: { name: "小红书 Notion/白板效率卡片美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#F7F7F5", ink: "#2F3437", label: "BOARD · PRO", title: "Organized.", sub: "暖灰白板 + 1px 纯白卡片 + 蓝标", ctaText: "Start", cta: "background:#2563EB;color:#fff;border-radius:8px", phone: "background:#fff;border:1px solid #E5E7EB;border-radius:14px;color:#2563EB;box-shadow:0 8px 20px rgba(0,0,0,.05)" },
+      css: ".ncard{background:#fff;border:1px solid #E5E7EB;border-radius:14px;color:#2F3437}"
+    },
+    {
+      id: "sty-xhs-torn-paper", name: "小红书撕纸拼贴 · 红黑痛点大字", en: "XHS Torn Paper Pain Hook", category: "高燃排版", tier: "S", date: "2026-12-29", batch: 11,
+      products: ["hotspot", "clicker", "cleaner"],
+      palette: [{ hex: "#F5F3EE", role: "撕边纸白" }, { hex: "#EF4444", role: "痛点警示红" }, { hex: "#111111", role: "超粗黑字" }, { hex: "#FEF08A", role: "便签黄点缀" }],
+      fonts: "超粗黑体大字报标题（痛点关键词反白压在红块上），手绘红圈与弯曲箭头直指按钮",
+      texture: "不规则手撕纸边图层叠放 + 透明胶带贴角 + 手绘红色马克笔圆圈与箭头，强原生买量截停力",
+      phone: "正面真机贴在撕纸层之上，红色手绘箭头直接指向核心开启按钮",
+      layout: { v: "上撕纸红黑大字痛点，下真机配手绘红圈箭头标注", h: "左 46% 撕纸痛点大字报，右 54% 真机操作配红箭头标注", s: "撕纸斜切画布，真机居中" },
+      timeline: [["0–1.8s", "撕纸条伴纸张撕裂音效划开，红黑痛点大字砸入"], ["1.8–4.8s", "真机弹出，手绘红箭头迅速指向核心开关"], ["4.8–13s", "演示本品真实一键解决痛点操作录屏"], ["13–16s", "撕纸揭晓清爽结果定格 1.6s"], ["16–18s", "警示红底白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-mask-wipe", "mo-tap-ripple"], terms: ["rh-hook-3s", "cam-snap-zoom", "rh-beat-sync"],
+      avoid: "撕纸边保持干净矢量感不显脏乱；手绘红箭头精准对齐真实截图按钮像素位置。",
+      summary: "小红书高点击率撕纸拼贴风：不规则撕边白纸 + 红黑痛点大字 + 手绘红箭头，0.5 秒截停滑动。",
+      scenes: "个人热点断网痛点、点击器重复劳累痛点、扬声器进水发闷痛点",
+      imgDesc: "Vertical 9:16 Xiaohongshu torn-paper collage pain-point ad on off-white ripped paper layers with bold black-and-red typography, hand-drawn red arrow pointing to a front-facing Android phone.",
+      source: { name: "小红书爆款撕纸拼贴大字报趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#F5F3EE", ink: "#111111", label: "PAIN · HOOK", title: "FIX IT!", sub: "手撕纸边 + 红黑大字 + 红箭头", ctaText: "Try Free", cta: "background:#EF4444;color:#fff;border-radius:6px", phone: "background:#fff;border:2.5px solid #111;border-radius:14px;color:#EF4444;box-shadow:6px 6px 0 rgba(0,0,0,.15)", font: "display" },
+      css: ".torn{background:#F5F3EE;color:#111}.pain-tag{background:#EF4444;color:#fff;padding:4px 12px;font-weight:900}"
+    },
+    {
+      id: "sty-xhs-sticky-note", name: "小红书便利贴墙 · 三色便签提醒", en: "XHS Pastel Sticky Notes", category: "温暖生活", tier: "A", date: "2026-12-29", batch: 11,
+      products: ["screen", "couple", "prompter"],
+      palette: [{ hex: "#FFFBEB", role: "暖米底墙" }, { hex: "#FEF08A", role: "明黄便签" }, { hex: "#FBCFE8", role: "樱粉便签" }, { hex: "#BAE6FD", role: "天蓝便签" }, { hex: "#1F2937", role: "墨黑笔迹" }],
+      fonts: "亲切粗体标题 + 便签上简短手写感卖点短句（每张便签 ≤5 个词）",
+      texture: "暖米白桌面/白墙 + 微倾 ±4° 的黄/粉/蓝三色立体便利贴（底角轻翘带柔影）",
+      phone: "正面真机居中，四周贴满 3 张彩色核心卖点便签，亲切有温度",
+      layout: { v: "上标题，中下真机四周错落贴黄/粉/蓝三色便利贴", h: "左 46% 3 张彩色便签错落排列，右 54% 真机演示", s: "真机居中，四角贴彩色便签" },
+      timeline: [["0–2.2s", "黄/粉/蓝三张便签依次「啪」地贴上屏幕（mo-spring-pop）"], ["2.2–5.2s", "真机浮现，对应便签痛点切入演示"], ["5.2–13s", "演示本品真实功能操作录屏"], ["13–16s", "便签翻面亮出完成对勾定格 1.6s"], ["16–18s", "墨黑胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-card-stack", "mo-stagger-up"], terms: ["cam-overhead-flatlay", "lt-soft-shadow", "rh-hold"],
+      avoid: "便签倾斜角度控制在 ±5° 内保持易读；不要遮挡手机屏幕核心区域。",
+      summary: "小红书超火三色便利贴墙：黄/粉/蓝立体微翘便签 + 暖米底，亲切直白又不失设计感。",
+      scenes: "屏幕控制习惯养成、情侣倒数日提醒、提词器要点速记",
+      imgDesc: "Vertical 9:16 cheerful pastel sticky-notes wall on warm cream with slightly tilted yellow, pink, and sky-blue curled paper notes around a front-facing Android punch-hole phone.",
+      source: { name: "小红书便利贴干货排版视觉趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FFFBEB", ink: "#1F2937", label: "STICKY · NOTES", title: "3 Tips.", sub: "黄/粉/蓝三色立体便签墙", ctaText: "Get It", cta: "background:#1F2937;color:#FEF08A", phone: "background:#fff;border:2px solid #1F2937;border-radius:16px;color:#1F2937;box-shadow:6px 8px 0 #FBCFE8" },
+      css: ".note-y{background:#FEF08A;box-shadow:0 8px 18px rgba(0,0,0,.1);transform:rotate(-3deg)}"
+    },
+    {
+      id: "sty-xhs-bold-yellow", name: "小红书干货封面 · 黑黄对比大字报", en: "XHS Bold Yellow Headline", category: "高燃排版", tier: "S", date: "2026-12-29", batch: 11,
+      products: ["clicker", "hotspot", "cleaner"],
+      palette: [{ hex: "#FACC15", role: "干货亮黄底" }, { hex: "#111827", role: "黑底反白块" }, { hex: "#FFFFFF", role: "纯白文字/卡" }, { hex: "#EF4444", role: "红标强调" }],
+      fonts: "占画面 1/3 的巨型超粗黑体标题，核心词放进黑底黄字反白矩形条里，0.5 秒抓眼",
+      texture: "高明度纯亮黄干货底 + 黑底反白大字块 + 干净纯白圆角手机底托，零多余废话",
+      phone: "正面真机置于下半部或右侧纯白大卡片上，黑白黄强对比极易看清 UI",
+      layout: { v: "上 35% 亮黄黑块巨字干货标题，下 65% 纯白卡片托起真机", h: "左 46% 亮黄底黑块巨字，右 54% 纯白卡片托起真机（极适点击器 16:9）", s: "上黑块大字，下真机居中" },
+      timeline: [["0–1.8s", "亮黄底上黑块大字报双行砸入，关键词反白高亮"], ["1.8–4.8s", "真机推入，核心开关加粗红框锁定"], ["4.8–13s", "演示本品真实核心功能快节奏录屏"], ["13–16s", "3 个核心干货卖点黑块轮播定格"], ["16–18s", "黑底亮黄字 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-kinetic-swap", "mo-highlight-box"], terms: ["rh-hook-3s", "rh-beat-sync", "cam-snap-zoom"],
+      avoid: "和新粗野主义区分：这里不用粗黑描边硬投影，而是小红书干货封面的“纯色大字报 + 干净白卡”风格。",
+      summary: "小红书点击率最高干货大字报公式：亮黄底 + 黑块反白巨字 + 纯白真机托卡，强力截停。",
+      scenes: "点击器高效干货、个人热点实用技巧、扬声器清洁救急指南",
+      imgDesc: "Horizontal 16:9 Xiaohongshu high-CTR bold yellow knowledge poster with black-highlighted white headline blocks and a clean white card holding a front-facing Android punch-hole phone.",
+      source: { name: "小红书干货大字报高点击封面公式", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FACC15", ink: "#111827", label: "HOT · GUIDE", title: "MUST HAVE.", sub: "亮黄干货底 + 黑块反白巨字", ctaText: "Download", cta: "background:#111827;color:#FACC15;border-radius:6px", phone: "background:#fff;border-radius:16px;color:#111827;box-shadow:0 16px 32px rgba(0,0,0,.15)", font: "display" },
+      css: ".xhs-y{background:#FACC15;color:#111827}.xhs-blk{background:#111827;color:#FACC15;padding:4px 12px}"
+    },
+    {
+      id: "sty-xhs-red-stamp", name: "小红书红蓝印章 · 质检测评清单", en: "XHS Red-Blue Stamp Report", category: "印刷版画", tier: "A", date: "2026-12-29", batch: 11,
+      products: ["watermark", "hotspot", "clicker"],
+      palette: [{ hex: "#F9F7F2", role: "测评纸白" }, { hex: "#DC2626", role: "合格印章红" }, { hex: "#1D4ED8", role: "钢笔测评蓝" }, { hex: "#111827", role: "正文墨黑" }],
+      fonts: "报刊测评感粗体主标题 + 钢笔蓝勾选评语 + 倾斜红框印章（PASS / 实测推荐）",
+      texture: "暖白测评表格纸 + 细蓝表格线 + 右上角斜盖复古红油墨印章，模拟小红书高转化“实测报告”",
+      phone: "正面真机居中，右侧配 3 行红蓝打勾实测指标条",
+      layout: { v: "上测评表头与红印章，下真机配底部实测指标栏", h: "左 46% 红蓝实测指标表与红印章，右 54% 真机演示", s: "表格框居中，红印章压右上角" },
+      timeline: [["0–2.2s", "测评表格纸展开，3 项核心痛点指标列出"], ["2.2–5.2s", "真机切入实测，指标依次打出蓝勾"], ["5.2–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "复古红印章「咚」一声盖下 PASS 定格 1.6s"], ["16–18s", "钢笔蓝底白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-stagger-up", "mo-mask-wipe"], terms: ["cam-static-lock", "lt-film-grain", "rh-hold"],
+      avoid: "印章文字保持客观（如“实测顺畅/已验证”），严禁使用“全网第一/100%”等违禁词。",
+      summary: "小红书高信任度测评报告风：暖白表格纸 + 钢笔蓝勾选 + 复古红印章盖章，说服力拉满。",
+      scenes: "水印相机防伪测评、个人热点实测稳定、点击器好用实测",
+      imgDesc: "Vertical 9:16 editorial test-report utility app ad on warm off-white form paper with fountain-pen blue checkmarks, red rubber stamp 'VERIFIED', and a front-facing Android phone.",
+      source: { name: "小红书真实测评报告视觉模板", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#F9F7F2", ink: "#1D4ED8", label: "TEST · REPORT", title: "Passed.", sub: "测评表格纸 + 钢笔蓝 + 红印章", ctaText: "Try It", cta: "background:#DC2626;color:#fff;border-radius:4px", phone: "background:#fff;border:1.5px solid #1D4ED8;border-radius:14px;color:#DC2626", font: "mono", deco: "grid", dc: "rgba(29,78,216,.07)" },
+      css: ".stamp-r{border:3px solid #DC2626;color:#DC2626;transform:rotate(-8deg);padding:4px 10px;font-weight:900}"
+    },
+    {
+      id: "sty-xhs-split-vs", name: "小红书红绿对比 · 避坑 VS 真香分屏", en: "XHS Red vs Green Split", category: "高燃排版", tier: "S", date: "2026-12-29", batch: 11,
+      products: ["hotspot", "cleaner", "screen"],
+      palette: [{ hex: "#FEE2E2", role: "避坑浅红区" }, { hex: "#DCFCE7", role: "真香浅绿区" }, { hex: "#DC2626", role: "痛点红叉" }, { hex: "#16A34A", role: "爽点绿勾" }, { hex: "#0F172A", role: "深墨标题" }],
+      fonts: "直白强对比大字（❌ 卡顿断网 vs ✅ 秒连稳跑），左右/上下分屏 1 秒看懂反差",
+      texture: "柔浅红（避坑/使用前）与柔浅绿（真香/使用后）双色硬切分屏 + 中央醒目 VS 徽章，小红书最经典高转化买量结构",
+      phone: "前 3 秒左右/上下分屏对比，第 3.2 秒浅绿区横扫全屏切入正面真机完整演示",
+      layout: { v: "上浅红 ❌ 痛点区 / 下浅绿 ✅ 解决区，随后绿区展开全屏真机", h: "左 50% 浅红 ❌ 痛点 / 右 50% 浅绿 ✅ 真机解决", s: "左右 50/50 红绿强对比，中央 VS 圆标" },
+      timeline: [["0–3.0s", "红绿分屏强对比（cam-split-screen）：左/上 ❌ 转圈发闷 vs 右/下 ✅ 秒连清澈"], ["3.0–5.2s", "浅绿区横扫铺满画布，正面真机推近"], ["5.2–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "3 条绿色 ✅ 爽点总结停稳 1.6s"], ["16–18s", "翡翠绿底白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-mask-wipe", "mo-spring-pop", "mo-stagger-up"], terms: ["cam-split-screen", "rh-hook-3s", "rh-beat-sync"],
+      avoid: "红绿底色保持低饱和柔浅色（#FEE2E2 / #DCFCE7），切忌大红大绿高饱和撞色辣眼睛。",
+      summary: "小红书买量常青树「避坑 vs 真香」红绿分屏：柔红 ❌ 痛点直撞柔绿 ✅ 解决，3 秒立住转化。",
+      scenes: "个人热点卡顿对比、扬声器清洁闷声对比、屏幕控制专注对比",
+      imgDesc: "Vertical 9:16 Xiaohongshu split-screen Before-vs-After Personal Hotspot mobile ad: top half soft pastel red (#FEE2E2) with red X 'Slow Public Wi-Fi', bottom half soft mint green (#DCFCE7) with green checkmark 'Instant Hotspot' and a bright front-facing Android punch-hole phone.",
+      source: { name: "小红书爆款红绿对比/避坑分屏结构", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "linear-gradient(90deg,#FEE2E2 0 50%,#DCFCE7 50%)", ink: "#0F172A", label: "BEFORE · AFTER", title: "✕ vs ✓", sub: "柔红避坑 vs 柔绿真香强对比", ctaText: "Switch", cta: "background:#16A34A;color:#fff", phone: "background:#fff;border:2px solid #16A34A;border-radius:16px;color:#16A34A" },
+      image: "assets/research_261229_35.jpg",
+      css: ".vs-bad{background:#FEE2E2;color:#DC2626}.vs-good{background:#DCFCE7;color:#16A34A}"
+    },
+    {
+      id: "sty-xhs-matcha-milk", name: "小红书开心果奶绿 · 清爽低饱和", en: "XHS Pistachio Milk Green", category: "温暖生活", tier: "S", date: "2026-12-29", batch: 11,
+      products: ["screen", "hotspot", "cleaner"],
+      palette: [{ hex: "#ECFCCB", role: "开心果奶绿" }, { hex: "#FFFDF7", role: "奶白卡片" }, { hex: "#365314", role: "深橄榄主字" }, { hex: "#84CC16", role: "鲜活亮绿键" }],
+      fonts: "圆润清透深橄榄主标题，搭配圆角奶白卡片与鲜活亮绿行动按钮，清爽不腻",
+      texture: "2026 小红书爆火“开心果奶绿”底色 + 奶白大圆角悬浮卡 + 极轻自然柔光",
+      phone: "银白正面真机嵌在开心果奶绿画布中央，视觉护眼、男女通吃",
+      layout: { v: "上深橄榄圆润标题，中下奶绿底托起银白真机与奶白状态卡", h: "左 46% 标题与 2 张奶白卖点卡，右 54% 真机演示", s: "奶绿底居中托起真机" },
+      timeline: [["0–2.4s", "开心果奶绿画布展开，深橄榄标题轻盈上浮"], ["2.4–5.5s", "真机与奶白状态卡错峰弹出"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "鲜绿勾选完成状态定格 1.6s"], ["16–18s", "深橄榄底奶白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-stagger-up", "mo-spring-pop", "mo-progress-fill"], terms: ["lt-soft-pastel-bloom", "lt-soft-shadow", "rh-hold"],
+      avoid: "避免加入暗黑重阴影；文字保持深橄榄绿保证高对比可读。",
+      summary: "小红书流行色“开心果奶绿” + 奶白圆角卡 + 深橄榄字，护眼清爽、极易出片的新鲜亮色风。",
+      scenes: "屏幕控制护眼专注、个人热点清爽共享、扬声器清洁清新感",
+      imgDesc: "Vertical 9:16 Xiaohongshu trendy pistachio milk-green (#ECFCCB) utility app ad with creamy white rounded cards, deep olive typography, bright lime button, and a silver Android punch-hole phone.",
+      source: { name: "小红书开心果奶绿流行配色趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#ECFCCB", ink: "#365314", label: "PISTACHIO · FRESH", title: "Fresh Flow.", sub: "开心果奶绿 + 奶白圆角卡", ctaText: "Start", cta: "background:#365314;color:#ECFCCB", phone: "background:#FFFDF7;border:2px solid #84CC16;border-radius:18px;color:#365314" },
+      css: ".pistachio{background:#ECFCCB;color:#365314}"
+    },
+    {
+      id: "sty-xhs-peach-soda", name: "小红书蜜桃乌龙 · 暖橘粉渐变", en: "XHS Peach Oolong Gradient", category: "温暖生活", tier: "A", date: "2026-12-29", batch: 11,
+      products: ["couple", "hotspot", "prompter"],
+      palette: [{ hex: "#FFF1F2", role: "蜜桃浅粉底" }, { hex: "#FED7AA", role: "乌龙暖橘晕" }, { hex: "#F43F5E", role: "莓红强调" }, { hex: "#431407", role: "暖棕主字" }],
+      fonts: "温暖现代无衬线暖棕主标题 + 莓红高亮关键词，元气柔和",
+      texture: "蜜桃浅粉→乌龙暖橘柔和渐层 + 轻盈半透白气泡卡片，元气少女/生活博主最爱",
+      phone: "珍珠白正面真机居中，四周漂浮 2 枚圆润白底暖橘标卡片",
+      layout: { v: "上暖棕元气大字，中下蜜桃乌龙渐层托起真机", h: "左 46% 元气标题与白卡，右 54% 真机演示", s: "暖粉橘柔光居中托起真机" },
+      timeline: [["0–2.4s", "蜜桃乌龙渐层晕开，暖棕标题弹性浮现"], ["2.4–5.5s", "珍珠白真机升起，白气泡卡片错峰弹出"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "核心结果白卡停稳 1.6s"], ["16–18s", "莓红胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-spring-pop", "mo-phone-float"], terms: ["lt-soft-pastel-bloom", "lt-golden-hour", "rh-hold"],
+      avoid: "粉橘渐变保持高明度通透，不要发灰变脏。",
+      summary: "小红书爆火“蜜桃乌龙”粉橘渐层 + 奶白气泡卡，元气温暖、极受年轻用户喜爱。",
+      scenes: "情侣倒数日、个人热点生活分享、提词器美妆/生活口播",
+      imgDesc: "Vertical 9:16 Xiaohongshu peach-oolong soft pink-to-warm-orange gradient mobile ad with crisp white bubble cards, warm brown headline, and a pearl-white Android punch-hole phone.",
+      source: { name: "小红书蜜桃乌龙渐变视觉美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "linear-gradient(160deg,#FFF1F2 0%,#FED7AA 100%)", ink: "#431407", label: "PEACH · OOLONG", title: "Warm Glow.", sub: "蜜桃粉 + 乌龙暖橘柔和渐层", ctaText: "Try Now", cta: "background:#F43F5E;color:#fff", phone: "background:#fff;border:2px solid #FB923C;border-radius:18px;color:#F43F5E" },
+      css: ".peach-bg{background:linear-gradient(160deg,#FFF1F2 0%,#FED7AA 100%);color:#431407}"
+    },
+    {
+      id: "sty-xhs-klein-white", name: "小红书克莱因蓝 · 极简纯白撞色", en: "XHS Klein Blue & White", category: "现代科技", tier: "S", date: "2026-12-29", batch: 11,
+      products: ["hotspot", "cleaner", "watermark"],
+      palette: [{ hex: "#FFFFFF", role: "极简纯白底" }, { hex: "#002FA7", role: "国际克莱因蓝" }, { hex: "#38BDF8", role: "冰蓝点缀" }, { hex: "#0F172A", role: "深蓝墨字" }],
+      fonts: "超大国际克莱因蓝粗体主标题 + 极简小号英文眉标，大面积纯白留白制造高级冲击力",
+      texture: "纯净极简白底 + 高饱和纯粹克莱因蓝几何块/大字，小红书极简效率控与潮流数码最爱",
+      phone: "银色正面真机置于纯白画布中央，背后压一块干净的克莱因蓝几何色块形成强烈摩登反差",
+      layout: { v: "上克莱因蓝超大标题，中下克莱因蓝几何色块托起银色真机", h: "左 46% 纯白留白配克莱因蓝巨字，右 54% 克莱因蓝画框托起真机", s: "纯白底 + 居中克莱因蓝块与真机" },
+      timeline: [["0–2.2s", "纯白画布上克莱因蓝几何色块滑出，同色系大字利落显现"], ["2.2–5.2s", "银色真机弹出，形成极高辨识度的蓝白摩登视觉"], ["5.2–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "克莱因蓝反白核心卖点卡定格 1.6s"], ["16–18s", "克莱因蓝胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-mask-wipe", "mo-stagger-up", "mo-shimmer-cta"], terms: ["cam-frame-in-frame", "cam-static-lock", "rh-hold"],
+      avoid: "全片严格锁定纯白 + 克莱因蓝为主，不要加红/黄等杂色稀释克莱因蓝的高级感。",
+      summary: "小红书极简数码爆款“克莱因蓝 × 纯白”：高饱和国际蓝撞大面积纯白留白，摩登理性、一眼记住。",
+      scenes: "个人热点极速科技、扬声器清洁清澈感、水印相机极简现代",
+      imgDesc: "Vertical 9:16 Xiaohongshu viral International Klein Blue (#002FA7) and pure minimalist white (#FFFFFF) Personal Hotspot ad: huge crisp Klein-blue headline 'PURE SPEED. ZERO NOISE.', bold Klein-blue geometric backing block behind a sleek silver Android punch-hole phone displaying a clean blue-and-white hotspot UI.",
+      source: { name: "小红书克莱因蓝极简效率美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FFFFFF", ink: "#002FA7", label: "KLEIN · BLUE", title: "Pure Speed.", sub: "国际克莱因蓝 × 极简纯白撞色", ctaText: "Connect", cta: "background:#002FA7;color:#fff", phone: "background:#fff;border:2.5px solid #002FA7;border-radius:16px;color:#002FA7;box-shadow:10px 10px 0 #002FA7" },
+      image: "assets/research_261229_36.jpg",
+      css: ".klein{background:#002FA7;color:#fff}.klein-ink{color:#002FA7}"
+    },
+    {
+      id: "sty-xhs-lilac-mist", name: "小红书香芋奶紫 · 温柔磨砂系", en: "XHS Lilac Mist Soft", category: "温暖生活", tier: "A", date: "2026-12-29", batch: 11,
+      products: ["screen", "couple", "prompter"],
+      palette: [{ hex: "#F5F3FF", role: "香芋奶紫底" }, { hex: "#C4B5FD", role: "柔雾薰衣草" }, { hex: "#4C1D95", role: "深葡紫主字" }, { hex: "#FFFFFF", role: "柔白磨砂卡" }],
+      fonts: "优雅现代深葡紫标题，搭配柔和薰衣草胶囊标签与纯白卡片，温柔显高级",
+      texture: "香芋奶紫柔雾底 + 半透明磨砂白圆角卡 + 轻柔星点光斑，小红书高颜值女性向工具首选",
+      phone: "珍珠白正面真机居中，屏内柔和紫白界面，静谧舒适",
+      layout: { v: "上深葡紫温柔大字，中下香芋柔雾托起珍珠白真机", h: "左 46% 温柔大字与磨砂白卡，右 54% 真机演示", s: "香芋柔雾光斑居中托起真机" },
+      timeline: [["0–2.4s", "香芋奶紫柔雾展开，深葡紫标题失焦渐清（mo-blur-in）"], ["2.4–5.5s", "珍珠白真机与磨砂白卡柔和上浮"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "核心卖点柔白卡停稳 1.6s"], ["16–18s", "深葡紫胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-phone-float", "mo-stagger-up"], terms: ["lt-soft-pastel-bloom", "lt-refraction", "rh-hold"],
+      avoid: "紫色保持低饱和奶紫，不要调成暗紫或荧光紫。",
+      summary: "小红书高颜值“香芋奶紫” + 柔雾磨砂白卡 + 深葡紫字，温柔治愈且极具精致感。",
+      scenes: "屏幕控制晚间助眠/专注、情侣倒数日、提词器温柔口播",
+      imgDesc: "Vertical 9:16 Xiaohongshu soft lilac-milk purple (#F5F3FF) frosted-glass utility app ad with deep-grape typography, translucent white cards, and a pearl-white Android punch-hole phone.",
+      source: { name: "小红书香芋奶紫温柔系 UI 趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "linear-gradient(160deg,#F5F3FF,#EDE9FE)", ink: "#4C1D95", label: "LILAC · MIST", title: "Soft Focus.", sub: "香芋奶紫 + 柔雾磨砂白卡", ctaText: "Relax", cta: "background:#4C1D95;color:#fff", phone: "background:#fff;border:2px solid #C4B5FD;border-radius:18px;color:#4C1D95" },
+      css: ".lilac{background:linear-gradient(160deg,#F5F3FF,#EDE9FE);color:#4C1D95}"
+    },
+    {
+      id: "sty-xhs-y2k-sticker", name: "小红书千禧银贴纸 · 甜酷蓝银", en: "XHS Y2K Silver Sticker", category: "高燃排版", tier: "A", date: "2026-12-29", batch: 11,
+      products: ["cleaner", "couple", "hotspot"],
+      palette: [{ hex: "#E0F2FE", role: "千禧冰蓝底" }, { hex: "#E2E8F0", role: "液态银贴纸" }, { hex: "#2563EB", role: "像素亮蓝" }, { hex: "#EC4899", role: "甜酷粉星" }],
+      fonts: "千禧复古粗体像素蓝标题 + 金属银光泽椭圆贴纸与甜酷粉四角星装饰",
+      texture: "高明度千禧冰蓝底 + 细网格 + 液态银色贴纸/粉星装饰，年轻 Z 世代甜酷风",
+      phone: "银色正面真机居中，四周点缀液态银星芒与像素蓝胶囊贴纸",
+      layout: { v: "上像素蓝大字与银色星贴纸，下居中银色真机", h: "左 46% 甜酷蓝银大字与贴纸，右 54% 真机演示", s: "冰蓝网格满铺，真机居中" },
+      timeline: [["0–2s", "冰蓝网格与液态银星芒弹出，像素蓝标题弹入"], ["2–5s", "银色真机登场，粉色星贴纸环绕微动"], ["5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "甜酷卖点银贴纸定格 1.6s"], ["16–18s", "像素蓝银边 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-orbit", "mo-shimmer-cta"], terms: ["rh-beat-sync", "lt-caustic-rim", "rh-hold"],
+      avoid: "装饰贴纸保持在手机外围留白区，不要贴在屏幕 UI 上影响可读性。",
+      summary: "小红书 Z 世代爆款“甜酷蓝银 Y2K”：冰蓝细格 + 液态银星贴纸 + 甜酷粉点缀，年轻潮流。",
+      scenes: "扬声器清洁年轻向、情侣倒数日甜酷风、个人热点校园场景",
+      imgDesc: "Vertical 9:16 Xiaohongshu Y2K sweet-cool ice-blue and liquid-silver sticker mobile ad with pixel-blue headline, metallic silver stars, pink accents, and a silver Android punch-hole phone.",
+      source: { name: "小红书千禧 Y2K 甜酷蓝银平面趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#E0F2FE", ink: "#2563EB", label: "Y2K · SILVER", title: "So Cool.", sub: "千禧冰蓝 + 液态银星 + 甜酷粉", ctaText: "Go!", cta: "background:#EC4899;color:#fff", phone: "background:#fff;border:2.5px solid #2563EB;border-radius:16px;color:#2563EB", deco: "grid", dc: "rgba(37,99,235,.08)" },
+      css: ".y2k-ice{background:#E0F2FE;color:#2563EB}"
+    },
+    {
+      id: "sty-xhs-chinese-zen", name: "小红书新中式留白 · 宣纸黛青", en: "XHS New Chinese Zen", category: "印刷版画", tier: "S", date: "2026-12-29", batch: 11,
+      products: ["watermark", "screen", "couple"],
+      palette: [{ hex: "#F4F1EA", role: "宣纸米白底" }, { hex: "#1E3A5F", role: "远山黛青" }, { hex: "#B91C1C", role: "朱砂印泥红" }, { hex: "#64748B", role: "水墨淡灰" }],
+      fonts: "典雅宋体主标题 + 竖排小字副标 + 一枚精致朱砂红方形小印章，东方高级留白",
+      texture: "细腻宣纸纤维底 + 极淡远山水墨晕染 + 朱砂红小方章，小红书国风静心与东方审美顶流",
+      phone: "素雅正面真机静置在宣纸画卷中央，旁边竖排 1 行精简东方气质卖点",
+      layout: { v: "上大量宣纸留白与宋体大字+朱砂印，下居中真机", h: "左 46% 宣纸竖排副标、宋体大字与朱砂章，右 54% 真机实演", s: "大留白构图，真机居中偏下" },
+      timeline: [["0–2.6s", "淡墨远山在宣纸缓缓晕开，宋体大字浮现，朱砂小印轻落"], ["2.6–5.5s", "真机温和淡入画面中央"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "东方留白金句与朱砂章定格 1.6s"], ["16–18s", "黛青底宣纸字 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-mask-wipe", "mo-stagger-up"], terms: ["lt-film-grain", "cam-slow-drift", "rh-hold"],
+      avoid: "切忌堆砌大红灯笼/繁复传统花纹；坚持“极简现代新中式”，留白 ≥50%；非中文投放可将竖排改为优雅衬线横排。",
+      summary: "小红书高赞新中式极简美学：宣纸米白 + 远山黛青 + 朱砂小印，沉稳静心的东方高级感。",
+      scenes: "水印相机古建/旅行/摄影、屏幕控制静心自律、情侣纪念日",
+      imgDesc: "Vertical 9:16 Xiaohongshu New Chinese minimalist zen utility app ad on textured xuan-paper off-white (#F4F1EA) with faint misty ink mountains, indigo-slate serif typography, a tiny vermilion seal stamp, and a sleek Android phone.",
+      source: { name: "小红书新中式极简效率桌面美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#F4F1EA", ink: "#1E3A5F", label: "ZEN · 黛青", title: "静心留白.", sub: "宣纸米白 + 远山黛青 + 朱砂印", ctaText: "开启", cta: "background:#B91C1C;color:#F4F1EA;border-radius:4px", phone: "background:#fff;border:1.5px solid #1E3A5F;border-radius:14px;color:#1E3A5F", font: "serif", deco: "noise" },
+      css: ".xuan{background:#F4F1EA;color:#1E3A5F}.seal{background:#B91C1C;color:#F4F1EA;padding:2px 6px;border-radius:3px}"
+    },
+    {
+      id: "sty-xhs-dark-desk", name: "小红书极客桌搭 · 暗灰屏幕挂灯", en: "XHS Dark Desk Lightbar", category: "暗场科技", tier: "A", date: "2026-12-29", batch: 11,
+      products: ["clicker", "prompter", "hotspot"],
+      palette: [{ hex: "#141518", role: "哑光桌搭灰" }, { hex: "#F59E0B", role: "屏幕挂灯暖黄" }, { hex: "#F8FAFC", role: "纯白标题" }, { hex: "#27272A", role: "深灰卡片" }],
+      fonts: "克制现代纯白无衬线主标题 + 暖琥珀微光标签，数码桌搭博主质感",
+      texture: "哑光暗灰桌搭质感 + 顶部一道柔和暖黄屏幕挂灯光束倾泻而下，暗色但不冰冷",
+      phone: "正面真机置于暖黄顶光下方，屏幕清晰明亮、边缘带柔和暖光轮廓",
+      layout: { v: "顶暖黄挂灯光束，上纯白大字，中下真机配深灰微边参数卡", h: "左 46% 暖光大字与效率参数卡，右 54% 真机演示（适点击器 16:9）", s: "暖光聚于中心真机" },
+      timeline: [["0–2.4s", "顶部暖黄屏幕挂灯光束亮起，纯白主标题浮现"], ["2.4–5.5s", "真机推近，深灰微边参数卡错峰展开"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "高效数据读数定格 1.6s"], ["16–18s", "暖琥珀胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-stagger-up", "mo-highlight-box"], terms: ["lt-spotlight", "lt-rim", "rh-hold"],
+      avoid: "暖黄光束保持柔和克制，不要把整屏染黄；适合夜间极客/数码博主受众。",
+      summary: "小红书数码博主爆款“极客桌搭”风：哑光暗灰 + 暖黄屏幕挂灯顶光，暗场也有温度。",
+      scenes: "点击器夜间效率、提词器桌面口播、个人热点办公桌搭",
+      imgDesc: "Horizontal 16:9 Xiaohongshu tech desk-setup aesthetic on matte charcoal-grey illuminated from above by a warm amber monitor lightbar glow, crisp white headline, front-facing Android phone.",
+      source: { name: "小红书数码极客桌搭摄影美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "radial-gradient(60% 45% at 50% 0%,rgba(245,158,11,.28),transparent 70%),#141518", ink: "#F8FAFC", label: "DESK · LIGHTBAR", title: "Desk Pro.", sub: "哑光暗灰 + 暖黄屏幕挂灯光", ctaText: "Launch", cta: "background:#F59E0B;color:#141518", phone: "background:#1F2024;border:1.5px solid rgba(245,158,11,.4);border-radius:14px;color:#F59E0B" },
+      css: ".desk-bar{background:radial-gradient(60% 40% at 50% 0%,rgba(245,158,11,.28),transparent 70%),#141518}"
+    },
+    {
+      id: "sty-xhs-glass-dark", name: "小红书黑透磨砂 · 蓝紫微光卡", en: "XHS Dark Frosted Violet", category: "暗场科技", tier: "A", date: "2026-12-29", batch: 11,
+      products: ["hotspot", "screen", "cleaner"],
+      palette: [{ hex: "#0B0D14", role: "深空暗底" }, { hex: "#818CF8", role: "微光蓝紫" }, { hex: "#F8FAFC", role: "主字纯白" }, { hex: "#1E2235", role: "黑透磨砂卡" }],
+      fonts: "极简纯白标题 + 极细 1px 半透明白边黑透磨砂卡片，小红书“高级暗黑桌面”经典视觉",
+      texture: "深空暗底 + 柔和蓝紫微光光晕 + 黑透毛玻璃卡片（backdrop-filter: blur(20px)）",
+      phone: "正面真机居中，背后一团柔和蓝紫光晕，两侧浮现 2 枚黑透磨砂特性卡",
+      layout: { v: "上纯白极简大字，中下真机与黑透磨砂特性卡", h: "左 46% 大字与 2 枚黑透磨砂卡，右 54% 真机演示", s: "蓝紫微光居中托起真机" },
+      timeline: [["0–2.4s", "蓝紫微光亮起，纯白大字失焦渐清"], ["2.4–5.5s", "真机与黑透磨砂卡片错峰浮现"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "蓝紫微光核心指标定格 1.6s"], ["16–18s", "蓝紫描边玻璃 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-stagger-up", "mo-shimmer-cta"], terms: ["lt-glow", "lt-refraction", "rh-hold"],
+      avoid: "玻璃描边保持 1px 低透明度，避免粗边框显得廉价。",
+      summary: "小红书高赞“黑透磨砂”科技风：深空黑 + 蓝紫微光 + 1px 黑透毛玻璃卡，精致不张扬。",
+      scenes: "个人热点暗色模式、屏幕控制夜间专注、扬声器清洁",
+      imgDesc: "Vertical 9:16 sleek dark frosted-glass utility app ad on deep space black with subtle indigo-violet aura and 1px outlined translucent dark glass cards around a front-facing Android phone.",
+      source: { name: "小红书黑透磨砂暗黑桌面美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "radial-gradient(50% 50% at 65% 40%,rgba(129,140,248,.32),transparent 70%),#0B0D14", ink: "#F8FAFC", label: "DARK · GLASS", title: "Sleek Dark.", sub: "深空黑 + 蓝紫微光 + 黑透玻璃", ctaText: "Start", cta: "background:#818CF8;color:#0B0D14", phone: "background:rgba(30,34,53,.75);border:1px solid rgba(255,255,255,.18);border-radius:16px;color:#818CF8" },
+      css: ".dglass{background:rgba(30,34,53,.7);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px)}"
+    },
+    {
+      id: "sty-xhs-film-ccd", name: "小红书 CCD 复古相机 · 青蓝液晶屏", en: "XHS Retro CCD LCD", category: "暗场科技", tier: "S", date: "2026-12-29", batch: 11,
+      products: ["watermark", "couple", "prompter"],
+      palette: [{ hex: "#0F171A", role: "CCD取景暗底" }, { hex: "#67E8F9", role: "液晶青蓝OSD" }, { hex: "#FDE047", role: "复古黄日期印" }, { hex: "#F8FAFC", role: "取景纯白" }],
+      fonts: "像素等宽 CCD 液晶屏字体（ISO 400 / FLASH ON / 2026.12.29），复古数码味十足",
+      texture: "小红书爆火千禧 CCD 相机液晶取景框 + 轻微扫描线与冷青蓝滤镜感 + 复古黄日期戳",
+      phone: "正面真机化作 CCD 复古取景屏，满屏展示氛围感冷青调实拍与清晰复古黄时间戳水印",
+      layout: { v: "CCD 取景框四角图标包边，上大字，中下真机实拍", h: "左 46% CCD 复古参数与大字，右 54% 真机拍照时间戳实演", s: "取景框居中锁住真机" },
+      timeline: [["0–2.2s", "CCD 开机滴声 + 液晶青蓝取景框展开，主标题打出"], ["2.2–5.2s", "真机拍照闪光 2 帧，复古黄时间戳清晰落印"], ["5.2–13s", "演示本品真实拍照与时间戳/滤镜/GPS 水印切换录屏"], ["13–16s", "复古黄日期印特写定格 1.6s"], ["16–18s", "液晶青蓝 CTA，停稳 ≥2s"]],
+      motions: ["mo-typewriter", "mo-highlight-box", "mo-stagger-up"], terms: ["lt-film-grain", "lt-halation", "cam-snap-zoom"],
+      avoid: "CCD 扫描线极淡即可，确保实拍照片与时间戳绝对清晰。",
+      summary: "小红书顶流“千禧 CCD 相机”视觉：液晶青蓝取景框 + 复古黄日期印，年轻用户天然种草。",
+      scenes: "水印相机复古打卡、情侣 CCD 合照倒数日、提词器复古 Vlog",
+      imgDesc: "Vertical 9:16 Xiaohongshu viral Y2K retro CCD digital camera LCD viewfinder aesthetic for a Timestamp Camera app on dark teal-charcoal with cyan LCD OSD icons, retro yellow date stamp, and a front-facing Android phone.",
+      source: { name: "小红书千禧 CCD 复古相机流行趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#0F171A", ink: "#F8FAFC", label: "CCD · ISO 400", title: "Retro CCD.", sub: "液晶青蓝取景框 + 复古黄日期", ctaText: "Snap", cta: "background:#FDE047;color:#0F172A;border-radius:4px", phone: "background:#162228;border:2px solid #67E8F9;border-radius:12px;color:#FDE047", font: "mono", deco: "scan", dc: "rgba(103,232,249,.07)" },
+      css: ".ccd{background:#0F171A;color:#67E8F9;font-family:'JetBrains Mono',monospace}"
+    },
+    {
+      id: "sty-xhs-carbon-lime", name: "小红书机能风 · 炭黑荧光绿标", en: "XHS Techwear Carbon Lime", category: "暗场科技", tier: "A", date: "2026-12-29", batch: 11,
+      products: ["clicker", "cleaner", "hotspot"],
+      palette: [{ hex: "#111315", role: "机能炭黑底" }, { hex: "#A3E635", role: "机能荧光绿" }, { hex: "#E5E7EB", role: "工业浅灰字" }, { hex: "#272A2E", role: "斜纹机能卡" }],
+      fonts: "硬核全大写窄体无衬线 + 荧光绿机能小标签（SPEC-01 / ACTIVE），男性数码买量利器",
+      texture: "机能炭黑斜纹/微格底 + 荧光绿切角标签与工业条码装饰，酷炫干练",
+      phone: "正面真机居中，荧光绿切角进度条与状态徽章点亮画面",
+      layout: { v: "上荧光绿机能标与大字，下居中真机", h: "左 46% 机能规格标与大字，右 54% 真机演示（适点击器 16:9）", s: "斜纹炭黑底居中嵌真机" },
+      timeline: [["0–2s", "荧光绿机能标签滑入，硬核标题切入"], ["2–5s", "真机推近，荧光绿核心开关点亮"], ["5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "荧光绿完成进度定格 1.6s"], ["16–18s", "荧光绿切角 CTA，停稳 ≥2s"]],
+      motions: ["mo-mask-wipe", "mo-progress-fill", "mo-tap-ripple"], terms: ["lt-glow", "rh-beat-sync", "cam-snap-zoom"],
+      avoid: "荧光绿仅做关键按钮与状态标签（占比 <15%），避免满屏荧光刺眼。",
+      summary: "小红书硬核机能风：炭黑斜纹底 + 荧光绿切角标签，精准打中数码/效率男性用户。",
+      scenes: "点击器硬核自动化、扬声器清洁强力排水、个人热点极速稳连",
+      imgDesc: "Horizontal 16:9 Xiaohongshu techwear carbon-black and neon-lime utility app ad with chamfered spec tags, bold industrial typography, and a front-facing Android punch-hole phone.",
+      source: { name: "小红书硬核机能数码视觉风格", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#111315", ink: "#E5E7EB", label: "SPEC-01 · TECH", title: "ACTIVE.", sub: "机能炭黑 + 荧光绿切角标", ctaText: "START", cta: "background:#A3E635;color:#111315;border-radius:4px", phone: "background:#1C1F22;border:1.5px solid #A3E635;border-radius:12px;color:#A3E635", font: "mono", deco: "grid", dc: "rgba(163,230,53,.06)" },
+      css: ".techwear{background:#111315;color:#E5E7EB}.lime-tag{background:#A3E635;color:#111315;font-weight:800}"
+    },
+    /* ---------- 第 12 期定时调研（2026-12-30）新增 ---------- */
+    {
+      id: "sty-shinkansen-flow", name: "新干线流线 · 极速银蓝", en: "Shinkansen Aero Speed", category: "现代科技", tier: "S", date: "2026-12-30", batch: 12,
+      products: ["hotspot", "clicker"],
+      palette: [{ hex: "#FFFFFF", role: "陶瓷纯白底" }, { hex: "#0369A1", role: "新干线深蓝" }, { hex: "#BAE6FD", role: "空气流线蓝" }, { hex: "#0F172A", role: "锐利深墨" }],
+      fonts: "微斜体速度感新干线蓝无衬线主标题（BULLET-TRAIN WI-FI.）+ 蓝边白底胶囊眉标（HIGH-SPEED HOTSPOT）",
+      texture: "纯净陶瓷白底 + 横向空气动力学银蓝速度流线（mo-speed-lines），传递高铁级极速移动不断网印象",
+      phone: "银色 Android 居中挖孔直屏居中，纯净白屏展示新干线蓝 Wi-Fi 扇形弧、ON · 5G High-Speed 与低延迟读数",
+      layout: { v: "上流线蓝斜体大字，中下高速银蓝流线横穿真机背后", h: "左 46% 斜体速度大字与流线眉标，右 54% 高速流线托起真机演示", s: "横向速度流线贯通，真机居中" },
+      timeline: [["0–2s", "银蓝高速流线横扫画布（mo-speed-lines），斜体主标题切入"], ["2–5s", "银色真机推近，蓝白 Wi-Fi 信号弧逐层亮起（mo-wifi-arcs）"], ["5–13s", "演示本品真实移动中一键开启个人热点与多设备连接录屏"], ["13–16s", "「Zero Lag On The Move」速度状态停稳 1.6s"], ["16–18s", "新干线蓝胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-speed-lines", "mo-wifi-arcs", "mo-stagger-up"], terms: ["cam-whip-zoom", "lt-signal-ripple", "rh-beat-sync"],
+      avoid: "演示速率/延迟数据须符合实际或用通用高速表述，严禁虚假承诺突破运营商限速。",
+      summary: "纯陶瓷白 + 新干线蓝空气动力学流线，把个人热点的移动高速感做成极简日系工业大片。",
+      scenes: "个人热点高铁/通勤/差旅极速共享、效率工具极速卖点",
+      imgDesc: "Vertical 9:16 sleek Japanese Shinkansen bullet-train aerodynamic Personal Hotspot ad on pure ceramic white swept by Shinkansen cobalt-sky blue horizontal speed lines, bold italic headline 'BULLET-TRAIN WI-FI.', silver Android punch-hole phone displaying blue Wi-Fi arcs and 'ON · 5G High-Speed'.",
+      source: { name: "Japanese Shinkansen Industrial Aero / 极速流线美学", url: "https://dribbble.com/tags/speed-lines" },
+      preview: { bg: "#FFFFFF", ink: "#0369A1", label: "AERO · 5G", title: "Bullet Wi-Fi.", sub: "陶瓷纯白 + 新干线蓝空气流线", ctaText: "Connect", cta: "background:#0369A1;color:#fff", phone: "background:#fff;border:2px solid #0369A1;border-radius:16px;color:#0369A1" },
+      image: "assets/research_261230_01.jpg",
+      css: ".aero{background:#fff;color:#0369A1}"
+    },
+    {
+      id: "sty-metronome-beat", name: "瑞士节拍器 · 奶油机械律动", en: "Swiss Precision Metronome", category: "印刷版画", tier: "S", date: "2026-12-30", batch: 12,
+      products: ["clicker", "prompter"],
+      palette: [{ hex: "#FDFBF7", role: "象牙奶油底" }, { hex: "#DC2626", role: "机械朱红针" }, { hex: "#1F2937", role: "精密深炭字" }, { hex: "#D1D5DB", role: "半圆刻度弧" }],
+      fonts: "瑞士钟表级精准粗体主标题（STEADY AS A METRONOME.）+ 等宽节拍读数（TEMPO: 100MS · STEADY）",
+      texture: "暖象牙奶油纸底 + 半圆形精密节拍刻度线 + 朱红色机械摆针精准定格（mo-metronome-swing），优雅且精准",
+      phone: "Android 居中挖孔直屏位于右侧，亮白自动点击 UI 配 1/2 靶心、Interval 100ms 与朱红 START 键（点击器仅做 16:9 横版）",
+      layout: { v: "仅用于提词器等竖版产品：上节拍摆针刻度，下真机居中", h: "点击器标准 16:9 横版：左 48% 瑞士大字、半圆刻度与朱红机械摆针，右 52% 亮白真机演示", s: "半圆刻度与摆针居中，真机靠右" },
+      timeline: [["0–2.2s", "朱红机械摆针伴清脆「嗒-嗒」声开始精准摆动（mo-metronome-swing），标题浮现"], ["2.2–5s", "左侧显示 TEMPO: 100MS，右侧真机 1/2 靶心随摆针节奏点亮"], ["5–13s", "演示本品真实定时点击与精准间隔设定录屏"], ["13–16s", "「STEADY」精准节拍与朱红 START 定格 1.6s"], ["16–18s", "朱红底白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-metronome-swing", "mo-tap-ripple", "mo-number-roll"], terms: ["rh-beat-sync", "cam-static-lock", "rh-hold"],
+      avoid: "点击器严格只做 16:9 横版；严禁任何游戏画面、社媒点赞、领金币暗示。",
+      summary: "象牙奶油底 + 半圆精密刻度 + 朱红机械节拍器摆针，把自动点击的毫秒稳态做成瑞士钟表美学。",
+      scenes: "点击器 16:9 横版精准节拍演示、提词器匀速语速调节",
+      imgDesc: "Horizontal 16:9 Swiss precision mechanical metronome Auto Clicker ad on warm ivory cream with semi-circular tempo scale ticks, crimson pendulum needle, bold headline 'STEADY AS A METRONOME.', and front-facing Android phone on right showing light-mode auto-clicker UI.",
+      source: { name: "Swiss Horology & Metronome Graphic Design", url: "https://www.behance.net/search/projects/swiss%20watch%20design" },
+      preview: { bg: "#FDFBF7", ink: "#1F2937", label: "TEMPO · 100MS", title: "Steady Beat.", sub: "象牙奶油 + 半圆刻度 + 朱红摆针", ctaText: "START", cta: "background:#DC2626;color:#fff;border-radius:6px", phone: "background:#fff;border:2px solid #1F2937;border-radius:14px;color:#DC2626", font: "mono" },
+      image: "assets/research_261230_02.jpg",
+      css: ".metro-bg{background:#FDFBF7;color:#1F2937}"
+    },
+    {
+      id: "sty-sunroom-green", name: "阳光玻璃花房 · 绿植透光", en: "Sunlit Botanical Sunroom", category: "温暖生活", tier: "S", date: "2026-12-30", batch: 12,
+      products: ["screen", "couple"],
+      palette: [{ hex: "#F8FAF5", role: "晨光玻璃白" }, { hex: "#22C55E", role: "嫩叶植萃绿" }, { hex: "#14532D", role: "深森标题绿" }, { hex: "#DCFCE7", role: "柔雾叶光绿" }],
+      fonts: "舒缓自然深森绿无衬线主标题（Grow your focus.）+ 嫩绿胶囊眉标（SUNROOM CALM）",
+      texture: "明亮阳光玻璃花房白底 + 极细黑框玻璃窗格 + 龟背竹/琴叶榕自然晨光透射叶影，极度护眼治愈",
+      phone: "珍珠白 Android 居中挖孔直屏沐浴在晨光中，屏内清透 30:00 Deep Focus 植物绿圆环",
+      layout: { v: "上叶绿眉标与标题，玻璃花房绿植框景，下居中珍珠白真机", h: "左 46% 阳光叶影与标题，右 54% 真机专注模式实演", s: "绿植叶影轻拂四周，真机居中" },
+      timeline: [["0–2.6s", "晨光穿过玻璃花房与绿叶洒下柔影（lt-dappled），深森标题温和显现"], ["2.6–5.5s", "珍珠白真机聚焦，30:00 嫩绿专注圆环平滑闭合"], ["5.5–13s", "演示本品真实专注时段与远离刷屏设置录屏"], ["13–16s", "「Deep Focus」安静成长成果定格 1.6s"], ["16–18s", "深森绿胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-progress-fill", "mo-stagger-up"], terms: ["lt-dappled", "lt-architectural-shadow", "rh-hold"],
+      avoid: "保持明亮通透日光感，避免绿叶过暗发沉。",
+      summary: "晨光玻璃花房 + 细框窗格 + 龟背竹嫩绿叶影，自然松弛、极其护眼的亮色专注视觉。",
+      scenes: "屏幕控制早间专注/戒刷屏/学习成长、治愈生活类",
+      imgDesc: "Vertical 9:16 bright sunlit glass conservatory botanical sunroom Screen Control ad on greenhouse white with thin charcoal glass panes, fresh monstera green foliage and morning sunlight shadows, dark-forest headline 'Grow your focus.', pearl-white Android phone displaying '30:00 Deep Focus' green ring.",
+      source: { name: "Botanical Sunroom Editorial / 自然日光视觉趋势", url: "https://dribbble.com/tags/botanical-ui" },
+      preview: { bg: "#F8FAF5", ink: "#14532D", label: "SUNROOM · CALM", title: "Grow Focus.", sub: "玻璃花房白 + 嫩绿叶影 + 晨光", ctaText: "Focus", cta: "background:#22C55E;color:#fff", phone: "background:#fff;border:2px solid #86EFAC;border-radius:18px;color:#14532D" },
+      image: "assets/research_261230_03.jpg",
+      css: ".sunroom{background:#F8FAF5;color:#14532D}"
+    },
+    {
+      id: "sty-prism-beam", name: "暗室光学棱镜 · 虹彩光谱", en: "Optical Glass Prism Beam", category: "暗场科技", tier: "S", date: "2026-12-30", batch: 12,
+      products: ["cleaner", "prompter"],
+      palette: [{ hex: "#0A0A0F", role: "丝绒暗室黑" }, { hex: "#FFFFFF", role: "入射纯白光" }, { hex: "#38BDF8", role: "光谱电光蓝" }, { hex: "#F43F5E", role: "光谱霓虹红" }, { hex: "#FACC15", role: "光谱明黄" }],
+      fonts: "高对比几何纯白全大写标题（SPLIT THE NOISE. KEEP CLARITY.）+ 银白等宽眉标（OPTICAL ACOUSTICS // 165 HZ）",
+      texture: "丝绒暗黑实验室底 + 一道纯白光束射入透明玻璃三棱镜，折射出锐利绚丽的彩虹光谱扇面（本期唯一深色系）",
+      phone: "Android 居中挖孔直屏居中叠在光谱之上，深色屏内 165 Hz 虹彩声波环亮起，底边扬声器震出透亮水珠",
+      layout: { v: "上等宽眉标与巨字，中三棱镜白光色散彩虹扇面，下居中真机与底边水珠", h: "左 46% 三棱镜入射白光与巨字，右 54% 折射彩虹扇面托起真机演示", s: "棱镜色散光束斜穿居中真机" },
+      timeline: [["0–2.4s", "一道纯白光束射中三棱镜瞬间色散出彩虹光谱（lt-prism-spectrum），大字浮现"], ["2.4–5.5s", "真机推近，屏内 165 Hz 虹彩声波环共振亮起"], ["5.5–13s", "演示本品真实声波排水与多频段清音模式，底边水珠同步震出"], ["13–16s", "清澈音质收尾，165 Hz 虹彩环定格 1.6s"], ["16–18s", "虹彩细边纯白 CTA，停稳 ≥2s"]],
+      motions: ["mo-cymatics-pulse", "mo-tap-ripple", "mo-shimmer-cta"], terms: ["lt-prism-spectrum", "lt-caustic-rim", "cam-whip-zoom"],
+      avoid: "不承诺修复进水硬件损坏、不写 100%/最快；彩虹光谱保持锐利干净不糊成泥色。",
+      summary: "丝绒黑暗室 + 透明玻璃三棱镜色散出锐利彩虹光谱，兼具物理高级感与震撼色彩张力。",
+      scenes: "扬声器清洁声波频率分解、高端音频/提词器科技大片",
+      imgDesc: "Vertical 9:16 obsidian-black optical glass prism rainbow spectrum Speaker Cleaner ad where a sharp white beam refracts through a glass prism into a crisp rainbow fan behind a front-facing Android phone displaying a glowing '165 Hz' rainbow acoustic ring and water droplets ejecting from the bottom speaker.",
+      source: { name: "Optical Prism Dispersion / 经典光学物理平面美学", url: "https://www.behance.net/search/projects/prism%20light%20design" },
+      preview: { bg: "linear-gradient(125deg,#0A0A0F 42%,rgba(244,63,94,.45) 58%,rgba(250,204,21,.4) 68%,rgba(56,189,248,.45) 78%,#0A0A0F 92%)", ink: "#FFFFFF", label: "PRISM · 165HZ", title: "Pure Clarity.", sub: "丝绒黑 + 三棱镜折射彩虹光谱", ctaText: "Clean", cta: "background:#fff;color:#0A0A0F", phone: "background:#0F1018;border:1.5px solid rgba(255,255,255,.4);border-radius:16px;color:#38BDF8" },
+      image: "assets/research_261230_06.jpg",
+      css: ".prism-bg{background:#0A0A0F;color:#fff}"
+    },
+    /* ---------- 第 13 期定时调研（2026-12-30 · 小红书工具类 App 视觉风格 20 套第二弹）新增 ---------- */
+    {
+      id: "sty-xhs-calendar-grid", name: "小红书月历打卡墙 · 绿勾自律表", en: "XHS Habit Calendar Grid", category: "印刷版画", tier: "S", date: "2026-12-30", batch: 13,
+      products: ["screen", "couple", "clicker"],
+      palette: [{ hex: "#FFFFFF", role: "纯白月历底" }, { hex: "#22C55E", role: "自律打卡绿" }, { hex: "#0F172A", role: "粗体日期黑" }, { hex: "#EF4444", role: "今日红圈" }],
+      fonts: "超大无衬线月份标题 + 规整 7 列月历数字格，满屏绿色打卡对勾与今日红圈一眼抓住自律人群",
+      texture: "纯净白月历网格底 + 满格绿色完成徽章 + 顶部撕页月历孔装饰，小红书打卡/自律笔记顶流视觉",
+      phone: "正面真机置于月历打卡墙中央，屏幕内同步展示连续专注天数与绿色进度条",
+      layout: { v: "上月份大字与连续打卡天数，中下 7 列月历绿勾背景托起真机", h: "左 46% 绿色打卡月历墙与大字，右 54% 真机实演", s: "月历格满铺，真机居中" },
+      timeline: [["0–2.4s", "月历格逐天亮起绿色对勾，今日日期画上红圈，大字浮现"], ["2.4–5.5s", "真机升起，展示当日专注/纪念日状态"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "「21 Days Streak」自律成果定格 1.6s"], ["16–18s", "打卡绿胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-stagger-up", "mo-spring-pop", "mo-number-roll"], terms: ["cam-overhead-flatlay", "rh-hold"],
+      avoid: "日期格保持干净留白，不要写满小字导致密密麻麻。",
+      summary: "小红书自律党最爱月历打卡墙：纯白月历 + 满格绿勾 + 今日红圈，成就感一眼拉满。",
+      scenes: "屏幕控制戒刷屏打卡、情侣倒数日记录、点击器每日高效",
+      imgDesc: "Vertical 9:16 Xiaohongshu viral habit-tracker calendar wall Screen Control ad on pure white calendar grid filled with crisp emerald-green checkmarks and a red circle on today's date, bold charcoal headline 'Build a streak you love.', front-facing Android punch-hole phone displaying a clean green focus timer.",
+      source: { name: "小红书自律月历打卡视觉趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FFFFFF", ink: "#0F172A", label: "STREAK · 21 DAYS", title: "Checked ✓", sub: "纯白月历墙 + 满格自律绿勾", ctaText: "Start", cta: "background:#22C55E;color:#fff", phone: "background:#fff;border:2px solid #22C55E;border-radius:16px;color:#22C55E", deco: "grid", dc: "rgba(15,23,42,.08)" },
+      css: ".cal-bg{background:#fff;color:#0F172A}.cal-ok{background:#22C55E;color:#fff;border-radius:8px}"
+    },
+    {
+      id: "sty-xhs-ipad-study", name: "小红书无纸化学习 · 分屏笔记风", en: "XHS Paperless Study Split", category: "现代科技", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["prompter", "screen", "clicker"],
+      palette: [{ hex: "#F8FAFC", role: "护眼浅灰白" }, { hex: "#E0E7FF", role: "思维导图蓝紫" }, { hex: "#3B82F6", role: "重点标注蓝" }, { hex: "#1E293B", role: "正文深岩" }],
+      fonts: "清爽学习笔记无衬线标题 + 蓝紫重点框与手写序号（01 / 02 / 03）",
+      texture: "仿无纸化平板分屏画布（左大纲重点框 + 右真机演示），小红书考研/职场学习党超高收藏视觉",
+      phone: "正面真机置于右侧分屏区，左侧用蓝紫圆角笔记框同步提炼 3 个核心步骤",
+      layout: { v: "上蓝紫大纲框与标题，下居中真机", h: "左 48% 蓝紫重点笔记分屏，右 52% 真机操作实演（极适点击器 16:9）", s: "左右分屏平衡构图" },
+      timeline: [["0–2.4s", "分屏笔记画布展开，蓝紫重点框与标题滑入"], ["2.4–5.5s", "真机切入，右侧操作与左侧序号高亮联动"], ["5.5–13s", "演示本品真实核心功能录屏"], ["13–16s", "完整学习/效率总结卡定格 1.6s"], ["16–18s", "重点蓝胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-stagger-up", "mo-marker-highlight", "mo-highlight-box"], terms: ["cam-static-lock", "rh-hold"],
+      avoid: "笔记框内文字保持简短关键词，避免大段密字。",
+      summary: "小红书无纸化学习爆款分屏：护眼浅灰白 + 蓝紫大纲框 + 重点蓝标，高知学习氛围拉满。",
+      scenes: "提词器课程录制、屏幕控制考研学习专注、点击器办公效率",
+      imgDesc: "Horizontal 16:9 Xiaohongshu paperless study split-screen layout on soft eye-care grey-white with periwinkle callout boxes, blue highlight tags, and a front-facing Android phone.",
+      source: { name: "小红书无纸化学习分屏笔记美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#F8FAFC", ink: "#1E293B", label: "STUDY · NOTES", title: "Smart Flow.", sub: "护眼浅灰 + 蓝紫分屏笔记框", ctaText: "Learn", cta: "background:#3B82F6;color:#fff", phone: "background:#fff;border:2px solid #3B82F6;border-radius:14px;color:#3B82F6;box-shadow:0 10px 24px rgba(59,130,246,.12)" },
+      css: ".study-box{background:#E0E7FF;color:#1E293B;border-left:4px solid #3B82F6;border-radius:10px}"
+    },
+    {
+      id: "sty-xhs-receipt-list", name: "小红书热敏小票风 · 锯齿清单", en: "XHS Thermal Receipt List", category: "印刷版画", tier: "S", date: "2026-12-30", batch: 13,
+      products: ["clicker", "watermark", "couple"],
+      palette: [{ hex: "#F9F8F4", role: "热敏纸米白" }, { hex: "#18181B", role: "点阵打印黑" }, { hex: "#E5E7EB", role: "桌面浅灰底" }, { hex: "#EF4444", role: "盖章红点缀" }],
+      fonts: "等宽热敏打印机字体（ITEM 01 / INTERVAL 100MS / TOTAL: SAVED），黑白极简配虚线分割与条形码",
+      texture: "上下锯齿撕边热敏小票纸条 + 等宽逐行打印感 + 底部条形码，小红书文艺极简爆款创意",
+      phone: "正面真机与修长热敏小票并列，小票上逐行打印出本品参数/步骤/打卡记录",
+      layout: { v: "上锯齿热敏小票头与标题，下真机压在小票清单上", h: "左 46% 锯齿热敏小票清单逐行打印，右 54% 真机实演（极适点击器 16:9）", s: "小票斜放托底，真机居中" },
+      timeline: [["0–2.4s", "热敏小票从顶部咔哒打印滑出（mo-mask-wipe），标题与参数逐行显现"], ["2.4–5.5s", "真机切入，对应小票每条项目同步演示"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "小票底部 TOTAL 成果与条形码定格 1.6s"], ["16–18s", "墨黑底白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-typewriter", "mo-mask-wipe", "mo-stagger-up"], terms: ["cam-overhead-flatlay", "lt-film-grain", "rh-hold"],
+      avoid: "小票文字保持大号清晰可读，不要真的做成看不清的小字密排。",
+      summary: "小红书文艺效率爆款“热敏小票”：锯齿纸边 + 等宽点阵清单 + 条形码，创意辨识度极高。",
+      scenes: "点击器 16:9 参数清单、水印相机打卡小票、情侣恋爱账单",
+      imgDesc: "Horizontal 16:9 Xiaohongshu viral thermal paper receipt aesthetic mobile ad for an Auto Clicker utility app on soft light-grey desk: left side crisp serrated-edge off-white thermal receipt printing bold monospace steps ('01 TARGET ... OK', '02 INTERVAL ... 100MS', '03 LOOP ... AUTO') with a barcode; right side a front-facing Android punch-hole phone displaying a clean light-mode auto-clicker UI.",
+      source: { name: "小红书文艺热敏小票平面创意趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#E5E7EB", ink: "#18181B", label: "RECEIPT #01", title: "100MS · OK", sub: "锯齿热敏小票 + 等宽打印清单", ctaText: "START", cta: "background:#18181B;color:#F9F8F4;border-radius:4px", phone: "background:#F9F8F4;border:2px dashed #18181B;border-radius:10px;color:#18181B", font: "mono" },
+      css: ".receipt{background:#F9F8F4;color:#18181B;font-family:'JetBrains Mono',monospace;border-block:3px dashed #18181B}"
+    },
+    {
+      id: "sty-xhs-folder-tabs", name: "小红书牛皮文件夹 · 彩色索引耳标", en: "XHS Manila Folder Tabs", category: "印刷版画", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["clicker", "hotspot", "prompter"],
+      palette: [{ hex: "#F5EFE6", role: "牛皮档案底" }, { hex: "#F59E0B", role: "索引琥珀标" }, { hex: "#10B981", role: "索引翡翠标" }, { hex: "#3B82F6", role: "索引天蓝标" }, { hex: "#1F2937", role: "档案墨字" }],
+      fonts: "秩序感无衬线标题 + 顶部阶梯排列的彩色档案夹索引标签（Tab 1 / Tab 2 / Tab 3）",
+      texture: "暖牛皮纸档案袋质感 + 3 枚错落彩色圆角索引耳标，切换功能时如翻阅实体文件夹般清晰",
+      phone: "正面真机置于最前层牛皮档案卡中，顶部彩色耳标随演示功能切换高亮",
+      layout: { v: "顶三色索引耳标，上大字，中下档案卡托起真机", h: "左 46% 三色索引耳标与步骤说明，右 54% 真机演示", s: "档案袋居中，顶部露三色耳标" },
+      timeline: [["0–2.2s", "三色档案耳标依次弹出，档案大字浮现"], ["2.2–5.2s", "真机从档案卡内滑出，第 1 枚耳标高亮"], ["5.2–13s", "随演示切换第 2/3 枚耳标高亮，展示真实功能录屏"], ["13–16s", "完整档案总结卡停稳 1.6s"], ["16–18s", "墨黑胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-card-stack", "mo-stagger-up", "mo-spring-pop"], terms: ["lt-paper-drop", "cam-static-lock", "rh-hold"],
+      avoid: "耳标文字简短清晰（1–2 个词），避免挤压溢出。",
+      summary: "小红书秩序感“牛皮文件夹”：暖牛皮纸 + 顶部三色索引耳标，多卖点切换条理分明。",
+      scenes: "点击器多模式切换、个人热点多场景、提词器脚本分类",
+      imgDesc: "Vertical 9:16 tactile manila file folder aesthetic with colorful amber, emerald, and blue stepped index tabs on top and a front-facing Android phone.",
+      source: { name: "小红书档案袋/文件夹排版美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#F5EFE6", ink: "#1F2937", label: "TAB 01 · 02 · 03", title: "All Filed.", sub: "牛皮档案纸 + 三色索引耳标", ctaText: "Open", cta: "background:#F59E0B;color:#1F2937", phone: "background:#fff;border:2px solid #1F2937;border-radius:14px;color:#10B981;box-shadow:0 -8px 0 #3B82F6" },
+      css: ".folder{background:#F5EFE6;border-radius:18px;box-shadow:0 -10px 0 #F59E0B}"
+    },
+    {
+      id: "sty-xhs-chat-bubble", name: "小红书聊天对话体 · 痛点问答气泡", en: "XHS Chat Q&A Bubbles", category: "高燃排版", tier: "S", date: "2026-12-30", batch: 13,
+      products: ["hotspot", "cleaner", "screen"],
+      palette: [{ hex: "#F2F4F7", role: "聊天浅灰底" }, { hex: "#FFFFFF", role: "提问白气泡" }, { hex: "#22C55E", role: "神回复绿气泡" }, { hex: "#111827", role: "对话深黑字" }],
+      fonts: "自然聊天口语短句（左白气泡问痛点 → 右绿气泡甩出神级解法），0 广告感的原生种草",
+      texture: "极简聊天界面浅灰底 + 圆角带小尖角白/绿双色对话气泡 + 柔和浮影",
+      phone: "上方一问一答两个气泡瞬间勾起好奇，下方紧接正面真机直接亮出解决方案",
+      layout: { v: "上左白右绿问答气泡，下居中真机直接演示", h: "左 46% 3 条连续问答对话气泡，右 54% 真机演示", s: "气泡置顶，真机居中偏下" },
+      timeline: [["0–2.4s", "「叮咚」弹出左侧白色痛点气泡 → 0.8s 后弹出右侧绿色解法气泡（mo-spring-pop）"], ["2.4–5.5s", "真机从下方滑入直接亮出界面"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "绿色气泡弹出「太丝滑了！」口碑句定格 1.6s"], ["16–18s", "聊天绿胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-stagger-up", "mo-tap-ripple"], terms: ["rh-hook-3s", "rh-hold"],
+      avoid: "严禁照搬微信/WhatsApp 商标或完整仿冒聊天软件界面，仅采用通用极简对话气泡视觉；气泡文案 100% 本地化。",
+      summary: "小红书原生种草神器“问答气泡体”：左白气泡吐痛点 + 右绿气泡给解法，毫无硬广感。",
+      scenes: "个人热点救急问答、扬声器进水求助、屏幕控制戒刷屏种草",
+      imgDesc: "Vertical 9:16 clean chat Q&A bubble mobile ad on light grey with a white left question bubble and green right answer bubble above a front-facing Android punch-hole phone.",
+      source: { name: "小红书原生对话气泡种草结构", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#F2F4F7", ink: "#111827", label: "Q & A · TIP", title: "Solved!", sub: "左白痛点气泡 + 右绿解法气泡", ctaText: "Try Now", cta: "background:#22C55E;color:#fff", phone: "background:#fff;border:2px solid #22C55E;border-radius:18px;color:#22C55E" },
+      css: ".bub-q{background:#fff;border-radius:18px 18px 18px 4px}.bub-a{background:#22C55E;color:#fff;border-radius:18px 18px 4px 18px}"
+    },
+    {
+      id: "sty-xhs-butter-blue", name: "小红书黄油蓝莓 · 奶黄撞雾蓝", en: "XHS Butter Yellow & Blueberry", category: "温暖生活", tier: "S", date: "2026-12-30", batch: 13,
+      products: ["hotspot", "screen", "couple"],
+      palette: [{ hex: "#FEF9C3", role: "融化黄油黄" }, { hex: "#3B82F6", role: "雾感蓝莓蓝" }, { hex: "#FFFFFF", role: "洁白圆角卡" }, { hex: "#1E3A8A", role: "深海蓝主字" }],
+      fonts: "饱满圆润深海蓝主标题 + 蓝莓蓝圆角胶囊，奶黄与雾蓝碰撞出极度清爽高级的韩系/小红书氛围",
+      texture: "2026 小红书顶流显白配色“黄油黄 × 蓝莓蓝”：奶黄哑光底 + 纯白柔和圆角卡 + 雾蓝信号/按钮点缀",
+      phone: "珍珠白正面真机居中，屏内蓝白清透 UI 与外围融化黄油底形成极佳色彩呼吸感",
+      layout: { v: "上雾蓝胶囊与深海蓝大字，中下黄油黄底托起珍珠白真机与纯白状态卡", h: "左 46% 奶黄底深蓝大字与白卡，右 54% 真机演示", s: "黄油黄满铺，蓝白真机居中" },
+      timeline: [["0–2.4s", "融化黄油黄画布展开，深海蓝大字与蓝莓胶囊轻弹浮现"], ["2.4–5.5s", "珍珠白真机升起，雾蓝信号弧/进度环亮起"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "纯白蓝字成果卡停稳 1.6s"], ["16–18s", "蓝莓蓝胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-wifi-arcs", "mo-stagger-up"], terms: ["lt-soft-pastel-bloom", "lt-soft-shadow", "rh-hold"],
+      avoid: "黄油黄保持柔和低饱和奶黄（#FEF9C3），避免变成刺眼荧光黄。",
+      summary: "2026 小红书现象级配色“黄油黄 × 蓝莓蓝”：柔奶黄底撞雾感蓝莓蓝，清爽时髦、男女通吃。",
+      scenes: "个人热点高颜值买量、屏幕控制轻快专注、情侣日常",
+      imgDesc: "Vertical 9:16 Xiaohongshu viral 2026 Butter-Yellow (#FEF9C3) and Blueberry-Blue (#3B82F6) Personal Hotspot mobile ad: soft matte butter-yellow canvas, crisp blueberry-blue pill 'INSTANT HOTSPOT', deep-blue headline 'Smooth Wi-Fi, anywhere.', floating pure-white rounded cards, and a pearl-white Android punch-hole phone displaying a clean blue-and-white active hotspot UI.",
+      source: { name: "小红书 2026 黄油黄×蓝莓蓝流行配色", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FEF9C3", ink: "#1E3A8A", label: "BUTTER · BLUE", title: "Smooth Wi-Fi.", sub: "融化黄油黄 × 雾感蓝莓蓝", ctaText: "Connect", cta: "background:#3B82F6;color:#fff", phone: "background:#fff;border:2px solid #3B82F6;border-radius:18px;color:#3B82F6;box-shadow:0 16px 32px rgba(59,130,246,.15)" },
+      css: ".butter{background:#FEF9C3;color:#1E3A8A}.blueberry{background:#3B82F6;color:#fff}"
+    },
+    {
+      id: "sty-xhs-sea-salt", name: "小红书海盐芝士 · 浅蓝奶白渐变", en: "XHS Sea Salt Cheese", category: "温暖生活", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["cleaner", "hotspot", "screen"],
+      palette: [{ hex: "#E0F2FE", role: "海盐浅蓝" }, { hex: "#FFFDF7", role: "芝士奶白" }, { hex: "#0284C7", role: "海蓝主字" }, { hex: "#38BDF8", role: "清澈冰蓝" }],
+      fonts: "清透圆润海蓝主标题，搭配芝士奶白圆角卡与轻盈冰蓝徽章",
+      texture: "海盐浅蓝与芝士奶白温柔对角渐变，空气感十足，看久不腻",
+      phone: "银白正面真机居中，清爽蓝白界面与背景浑然一体",
+      layout: { v: "上海蓝标题，中下海盐芝士渐层托起真机", h: "左 46% 标题与奶白卡，右 54% 真机实演", s: "海盐奶白居中托起真机" },
+      timeline: [["0–2.4s", "海盐蓝白渐层轻柔铺开，海蓝标题失焦渐清"], ["2.4–5.5s", "银白真机浮现，芝士奶白状态卡弹出"], ["5.5–13s", "演示本品真实核心功能录屏"], ["13–16s", "清澈成果卡停稳 1.6s"], ["16–18s", "海蓝胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-phone-float", "mo-stagger-up"], terms: ["lt-soft-pastel-bloom", "cam-slow-drift", "rh-hold"],
+      avoid: "保持轻盈高明度，不要加入深黑重边框。",
+      summary: "小红书爆款“海盐芝士”配色：海盐浅蓝 + 芝士奶白渐层，清澈通透、清爽感拉满。",
+      scenes: "扬声器清洁清澈水感、个人热点清爽连接、屏幕控制",
+      imgDesc: "Vertical 9:16 Xiaohongshu sea-salt ice-blue to cheese-cream gradient mobile ad with crisp ocean-blue typography and a silver Android punch-hole phone.",
+      source: { name: "小红书海盐芝士清新配色美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "linear-gradient(155deg,#E0F2FE,#FFFDF7)", ink: "#0284C7", label: "SEA SALT · CHEESE", title: "Pure & Light.", sub: "海盐浅蓝 + 芝士奶白渐层", ctaText: "Try Now", cta: "background:#0284C7;color:#fff", phone: "background:#fff;border:2px solid #38BDF8;border-radius:18px;color:#0284C7" },
+      css: ".seasalt{background:linear-gradient(155deg,#E0F2FE 0%,#FFFDF7 100%);color:#0284C7}"
+    },
+    {
+      id: "sty-xhs-apricot-tea", name: "小红书杏仁奶茶 · 柔咖极简杂志", en: "XHS Almond Milk Tea", category: "温暖生活", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["prompter", "screen", "couple"],
+      palette: [{ hex: "#F5EDE4", role: "杏仁奶底" }, { hex: "#B48A64", role: "烤杏仁棕" }, { hex: "#292524", role: "意式深咖字" }, { hex: "#FFFFFF", role: "柔白留白" }],
+      fonts: "法式/杂志优雅衬线深咖主标题 + 极细烤杏仁棕分隔线，知性松弛",
+      texture: "柔雾杏仁奶茶底 + 精致细线杂志分栏，适合高客单价/知性都市白领受众",
+      phone: "米白/深灰正面真机置于杂志分栏下方，气质高级克制",
+      layout: { v: "上细线杂志栏头与衬线大字，下居中真机", h: "左 46% 杂志衬线大字与细线说明，右 54% 真机演示", s: "杂志框居中，上字下机" },
+      timeline: [["0–2.4s", "杏仁奶底细线展开，衬线大字温和淡入"], ["2.4–5.5s", "真机浮现，关键卖点以杂志批注形式出现"], ["5.5–13s", "演示本品真实核心功能录屏"], ["13–16s", "知性金句定格 1.6s"], ["16–18s", "深咖底奶白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-mask-wipe", "mo-stagger-up"], terms: ["lt-architectural-shadow", "cam-slow-drift", "rh-hold"],
+      avoid: "避免高饱和色破坏奶茶低饱和知性感。",
+      summary: "小红书知性博主最爱“杏仁奶茶”风：柔和杏仁奶底 + 烤杏仁棕细线 + 杂志衬线，高级耐看。",
+      scenes: "提词器知性口播、屏幕控制都市自律、情侣精致记录",
+      imgDesc: "Vertical 9:16 refined almond milk-tea editorial magazine utility ad on warm beige with roasted-almond thin rules, serif espresso typography, and a clean Android phone.",
+      source: { name: "小红书杏仁奶茶知性杂志美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#F5EDE4", ink: "#292524", label: "ALMOND · TEA", title: "Effortless.", sub: "杏仁奶底 + 烤杏仁棕细线杂志", ctaText: "Begin", cta: "background:#292524;color:#F5EDE4", phone: "background:#FFFDF9;border:1.5px solid #B48A64;border-radius:16px;color:#B48A64", font: "serif" },
+      css: ".almond{background:#F5EDE4;color:#292524;border-color:#B48A64}"
+    },
+    {
+      id: "sty-xhs-berry-yogurt", name: "小红书蓝莓酸奶 · 紫粉双拼柔光", en: "XHS Berry Yogurt Glow", category: "温暖生活", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["couple", "prompter", "hotspot"],
+      palette: [{ hex: "#F3E8FF", role: "蓝莓浅紫" }, { hex: "#FCE7F3", role: "酸奶浅粉" }, { hex: "#7E22CE", role: "浆果深紫" }, { hex: "#FFFFFF", role: "纯白浮卡" }],
+      fonts: "饱满现代浆果紫标题，搭配柔粉蓝莓渐变光斑与纯白气泡卡",
+      texture: "蓝莓浅紫与酸奶浅粉双拼柔雾光晕，自带甜美滤镜",
+      phone: "珍珠白正面真机居中，屏内紫粉清爽主题，年轻女性点击率高",
+      layout: { v: "上浆果紫大字，中下紫粉柔光托起真机", h: "左 46% 标题与纯白气泡卡，右 54% 真机演示", s: "紫粉柔光居中环绕真机" },
+      timeline: [["0–2.4s", "蓝莓紫与酸奶粉柔光融合，标题轻弹上浮"], ["2.4–5.5s", "珍珠白真机升起，白卡错峰弹出"], ["5.5–13s", "演示本品真实核心功能录屏"], ["13–16s", "浆果紫亮点卡片定格 1.6s"], ["16–18s", "浆果紫胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-phone-float", "mo-stagger-up"], terms: ["lt-soft-pastel-bloom", "lt-soft-shadow", "rh-hold"],
+      avoid: "紫粉保持高明度酸奶质感，不要变暗沉。",
+      summary: "小红书高颜值“蓝莓酸奶”：浅紫+浅粉柔光双拼 + 浆果紫强调，甜美轻盈。",
+      scenes: "情侣倒数日、提词器女性创作者、个人热点年轻向",
+      imgDesc: "Vertical 9:16 Xiaohongshu berry-yogurt soft lavender-pink dual glow mobile ad with deep-berry headline, pure white cards, and a pearl-white Android phone.",
+      source: { name: "小红书蓝莓酸奶紫粉配色趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "linear-gradient(135deg,#F3E8FF,#FCE7F3)", ink: "#7E22CE", label: "BERRY · YOGURT", title: "Sweet Sync.", sub: "蓝莓浅紫 + 酸奶浅粉双拼柔光", ctaText: "Try It", cta: "background:#7E22CE;color:#fff", phone: "background:#fff;border:2px solid #D8B4FE;border-radius:18px;color:#7E22CE" },
+      css: ".berry{background:linear-gradient(135deg,#F3E8FF 0%,#FCE7F3 100%);color:#7E22CE}"
+    },
+    {
+      id: "sty-xhs-mint-lemon", name: "小红书青柠薄荷冰 · 夏日透心凉", en: "XHS Mint Lemon Ice", category: "高燃排版", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["cleaner", "hotspot", "screen"],
+      palette: [{ hex: "#ECFDF5", role: "薄荷冰底" }, { hex: "#FEF08A", role: "鲜柠黄标" }, { hex: "#059669", role: "翠绿主字" }, { hex: "#FFFFFF", role: "冰块纯白" }],
+      fonts: "清脆翠绿粗体大字 + 鲜柠黄圆角高亮条，视觉降温感极强",
+      texture: "透心凉薄荷冰浅绿底 + 鲜柠黄胶囊标签 + 晶莹气泡点缀，清凉解腻",
+      phone: "银白正面真机居中，翠绿与鲜柠黄双色高明度 UI 极其醒目",
+      layout: { v: "上鲜柠黄胶囊与翠绿大字，下真机配透亮气泡", h: "左 46% 翠绿大字与柠檬标签，右 54% 真机演示", s: "薄荷冰底居中托起真机" },
+      timeline: [["0–2.2s", "薄荷冰底与气泡上升（mo-bubble-pop），鲜柠胶囊与翠绿大字弹入"], ["2.2–5.2s", "银白真机切入演示核心开关"], ["5.2–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "清爽完成结果定格 1.6s"], ["16–18s", "翠绿底白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-bubble-pop", "mo-spring-pop", "mo-tap-ripple"], terms: ["lt-caustic-rim", "rh-beat-sync", "rh-hold"],
+      avoid: "柠檬黄只作胶囊与局部高亮，正文一律用深翠绿保对比。",
+      summary: "小红书夏日清爽爆款“青柠薄荷冰”：薄荷冰绿 + 鲜柠黄胶囊，通透解腻、一眼提神。",
+      scenes: "扬声器清洁清凉排水、个人热点流畅无阻、屏幕控制清醒专注",
+      imgDesc: "Vertical 9:16 refreshing mint-lemon ice utility app ad on pale mint-ice green with lemon-yellow pills, emerald typography, and a silver Android phone.",
+      source: { name: "小红书青柠薄荷夏日视觉趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#ECFDF5", ink: "#059669", label: "MINT · LEMON", title: "Cool Clear.", sub: "薄荷冰绿 + 鲜柠黄高亮胶囊", ctaText: "Clean", cta: "background:#059669;color:#fff", phone: "background:#fff;border:2px solid #059669;border-radius:16px;color:#059669;box-shadow:6px 6px 0 #FEF08A" },
+      css: ".mintice{background:#ECFDF5;color:#059669}.lemon-p{background:#FEF08A;color:#065F46}"
+    },
+    {
+      id: "sty-xhs-terracotta-sun", name: "小红书日落橘棕 · 美拉德质感风", en: "XHS Maillard Sunset Brown", category: "温暖生活", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["watermark", "couple", "prompter"],
+      palette: [{ hex: "#FFF7ED", role: "暖阳米白" }, { hex: "#C2410C", role: "日落焦糖橘" }, { hex: "#7C2D12", role: "美拉德深咖" }, { hex: "#FED7AA", role: "暖橙柔光" }],
+      fonts: "浓郁质感美拉德深咖大字 + 日落焦糖橘强调词，秋冬/复古高级感",
+      texture: "暖米底配落日焦糖橘柔和斜光（lt-golden-hour）+ 皮革/纸张微颗粒，小红书美拉德风代表",
+      phone: "正面真机置于暖阳斜光中，搭配温暖日落色调实拍或界面",
+      layout: { v: "上美拉德深咖标题，中下焦糖暖光托起真机", h: "左 46% 日落暖光标题，右 54% 真机演示", s: "暖阳斜光贯穿居中真机" },
+      timeline: [["0–2.4s", "日落暖光缓缓洒满画布，深咖大字浮现"], ["2.4–5.5s", "真机切入，焦糖橘胶囊标注核心卖点"], ["5.5–13s", "演示本品真实核心功能录屏"], ["13–16s", "温暖质感成果定格 1.6s"], ["16–18s", "焦糖橘胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-stagger-up", "mo-card-stack"], terms: ["lt-golden-hour", "lt-film-grain", "rh-hold"],
+      avoid: "美拉德棕保持温暖明亮，不要压成昏暗泥土色。",
+      summary: "小红书顶流“美拉德日落橘棕”：暖米底 + 焦糖橘斜光 + 深咖大字，浓郁高级有温度。",
+      scenes: "水印相机秋冬/旅拍打卡、情侣日落回忆、提词器温暖口播",
+      imgDesc: "Vertical 9:16 Xiaohongshu Maillard sunset caramel-orange and warm espresso editorial ad on sunlit cream with golden-hour glow and a clean Android phone.",
+      source: { name: "小红书美拉德风色彩趋势", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "linear-gradient(155deg,#FFF7ED,#FED7AA)", ink: "#7C2D12", label: "MAILLARD · SUN", title: "Golden.", sub: "暖米 + 焦糖橘 + 美拉德深咖", ctaText: "Start", cta: "background:#C2410C;color:#fff", phone: "background:#FFFDF9;border:2px solid #C2410C;border-radius:16px;color:#C2410C" },
+      css: ".maillard{background:linear-gradient(155deg,#FFF7ED,#FED7AA);color:#7C2D12}"
+    },
+    {
+      id: "sty-xhs-magnifying", name: "小红书放大镜细节 · 2× 局部特写", en: "XHS Magnifier Detail Zoom", category: "现代科技", tier: "S", date: "2026-12-30", batch: 13,
+      products: ["watermark", "clicker", "hotspot"],
+      palette: [{ hex: "#F8FAFC", role: "洁净白灰底" }, { hex: "#2563EB", role: "放大镜环蓝" }, { hex: "#0F172A", role: "锐利深墨字" }, { hex: "#FFFFFF", role: "高光镜面" }],
+      fonts: "直截了当的功能细节标题 + 2× 圆形蓝边放大镜直接把手机里最关键的按钮/时间戳放大给用户看",
+      texture: "纯净浅灰白底 + 带玻璃反光与柔阴影的 2× 圆形放大镜浮层，小红书教程/工具卖点最直观手法",
+      phone: "正面真机清晰展示全貌，圆形蓝边放大镜精准对准核心开关或底部 GPS 水印做 2× 放大特写",
+      layout: { v: "上标题，中下真机 + 浮于一侧的 2× 圆形放大镜特写", h: "左 46% 标题与 2× 放大镜特写圆窗，右 54% 真机全貌演示", s: "放大镜叠在真机关键部位上方" },
+      timeline: [["0–2.2s", "真机全貌与标题出现，蓝边放大镜滑入锁定核心功能区"], ["2.2–5.2s", "放大镜内清晰呈现 2× 细节（如 GPS 坐标/100ms 开关）"], ["5.2–13s", "演示本品真实核心功能操作录屏，放大镜跟随关键动作"], ["13–16s", "放大镜特写结果定格 1.6s"], ["16–18s", "蓝边科技胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-highlight-box", "mo-tap-ripple", "mo-stagger-up"], terms: ["cam-whip-zoom", "lt-soft-shadow", "rh-hold"],
+      avoid: "放大镜圆窗必须按真实 UI 截图像素坐标精准对齐，严禁偏移点歪。",
+      summary: "小红书工具教程最实用“2× 放大镜特写”：洁净白底 + 蓝边高光放大镜直接把核心细节放大看清。",
+      scenes: "水印相机时间戳细节、点击器精准参数、个人热点开关细节",
+      imgDesc: "Vertical 9:16 crisp utility app ad on clean light grey featuring a glossy 2x circular blue-rimmed magnifying loupe zooming sharply onto the key button of a front-facing Android phone.",
+      source: { name: "小红书工具教程放大镜细节构图", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#F8FAFC", ink: "#0F172A", label: "2× · DETAIL", title: "See Clearly.", sub: "洁净白底 + 2× 蓝边放大镜特写", ctaText: "Zoom In", cta: "background:#2563EB;color:#fff", phone: "background:#fff;border:2px solid #2563EB;border-radius:16px;color:#2563EB;box-shadow:0 0 0 6px rgba(37,99,235,.12)" },
+      css: ".loupe{border-radius:50%;border:5px solid #2563EB;box-shadow:0 18px 40px rgba(37,99,235,.25)}"
+    },
+    {
+      id: "sty-xhs-magazine-cover", name: "小红书时尚杂志封面 · 大字刊头", en: "XHS Fashion Magazine Cover", category: "印刷版画", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["couple", "watermark", "prompter"],
+      palette: [{ hex: "#FFFFFF", role: "杂志纯白边" }, { hex: "#111827", role: "经典刊头黑" }, { hex: "#E11D48", role: "封面点睛红" }, { hex: "#F3F4F6", role: "内页浅灰" }],
+      fonts: "顶部通贯全屏的超大衬线杂志刊头 + 左右小栏封面导语（ISSUE 2026 / TOP PICK）",
+      texture: "经典 Vogue/Kinfolk 式小红书杂志封面留白排版，把日常工具 App 拍出大片高级感",
+      phone: "真机居中如封面人物般压住刊头下沿，左右两侧排布精简导语卖点",
+      layout: { v: "顶通贯衬线刊头，真机居中压刊头，左右小栏导语", h: "杂志跨页：左刊头与导语目录，右真机大片", s: "杂志白边包框，刊头置顶真机居中" },
+      timeline: [["0–2.4s", "纯白杂志框与通贯衬线刊头利落显现"], ["2.4–5.5s", "真机优雅升起压住刊头下沿，左右导语错峰淡入"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "杂志封面定格 1.6s"], ["16–18s", "墨黑红点 CTA，停稳 ≥2s"]],
+      motions: ["mo-mask-wipe", "mo-stagger-up", "mo-blur-in"], terms: ["cam-frame-in-frame", "rh-hold"],
+      avoid: "左右导语保持简短 2–3 条，避免字多像传单。",
+      summary: "小红书质感大片“时尚杂志封面”：通贯衬线刊头 + 真机压字 + 精致导语，高级感拉满。",
+      scenes: "情侣倒数日大片、水印相机摄影大片、提词器时尚博主",
+      imgDesc: "Vertical 9:16 high-fashion magazine cover layout on white with a giant serif masthead across the top, crisp editorial callouts on the sides, and a sleek Android phone centered.",
+      source: { name: "小红书杂志封面感排版美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FFFFFF", ink: "#111827", label: "ISSUE · 2026", title: "VOGUE UI.", sub: "通贯衬线刊头 + 杂志封面导语", ctaText: "Read", cta: "background:#E11D48;color:#fff;border-radius:0", phone: "background:#F3F4F6;border:1.5px solid #111827;border-radius:14px;color:#111827", font: "serif" },
+      css: ".masthead{font-family:Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#111827}"
+    },
+    {
+      id: "sty-xhs-comic-burst", name: "小红书漫画气泡 · 夸张痛点吐槽", en: "XHS Pop Comic Speech Burst", category: "高燃排版", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["cleaner", "hotspot", "clicker"],
+      palette: [{ hex: "#FFFFFF", role: "漫画白纸" }, { hex: "#FF5C8A", role: "爆炸气泡粉" }, { hex: "#FACC15", role: "漫画音效黄" }, { hex: "#111827", role: "粗黑漫画线" }],
+      fonts: "高能粗体漫画感标题装进尖角爆炸对话气泡，配半调网点与集中线，趣味反差极强",
+      texture: "纯净漫画白纸 + 彩色爆炸气泡（粉/黄）+ 粗黑手绘漫画框，比黑白漫画更亮眼吸睛",
+      phone: "正面真机装进粗黑漫画分格中，顶部爆炸气泡直接吐槽用户痛点",
+      layout: { v: "上彩色爆炸气泡痛点吐槽，下漫画分格真机演示", h: "左 46% 漫画分格痛点爆炸气泡，右 54% 真机解法分格", s: "两格漫画分屏，真机居中" },
+      timeline: [["0–1.8s", "爆炸气泡伴漫画音效弹入（mo-spring-pop），集中线一闪"], ["1.8–4.8s", "切入真机解法漫画格，核心按钮高亮"], ["4.8–13s", "演示本品真实核心功能快节奏录屏"], ["13–16s", "「搞定！」漫画气泡弹出定格 1.6s"], ["16–18s", "亮粉黑边 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-glitch", "mo-tap-ripple"], terms: ["rh-hook-3s", "rh-beat-sync", "cam-snap-zoom"],
+      avoid: "漫画网点与线条留在真机外围，保证屏幕界面本身清晰无遮挡。",
+      summary: "小红书高互动“彩色漫画气泡”：粉黄爆炸气泡 + 粗黑分格，趣味吐槽痛点、强力截停。",
+      scenes: "扬声器进水吐槽、个人热点断网吐槽、点击器手酸吐槽",
+      imgDesc: "Vertical 9:16 bright pop comic-book style utility ad on white with pink and yellow speech burst bubbles, bold black comic panel outlines, and a front-facing Android phone.",
+      source: { name: "小红书趣味彩色漫画分格创意", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FFFFFF", ink: "#111827", label: "POP · COMIC", title: "BAM! FIXED", sub: "粉黄爆炸气泡 + 粗黑漫画分格", ctaText: "Fix Now", cta: "background:#FF5C8A;color:#fff;border:2px solid #111827", phone: "background:#FEF9C3;border:3px solid #111827;border-radius:12px;color:#111827;box-shadow:5px 5px 0 #111827", font: "display", deco: "dots", dc: "rgba(17,24,39,.12)" },
+      css: ".comic-box{border:3px solid #111827;box-shadow:5px 5px 0 #111827;background:#fff}"
+    },
+    {
+      id: "sty-xhs-polaroid-line", name: "小红书麻绳拍立得 · 照片挂绳墙", en: "XHS Polaroid String Wall", category: "温暖生活", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["couple", "watermark"],
+      palette: [{ hex: "#FAF5EE", role: "暖白墙面" }, { hex: "#FFFFFF", role: "拍立得白框" }, { hex: "#A16207", role: "麻绳原木夹" }, { hex: "#E11D48", role: "手写红心" }],
+      fonts: "温柔手写/圆润标题 + 拍立得底部白边手写日期与地点批注",
+      texture: "暖白墙面横拉一条柔和曲线麻绳，原木小夹子夹起 3 张微倾拍立得实拍，小红书生活记录经典构图",
+      phone: "正面真机居中置于挂绳下方，与上方挂起的拍立得照片形成连贯回忆故事",
+      layout: { v: "顶麻绳挂 3 张拍立得，中温柔标题，下居中真机", h: "左 46% 麻绳挂拍立得与标题，右 54% 真机演示", s: "麻绳跨顶，真机居中" },
+      timeline: [["0–2.4s", "麻绳与 3 张拍立得照片轻晃入场，温柔标题淡入"], ["2.4–5.5s", "真机升起展示对应照片与纪念日/水印"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "拍立得手写日期特写定格 1.6s"], ["16–18s", "暖棕/红心胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-card-stack", "mo-stagger-up", "mo-blur-in"], terms: ["lt-soft-shadow", "cam-slow-drift", "rh-hold"],
+      avoid: "照片须高清自然无第三方水印；挂绳高度控制在顶部 25% 不遮真机。",
+      summary: "小红书温馨生活“麻绳拍立得墙”：暖白墙 + 麻绳木夹挂照片，故事感与温度感满分。",
+      scenes: "情侣倒数日恋爱相册、水印相机旅行打卡墙",
+      imgDesc: "Vertical 9:16 warm cozy polaroid string wall on off-white with wooden clothespins hanging three slightly tilted instant photos along a twine string above a front-facing Android phone.",
+      source: { name: "小红书温馨拍立得挂绳墙构图", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#FAF5EE", ink: "#451A03", label: "MEMORIES · WALL", title: "Hang On.", sub: "暖白墙 + 麻绳木夹拍立得照片", ctaText: "Save", cta: "background:#E11D48;color:#fff", phone: "background:#fff;border:6px solid #fff;border-radius:8px;color:#A16207;box-shadow:0 12px 24px rgba(69,26,3,.14)" },
+      css: ".pwall{background:#FAF5EE;color:#451A03}"
+    },
+    {
+      id: "sty-xhs-progress-rank", name: "小红书进度条对比 · 效率拉满条", en: "XHS Efficiency Progress Bars", category: "现代科技", tier: "S", date: "2026-12-30", batch: 13,
+      products: ["clicker", "hotspot", "cleaner"],
+      palette: [{ hex: "#F8FAFC", role: "清爽灰白底" }, { hex: "#10B981", role: "满格效率绿" }, { hex: "#CBD5E1", role: "低效灰条" }, { hex: "#0F172A", role: "数据深墨字" }],
+      fonts: "直观量化数据大字 + 两条/三条圆角进度条动态拉满对比（传统方式 25% vs 使用后 95%）",
+      texture: "极简白底卡片 + 动态填充的大圆角彩色横向进度条，小红书工具类直观讲“提效”的最强图表",
+      phone: "正面真机与动态进度条并列，操作功能时绿色进度条瞬间拉满",
+      layout: { v: "上动态进度条对比卡，下居中真机", h: "左 46% 大字与 3 条动态效率进度条，右 54% 真机演示（极适点击器 16:9）", s: "进度条置顶，真机居中" },
+      timeline: [["0–2.4s", "灰色低效条停在 25%，绿色效率条一路拉满到 95%（mo-progress-fill）"], ["2.4–5.5s", "真机推近切入核心开关"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "绿色满格效率条定格 1.6s"], ["16–18s", "效率绿胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-progress-fill", "mo-number-roll", "mo-stagger-up"], terms: ["cam-static-lock", "rh-beat-sync", "rh-hold"],
+      avoid: "进度条为视觉示意，避免虚标未证实的“100%/提速10倍”等绝对化承诺。",
+      summary: "小红书效率工具神技“进度条对比”：灰绿横向大进度条瞬间拉满，视觉化讲清提效爽点。",
+      scenes: "点击器效率提升、个人热点流畅对比、扬声器清洁进度",
+      imgDesc: "Horizontal 16:9 clean utility efficiency comparison ad on light grey-white with bold animated grey-vs-emerald horizontal progress bars on the left and a front-facing Android phone on the right.",
+      source: { name: "小红书工具类数据进度条可视化", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#F8FAFC", ink: "#0F172A", label: "SPEED · BAR", title: "Level Up.", sub: "清爽白底 + 灰绿动态效率进度条", ctaText: "Boost", cta: "background:#10B981;color:#fff", phone: "background:#fff;border:2px solid #10B981;border-radius:16px;color:#10B981" },
+      css: ".pbar{height:16px;background:#CBD5E1;border-radius:999px;overflow:hidden}.pbar i{display:block;height:100%;background:#10B981}"
+    },
+    {
+      id: "sty-xhs-obsidian-gold", name: "小红书黑金高级感 · 哑光香槟细线", en: "XHS Obsidian Champagne Gold", category: "高端发布", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["screen", "prompter", "watermark"],
+      palette: [{ hex: "#0C0C0E", role: "哑光黑曜底" }, { hex: "#D4AF37", role: "香槟细金线" }, { hex: "#F8FAFC", role: "象牙纯白字" }, { hex: "#1C1C21", role: "深曜石卡" }],
+      fonts: "克制优雅衬线象牙白主标题 + 1px 香槟金细描边与微弱金光扫边，高净值 Pro 质感",
+      texture: "哑光黑曜石底 + 极细 1px 香槟金框线（不土豪、偏轻奢），适合旗舰功能与 VIP 卖点",
+      phone: "深色正面真机置于香槟金细线画框中央，低调奢华",
+      layout: { v: "1px 香槟金外框，上衬线大字，中下深色真机", h: "左 46% 衬线大字与香槟金细线，右 54% 真机演示", s: "金线框居中包住真机" },
+      timeline: [["0–2.4s", "1px 香槟金细线描边亮起，衬线白字失焦渐清"], ["2.4–5.5s", "真机从暗场推近，边缘泛香槟轮廓光"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "优雅核心卖点金句定格 1.6s"], ["16–18s", "香槟金胶囊 CTA 流光，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-shimmer-cta", "mo-highlight-box"], terms: ["lt-rim", "lt-spotlight", "rh-hold"],
+      avoid: "金色只做 1px 细线与小点缀，切忌大面积土豪金渐变。",
+      summary: "小红书轻奢“黑金细线”：哑光黑曜底 + 1px 香槟金框 + 衬线白字，高端克制不油腻。",
+      scenes: "屏幕控制 Pro 转化、提词器专业版、水印相机高端定制",
+      imgDesc: "Vertical 9:16 refined matte obsidian-black and thin 1px champagne-gold line utility ad with ivory serif typography and a sleek dark Android phone.",
+      source: { name: "小红书轻奢黑金平面排版美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "#0C0C0E", ink: "#F8FAFC", label: "PRO · EDITION", title: "Refined.", sub: "哑光黑曜 + 1px 香槟金细线", ctaText: "Unlock", cta: "background:#D4AF37;color:#0C0C0E", phone: "background:#1C1C21;border:1px solid #D4AF37;border-radius:16px;color:#D4AF37", font: "serif" },
+      css: ".ob-gold{background:#0C0C0E;border:1px solid #D4AF37;color:#F8FAFC}"
+    },
+    {
+      id: "sty-xhs-midnight-blue", name: "小红书蓝调时刻 · 深夜静谧专注", en: "XHS Blue Hour Midnight", category: "暗场科技", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["screen", "hotspot", "couple"],
+      palette: [{ hex: "#0B132B", role: "蓝调夜空底" }, { hex: "#60A5FA", role: "月光柔蓝" }, { hex: "#E2E8F0", role: "微光月白字" }, { hex: "#1C2541", role: "深夜柔蓝卡" }],
+      fonts: "轻柔月白无衬线标题 + 柔和月光蓝倒计时/状态圈，小红书“深夜自律/蓝调时刻”高情绪氛围",
+      texture: "蓝调时刻深海夜空渐层 + 极细微星光点与月光蓝柔晕，安静深邃",
+      phone: "深色正面真机沐浴在月光蓝柔晕中，屏内助眠/深夜专注界面静谧护眼",
+      layout: { v: "上月白温柔大字，中下蓝调夜空柔晕托起真机", h: "左 46% 蓝调夜空大字与柔蓝卡，右 54% 真机演示", s: "月光柔晕居中托起真机" },
+      timeline: [["0–2.6s", "蓝调夜空与微光星点浮现，月白大字柔和显现"], ["2.6–5.5s", "真机推近，月光蓝进度环缓缓亮起"], ["5.5–13s", "演示本品真实睡前锁屏/夜间模式功能录屏"], ["13–16s", "「Good Night, Less Scroll」定格 1.6s"], ["16–18s", "月光蓝胶囊 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-progress-fill", "mo-phone-float"], terms: ["lt-glow", "cam-slow-drift", "rh-hold"],
+      avoid: "保持深蓝调宁静氛围，避免刺眼霓虹色打断睡前情绪。",
+      summary: "小红书高共鸣“蓝调时刻”：深海夜空 + 月光柔蓝光晕，精准击中深夜戒刷屏与睡前专注人群。",
+      scenes: "屏幕控制睡前戒刷屏、个人热点夜间办公、情侣晚安倒数",
+      imgDesc: "Vertical 9:16 serene Blue Hour midnight-blue utility ad with soft moonlight-blue glow, tiny subtle stars, pale-white headline, and a dark-mode Android phone.",
+      source: { name: "小红书蓝调时刻深夜自律美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "radial-gradient(60% 50% at 50% 35%,rgba(96,165,250,.22),transparent 70%),#0B132B", ink: "#E2E8F0", label: "BLUE · HOUR", title: "Rest Easy.", sub: "蓝调夜空 + 月光柔蓝光晕", ctaText: "Sleep Mode", cta: "background:#60A5FA;color:#0B132B", phone: "background:#1C2541;border:1.5px solid #60A5FA;border-radius:16px;color:#60A5FA" },
+      css: ".bluehour{background:radial-gradient(circle at 50% 35%,rgba(96,165,250,.22),transparent 65%),#0B132B;color:#E2E8F0}"
+    },
+    {
+      id: "sty-xhs-neon-grid", name: "小红书赛博透视格 · 霓虹青紫", en: "XHS Cyber Perspective Grid", category: "暗场科技", tier: "A", date: "2026-12-30", batch: 13,
+      products: ["cleaner", "hotspot", "clicker"],
+      palette: [{ hex: "#090A15", role: "赛博深空底" }, { hex: "#22D3EE", role: "透视霓虹青" }, { hex: "#C084FC", role: "地平线电紫" }, { hex: "#FFFFFF", role: "高亮纯白" }],
+      fonts: "锋利科技感全大写纯白标题 + 青紫双色霓虹外发光地平线透视网格",
+      texture: "深空暗底 + 下半部 3D 透视发光青紫网格地板，速度感与极客酷感拉满",
+      phone: "深色正面真机悬于透视网格地平线之上，屏幕散发青紫科技光",
+      layout: { v: "上锋利大字，下 3D 青紫透视网格托起悬浮真机", h: "左 46% 科技大字，右 54% 透视网格上真机实演", s: "透视网格铺底，真机居中悬浮" },
+      timeline: [["0–2.2s", "青紫透视网格向前高速推进，主标题闪耀浮现"], ["2.2–5.2s", "真机悬浮推近，青色核心按钮亮起"], ["5.2–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "青紫霓虹成果读数定格 1.6s"], ["16–18s", "电光青底深空字 CTA，停稳 ≥2s"]],
+      motions: ["mo-phone-float", "mo-shimmer-cta", "mo-tap-ripple"], terms: ["lt-glow", "cam-dolly-zoom", "rh-beat-sync"],
+      avoid: "透视网格线条保持细淡，避免过亮抢占手机界面。",
+      summary: "小红书潮流数码“赛博透视网格”：深空底 + 青紫发光地平线网格，极客酷感十足。",
+      scenes: "扬声器清洁声波科技、个人热点极速稳连、点击器科技向",
+      imgDesc: "Vertical 9:16 cyber perspective grid utility ad on deep space dark with glowing cyan and electric-purple horizon wireframe floor and a hovering dark Android phone.",
+      source: { name: "小红书赛博透视网格科技美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "linear-gradient(180deg,#090A15 55%,rgba(192,132,252,.22) 100%)", ink: "#FFFFFF", label: "CYBER · GRID", title: "Hyper Fast.", sub: "深空底 + 青紫 3D 透视网格", ctaText: "Launch", cta: "background:#22D3EE;color:#090A15", phone: "background:#111326;border:1.5px solid #C084FC;border-radius:16px;color:#22D3EE", deco: "grid", dc: "rgba(34,211,238,.12)" },
+      css: ".cgrid{background:#090A15;color:#fff}"
+    },
+    {
+      id: "sty-xhs-cinema-sub", name: "小红书电影感黑边 · 宽银幕黄字幕", en: "XHS Cinema Letterbox Subtitle", category: "高端发布", tier: "S", date: "2026-12-30", batch: 13,
+      products: ["prompter", "couple", "watermark"],
+      palette: [{ hex: "#101012", role: "电影宽银幕黑边" }, { hex: "#FDE047", role: "经典电影黄字幕" }, { hex: "#F8FAFC", role: "英文字幕白" }, { hex: "#334155", role: "胶片暗青灰" }],
+      fonts: "底部经典中英双语电影字幕（上行醒目电影黄 + 下行细白英文），极具小红书氛围感 Vlog 辨识度",
+      texture: "上下 2.39:1 宽银幕电影黑边 + 细腻 35mm 胶片颗粒 + 底部经典电影黄字幕条",
+      phone: "真机画面嵌于宽银幕中心，底部压经典黄字电影旁白，秒变电影预告片质感",
+      layout: { v: "上下电影黑边压画，中实拍/真机，底经典电影黄字幕", h: "2.39:1 宽银幕电影构图，真机与实拍画面并置，底压黄字幕", s: "上下宽黑边压出电影比例，底压黄字幕" },
+      timeline: [["0–2.4s", "上下电影黑边优雅收拢，第一句电影黄字幕伴人声浮现"], ["2.4–5.5s", "真机画面切入，自然展开产品故事"], ["5.5–13s", "演示本品真实核心功能操作录屏，字幕随口播同步切换"], ["13–16s", "电影金句黄字幕定格 1.6s"], ["16–18s", "黑边处亮出干净产品名与 CTA，停稳 ≥2s"]],
+      motions: ["mo-blur-in", "mo-stagger-up", "mo-karaoke-fill"], terms: ["lt-film-grain", "lt-anamorphic-flare", "cam-slow-drift"],
+      avoid: "电影黄字幕保持清晰可读字号，严禁与平台底部 UI 重叠（留足底部安全区）。",
+      summary: "小红书氛围感顶流“电影黑边黄字幕”：2.39:1 宽银幕黑边 + 经典电影黄双语字幕，故事感拉满。",
+      scenes: "提词器 Vlog 故事感、情侣倒数日电影回忆、水印相机旅拍电影感",
+      imgDesc: "Vertical 9:16 Xiaohongshu cinematic letterbox Vlog aesthetic with top and bottom cinema black bars, subtle 35mm film grain, classic yellow cinema subtitle at bottom, and a sleek Android phone.",
+      source: { name: "小红书电影感黑边黄字幕 Vlog 美学", url: "https://www.xiaohongshu.com/" },
+      preview: { bg: "linear-gradient(180deg,#101012 0 14%,#273242 14% 86%,#101012 86%)", ink: "#FDE047", label: "2.39:1 · CINEMA", title: "Every Scene.", sub: "宽银幕电影黑边 + 经典电影黄字幕", ctaText: "Action", cta: "background:#FDE047;color:#101012;border-radius:4px", phone: "background:#181B20;border:1.5px solid rgba(255,255,255,.35);border-radius:14px;color:#FDE047", deco: "noise" },
+      css: ".letterbox{background:#101012;color:#FDE047}"
+    },
+    /* ---------- 第 14 期定时调研（2026-12-30 · 跨界破圈视觉风格 6 套）新增 ---------- */
+    {
+      id: "sty-retro-mac9", name: "复古千禧桌面 · Classic OS 9 像素窗", en: "Classic OS 9 Retro Desktop", category: "印刷版画", tier: "S", date: "2026-12-30", batch: 14,
+      products: ["clicker", "prompter", "hotspot"],
+      palette: [{ hex: "#C0C4CC", role: "经典系统灰底" }, { hex: "#FFFFFF", role: "窗口纯白内页" }, { hex: "#1D4ED8", role: "选中宝蓝条" }, { hex: "#111111", role: "1px纯黑硬边" }],
+      fonts: "像素等宽 / Chicago 粗体标题（CLICK LIKE IT'S 1999.）+ 经典横条纹窗口标题栏（AUTO_TAP.EXE）",
+      texture: "90 年代像素抖动灰桌面 + 层叠 3D 斜面凸起灰窗 + 横纹标题栏 + 1px 纯黑硬投影 + 经典像素箭头光标",
+      phone: "Android 居中挖孔直屏放在经典系统窗口右侧，形成复古桌面与现代真机的强烈跨时代反差（点击器仅做 16:9 横版）",
+      layout: { v: "层叠 2–3 个复古像素窗口，下居中真机", h: "点击器标准 16:9 横版：左 48% 复古 OS 窗口与 3D 凸起参数按钮，右 52% 现代真机实演", s: "复古系统窗口套住真机" },
+      timeline: [["0–2.2s", "复古开机提示音 + 3 个像素窗口层叠弹出，像素箭头点击运行"], ["2.2–5s", "窗口内参数按钮 3D 按压下陷，右侧现代真机切入"], ["5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "复古系统弹窗「DONE ✓」定格 1.6s"], ["16–18s", "3D 凸起宝蓝 CTA 按钮，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-typewriter", "mo-tap-ripple"], terms: ["cam-static-lock", "rh-beat-sync", "rh-hold"],
+      avoid: "点击器严格只做 16:9 横版；严禁使用苹果/微软商标 Logo，仅借鉴通用 90 年代像素窗口视觉语言。",
+      summary: "90 年代复古像素窗口 + 3D 凸起灰按钮 + 像素光标，辨识度爆表的跨时代极客幽默风。",
+      scenes: "点击器 16:9 复古极客风、提词器创意口播、个人热点复古科技",
+      imgDesc: "Horizontal 16:9 nostalgic 1990s Classic OS 9 retro desktop window UI Auto Clicker ad on dithered light-grey desktop with stacked beveled grey windows, pinstripe title bars, pixel arrow cursor, bold pixel-grotesk headline 'CLICK LIKE IT'S 1999.', and a modern Android punch-hole phone on the right.",
+      source: { name: "1990s Classic OS / Vaporwave Retro Desktop UI", url: "https://dribbble.com/tags/retro-os" },
+      preview: { bg: "#C0C4CC", ink: "#111111", label: "AUTO_TAP.EXE", title: "OS 99.", sub: "90s 像素窗口 + 3D 凸起按钮", ctaText: "OK", cta: "background:#1D4ED8;color:#fff;border:2px outset #fff;border-radius:0", phone: "background:#fff;border:2px solid #111;border-radius:4px;color:#1D4ED8;box-shadow:5px 5px 0 #111", font: "mono", deco: "dots", dc: "rgba(17,17,17,.14)" },
+      css: ".os9-win{background:#E5E7EB;border:2px solid #111;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #9CA3AF,5px 5px 0 #111}"
+    },
+    {
+      id: "sty-memphis-80s", name: "80 年代孟菲斯 · 锯齿波浪撞色", en: "1980s Memphis Milano Pop", category: "高燃排版", tier: "S", date: "2026-12-30", batch: 14,
+      products: ["hotspot", "couple", "cleaner"],
+      palette: [{ hex: "#FFFDF7", role: "纯亮米白底" }, { hex: "#2563EB", role: "电光孟菲斯蓝" }, { hex: "#EC4899", role: "复古亮品红" }, { hex: "#FACC15", role: "芥末亮黄" }, { hex: "#111111", role: "斑马纹纯黑" }],
+      fonts: "高张力几何粗黑标题装进黄黑错位孟菲斯横幅（WIFI THAT POPS.），配亮粉胶囊眉标",
+      texture: "意大利孟菲斯学派标志性元素：锯齿波浪线、彩色三角/半圆、黑白斜条斑马纹几何块，活泼大胆",
+      phone: "正面真机压在缤纷几何波浪之上，极高视觉活力与信息流截停力",
+      layout: { v: "上黄黑错位标题横幅，四周孟菲斯锯齿波浪与斑马纹几何，下居中真机", h: "左 46% 孟菲斯大字横幅与彩色锯齿图形，右 54% 真机演示", s: "孟菲斯几何图形满铺四边，真机居中" },
+      timeline: [["0–2s", "锯齿波浪线与彩色三角错峰弹入（mo-spring-pop），黄黑大字横幅砸入"], ["2–5s", "真机推近，黑白斑马纹几何块在背后微动视差"], ["5–13s", "演示本品真实核心功能快节奏录屏"], ["13–16s", "孟菲斯彩色卖点徽章连切定格 1.6s"], ["16–18s", "亮粉黑边错位投影 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-color-wipe", "mo-marquee"], terms: ["rh-beat-sync", "cam-whip-pan", "rh-hold"],
+      avoid: "孟菲斯几何元素保留在真机外围留白区，屏幕内保持干净可读，避免视觉过载。",
+      summary: "80 年代意大利孟菲斯学派：锯齿波浪 + 斑马纹几何 + 电蓝/亮粉/明黄撞色，大胆潮酷一眼出挑。",
+      scenes: "个人热点高能买量、情侣倒数日复古潮玩、扬声器清洁活力首帧",
+      imgDesc: "Vertical 9:16 iconic 1980s Memphis Milano geometric pop art Personal Hotspot ad on off-white bursting with electric-blue zigzag squiggles, hot-pink triangles, mustard circles, black-and-white stripe blocks, bold headline 'WIFI THAT POPS.', and a front-facing Android phone.",
+      source: { name: "Memphis Milano 1980s Design Movement", url: "https://www.behance.net/search/projects/memphis%20design" },
+      preview: { bg: "#FFFDF7", ink: "#111111", label: "MEMPHIS · 80S", title: "POPS!", sub: "锯齿波浪 + 斑马纹 + 蓝粉黄撞色", ctaText: "Share", cta: "background:#EC4899;color:#fff;box-shadow:4px 4px 0 #111;border-radius:4px", phone: "background:#fff;border:3px solid #111;border-radius:14px;color:#2563EB;box-shadow:7px 7px 0 #FACC15", font: "display", deco: "dots", dc: "rgba(37,99,235,.22)" },
+      css: ".memphis-stripe{background:repeating-linear-gradient(45deg,#111 0 6px,#fff 6px 12px)}"
+    },
+    {
+      id: "sty-holo-foil", name: "全息镭射银卡 · 幻彩金属反光", en: "Holographic Iridescent Foil", category: "现代科技", tier: "S", date: "2026-12-30", batch: 14,
+      products: ["cleaner", "hotspot", "couple"],
+      palette: [{ hex: "#E2E8F0", role: "镜面银箔底" }, { hex: "#A855F7", role: "镭射幻彩紫" }, { hex: "#38BDF8", role: "镭射冰青光" }, { hex: "#F472B6", role: "镭射玫瑰金" }, { hex: "#0F172A", role: "铬黑锐字" }],
+      fonts: "锋利铬黑现代无衬线标题（HOLO-PURE SOUND.）+ 金属银框等宽编号（FOIL EDITION）",
+      texture: "高反光镜面银箔材质，随角度扫过细腻的青/紫/粉/金全息彩虹镭射光带，潮牌银袋/限量球星卡质感",
+      phone: "银色正面真机置于流动镭射银箔上，高光质感拉满",
+      layout: { v: "全息镭射银箔满铺，上铬黑锐字，下居中银色真机", h: "左 46% 镭射光带与铬黑大字，右 54% 真机特写演示", s: "镭射斜光扫过全屏，真机居中" },
+      timeline: [["0–2.4s", "一道幻彩全息镭射光带斜扫过银箔画布，铬黑标题浮现"], ["2.4–5.5s", "银色真机落位，金属边缘泛出幻彩高光"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "限量镭射徽章与结果定格 1.6s"], ["16–18s", "铬黑底流光扫边 CTA（mo-shimmer-cta），停稳 ≥2s"]],
+      motions: ["mo-shimmer-cta", "mo-phone-float", "mo-blur-in"], terms: ["lt-sunbeam-prism", "lt-caustic-rim", "cam-orbit"],
+      avoid: "镭射反光保持高级丝绸金属质感，避免低质彩虹渐变发土；文字用深铬黑保对比。",
+      summary: "潮牌全息镭射银卡：镜面银箔 + 流动青紫粉幻彩反光带，极具未来潮流与收藏卡片高级感。",
+      scenes: "扬声器清洁潮流声波、个人热点旗舰科技、情侣限量纪念卡",
+      imgDesc: "Vertical 9:16 dazzling holographic iridescent silver foil packaging Speaker Cleaner ad on mirror-silver foil catching rainbow cyan, violet, and rose-gold prism ribbons, sharp black-chrome headline 'HOLO-PURE SOUND.', silver Android punch-hole phone with gleaming water droplets.",
+      source: { name: "Holographic Foil Packaging / 潮牌镭射印刷趋势", url: "https://dribbble.com/tags/holographic" },
+      preview: { bg: "linear-gradient(125deg,#E2E8F0 0%,#C4B5FD 28%,#A5F3FC 52%,#FBCFE8 76%,#E2E8F0 100%)", ink: "#0F172A", label: "FOIL · EDITION", title: "Holo Pure.", sub: "镜面银箔 + 幻彩全息镭射反光", ctaText: "Clean", cta: "background:#0F172A;color:#fff", phone: "background:#0F172A;border:2px solid #fff;border-radius:16px;color:#A5F3FC;box-shadow:0 16px 36px rgba(168,85,247,.28)" },
+      css: ".holo{background:linear-gradient(125deg,#E2E8F0,#C4B5FD,#A5F3FC,#FBCFE8,#E2E8F0);background-size:200% 200%}"
+    },
+    {
+      id: "sty-showa-retro", name: "昭和复古海报 · 日式电车广告", en: "Japanese Showa Retro Poster", category: "印刷版画", tier: "S", date: "2026-12-30", batch: 14,
+      products: ["couple", "watermark", "hotspot"],
+      palette: [{ hex: "#F6EFE0", role: "昭和旧纸米" }, { hex: "#C83E37", role: "昭和砖红" }, { hex: "#1B3A5C", role: "昭和群青蓝" }, { hex: "#E9B44C", role: "复古姜黄" }],
+      fonts: "厚重复古日系招牌粗体字（砖红与群青蓝双色压印）+ 椭圆复古标章与双线角框",
+      texture: "1970–80 年代日本昭和汽水/电车招贴画风：轻微泛黄纸纹 + 太阳放射光束 + 复古粗体徽章框",
+      phone: "正面真机置于复古招贴画框中央，像一张穿越而来的趣味昭和海报",
+      layout: { v: "复古双线外框 + 顶部放射射线大字招牌，下居中真机", h: "左 46% 昭和招牌大字与复古标章，右 54% 真机演示", s: "放射射线铺底，真机居中" },
+      timeline: [["0–2.4s", "复古纸纹与放射射线展开，砖红招牌大字逐字弹入"], ["2.4–5.5s", "真机升起，姜黄色复古标章盖下核心卖点"], ["5.5–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "昭和复古标章成果定格 1.6s"], ["16–18s", "砖红底米白字 CTA，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-mask-wipe", "mo-stagger-up"], terms: ["lt-film-grain", "cam-frame-in-frame", "rh-hold"],
+      avoid: "日系复古色保持醇厚砖红与群青，不要用现代荧光色；海外多语种同样可用复古粗体拉丁字完美落地。",
+      summary: "1980s 日本昭和招贴海报：旧纸米底 + 砖红/群青双色招牌大字 + 放射射线，复古吸睛零撞款。",
+      scenes: "情侣倒数日复古浪漫、水印相机胶片打卡、个人热点日韩/全球创意买量",
+      imgDesc: "Vertical 9:16 1980s Japanese Showa retro transit poster Couple Countdown ad on aged cream paper with muted brick-red and deep indigo bold retro display typography, subtle sunburst rays, vintage oval badge, and a front-facing Android phone.",
+      source: { name: "1980s Japanese Showa Graphic Poster Archive", url: "https://www.behance.net/search/projects/japanese%20retro%20poster" },
+      preview: { bg: "#F6EFE0", ink: "#1B3A5C", label: "SHOWA · 1984", title: "RETRO DAY.", sub: "昭和旧纸 + 砖红群青招牌大字", ctaText: "Start", cta: "background:#C83E37;color:#F6EFE0;border-radius:4px", phone: "background:#FFFDF7;border:3px solid #1B3A5C;border-radius:12px;color:#C83E37;box-shadow:5px 5px 0 #E9B44C", font: "display", deco: "noise" },
+      image: "assets/research_261230_10.jpg",
+      css: ".showa{background:#F6EFE0;border:4px double #1B3A5C;color:#C83E37}"
+    },
+    {
+      id: "sty-thermal-ir", name: "红外热成像仪 · 能量热力光谱", en: "FLIR Thermal Infrared Map", category: "暗场科技", tier: "S", date: "2026-12-30", batch: 14,
+      products: ["cleaner", "hotspot", "watermark"],
+      palette: [{ hex: "#0D0829", role: "冷区深靛紫" }, { hex: "#B91C68", role: "中温品红" }, { hex: "#F97316", role: "高温炽橘" }, { hex: "#FEF08A", role: "核心炽白黄" }],
+      fonts: "科学热像仪等宽 OSD 字体（MAX 165HZ / SIGNAL 99% / IR-CAM）+ 右侧竖向伪彩色温标尺",
+      texture: "FLIR 红外热成像仪伪彩热力梯度（深紫→品红→炽橘→亮黄）+ 中心十字测温准星，极客视觉冲击力炸裂",
+      phone: "正面真机居中化作热力能量源，信号/声波最强处泛出炽橘亮黄热力晕",
+      layout: { v: "上等宽热像读数与大字，中热力伪彩晕托起真机，右侧竖向色温标尺", h: "左 46% 热像大字与能量热力分布，右 54% 真机实演配竖向色标", s: "热力同心晕居中扩散，右侧色标" },
+      timeline: [["0–2.2s", "红外热像十字准星扫过锁定中心，热力光谱由冷紫升温至炽黄"], ["2.2–5.2s", "真机推近，信号/声波能量核心爆出高温亮橘光环"], ["5.2–13s", "演示本品真实核心功能操作录屏，右侧色温标尺同步攀升"], ["13–16s", "峰值能量读数定格 1.6s"], ["16–18s", "炽橘底黑字 CTA，停稳 ≥2s"]],
+      motions: ["mo-number-roll", "mo-orbit", "mo-highlight-box"], terms: ["lt-glow", "cam-snap-zoom", "rh-beat-sync"],
+      avoid: "热力伪彩保持平滑过渡不显脏；屏幕内 UI 文字保持高对比白/黑清晰可读。",
+      summary: "科学红外热成像仪（FLIR）：深紫→品红→炽橘→亮黄热力伪彩 + 十字准星与色温标尺，硬核视觉钩子。",
+      scenes: "扬声器清洁声波能量可视化、个人热点强信号热力图、水印相机科技打卡",
+      imgDesc: "Vertical 9:16 scientific FLIR thermal infrared heat-map camera aesthetic for a Personal Hotspot / Speaker Cleaner app: glowing false-color thermal spectrum from deep indigo-purple through magenta and fiery orange to hot yellow, white crosshair reticle and vertical temperature/signal color scale bar on right, bold white monospace headline, front-facing Android phone.",
+      source: { name: "FLIR Thermal Gradient Graphic Design Trend", url: "https://dribbble.com/tags/thermal" },
+      preview: { bg: "radial-gradient(55% 55% at 50% 55%,#FEF08A 0%,#F97316 28%,#B91C68 58%,#0D0829 100%)", ink: "#FFFFFF", label: "IR-SCAN // MAX", title: "FULL HEAT.", sub: "红外伪彩热力谱 + 测温准星色标", ctaText: "Boost", cta: "background:#FEF08A;color:#0D0829;border-radius:4px", phone: "background:#0D0829;border:1.5px solid #FEF08A;border-radius:14px;color:#F97316", font: "mono" },
+      image: "assets/research_261230_11.jpg",
+      css: ".thermal{background:radial-gradient(circle,#FEF08A,#F97316 30%,#B91C68 60%,#0D0829 100%)}"
+    },
+    {
+      id: "sty-pixel-16bit", name: "16-Bit 像素掌机 · 治愈像素风", en: "16-Bit Cozy Pixel Art", category: "高燃排版", tier: "S", date: "2026-12-30", batch: 14,
+      products: ["screen", "couple", "hotspot"],
+      palette: [{ hex: "#7DD3FC", role: "像素晴空蓝" }, { hex: "#86EFAC", role: "像素草原绿" }, { hex: "#FEF08A", role: "像素金币黄" }, { hex: "#1E1B4B", role: "像素描边靛" }],
+      fonts: "清晰 16-Bit 像素字体 + 像素风血条/专注能量条、像素白云与像素爱心图标，复古治愈又抓眼",
+      texture: "精致 16-Bit 独立像素插画风（星露谷/复古电子宠物质感）：锐利像素锯齿描边、像素对话框与蓝天草地",
+      phone: "正面真机装进像素边框中，顶部漂浮像素白云与专注能量条，年轻受众天然停滑",
+      layout: { v: "上像素晴空与像素大字，下居中真机配像素对话框与能量条", h: "左 46% 像素风景、像素大字与能量条，右 54% 真机实演", s: "像素边框包边，真机居中" },
+      timeline: [["0–2.2s", "8-bit 清脆叮咚声 + 像素云朵飘入，像素能量条一格格涨满"], ["2.2–5.2s", "真机弹出，底部像素对话框逐字打出痛点与解法（mo-typewriter）"], ["5.2–13s", "演示本品真实核心功能操作录屏"], ["13–16s", "像素「LEVEL UP / FOCUS DONE」提示框定格 1.6s"], ["16–18s", "像素凸起黄按钮 CTA，停稳 ≥2s"]],
+      motions: ["mo-typewriter", "mo-spring-pop", "mo-progress-fill"], terms: ["rh-beat-sync", "cam-static-lock", "rh-hold"],
+      avoid: "注意：点击器项目严禁使用像素游戏化暗示，本风格优先用于屏幕控制、情侣倒数日、个人热点等合规产品！",
+      summary: "精致 16-Bit 像素艺术：晴空蓝 + 草原绿 + 像素云朵/能量条/对话框，复古治愈且极具信息流辨识度。",
+      scenes: "屏幕控制专注养成、情侣倒数日像素纪念、个人热点年轻趣味买量（避开点击器）",
+      imgDesc: "Vertical 9:16 charming 16-bit cozy pixel-art UI mobile app ad for a Screen Control app on bright pixel sky-blue and meadow-green backdrop with crisp pixel clouds, pixel hourglass icon, retro pixel dialog box headline 'LEVEL UP YOUR FOCUS.', and a front-facing Android punch-hole phone displaying a clean focus timer.",
+      source: { name: "16-Bit Indie Pixel Art UI / 复古像素插画美学", url: "https://dribbble.com/tags/pixel-art-ui" },
+      preview: { bg: "linear-gradient(180deg,#7DD3FC 0 65%,#86EFAC 65%)", ink: "#1E1B4B", label: "16-BIT · PIXEL", title: "FOCUS UP!", sub: "晴空草原像素画 + 像素能量条", ctaText: "START", cta: "background:#FEF08A;color:#1E1B4B;border:2px solid #1E1B4B;border-radius:0;box-shadow:3px 3px 0 #1E1B4B", phone: "background:#fff;border:3px solid #1E1B4B;border-radius:6px;color:#1E1B4B;box-shadow:5px 5px 0 #1E1B4B", font: "mono" },
+      image: "assets/research_261230_12.jpg",
+      css: ".pixel-box{border:3px solid #1E1B4B;box-shadow:4px 4px 0 #1E1B4B;image-rendering:pixelated}"
+    },
+    {
+      id: "sty-dopamine-bento-ui", name: "柔彩多巴胺 Bento · 错落三屏", en: "Dopamine Pastel Bento UI", category: "现代科技", tier: "S", date: "2026-12-31", batch: 15,
+      products: ["screen", "couple", "hotspot", "cleaner", "prompter"],
+      palette: [{ hex: "#9BA7B8", role: "灰蓝紫柔光海报底" }, { hex: "#F7F8FA", role: "浅灰白大圆角屏底" }, { hex: "#F4C2D7", role: "柔粉多巴胺色卡" }, { hex: "#144D53", role: "深青绿视觉锚点卡" }, { hex: "#D6C6F7", role: "薰衣草紫胶囊标签" }],
+      fonts: "粗黑现代无衬线中文主标 + Inter/SF Pro 干净英文与大号清晰数字指标，轻重层级拉满",
+      texture: "柔和氛围渐变底 + 大圆角（22px）Bento 网格卡片 + 迷你柱状图/情绪贴纸 + 1 块深青绿锚点卡压稳重心",
+      phone: "三台无边框大圆角手机呈「左高—中低—右高」波浪式错落排布，呼吸感与现代感极强",
+      layout: { v: "上居中粗黑标题与极细科技眉标，下波浪错落三屏或推近主屏 Bento 卡片", h: "左 42% 标题与多巴胺胶囊标签组，右 58% 三屏错落真机阵型", s: "居中错落双屏/三屏 + 顶部精炼主标" },
+      timeline: [["0–2.2s", "柔和灰蓝紫渐变铺底，三台无边框手机呈波浪错落上浮入场（mo-stagger-up）"], ["2.2–5s", "镜头推近主真机，柔粉/薰衣草/薄荷绿 Bento 色块依次弹起，深青绿主卡高亮聚焦"], ["5–13s", "演示本品真实核心功能操作录屏，穿插迷你柱状状态条增长动效"], ["13–15.5s", "拉回三屏错落阵型，胶囊标签轻盈浮动停稳"], ["15.5–18s", "纯净粗体主标与深青绿胶囊 CTA 定版 ≥2s"]],
+      motions: ["mo-stagger-up", "mo-spring-pop", "mo-progress-fill"], terms: ["lt-soft-pastel-bloom", "cam-zoom-in", "rh-hold"],
+      avoid: "不要把所有卡片都做成高饱和荧光色，必须保留大面积浅灰白留白与 1 块深青绿/纯黑锚点卡稳住画面",
+      summary: "粉彩多巴胺 Bento 色块 + 1 块深青绿重点锚点卡 + 左高中低右高三屏波浪错落排布，年轻通透又有现代秩序感。",
+      scenes: "屏幕控制、情侣倒数日、个人热点、扬声器清洁与效率工具类 App 现代化升级片",
+      imgDesc: "Vertical 9:16 modern dopamine pastel Bento mobile UI ad on soft blue-lavender gradient background with three frameless smartphones arranged in high-low-high staggered wave, pastel pink and lavender cards anchored by one deep teal hero card.",
+      source: { name: "小红书 · 白水柒《移动端页面灵感积累 | 多巴胺配色》", url: "https://www.xiaohongshu.com/discovery/item/69e59c09000000001b021256?source=webshare&xhsshare=pc_web&xsec_token=ABYjwRqWR8Pl34GlaNwlaPXJUkmgBpJg7PLQuyjJG1W4E=&xsec_source=pc_share" },
+      preview: { bg: "linear-gradient(180deg,#9BA7B8,#CFD5DF)", ink: "#FFFFFF", label: "DOPAMINE · BENTO", title: "FRESH FLOW.", sub: "柔彩多巴胺卡片 + 深青绿锚点", ctaText: "Try Now", cta: "background:#144D53;color:#fff;border-radius:999px", phone: "background:#F7F8FA;border-radius:18px;color:#144D53;box-shadow:0 12px 24px rgba(15,23,42,.15)" },
+      image: "assets/research_261231_05.jpg",
+      css: ".dopa-card{border-radius:22px;background:#F4C2D7}.dopa-anchor{background:#144D53;color:#fff}"
+    },
+    {
+      id: "sty-hazy-glow-aura", name: "朦胧光感 · 柔焦弥散光", en: "Hazy Diffused Glow Aura", category: "温暖生活", tier: "S", date: "2026-12-31", batch: 15,
+      products: ["screen", "couple", "prompter", "watermark"],
+      palette: [{ hex: "#F5F6F8", role: "空气感浅灰白底" }, { hex: "#C4B5FD", role: "薰衣草紫弥散光晕" }, { hex: "#FBCFE8", role: "樱花粉柔焦光斑" }, { hex: "#93C5FD", role: "柔雾天蓝过渡光" }, { hex: "#1E293B", role: "深藏青清晰正文" }],
+      fonts: "轻盈人文无衬线体 + 优雅古典衬线体做情绪主标（如 How are you feeling today?），极细数字与胶囊小标",
+      texture: "高度羽化的多层径向弥散光斑（Diffused Glow）+ 轻磨砂半透明悬浮条 + 柔焦景深摄影拼贴，彻底去掉生硬实线分割",
+      phone: "纯净浅白真机配中心放射状光球/花瓣光晕与半圆进度弧线，情绪治愈且极其高级",
+      layout: { v: "上深藏青大标题配极浅灰衬底大字，中下真机内置柔焦弥散光晕与悬浮毛玻璃胶囊", h: "左 44% 柔和渐变光斑与衬线主标，右 56% 双机柔焦界面对比", s: "居中柔和光晕真机 + 极简空气留白" },
+      timeline: [["0–2.4s", "纯白画布上薰衣草紫与樱花粉弥散光晕缓缓呼吸浮现，衬线主标轻盈淡入"], ["2.4–5.2s", "真机与柔焦磨砂悬浮卡片滑入，中心放射光球随节奏微脉动"], ["5.2–13s", "切入本品真实功能录屏（专注计时/纪念日卡片/流畅提词）"], ["13–15.8s", "柔焦光斑轻扫定格核心结果卡片，保持 1.6s 呼吸停顿"], ["15.8–18s", "极简纯白/藏青胶囊 CTA 收口，停稳 ≥2s"]],
+      motions: ["mo-breathe-ring", "mo-stagger-up", "mo-number-roll"], terms: ["lt-soft-pastel-bloom", "lt-sunbeam-prism", "rh-hold"],
+      avoid: "模糊光晕切忌盖住核心操作文字，正文与按钮必须保持深藏青/炭黑高对比度，确保小屏一眼可读",
+      summary: "空气感浅灰白底 + 薰衣草紫/樱花粉/柔雾蓝多层羽化弥散光晕 + 轻毛玻璃悬浮条，治愈梦幻且极富呼吸感。",
+      scenes: "屏幕控制冥想专注、情侣倒数日浪漫氛围、提词器轻盈创作、水印相机治愈系日记",
+      imgDesc: "Vertical 9:16 hazy diffused glow aura mobile UI ad on airy off-white canvas with soft feathered lavender (#C4B5FD), sakura pink (#FBCFE8), and misty periwinkle radial light blooms, frosted glass floating pills, elegant serif headline, and clean smartphone mockup.",
+      source: { name: "小红书 · 时柒《UI灵感分享-朦胧光感》", url: "https://www.xiaohongshu.com/discovery/item/6b1ad8ef000000001201d86b?source=webshare&xhsshare=pc_web&xsec_token=ABnBeb5sysdQv-Yei_yzrQu89XG5WuoKuT176je9sTNXI=&xsec_source=pc_share" },
+      preview: { bg: "radial-gradient(60% 60% at 75% 30%,rgba(196,181,253,.65),transparent 65%),radial-gradient(55% 55% at 25% 75%,rgba(251,207,232,.7),transparent 65%),#F8FAFC", ink: "#1E293B", label: "HAZY · AURA", title: "Soft Focus.", sub: "薰衣草紫×樱花粉柔焦弥散光", ctaText: "Relax", cta: "background:#1E293B;color:#fff;border-radius:999px", phone: "background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:18px;color:#6D28D9;backdrop-filter:blur(10px)", font: "serif" },
+      image: "assets/research_261231_01.jpg",
+      css: ".hazy-aura{background:radial-gradient(circle at 75% 30%,rgba(196,181,253,.55),transparent 60%),radial-gradient(circle at 25% 75%,rgba(251,207,232,.55),transparent 60%),#F8FAFC}"
+    },
+    {
+      id: "sty-soft-sky-gradient", name: "柔和天光渐变 · 轻盈数据卡", en: "Soft Daylight Aura Gradient", category: "现代科技", tier: "S", date: "2026-12-31", batch: 15,
+      products: ["screen", "hotspot", "cleaner", "couple", "watermark"],
+      palette: [{ hex: "#F7F8FA", role: "纯净奶白下半画布" }, { hex: "#74B9FF", role: "天光晴蓝顶部渐变" }, { hex: "#F5C26B", role: "暖琥珀金日光渐变" }, { hex: "#D9A7F7", role: "紫粉蜜桃晨光渐变" }, { hex: "#1F2937", role: "深炭黑高对比主按钮" }],
+      fonts: "现代几何无衬线体（SF Pro / Inter），顶部超大号加粗核心数据数字（如 13,143 / 1644）+ 底部极细清爽明细标签",
+      texture: "标志性「顶部天光色向底部纯白自然消融」线性/径向渐变 + 极轻弥散投影白卡 + 局部磨砂玻璃浮层，过渡丝滑无色带",
+      phone: "上下分段式真机界面：上半区铺柔和天光渐变承载核心指标大数字，下半区纯白圆角卡片展示清晰操作列表，配纯黑胶囊 CTA 压稳重心",
+      layout: { v: "上渐变紫蓝标题 + 下单机/双机上下分段式天光渐变界面，超大核心数字居中吸睛", h: "左 45% 天光渐变主标题与核心指标大数字，右 55% 真机清晰明细演示", s: "顶部天光渐消至纯白，真机居中" },
+      timeline: [["0–2s", "顶部天光渐变（晴蓝/暖琥珀/紫粉）自上而下柔光铺开，核心大数字滚动定格（mo-number-roll）"], ["2–5s", "下半部分纯白圆角明细卡片轻盈上浮，底部深炭黑胶囊主按钮弹出"], ["5–13s", "演示本品真实核心功能操作录屏，配多色柔和进度条平滑填充"], ["13–15.8s", "数据前后对比卡清晰呈现（如网速提升/专注时长/清洁完成），停稳 1.6s"], ["15.8–18s", "纯净奶白底 + 天光晕染 + 深炭黑胶囊 CTA 定版 ≥2s"]],
+      motions: ["mo-number-roll", "mo-stagger-up", "mo-progress-fill"], terms: ["lt-sunbeam-prism", "lt-soft-pastel-bloom", "rh-hold"],
+      avoid: "切忌整屏糊满高饱和渐变导致文字看不清，下半区务必消融回纯净奶白，且主 CTA 用深炭黑压住重心",
+      summary: "顶部天光色（晴蓝/暖琥珀/紫粉）向底部纯白自然消融 + 超大号核心数字 + 深炭黑胶囊按钮，轻盈通透且极适合数据类工具 App。",
+      scenes: "个人热点测速/流量统计、屏幕控制专注洞察、扬声器清洁进度、健康效率类现代工具广告",
+      imgDesc: "Vertical 9:16 soft daylight gradient mobile UI ad featuring sky-blue (#74B9FF) and warm amber (#F5C26B) smooth top-to-white vanishing gradient, oversized crisp bold metric numbers, clean white rounded lower detail cards, and solid charcoal-black pill CTA button.",
+      source: { name: "小红书 · 时柒《UI灵感分享-柔和渐变》", url: "https://www.xiaohongshu.com/discovery/item/6aba8a2d000000001500ea95?source=webshare&xhsshare=pc_web&xsec_token=ABDlA0VrlN1f7MYOZYcIBHvnFsXI3WKWmJENS95hSD8gU=&xsec_source=pc_share" },
+      preview: { bg: "linear-gradient(180deg,#74B9FF 0%,#D8ECFF 42%,#F8FAFC 85%)", ink: "#1F2937", label: "SOFT · GRADIENT", title: "13,143", sub: "顶部天光渐消至纯白 + 轻盈数据卡", ctaText: "Start Now", cta: "background:#1F2937;color:#fff;border-radius:999px", phone: "background:linear-gradient(180deg,#F5C26B 0%,#FFFDF9 55%);border-radius:18px;color:#1F2937;box-shadow:0 12px 24px rgba(15,23,42,.1)" },
+      image: "assets/research_261231_02.jpg",
+      css: ".sky-fade{background:linear-gradient(180deg,#74B9FF 0%,#EBF5FF 48%,#FFFFFF 100%)}"
+    },
+    {
+      id: "sty-overseas-boarding", name: "海外电子凭证 · 高秩序票根卡", en: "Overseas E-Ticket & Pass Card", category: "现代科技", tier: "S", date: "2026-12-31", batch: 15,
+      products: ["hotspot", "watermark", "clicker", "screen"],
+      palette: [{ hex: "#0F1E36", role: "深海军蓝/暗黑凭证外底" }, { hex: "#FFFFFF", role: "高反差纯白拟物票根卡" }, { hex: "#3B82F6", role: "电光蓝/航线指示色" }, { hex: "#4ADE80", role: "荧光薄荷绿状态高亮" }, { hex: "#64748B", role: "秩序感浅灰字段标签" }],
+      fonts: "高几何感无衬线字体（Inter / Plus Jakarta Sans），核心代码/参数（如 CDG → JFK / 5G · 2.4GHz）超大加粗，辅助字段极小浅灰，对齐严苛",
+      texture: "标志性拟物票根结构：左右内凹半圆缺口（Ticket Notch）+ 水平虚线撕裂线 + 高对比条形码/二维码 + 世界地图点阵暗纹或同心圆雷达",
+      phone: "深蓝或纯黑高对比背景衬托纯白票根凭证卡，强信息层级两段式网格（小标签在上 + 大加粗数据在下），专业感拉满",
+      layout: { v: "上深底配荧光薄荷绿高亮主标，下居中高反差纯白内凹缺口电子凭证/真机卡片", h: "左 46% 暗底强对比标题与点阵航线参数，右 54% 电子凭证/真机实演（极适合点击器 16:9 与个人热点）", s: "深海军蓝居中票根卡 + 底部条形码/二维码核验区" },
+      timeline: [["0–2.2s", "深海军蓝点阵地图背景展开，白+荧光薄荷绿主标切入，电子票根卡片带内凹缺口滑入"], ["2.2–5.2s", "卡片上半区关键参数逐格点亮（状态/速度/坐标/时间），虚线撕裂线光束扫过"], ["5.2–13s", "切入本品真实功能录屏（个人热点一键扫码连接 / 水印相机坐标凭证 / 点击器参数面板）"], ["13–15.8s", "二维码/核验条形码居中微放大定格，荧光绿 Verified 胶囊亮起"], ["15.8–18s", "电光蓝/荧光绿高对比 CTA 按钮稳停 ≥2s"]],
+      motions: ["mo-ticket-tear", "mo-number-roll", "mo-stagger-up"], terms: ["cam-static-lock", "lt-signal-ripple", "rh-beat-sync"],
+      avoid: "切忌字段堆砌无层级，必须严格遵循「极小弱灰标签在上 + 超大粗黑数据在下」的两段式票据秩序",
+      summary: "深海军蓝/暗黑高对比外底 + 纯白内凹半圆缺口拟物票根 + 虚线/条形码/点阵地图，极度契合扫码热点、GPS 水印与海外高专业感工具 App。",
+      scenes: "个人热点扫码共享凭证、水印相机时间戳防伪凭证、点击器 16:9 高秩序参数面板、海外高转化科技感广告",
+      imgDesc: "Vertical 9:16 overseas digital boarding-pass and e-ticket UI ad on deep navy dark canvas (#0F1E36) with subtle dotted world map, crisp white notched ticket card with dashed divider, bold structured typography, barcode/QR code section, and vibrant mint-green (#4ADE80) status pill.",
+      source: { name: "小红书 · 温佳.wynja《海外票据信息凭证页面设计分享》", url: "https://www.xiaohongshu.com/discovery/item/6a042f52000000003501f652?source=webshare&xhsshare=pc_web&xsec_token=AB-Xwjm0IIZjmtLO6xI7R82J4tLFmdvhhKB-AUmLEgnJA=&xsec_source=pc_share" },
+      preview: { bg: "linear-gradient(180deg,#0B1424,#162947)", ink: "#FFFFFF", label: "E-PASS // VERIFIED", title: "INSTANT PASS.", sub: "深蓝高对比 + 内凹缺口拟物票根", ctaText: "Connect", cta: "background:#4ADE80;color:#0B1424;border-radius:10px", phone: "background:#FFFFFF;border-radius:14px;color:#0F1E36;box-shadow:0 14px 28px rgba(0,0,0,.45)", deco: "dots", dc: "rgba(148,163,184,.18)" },
+      image: "assets/research_261231_03.jpg",
+      css: ".ticket-card{background:#fff;border-radius:18px;position:relative}.ticket-sep{border-top:2px dashed #CBD5E1;margin:14px 0}"
+    },
+    {
+      id: "sty-mojito-jelly-bento", name: "微醺冰蓝玫粉 · 3D 果冻 Bento", en: "Mojito Ice-Blue & Jelly Pink Bento", category: "高燃排版", tier: "S", date: "2026-12-31", batch: 15,
+      products: ["couple", "hotspot", "cleaner", "prompter"],
+      palette: [{ hex: "#F7F8FA", role: "纯白/冷灰白画布底" }, { hex: "#A8E1FF", role: "冰感天蓝 Bento 色块" }, { hex: "#FF66C4", role: "荧光玫粉霓虹撞色" }, { hex: "#111111", role: "纯黑压阵粗标与金属瓶盖" }, { hex: "#FFFFFF", role: "通透亚克力磨砂高光" }],
+      fonts: "字重敦实的紧凑粗黑中文字体（配星号 *、阶梯错落旋转字母）+ 现代几何英文 + 局部手写连笔描边体与 × 点阵装饰",
+      texture: "大圆角 Bento 网格拼块 + 3D 通透果冻/玻璃亚克力元素 + 磨砂悬浮时间片 + 写实拉丝金属瓶盖/热敏小票混搭，潮流感与商业完成度极高",
+      phone: "前景一台微倾（-12° ~ -18°）iPhone/Android 真机斜压在规整的冰蓝/荧光粉 Bento 网格上，打破呆板并拉出强烈立体景深",
+      layout: { v: "满屏冰蓝+荧光玫粉+浅灰大圆角 Bento 色块，前景斜角真机压轴突出核心功能", h: "左 48% 冰蓝/玫粉潮玩 Bento 拼块与粗黑阶梯标题，右 52% 微倾真机与 3D 透明贴片", s: "Bento 四宫格色块铺底 + 居中微倾真机破框" },
+      timeline: [["0–2s", "冰感天蓝、荧光玫粉、浅冷灰 Bento 圆角色块按节拍依次弹出拼合"], ["2–4.8s", "前景微倾真机破框滑入，带磨砂透明 3D 玻璃贴片与错落旋转大字跳动"], ["4.8–13s", "镜头拉正聚焦真机，流畅展示本品真实核心功能录屏，穿插热敏小票/潮玩小徽章反馈"], ["13–15.8s", "荧光玫粉渐变宽幅横幅滑出定格核心卖点（带星号 * 潮流标点）"], ["15.8–18s", "纯黑胶囊 CTA + 冰蓝玫粉撞色 Bento 定版，停稳 ≥2s"]],
+      motions: ["mo-spring-pop", "mo-stagger-up", "mo-color-wipe"], terms: ["cam-dolly-zoom", "lt-paper-drop", "rh-beat-sync"],
+      avoid: "切忌把纯白/浅冷灰留白区块填满，冰蓝与荧光玫粉必须靠冷灰白留白和纯黑粗字压阵才显得通透高级",
+      summary: "冰感天蓝 × 荧光玫粉冷暖撞色 + 大圆角 Bento 网格 + 3D 通透果冻玻璃态 + 前景倾斜真机破框，年轻潮流且极具视觉冲击力。",
+      scenes: "情侣倒数日潮流恋爱片、个人热点年轻时尚买量、扬声器清洁炫酷声波果冻风、提词器 Z 世代创作者片",
+      imgDesc: "Vertical 9:16 trendy Gen-Z Bento grid mobile app ad with icy sky-blue (#A8E1FF), glowing neon jelly magenta-pink (#FF66C4), and crisp cool-white (#F7F8FA) rounded modules, translucent 3D frosted glass badges, bold black playful typography with asterisks, and a tilted modern smartphone overlapping the foreground.",
+      source: { name: "小红书 · 温酒大人《来一杯微醺mojito🤍🩵》", url: "https://www.xiaohongshu.com/discovery/item/694bcdef000000001e0167db?source=webshare&xhsshare=pc_web&xsec_token=AB8xiOseMzKvpXuzJkwCYaldN00N-SvH6Hb2XCu2DUwCU=&xsec_source=pc_share" },
+      preview: { bg: "linear-gradient(135deg,#A8E1FF 0 42%,#F7F8FA 42% 68%,#FF66C4 68%)", ink: "#111111", label: "9:30 PM · JELLY", title: "ICE POP*", sub: "冰蓝×荧光玫粉 3D 果冻 Bento", ctaText: "Try Now*", cta: "background:#111111;color:#fff;border-radius:999px", phone: "background:rgba(255,255,255,.88);border:2px solid #111;border-radius:18px;color:#111;transform:rotate(-8deg)" },
+      image: "assets/research_261231_04.jpg",
+      css: ".jelly-pink{background:linear-gradient(135deg,#FF85D0,#FF55B8);border-radius:22px}.ice-blue{background:#A8E1FF;border-radius:22px}"
+    }
+  ];
+  styles.forEach(s => { s.prompts = Object.assign(buildStylePrompts(s), s.prompts || {}); });
+
+  /* ------------------------------------------------------------------
+   * 常用动效积木（CSS 实时预览；renderAt 用法见 AI_STYLE_GUIDE.md）
+   * 每条：html（演示结构，类名以 id 为前缀）+ css（keyframes）+ gsap（逐帧写法）
+   * ------------------------------------------------------------------ */
+  const motions = [
+    { id: "mo-stagger-up", name: "错峰上浮入场", category: "入场", date: TODAY_SEED,
+      summary: "多行文字/卡片依次从下方 24px 上浮并淡入，间隔 80–120ms，最通用的高级入场。",
+      params: "y: 24→0 · opacity 0→1 · 0.5s · power3.out · stagger 0.1s", use: "标题、卖点列表、卡片组",
+      html: '<div class="mo-su"><span>Track every day</span><span>Never miss a date</span><span>Widgets included</span></div>',
+      css: ".mo-su{display:flex;flex-direction:column;gap:8px;font-size:22px;font-weight:700}.mo-su span{opacity:0;animation:moSu 3s cubic-bezier(.22,1,.36,1) infinite}.mo-su span:nth-child(2){animation-delay:.1s}.mo-su span:nth-child(3){animation-delay:.2s}@keyframes moSu{0%{opacity:0;transform:translateY(24px)}18%,82%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}",
+      gsap: "gsap.from('.line',{y:24,opacity:0,duration:.5,ease:'power3.out',stagger:.1})\n// renderAt: p=clamp((t-t0-i*0.1)/0.5); el.style.opacity=ease(p); el.style.transform=`translateY(${24*(1-ease(p))}px)`" },
+    { id: "mo-spring-pop", name: "弹性回弹放大", category: "强调", date: TODAY_SEED,
+      summary: "元素从 0.6 放大到 1.08 再回弹到 1，带过冲的 Q 弹感，适合按钮、贴纸、图标出场。",
+      params: "scale 0.6→1.08→1 · 0.45s · cubic-bezier(.34,1.56,.64,1)", use: "CTA、图标、贴纸、Hook 大字",
+      html: '<div class="mo-sp">Tap Once!</div>',
+      css: ".mo-sp{background:#FDE047;color:#111;font-weight:900;font-size:26px;padding:14px 28px;border:3px solid #111;border-radius:12px;box-shadow:5px 5px 0 #111;animation:moSp 2.4s cubic-bezier(.34,1.56,.64,1) infinite}@keyframes moSp{0%{transform:scale(.6);opacity:0}20%{transform:scale(1);opacity:1}85%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:0}}",
+      gsap: "gsap.from(el,{scale:.6,opacity:0,duration:.45,ease:'back.out(2.2)'})" },
+    { id: "mo-mask-wipe", name: "遮罩擦除揭示", category: "转场", date: TODAY_SEED,
+      summary: "用 clip-path 从左到右擦出文字或画面，干净利落的编辑感揭示。",
+      params: "clip-path inset(0 100% 0 0)→inset(0 0 0 0) · 0.6s · power4.inOut", use: "标题揭示、截图切换、瑞士风",
+      html: '<div class="mo-mw">CLEAR STEPS</div>',
+      css: ".mo-mw{font:900 38px/1 Arial Black,sans-serif;color:#fff;background:#E30613;padding:10px 18px;animation:moMw 2.6s cubic-bezier(.77,0,.18,1) infinite}@keyframes moMw{0%{clip-path:inset(0 100% 0 0)}25%,80%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}",
+      gsap: "gsap.fromTo(el,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.6,ease:'power4.inOut'})" },
+    { id: "mo-number-roll", name: "数字滚动定格", category: "数据", date: TODAY_SEED,
+      summary: "数字像老虎机一样逐位滚动后定格，强化数据卖点（天数、次数、分贝、时长）。",
+      params: "每位 translateY 0→-90% · 1.2s · power2.out · 末位多滚一圈", use: "恋爱天数、点击次数、专注时长、坐标读数",
+      html: '<div class="mo-nr">' + [1, 2, 3].map(() => '<span class="c"><i>' + [0,1,2,3,4,5,6,7,8,9].map(d => '<s>' + d + '</s>').join('') + '</i></span>').join('') + '<b>DAYS</b></div>',
+      css: ".mo-nr{display:flex;align-items:flex-end;gap:2px;font:800 64px/1 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}.mo-nr .c{height:64px;overflow:hidden;display:inline-block}.mo-nr i{display:flex;flex-direction:column;font-style:normal;animation:moNr 3s cubic-bezier(.16,1,.3,1) infinite}.mo-nr .c:nth-child(1) i{--to:-192px}.mo-nr .c:nth-child(2) i{--to:-384px;animation-delay:.08s}.mo-nr .c:nth-child(3) i{--to:-320px;animation-delay:.16s}.mo-nr s{text-decoration:none;height:64px;line-height:64px;display:block}.mo-nr b{font-size:16px;margin:0 0 10px 8px;color:#F59E0B}@keyframes moNr{0%{transform:translateY(0)}45%,90%{transform:translateY(var(--to))}100%{transform:translateY(var(--to));opacity:.3}}",
+      gsap: "// renderAt: val=Math.round(target*easeOutExpo(clamp((t-t0)/1.2))); el.textContent=val.toLocaleString()" },
+    { id: "mo-tap-ripple", name: "点击涟漪 + 指尖按压", category: "交互", date: TODAY_SEED,
+      summary: "手指/光标落点处扩散两圈涟漪，按钮同步按下 0.96，演示真实点击位置（落点必须按截图像素对齐）。",
+      params: "ring scale 0→2.4 · opacity .6→0 · 0.6s · 两圈间隔 0.15s · 按钮 scale .96", use: "点击器、所有功能操作演示",
+      html: '<div class="mo-tr"><div class="btn">Start</div><i></i><i></i></div>',
+      css: ".mo-tr{position:relative}.mo-tr .btn{width:110px;height:110px;border-radius:50%;background:#2563EB;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;animation:moTrB 2s infinite}.mo-tr i{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;border-radius:50%;border:3px solid #93C5FD;opacity:0;animation:moTr 2s ease-out infinite}.mo-tr i:nth-of-type(2){animation-delay:.15s}@keyframes moTr{0%,30%{transform:scale(.6);opacity:0}32%{opacity:.7}70%,100%{transform:scale(2.2);opacity:0}}@keyframes moTrB{0%,28%,40%,100%{transform:scale(1)}32%{transform:scale(.94)}}",
+      gsap: "tl.to(btn,{scale:.94,duration:.08}).to(btn,{scale:1,duration:.2,ease:'back.out(3)'}).fromTo(ring,{scale:.6,opacity:.7},{scale:2.2,opacity:0,duration:.6},'<')" },
+    { id: "mo-phone-float", name: "手机 3D 悬浮微倾", category: "产品展示", date: TODAY_SEED,
+      summary: "手机在 perspective 下做 ±8° 的缓慢 Y 轴摆动与上下 6px 漂浮，保持正面可读的同时有空间感。",
+      params: "perspective 1200px · rotateY ±8° · translateY ±6px · 4s · sine.inOut 循环", use: "产品主镜头、Hero 画面",
+      html: '<div class="mo-pf"><div class="ph"><b>9:41</b><span></span><span></span><span></span></div></div>',
+      css: ".mo-pf{perspective:1200px}.mo-pf .ph{width:110px;height:220px;border-radius:22px;background:linear-gradient(160deg,#1e293b,#0f172a);border:3px solid #334155;padding:14px 10px;display:flex;flex-direction:column;gap:8px;box-shadow:0 30px 50px -20px rgba(56,189,248,.5);animation:moPf 4s ease-in-out infinite}.mo-pf b{font-size:11px;color:#94A3B8}.mo-pf span{height:30px;border-radius:8px;background:rgba(56,189,248,.25)}@keyframes moPf{0%,100%{transform:rotateY(-8deg) translateY(0)}50%{transform:rotateY(8deg) translateY(-6px)}}",
+      gsap: "// renderAt: phone.style.transform=`rotateY(${8*Math.sin(t*Math.PI/2)}deg) translateY(${-6*Math.sin(t*Math.PI)}px)`" },
+    { id: "mo-shimmer-cta", name: "CTA 流光扫过", category: "强调", date: TODAY_SEED,
+      summary: "一道斜向高光从按钮左侧扫到右侧，每 2s 一次，引导视线到下载按钮。",
+      params: "伪元素 skewX(-20deg) · translateX -120%→220% · 0.8s · 间隔 1.6s", use: "结尾 CTA、价格标签、会员按钮",
+      html: '<div class="mo-sh">Download Free</div>',
+      css: ".mo-sh{position:relative;overflow:hidden;background:#2997FF;color:#fff;font-weight:800;font-size:22px;padding:14px 34px;border-radius:999px}.mo-sh::after{content:'';position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-120%) skewX(-20deg);animation:moSh 2.4s ease-in-out infinite}@keyframes moSh{0%,35%{transform:translateX(-120%) skewX(-20deg)}75%,100%{transform:translateX(320%) skewX(-20deg)}}",
+      gsap: "gsap.to(shine,{x:'320%',duration:.8,ease:'power2.inOut',repeat:-1,repeatDelay:1.6})" },
+    { id: "mo-kinetic-swap", name: "关键词轮换", category: "文字", date: TODAY_SEED,
+      summary: "固定前半句，后半句关键词向上滚动替换（Focus → Sleep → Study），一句话讲多个场景。",
+      params: "每词停留 0.9s · 切换 0.35s · translateY 100%→0→-100% · expo.out", use: "多场景卖点、Hook 标题",
+      html: '<div class="mo-ks">Made for <span class="w"><i>Focus</i><i>Sleep</i><i>Study</i><i>Focus</i></span></div>',
+      css: ".mo-ks{font:800 34px/1.2 'Segoe UI',sans-serif;display:flex;gap:10px}.mo-ks .w{height:41px;overflow:hidden;display:inline-block;color:#A78BFA}.mo-ks i{display:block;font-style:normal;animation:moKs 4s cubic-bezier(.16,1,.3,1) infinite}@keyframes moKs{0%,22%{transform:translateY(0)}30%,55%{transform:translateY(-100%)}63%,88%{transform:translateY(-200%)}96%,100%{transform:translateY(-300%)}}",
+      gsap: "tl.to(list,{yPercent:-100,duration:.35,ease:'expo.out'},'+=0.9') // 每个词重复" },
+    { id: "mo-typewriter", name: "打字机逐字输出", category: "文字", date: TODAY_SEED,
+      summary: "文字按 steps() 逐字出现 + 光标闪烁，适合提词器、终端、搜索框输入。",
+      params: "每字 40–60ms · steps(n) · 光标 1s 闪烁", use: "提词器文案滚动、终端日志、搜索输入",
+      html: '<div class="mo-tw"><span>&gt; auto_tap --interval 100ms</span></div>',
+      css: ".mo-tw{font:600 18px/1 Consolas,monospace;color:#22C55E}.mo-tw span{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid #22C55E;width:0;animation:moTw 3.5s steps(28) infinite,moTwC .8s steps(1) infinite}@keyframes moTw{0%{width:0}55%,90%{width:28ch}100%{width:28ch}}@keyframes moTwC{50%{border-color:transparent}}",
+      gsap: "// renderAt: el.textContent=full.slice(0,Math.floor((t-t0)/0.05))" },
+    { id: "mo-blur-in", name: "失焦到清晰", category: "入场", date: TODAY_SEED,
+      summary: "元素从 blur(16px) + 1.06 倍逐渐清晰，电影感的柔和出现，比淡入更高级。",
+      params: "filter blur 16px→0 · scale 1.06→1 · opacity 0→1 · 0.8s · power2.out", use: "发布会大字、开场、玻璃面板",
+      html: '<div class="mo-bi">Just Focus.</div>',
+      css: ".mo-bi{font:700 46px/1 'Segoe UI',sans-serif;letter-spacing:-.02em;animation:moBi 3s cubic-bezier(.22,1,.36,1) infinite}@keyframes moBi{0%{filter:blur(16px);opacity:0;transform:scale(1.06)}30%,85%{filter:blur(0);opacity:1;transform:scale(1)}100%{filter:blur(8px);opacity:0}}",
+      gsap: "gsap.from(el,{filter:'blur(16px)',scale:1.06,opacity:0,duration:.8,ease:'power2.out'})" },
+    { id: "mo-split-flap", name: "机械翻页牌", category: "数据", date: TODAY_SEED,
+      summary: "每位字符像机场翻页牌一样上半片向下翻转，逐位级联（Wave），复古机械感。",
+      params: "rotateX 0→-90° · 0.12s/片 · 级联 stagger 0.06s", use: "倒数日、纪念日数字、时间戳",
+      html: '<div class="mo-sf"><b>3</b><b>6</b><b>5</b></div>',
+      css: ".mo-sf{display:flex;gap:6px;perspective:400px}.mo-sf b{width:54px;height:72px;background:#1f1f1f;color:#f5f5f5;font:800 48px/72px monospace;text-align:center;border-radius:6px;position:relative;animation:moSf 2.6s infinite;transform-origin:50% 50%}.mo-sf b::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:#000}.mo-sf b:nth-child(2){animation-delay:.06s}.mo-sf b:nth-child(3){animation-delay:.12s}@keyframes moSf{0%{transform:rotateX(90deg)}8%{transform:rotateX(-20deg)}12%,100%{transform:rotateX(0)}}",
+      gsap: "chars.forEach((c,i)=>tl.fromTo(c,{rotateX:90},{rotateX:0,duration:.25,ease:'back.out(2)'},i*.06))" },
+    { id: "mo-progress-fill", name: "进度环 / 条填充", category: "数据", date: TODAY_SEED,
+      summary: "SVG 圆环用 stroke-dashoffset 填充 + 中心百分比同步计数，表达完成度/清洁进度/专注时长。",
+      params: "dashoffset 100%→0 · 1.6s · power1.inOut · 数字同步", use: "清洁进度、专注计时、步骤完成度",
+      html: '<div class="mo-pr"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"/></svg><b>100%</b></div>',
+      css: ".mo-pr{position:relative;width:140px;height:140px}.mo-pr svg{transform:rotate(-90deg)}.mo-pr circle{fill:none;stroke-width:10}.mo-pr .bg{stroke:rgba(255,255,255,.12)}.mo-pr .fg{stroke:#38BDF8;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;animation:moPr 3s ease-in-out infinite}.mo-pr b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 26px 'Segoe UI'}@keyframes moPr{0%{stroke-dashoffset:327}60%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:.4}}",
+      gsap: "// renderAt: p=easeInOut(clamp((t-t0)/1.6)); fg.style.strokeDashoffset=327*(1-p); label.textContent=Math.round(p*100)+'%'" },
+    { id: "mo-marquee", name: "无限跑马灯标签", category: "装饰", date: TODAY_SEED,
+      summary: "卖点标签横向无缝循环滚动，做背景层或顶部条，增加画面动势。",
+      params: "translateX 0→-50% · 匀速 linear · 8–12s 一圈 · 内容复制两份", use: "顶部卖点条、粗野主义装饰、背景层",
+      html: '<div class="mo-mq"><div><span>NO ADS</span><span>★ 4.8</span><span>OFFLINE</span><span>WIDGETS</span><span>NO ADS</span><span>★ 4.8</span><span>OFFLINE</span><span>WIDGETS</span></div></div>',
+      css: ".mo-mq{width:100%;overflow:hidden;background:#FDE047;border-block:3px solid #111;padding:10px 0}.mo-mq div{display:flex;gap:28px;width:max-content;animation:moMq 6s linear infinite}.mo-mq span{font:900 22px 'Arial Black';color:#111}@keyframes moMq{to{transform:translateX(-50%)}}",
+      gsap: "// renderAt: track.style.transform=`translateX(${-((t*speed)%halfWidth)}px)`" },
+    { id: "mo-glitch", name: "故障 RGB 抖动", category: "强调", date: TODAY_SEED,
+      summary: "文字瞬间 RGB 分离 + 水平切片位移 2–3 帧，制造“出问题了”的痛点冲击（慎用，单次 ≤0.3s）。",
+      params: "红/青 text-shadow ±3px · clip 切片位移 · 0.25s · 每次 Hook 最多 1 次", use: "痛点 Hook（手机卡顿/扬声器进水/刷屏失控）",
+      html: '<div class="mo-gl" data-t="ERROR!">ERROR!</div>',
+      css: ".mo-gl{font:900 50px 'Arial Black';color:#fff;position:relative;animation:moGl 2.4s steps(1) infinite}@keyframes moGl{0%,70%,100%{text-shadow:none;transform:none}72%{text-shadow:3px 0 #ff004c,-3px 0 #00e5ff;transform:translateX(-3px)}75%{text-shadow:-3px 0 #ff004c,3px 0 #00e5ff;transform:translateX(3px) skewX(-6deg)}78%{text-shadow:2px 0 #ff004c,-2px 0 #00e5ff;transform:none}}",
+      gsap: "// renderAt: if(t in [t0,t0+.25]) 随机 ±3px 位移 + RGB text-shadow（用确定性伪随机，保证逐帧可复现）" },
+    { id: "mo-card-stack", name: "卡片堆叠洗牌", category: "产品展示", date: TODAY_SEED,
+      summary: "三张卡片错位堆叠，顶层卡片飞出到底层，循环展示多个卖点/照片。",
+      params: "顶卡 translateY -30px + rotate 6° → 移到底层 · 0.6s · power2.inOut", use: "卖点卡轮播、照片回忆、多场景",
+      html: '<div class="mo-cs"><i style="background:#FF7A59"></i><i style="background:#635BFF"></i><i style="background:#00D4FF"></i></div>',
+      css: ".mo-cs{position:relative;width:150px;height:110px}.mo-cs i{position:absolute;inset:0;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.3);animation:moCs 4.5s ease-in-out infinite}.mo-cs i:nth-child(1){animation-delay:0s}.mo-cs i:nth-child(2){animation-delay:-1.5s}.mo-cs i:nth-child(3){animation-delay:-3s}@keyframes moCs{0%{transform:translate(0,0) scale(1);z-index:3}20%{transform:translate(0,-60px) rotate(8deg) scale(1);z-index:3}33%{transform:translate(0,16px) scale(.9);z-index:1}66%{transform:translate(0,8px) scale(.95);z-index:2}100%{transform:translate(0,0) scale(1);z-index:3}}",
+      gsap: "tl.to(top,{y:-60,rotate:8,duration:.3}).set(top,{zIndex:0}).to(top,{y:16,rotate:0,scale:.9,duration:.3})" },
+    { id: "mo-zoom-through", name: "穿屏推进转场", category: "转场", date: TODAY_SEED,
+      summary: "镜头快速推进穿过当前画面（scale 1→6 + 淡出），下一场景从 0.8 放大进入，速度感极强。",
+      params: "out: scale 1→6, opacity 1→0, 0.4s, expo.in · in: scale .8→1, 0.4s, expo.out", use: "场景切换、Bento 推近某格、Hook→功能",
+      html: '<div class="mo-zt"><div class="a">SCENE A</div><div class="b">SCENE B</div></div>',
+      css: ".mo-zt{position:relative;width:220px;height:130px}.mo-zt div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:14px;font:900 24px 'Segoe UI'}.mo-zt .a{background:#6366F1;animation:moZtA 3s cubic-bezier(.7,0,.84,0) infinite}.mo-zt .b{background:#F59E0B;color:#111;animation:moZtB 3s cubic-bezier(.16,1,.3,1) infinite}@keyframes moZtA{0%,30%{transform:scale(1);opacity:1}45%,100%{transform:scale(6);opacity:0}}@keyframes moZtB{0%,40%{transform:scale(.8);opacity:0}55%,90%{transform:scale(1);opacity:1}100%{opacity:0}}",
+      gsap: "tl.to(a,{scale:6,opacity:0,duration:.4,ease:'expo.in'}).from(b,{scale:.8,opacity:0,duration:.4,ease:'expo.out'})" },
+    { id: "mo-orbit", name: "环绕轨道徽章", category: "装饰", date: TODAY_SEED,
+      summary: "小图标/徽章沿椭圆轨道绕产品旋转，配合定位脉冲环，适合 HUD 与黏土风。",
+      params: "rotate 360° · 8s linear · 徽章反向自转保持正向 · 脉冲环 scale 1→2 1.6s", use: "功能图标环绕、雷达定位、3D 小物",
+      html: '<div class="mo-ob"><span class="core"></span><span class="ring"></span><span class="rot"><i>★</i></span></div>',
+      css: ".mo-ob{position:relative;width:160px;height:160px}.mo-ob .core{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:#F59E0B}.mo-ob .ring{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;border:2px solid #F59E0B;animation:moObP 1.6s ease-out infinite}.mo-ob .rot{position:absolute;inset:0;border:1px dashed rgba(56,189,248,.5);border-radius:50%;animation:moOb 6s linear infinite}.mo-ob i{position:absolute;left:50%;top:-12px;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:#38BDF8;color:#050B14;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center;animation:moOb 6s linear infinite reverse}@keyframes moOb{to{transform:rotate(360deg)}}@keyframes moObP{0%{transform:scale(1);opacity:1}100%{transform:scale(4);opacity:0}}",
+      gsap: "// renderAt: angle=t/8*2*Math.PI; x=cx+r*Math.cos(angle); y=cy+r*0.6*Math.sin(angle)" },
+    { id: "mo-highlight-box", name: "框选高亮描边绘制", category: "交互", date: TODAY_SEED,
+      summary: "SVG 圆角框用 stroke-dashoffset 沿边描出来再轻脉冲，引导看真实 UI 关键区域（坐标必须按截图像素对齐）。",
+      params: "dashoffset 全长→0 · 0.5s · power2.out · 之后 scale 1↔1.03 脉冲 2 次", use: "功能按钮/设置项高亮、教程步骤",
+      html: '<div class="mo-hb"><div class="ui">Interval: 100 ms</div><svg viewBox="0 0 220 70"><rect x="3" y="3" width="214" height="64" rx="14"/></svg></div>',
+      css: ".mo-hb{position:relative;width:220px;height:70px}.mo-hb .ui{position:absolute;inset:10px;background:#1E293B;border-radius:10px;display:flex;align-items:center;justify-content:center;font:600 16px 'Segoe UI';color:#E2E8F0}.mo-hb svg{position:absolute;inset:0;overflow:visible}.mo-hb rect{fill:none;stroke:#FACC15;stroke-width:3;stroke-dasharray:560;stroke-dashoffset:560;animation:moHb 3s ease-out infinite}@keyframes moHb{0%{stroke-dashoffset:560}25%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}",
+      gsap: "gsap.fromTo(rect,{strokeDashoffset:len},{strokeDashoffset:0,duration:.5,ease:'power2.out'})" },
+    /* ---------- 第 1 期定时调研（2026-12-28）新增 ---------- */
+    { id: "mo-karaoke-fill", name: "歌词式逐词填充", category: "文字", date: "2026-12-28",
+      summary: "激活行的每个词按口播时间戳从左到右被白色填满，过去行变暗模糊、未来行低透明度等待（Apple Music Sing 式），提词器“跟读”最直观的表达。",
+      params: "每词 0.25–0.45s（按口播/TTS 时间戳）· background-position 100%→0 · linear · 激活行 100% 白 / 其他行 35% · 过去行 blur 1px", use: "提词器跟读演示、口播字幕、歌词式卖点",
+      html: '<div class="mo-karaoke-fill"><p class="past">Take a deep breath</p><p class="on"><span>Hi</span> <span>everyone,</span> <span>welcome</span> <span>back</span></p><p class="next">Here is today\'s story</p></div>',
+      css: ".mo-karaoke-fill{font:800 24px/1.25 'Segoe UI',sans-serif;color:#fff;background:linear-gradient(135deg,#2A1B3D,#C2417A 60%,#F2A65A);padding:16px 20px;border-radius:16px;width:300px}.mo-karaoke-fill p{margin:4px 0}.mo-karaoke-fill .past{opacity:.35;filter:blur(1px)}.mo-karaoke-fill .next{opacity:.35}.mo-karaoke-fill .on span{background:linear-gradient(90deg,#fff 50%,rgba(255,255,255,.35) 50%) 100% 0/200% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mo-karaoke-fill-kf 3.2s linear infinite}.mo-karaoke-fill .on span:nth-child(2){animation-delay:.35s}.mo-karaoke-fill .on span:nth-child(3){animation-delay:.8s}.mo-karaoke-fill .on span:nth-child(4){animation-delay:1.2s}@keyframes mo-karaoke-fill-kf{0%{background-position:100% 0}12%,88%{background-position:0 0}100%{background-position:0 0;opacity:.6}}",
+      gsap: "words.forEach((w,i)=>tl.fromTo(w,{backgroundPosition:'100% 0'},{backgroundPosition:'0% 0',duration:dur[i],ease:'none'},start[i]))\n// renderAt（确定性）：p=clamp((t-start[i])/dur[i]); w.style.backgroundPosition=(100-100*p)+'% 0'  // start/dur 取自口播或 TTS 词级时间戳" },
+    { id: "mo-eq-bars", name: "点阵声波柱", category: "数据", date: "2026-12-28",
+      summary: "7 根点阵竖柱错相起伏，中柱信号红，表达声波/收音/音量；配合 Hz 读数即可讲清“声波排水”。",
+      params: "7 根点阵柱 · scaleY .2↔1 · 1.2s ease-in-out · 错相 delay -0.1~-0.9s · 中柱信号红 #D71921", use: "扬声器清洁声波、音量增强、提词器声控收音指示",
+      html: '<div class="mo-eq-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>165 Hz</b></div>',
+      css: ".mo-eq-bars{position:relative;display:flex;align-items:center;gap:6px;width:220px;height:120px;padding:0 18px;background:#0A0A0A;border-radius:16px;box-sizing:border-box}.mo-eq-bars i{flex:1;height:84px;border-radius:5px;background:repeating-linear-gradient(#F2F2F0 0 6px,transparent 6px 10px);animation:mo-eq-bars-kf 1.2s ease-in-out infinite}.mo-eq-bars i:nth-child(1){animation-delay:-.1s}.mo-eq-bars i:nth-child(2){animation-delay:-.5s}.mo-eq-bars i:nth-child(3){animation-delay:-.2s}.mo-eq-bars i:nth-child(4){animation-delay:-.7s;background:repeating-linear-gradient(#D71921 0 6px,transparent 6px 10px)}.mo-eq-bars i:nth-child(5){animation-delay:-.3s}.mo-eq-bars i:nth-child(6){animation-delay:-.9s}.mo-eq-bars i:nth-child(7){animation-delay:-.4s}.mo-eq-bars b{position:absolute;right:12px;top:8px;font:700 12px Consolas,monospace;color:#D71921;letter-spacing:.08em}@keyframes mo-eq-bars-kf{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}",
+      gsap: "// renderAt（确定性，不用 Math.random）：bars.forEach((b,i)=>{const a=.2+.8*Math.abs(Math.sin(Math.PI*t*f+i*1.3)); b.style.transform='scaleY('+a+')'})  // f=起伏频率，与声波音效或 BGM 节拍对齐" },
+    /* ---------- 第 2 期定时调研（2026-12-28）新增 ---------- */
+    { id: "mo-breathe-ring", name: "呼吸同心光环", category: "入场", date: "2026-12-28",
+      summary: "3 层半透明暖色同心光环按 4 秒呼吸节律错相扩张收缩（Headspace 式），低焦虑传递专注、睡眠或声波脉冲。",
+      params: "3 层同心圆 · scale 0.88↔1.14 · 4s ease-in-out · 错相 delay 0 / 0.35s / 0.7s", use: "屏幕控制专注开场、睡眠/放松情绪引导、扬声器声波底纹",
+      html: '<div class="mo-breathe-ring"><i class="r3"></i><i class="r2"></i><i class="r1"></i><b>25:00</b></div>',
+      css: ".mo-breathe-ring{position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FB923C,#FDBA74);border-radius:18px;overflow:hidden}.mo-breathe-ring i{position:absolute;border-radius:50%;background:rgba(255,255,255,.26);animation:mo-breathe-ring-kf 4s ease-in-out infinite}.mo-breathe-ring .r3{width:150px;height:150px;animation-delay:.7s}.mo-breathe-ring .r2{width:116px;height:116px;animation-delay:.35s}.mo-breathe-ring .r1{width:84px;height:84px;background:#FACC15}.mo-breathe-ring b{position:relative;z-index:2;font:800 20px 'Segoe UI',sans-serif;color:#1E1B4B}@keyframes mo-breathe-ring-kf{0%,100%{transform:scale(.88);opacity:.65}50%{transform:scale(1.14);opacity:1}}",
+      gsap: "// renderAt（确定性）：rings.forEach((r,i)=>{const ph=(t-i*0.35)/4*Math.PI*2; const s=1.01+0.13*Math.sin(ph); r.style.transform='scale('+s+')'})" },
+    { id: "mo-lower-third", name: "广电条幅滑入（Lower Third）", category: "文字", date: "2026-12-28",
+      summary: "左侧信号红竖线先自上而下展开，随后深色磨砂信息条从竖线右侧遮罩滑出，演播室口播与步骤字幕最利落的包装。",
+      params: "红竖线 scaleY 0→1（0.25s）→ 条幅 clip-path inset(0 100% 0 0)→0（0.45s, power3.out）", use: "提词器口播包装、水印相机地点/时间条、教程步骤标题",
+      html: '<div class="mo-lower-third"><span class="bar"></span><div class="box"><b>ON AIR · STUDIO</b><small>Look up. Speak naturally.</small></div></div>',
+      css: ".mo-lower-third{display:flex;align-items:stretch;width:290px}.mo-lower-third .bar{width:6px;background:#EF4444;border-radius:2px;transform-origin:top;animation:mo-lower-third-bar 3.4s cubic-bezier(.22,1,.36,1) infinite}.mo-lower-third .box{flex:1;background:rgba(15,23,42,.92);border:1px solid rgba(255,255,255,.12);padding:10px 14px;display:flex;flex-direction:column;gap:2px;animation:mo-lower-third-box 3.4s cubic-bezier(.22,1,.36,1) infinite}.mo-lower-third b{font:800 12px 'Segoe UI',sans-serif;color:#F87171;letter-spacing:.12em}.mo-lower-third small{font:700 17px 'Segoe UI',sans-serif;color:#F8FAFC}@keyframes mo-lower-third-bar{0%{transform:scaleY(0)}12%,85%{transform:scaleY(1)}100%{transform:scaleY(0)}}@keyframes mo-lower-third-box{0%,10%{clip-path:inset(0 100% 0 0)}28%,82%{clip-path:inset(0 0 0 0)}96%,100%{clip-path:inset(0 100% 0 0)}}",
+      gsap: "tl.from(bar,{scaleY:0,transformOrigin:'top',duration:.25,ease:'power2.out'}).fromTo(box,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.45,ease:'power3.out'},'-=0.05')" },
+    /* ---------- 第 3 期定时调研（2026-12-28）新增 ---------- */
+    { id: "mo-oscilloscope", name: "示波器正弦声波", category: "数据", date: "2026-12-28",
+      summary: "荧光青 SVG 正弦声波在墨绿校准网格上持续相位推进，精密仪器级声波可视化，支持 renderAt 确定性频率/振幅驱动。",
+      params: "SVG 双周期正弦 path 横向无缝平移 -50% · 1.4s linear · 外发光 drop-shadow(0 0 6px #22F3B8)", use: "扬声器清洁声波频率演示、收音实时波形、音量增强",
+      html: '<div class="mo-oscilloscope"><svg viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 40 Q25 10 50 40 T100 40 T150 40 T200 40 T250 40 T300 40 T350 40 T400 40"/></svg><b>165 Hz</b></div>',
+      css: ".mo-oscilloscope{position:relative;width:260px;height:110px;background:#06110E;background-image:linear-gradient(rgba(34,243,184,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(34,243,184,.1) 1px,transparent 1px);background-size:18px 18px;border:1px solid rgba(34,243,184,.35);border-radius:14px;overflow:hidden;display:flex;align-items:center}.mo-oscilloscope svg{width:200%;height:70px;flex:none;animation:mo-oscilloscope-kf 1.4s linear infinite}.mo-oscilloscope path{fill:none;stroke:#22F3B8;stroke-width:3;filter:drop-shadow(0 0 6px rgba(34,243,184,.85))}.mo-oscilloscope b{position:absolute;right:10px;top:6px;font:700 12px Consolas,monospace;color:#22F3B8}@keyframes mo-oscilloscope-kf{to{transform:translateX(-50%)}}",
+      gsap: "// renderAt（确定性）：动态生成点列 y = cy + amp * Math.sin(x * freq + t * speed * Math.PI * 2)，直接写入 path.setAttribute('d', ...)" },
+    { id: "mo-ticket-tear", name: "票根齿孔撕开", category: "转场", date: "2026-12-28",
+      summary: "复古票根沿虚线齿孔微倾弹开，副联轻落分离，露出纪念日或核心卖点，手工印刷触感极强。",
+      params: "副联 translateY 0→14px + rotate 0→3.5deg · 0.55s cubic-bezier(.34,1.56,.64,1)", use: "情侣倒数日纪念票、优惠/活动揭晓、旅行打卡卡片",
+      html: '<div class="mo-ticket-tear"><div class="top"><span>NO. 0520</span><b>520 DAYS</b></div><div class="stub">DEC 28 · FOREVER</div></div>',
+      css: ".mo-ticket-tear{width:210px;font-family:Consolas,monospace}.mo-ticket-tear .top{background:#F5EFE2;color:#1B4332;padding:12px 14px;border-radius:10px 10px 4px 4px;border:2px solid #1B4332;border-bottom:2px dashed #1B4332;display:flex;justify-content:space-between;align-items:center}.mo-ticket-tear .top span{font-size:11px;color:#D64045;font-weight:700}.mo-ticket-tear .top b{font-size:18px}.mo-ticket-tear .stub{background:#FAF6ED;color:#D64045;font-size:12px;font-weight:800;text-align:center;padding:8px;border:2px solid #1B4332;border-top:0;border-radius:4px 4px 10px 10px;transform-origin:left top;animation:mo-ticket-tear-kf 3.2s cubic-bezier(.34,1.56,.64,1) infinite}@keyframes mo-ticket-tear-kf{0%,20%{transform:none}45%,82%{transform:translateY(12px) rotate(4deg)}100%{transform:none}}",
+      gsap: "tl.to(stub,{y:12,rotation:4,duration:.55,ease:'back.out(1.8)'})" },
+    /* ---------- 第 4 期定时调研（2026-12-28）新增 ---------- */
+    { id: "mo-bezier-beam", name: "节点连线光束", category: "交互", date: "2026-12-28",
+      summary: "一道高亮珊瑚橙/青色光束沿平滑三次贝塞尔曲线从起点节点流向终点节点（n8n / Magic UI Animated Beam 式），把自动化步骤关系一眼演活。",
+      params: "底线静态低透明 + 顶层光束 stroke-dasharray: 46 220 · stroke-dashoffset 266→0 · 1.5s linear", use: "点击器自动化步骤连线、多节点流程、功能触发关系",
+      html: '<div class="mo-bezier-beam"><span>Trigger</span><svg viewBox="0 0 140 60"><path class="base" d="M4 18 C60 18, 80 42, 136 42"/><path class="beam" d="M4 18 C60 18, 80 42, 136 42"/></svg><span class="end">Tap 1</span></div>',
+      css: ".mo-bezier-beam{display:flex;align-items:center;gap:0;background:#0B0F19;padding:18px 20px;border-radius:14px;border:1px solid rgba(255,255,255,.08)}.mo-bezier-beam span{font:700 13px 'Segoe UI',sans-serif;color:#F8FAFC;background:#161D2F;border:1px solid #38BDF8;padding:8px 12px;border-radius:8px;white-space:nowrap}.mo-bezier-beam .end{border-color:#FF6D5A}.mo-bezier-beam svg{width:110px;height:54px;overflow:visible}.mo-bezier-beam path{fill:none;stroke-linecap:round}.mo-bezier-beam .base{stroke:rgba(255,255,255,.16);stroke-width:2.5}.mo-bezier-beam .beam{stroke:#FF6D5A;stroke-width:3.5;stroke-dasharray:42 180;filter:drop-shadow(0 0 6px #FF6D5A);animation:mo-bezier-beam-kf 1.5s linear infinite}@keyframes mo-bezier-beam-kf{from{stroke-dashoffset:222}to{stroke-dashoffset:0}}",
+      gsap: "// renderAt（确定性）：const L=path.getTotalLength(); path.style.strokeDashoffset = L - ((t / 1.5) % 1) * (L + 42);" },
+    { id: "mo-marker-highlight", name: "马克笔划过高亮", category: "文字", date: "2026-12-28",
+      summary: "荧光黄/薄荷绿马克笔底色在当前朗读句背后从左到右刷出（scaleX 0→1），周围未读行柔和变灰，适合提词器与教学重点强调。",
+      params: "伪元素 scaleX 0→1 · transform-origin: left · 0.55s cubic-bezier(.22,1,.36,1)", use: "提词器当前句高亮、知识口播重点词、稿纸编辑风",
+      html: '<div class="mo-marker-highlight"><p class="dim">Write every word.</p><p class="act"><b>Speak with clarity.</b></p><p class="dim">Keep your pace.</p></div>',
+      css: ".mo-marker-highlight{background:#FAF9F5;color:#1F2937;padding:16px 22px;border-radius:14px;font:700 20px/1.6 Georgia,serif}.mo-marker-highlight p{margin:2px 0}.mo-marker-highlight .dim{color:#9CA3AF;font-weight:500}.mo-marker-highlight b{position:relative;z-index:1;padding:0 4px}.mo-marker-highlight b::before{content:'';position:absolute;left:-2px;right:-2px;bottom:2px;height:78%;background:#FEF08A;z-index:-1;border-radius:3px;transform-origin:left;animation:mo-marker-highlight-kf 2.8s cubic-bezier(.22,1,.36,1) infinite}@keyframes mo-marker-highlight-kf{0%,10%{transform:scaleX(0)}35%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}",
+      gsap: "gsap.fromTo(mark,{scaleX:0,transformOrigin:'left'},{scaleX:1,duration:.55,ease:'power3.out'})" },
+    /* ---------- 第 5 期定时调研（2026-12-29）新增 ---------- */
+    { id: "mo-cymatics-pulse", name: "克拉尼声波共振环", category: "数据", date: "2026-12-29", batch: 5,
+      summary: "香槟金与冰蓝双层多瓣声波环以反向慢旋叠加共振缩放，直观呈现 165 Hz 驻波物理振动。",
+      params: "内外双层星形/圆环反向 rotate ±180° + scale 0.92↔1.08 · 4s ease-in-out", use: "扬声器清洁声波频率可视化、声控收音、冥想呼吸",
+      html: '<div class="mo-cymatics-pulse"><i class="g"></i><i class="c"></i><b>165 Hz</b></div>',
+      css: ".mo-cymatics-pulse{position:relative;width:160px;height:160px;display:flex;align-items:center;justify-content:center;background:#070912;border-radius:18px;overflow:hidden}.mo-cymatics-pulse i{position:absolute;width:104px;height:104px;border-radius:38% 62% 55% 45% / 48% 42% 58% 52%;border:2px solid #F5D08A;box-shadow:0 0 16px rgba(245,208,138,.45);animation:mo-cymatics-pulse-a 4s ease-in-out infinite}.mo-cymatics-pulse .c{width:92px;height:92px;border-color:#38BDF8;box-shadow:0 0 18px rgba(56,189,248,.5);animation:mo-cymatics-pulse-b 4s ease-in-out infinite}.mo-cymatics-pulse b{position:relative;z-index:2;font:800 18px Consolas,monospace;color:#fff}@keyframes mo-cymatics-pulse-a{0%,100%{transform:rotate(0) scale(.92)}50%{transform:rotate(180deg) scale(1.08)}}@keyframes mo-cymatics-pulse-b{0%,100%{transform:rotate(0) scale(1.08)}50%{transform:rotate(-180deg) scale(.92)}}",
+      gsap: "// renderAt（确定性）：g.style.transform=`rotate(${t*45}deg) scale(${1+0.08*Math.sin(t*Math.PI/2)})`; c.style.transform=`rotate(${-t*45}deg) scale(${1-0.08*Math.sin(t*Math.PI/2)})`" },
+    { id: "mo-film-advance", name: "35mm 胶片过片步进", category: "转场", date: "2026-12-29", batch: 5,
+      summary: "带齿孔的 35mm 胶片条横向做有机械顿挫感的步进过片，停顿后聚焦心仪一帧，胶片叙事感拉满。",
+      params: "translateX 0→-33%→-66% · 每格停留 0.8s + 0.35s expo.inOut 过片", use: "情侣倒数日照片回忆、水印相机多场景串联、胶片印相表",
+      html: '<div class="mo-film-advance"><div class="track"><span>12A</span><span class="hit">13A</span><span>14A</span><span>15A</span></div></div>',
+      css: ".mo-film-advance{width:250px;height:110px;background:#0E0E10;border-block:10px dashed rgba(245,245,240,.28);overflow:hidden;display:flex;align-items:center;border-radius:10px}.mo-film-advance .track{display:flex;gap:12px;padding-left:14px;animation:mo-film-advance-kf 3.6s cubic-bezier(.77,0,.18,1) infinite}.mo-film-advance span{flex:none;width:104px;height:72px;border-radius:4px;background:#27272A;color:#D9A86C;font:700 13px Consolas,monospace;display:flex;align-items:flex-end;padding:6px 8px;border:1px solid #3F3F46}.mo-film-advance .hit{background:#3F2A2A;border:2px solid #EF4444;color:#fff}@keyframes mo-film-advance-kf{0%,22%{transform:translateX(0)}36%,66%{transform:translateX(-116px)}80%,100%{transform:translateX(-232px)}}",
+      gsap: "tl.to(track,{x:-116,duration:.35,ease:'expo.inOut'},'+=0.8').to(track,{x:-232,duration:.35,ease:'expo.inOut'},'+=0.8')" },
+    /* ---------- 第 6 期定时调研（2026-12-29 · 全亮彩专场）新增 ---------- */
+    { id: "mo-color-wipe", name: "多色波浪色带切屏", category: "转场", date: "2026-12-29", batch: 6,
+      summary: "钴蓝、珊瑚红、柠檬黄三道鲜明几何色带依次斜向扫过画布完成切屏，明亮高能、节奏感拉满。",
+      params: "3 道斜切色带 skewX(-18deg) · translateX -130%→140% · 0.65s expo.inOut · 间隔 0.08s", use: "亮彩风格场景转场、包豪斯/多巴胺开场、卖点快切",
+      html: '<div class="mo-color-wipe"><b>NEXT SCENE</b><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>',
+      css: ".mo-color-wipe{position:relative;width:240px;height:120px;background:#FAFAFA;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}.mo-color-wipe b{font:900 22px 'Arial Black',sans-serif;color:#0F172A}.mo-color-wipe i{position:absolute;inset:-20px;transform:translateX(-135%) skewX(-18deg);animation:mo-color-wipe-kf 2.6s cubic-bezier(.77,0,.18,1) infinite}.mo-color-wipe .b1{background:#1D4ED8}.mo-color-wipe .b2{background:#F43F5E;animation-delay:.09s}.mo-color-wipe .b3{background:#FACC15;animation-delay:.18s}@keyframes mo-color-wipe-kf{0%{transform:translateX(-135%) skewX(-18deg)}42%,100%{transform:translateX(145%) skewX(-18deg)}}",
+      gsap: "tl.fromTo('.band',{xPercent:-135,skewX:-18},{xPercent:145,duration:.65,ease:'expo.inOut',stagger:.08})" },
+    { id: "mo-bubble-pop", name: "汽水气泡上升爆开", category: "装饰", date: "2026-12-29", batch: 6,
+      summary: "透亮冰蓝与青柠高光气泡错峰上浮微晃并在顶端轻弹消散，赋予画面清爽夏日汽水活力。",
+      params: "5 枚气泡 translateY 80px→-90px + scale .5→1.15→0 · 2.2s ease-out · 错相 delay", use: "扬声器清洁水泡排水、夏日清爽主题、年轻向背景动势",
+      html: '<div class="mo-bubble-pop"><i></i><i></i><i></i><i></i><i></i><b>FIZZ!</b></div>',
+      css: ".mo-bubble-pop{position:relative;width:230px;height:125px;background:linear-gradient(155deg,#67E8F9,#D9F99D);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}.mo-bubble-pop b{position:relative;z-index:2;font:900 24px 'Segoe UI',sans-serif;color:#0F172A}.mo-bubble-pop i{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0 28%,rgba(255,255,255,.3) 70%,rgba(6,182,212,.45));border:1px solid rgba(255,255,255,.8);animation:mo-bubble-pop-kf 2.2s ease-out infinite}.mo-bubble-pop i:nth-child(1){left:18%;width:22px;height:22px}.mo-bubble-pop i:nth-child(2){left:38%;width:14px;height:14px;animation-delay:.4s}.mo-bubble-pop i:nth-child(3){left:58%;width:26px;height:26px;animation-delay:.85s}.mo-bubble-pop i:nth-child(4){left:76%;width:16px;height:16px;animation-delay:1.25s}.mo-bubble-pop i:nth-child(5){left:86%;width:20px;height:20px;animation-delay:1.7s}@keyframes mo-bubble-pop-kf{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1}85%{transform:translateY(-115px) scale(1.1);opacity:.9}100%{transform:translateY(-130px) scale(1.35);opacity:0}}",
+      gsap: "// renderAt（确定性）：bubbles.forEach((b,i)=>{const p=((t+i*0.42)%2.2)/2.2; b.style.transform=`translateY(${-125*p}px) scale(${0.5+0.7*p})`; b.style.opacity=p>0.85?(1-p)/0.15:Math.min(1,p*5)})" },
+    /* ---------- 第 7 期定时调研（2026-12-29 · 个人热点专场）新增 ---------- */
+    { id: "mo-wifi-arcs", name: "Wi-Fi 信号弧逐层点亮", category: "交互", date: "2026-12-29", batch: 7,
+      summary: "3 道同心 Wi-Fi 扇形信号弧从圆点自下而上依次点亮并脉冲微扩，个人热点开启瞬间最直观的视觉反馈。",
+      params: "圆点 + 3 道弧线错相 opacity .2→1 · 1.8s ease-out 循环 · 间隔 0.2s", use: "个人热点开启状态、信号增强、网络连接成功反馈",
+      html: '<div class="mo-wifi-arcs"><svg viewBox="0 0 120 100"><circle cx="60" cy="78" r="7"/><path class="a1" d="M42 62 A25 25 0 0 1 78 62"/><path class="a2" d="M27 47 A46 46 0 0 1 93 47"/><path class="a3" d="M12 32 A68 68 0 0 1 108 32"/></svg></div>',
+      css: ".mo-wifi-arcs{width:180px;height:120px;background:#F7F1E5;border-radius:16px;display:flex;align-items:center;justify-content:center}.mo-wifi-arcs svg{width:110px;height:90px}.mo-wifi-arcs circle{fill:#10B981}.mo-wifi-arcs path{fill:none;stroke:#10B981;stroke-width:8;stroke-linecap:round;opacity:.2;animation:mo-wifi-arcs-kf 1.8s ease-out infinite}.mo-wifi-arcs .a2{animation-delay:.22s}.mo-wifi-arcs .a3{animation-delay:.44s}@keyframes mo-wifi-arcs-kf{0%,15%{opacity:.18}45%,75%{opacity:1}100%{opacity:.18}}",
+      gsap: "tl.fromTo(['.a1','.a2','.a3'],{opacity:.18},{opacity:1,duration:.35,stagger:.2,repeat:-1,repeatDelay:.6})" },
+    { id: "mo-device-link", name: "多设备连线打勾", category: "交互", date: "2026-12-29", batch: 7,
+      summary: "手机向笔记本/平板卡片伸出虚线流光，到达后弹出翡翠绿已连接对勾，把“一机共享多设备”一眼演活。",
+      params: "虚线 stroke-dashoffset 流动 1.2s linear + 设备卡绿勾弹性 scale 0→1.15→1", use: "个人热点多设备共享、扫码秒连反馈、跨设备同步",
+      html: '<div class="mo-device-link"><b>Hotspot</b><svg viewBox="0 0 70 20"><line x1="2" y1="10" x2="68" y2="10"/></svg><span class="dev">Laptop <i>✓</i></span></div>',
+      css: ".mo-device-link{display:flex;align-items:center;gap:4px;background:#ECFEFF;padding:16px 18px;border-radius:14px;font:700 13px 'Segoe UI',sans-serif}.mo-device-link b{background:#0EA5E9;color:#fff;padding:7px 11px;border-radius:8px}.mo-device-link svg{width:54px;height:18px}.mo-device-link line{stroke:#10B981;stroke-width:3;stroke-dasharray:6 6;animation:mo-device-link-l 1s linear infinite}.mo-device-link .dev{background:#fff;color:#0F172A;padding:7px 10px;border-radius:8px;box-shadow:0 4px 12px rgba(15,23,42,.08);display:flex;align-items:center;gap:5px}.mo-device-link i{font-style:normal;width:18px;height:18px;border-radius:50%;background:#10B981;color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center;animation:mo-device-link-ok 2.2s cubic-bezier(.34,1.56,.64,1) infinite}@keyframes mo-device-link-l{to{stroke-dashoffset:-24}}@keyframes mo-device-link-ok{0%,20%{transform:scale(0)}42%,88%{transform:scale(1)}100%{transform:scale(0)}}",
+      gsap: "// renderAt（确定性）：line.style.strokeDashoffset = -(t * 24); check.style.transform = `scale(${easeBack(clamp((t-0.4)/0.35))})`" },
+    /* ---------- 第 8 期定时调研（2026-12-29）新增 ---------- */
+    { id: "mo-paper-parallax", name: "剪纸层叠视差", category: "产品展示", date: "2026-12-29", batch: 8,
+      summary: "3 层柔色剪纸山峦以不同幅度错速轻移，伴柔和纸艺边缘投影，纯 CSS 营造治愈系 2.5D 景深。",
+      params: "后山 ±6px / 中山 ±14px / 前山 ±22px · 5s sine.inOut 往复 · filter: drop-shadow", use: "屏幕控制剪纸风、温暖生活背景、多图层视差入场",
+      html: '<div class="mo-paper-parallax"><i class="h1"></i><i class="h2"></i><i class="h3"></i><b>40:00</b></div>',
+      css: ".mo-paper-parallax{position:relative;width:230px;height:130px;background:#E0F2FE;border-radius:14px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center;padding-top:18px}.mo-paper-parallax b{position:relative;z-index:1;font:800 22px 'Segoe UI',sans-serif;color:#1E293B}.mo-paper-parallax i{position:absolute;left:-20%;width:140%;border-radius:50% 50% 0 0;filter:drop-shadow(0 -4px 8px rgba(30,41,59,.12))}.mo-paper-parallax .h1{height:76px;bottom:-12px;background:#A7F3D0;animation:mo-pp-1 5s ease-in-out infinite}.mo-paper-parallax .h2{height:60px;bottom:-16px;background:#6EE7B7;animation:mo-pp-2 5s ease-in-out infinite}.mo-paper-parallax .h3{height:44px;bottom:-16px;background:#FEF3C7;animation:mo-pp-3 5s ease-in-out infinite}@keyframes mo-pp-1{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}@keyframes mo-pp-2{0%,100%{transform:translateX(12px)}50%{transform:translateX(-12px)}}@keyframes mo-pp-3{0%,100%{transform:translateX(-18px)}50%{transform:translateX(18px)}}",
+      gsap: "// renderAt（确定性）：h1.x=6*Math.sin(t*1.2); h2.x=-12*Math.sin(t*1.2); h3.x=18*Math.sin(t*1.2)" },
+    { id: "mo-yellow-frame", name: "黄框取景定格", category: "强调", date: "2026-12-29", batch: 8,
+      summary: "经典纪实亮黄矩形画框从 1.25× 弹性缩紧锁住画面主体，伴 1 帧白闪快门感，瞬间聚焦视觉中心。",
+      params: "scale 1.28→1.00 + opacity 0→1 · 0.45s back.out(1.6) · 边框 8px #FACC15", use: "水印相机纪实定格、核心卖点框选、高对比杂志封面开场",
+      html: '<div class="mo-yellow-frame"><span>VERIFIED</span></div>',
+      css: ".mo-yellow-frame{width:170px;height:110px;background:#FFFFFF;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden}.mo-yellow-frame span{width:116px;height:74px;border:7px solid #FACC15;color:#0F172A;font:900 16px 'Segoe UI',sans-serif;display:flex;align-items:center;justify-content:center;animation:mo-yellow-frame-kf 2.6s cubic-bezier(.34,1.56,.64,1) infinite}@keyframes mo-yellow-frame-kf{0%{transform:scale(1.35);opacity:0}24%,85%{transform:scale(1);opacity:1}100%{transform:scale(.95);opacity:0}}",
+      gsap: "gsap.fromTo(frame,{scale:1.35,opacity:0},{scale:1,opacity:1,duration:.45,ease:'back.out(1.6)'})" },
+    /* ---------- 第 12 期定时调研（2026-12-30）新增 ---------- */
+    { id: "mo-metronome-swing", name: "机械节拍器摆针", category: "数据", date: "2026-12-30", batch: 12,
+      summary: "瑞士机械朱红摆针沿半圆刻度精准左右摆动，端点瞬间轻微停顿卡点，点击器节拍可视化神器。",
+      params: "transform-origin: bottom center · rotate -28deg↔28deg · 1.2s ease-in-out", use: "点击器定时节拍演示、提词器匀速语速、专注节奏",
+      html: '<div class="mo-metronome-swing"><div class="arc"></div><i class="needle"></i><b>100ms</b></div>',
+      css: ".mo-metronome-swing{position:relative;width:200px;height:120px;background:#FDFBF7;border:1px solid #E5E7EB;border-radius:14px;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}.mo-metronome-swing .arc{position:absolute;bottom:14px;width:130px;height:65px;border:2px dashed #CBD5E1;border-bottom:0;border-radius:130px 130px 0 0}.mo-metronome-swing .needle{position:absolute;bottom:14px;width:4px;height:78px;background:#DC2626;border-radius:4px;transform-origin:50% 100%;animation:mo-metronome-swing-kf 1.2s ease-in-out infinite}.mo-metronome-swing .needle::after{content:'';position:absolute;top:16px;left:-5px;width:14px;height:14px;background:#1F2937;border-radius:3px}.mo-metronome-swing b{position:absolute;top:8px;right:10px;font:700 12px Consolas,monospace;color:#1F2937}@keyframes mo-metronome-swing-kf{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(28deg)}}",
+      gsap: "// renderAt（确定性）：needle.style.transform=`rotate(${28*Math.sin(t*Math.PI/0.6)}deg)`" },
+    { id: "mo-speed-lines", name: "高速流线疾驰", category: "装饰", date: "2026-12-30", batch: 12,
+      summary: "多层新干线银蓝水平细光束以不同速率高速横穿画布，瞬间注入极速移动与零延迟张力。",
+      params: "4 条水平流线 translateX -120%→220% · 0.7–1.2s linear 错相循环", use: "个人热点高速移动不断网、点击器极速响应、开场速度感",
+      html: '<div class="mo-speed-lines"><i></i><i></i><i></i><i></i><b>5G FAST</b></div>',
+      css: ".mo-speed-lines{position:relative;width:240px;height:115px;background:#FFFFFF;border:1px solid #E0F2FE;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}.mo-speed-lines b{position:relative;z-index:2;font:900 22px 'Segoe UI',sans-serif;font-style:italic;color:#0369A1}.mo-speed-lines i{position:absolute;left:0;height:3px;border-radius:999px;background:linear-gradient(90deg,transparent,#0369A1,#BAE6FD);animation:mo-speed-lines-kf .9s linear infinite}.mo-speed-lines i:nth-child(1){top:20%;width:90px}.mo-speed-lines i:nth-child(2){top:42%;width:130px;animation-duration:.7s;animation-delay:-.2s}.mo-speed-lines i:nth-child(3){top:68%;width:110px;animation-duration:1.1s;animation-delay:-.5s}.mo-speed-lines i:nth-child(4){top:84%;width:80px;animation-duration:.8s;animation-delay:-.35s}@keyframes mo-speed-lines-kf{from{transform:translateX(-140px)}to{transform:translateX(260px)}}",
+      gsap: "// renderAt（确定性）：lines.forEach((l,i)=>{const p=((t*(1.1+i*0.25))%1); l.style.transform=`translateX(${-140+400*p}px)`})" }
+  ];
+
+  /* ------------------------------------------------------------------
+   * 运镜 / 光影 / 节奏术语
+   * ------------------------------------------------------------------ */
+  const terms = [
+    { id: "cam-push-in", name: "推镜（缓推）", en: "Push In / Dolly In", category: "运镜", date: TODAY_SEED, summary: "画面整体缓慢放大靠近主体，制造聚焦与重要感。", prompt: "slow push-in towards the phone, camera gently dollies forward", params: "scale 1.00→1.12，3–5s，sine.inOut；快推可 0.4s 1→1.35", use: "Hero 镜头、强调卖点" },
+    { id: "cam-pull-out", name: "拉镜（揭示全貌）", en: "Pull Out / Reveal", category: "运镜", date: TODAY_SEED, summary: "从局部特写拉远露出完整画面，先给细节再给全貌。", prompt: "camera pulls back from a close-up detail to reveal the full device", params: "scale 2.2→1，1.2s，power3.inOut", use: "局部→全机、Bento 全景" },
+    { id: "cam-snap-zoom", name: "急推（甩焦放大）", en: "Snap Zoom / Crash Zoom", category: "运镜", date: TODAY_SEED, summary: "0.2–0.3s 内快速放大到关键处，配合 whoosh 音效，有冲击力。", prompt: "fast crash zoom into the highlighted button with motion blur", params: "scale 1→1.8，0.25s，expo.out，加 2–3 帧运动模糊", use: "Hook、痛点、关键按钮" },
+    { id: "cam-whip-pan", name: "甩镜转场", en: "Whip Pan", category: "运镜", date: TODAY_SEED, summary: "画面快速横向甩出并带方向模糊，下一场景从另一侧甩入。", prompt: "whip pan transition with horizontal motion blur", params: "translateX 0→-120%，0.3s，expo.in + blur 0→20px；入场反向", use: "场景快切、高能节奏" },
+    { id: "cam-parallax", name: "视差分层", en: "Parallax Layers", category: "运镜", date: TODAY_SEED, summary: "前中后景以不同速度移动（前快后慢），平面素材也有景深。", prompt: "multi-layer parallax, foreground cards move faster than background", params: "背景 0.3×、手机 0.6×、前景卡 1.0× 位移", use: "悬浮卡片、Mesh 渐变、玻璃组件" },
+    { id: "cam-orbit", name: "环绕运镜", en: "Orbit", category: "运镜", date: TODAY_SEED, summary: "镜头绕产品做小角度环绕，展示立体感（保持屏幕可读，≤15°）。", prompt: "subtle orbit around the phone, 15 degrees, keeping the screen readable", params: "rotateY -15°→15°，4s，sine.inOut", use: "产品展示、3D 黏土" },
+    { id: "cam-rack-focus", name: "移焦", en: "Rack Focus", category: "运镜", date: TODAY_SEED, summary: "焦点从前景转到后景（前景变模糊、后景变清晰），引导视线转移。", prompt: "rack focus from foreground text to the phone screen", params: "前景 blur 0→10px，后景 10→0px，0.6s 交叉", use: "文字→产品、层级切换" },
+    { id: "cam-match-cut", name: "匹配剪辑", en: "Match Cut", category: "运镜", date: TODAY_SEED, summary: "前后两镜通过相同形状/位置/动作衔接（圆形按钮→圆形表盘）。", prompt: "match cut: the round button morphs into the round progress ring", params: "形状对齐中心点，0.2s 交叉或 morph", use: "转场、卖点衔接" },
+    { id: "cam-slow-drift", name: "缓慢漂移", en: "Slow Drift", category: "运镜", date: TODAY_SEED, summary: "整个画面以极慢速度平移或旋转，营造呼吸感，适合舒缓风格。", prompt: "very slow cinematic drift, calm and airy", params: "translate 0→20px / rotate 0→1°，全段线性", use: "治愈、杂志风、睡眠" },
+    { id: "cam-static-lock", name: "锁定机位", en: "Locked-off Shot", category: "运镜", date: TODAY_SEED, summary: "画面完全不动，只有元素在动，适合理性/教程/终端风。", prompt: "locked-off static frame, only UI elements animate", params: "无整体位移", use: "瑞士风、终端风、步骤说明" },
+    { id: "lt-rim", name: "轮廓光", en: "Rim Light", category: "光影", date: TODAY_SEED, summary: "主体边缘一道细亮光，把产品从暗背景中勾勒出来。", prompt: "thin cool-white rim light outlining the phone edges against a dark background", params: "box-shadow: 0 0 0 1px rgba(255,255,255,.15), 0 0 40px rgba(255,255,255,.08)", use: "暗场发布会、Linear 风" },
+    { id: "lt-spotlight", name: "顶部聚光", en: "Top Spotlight", category: "光影", date: TODAY_SEED, summary: "上方一束锥形柔光照在主体上，舞台感。", prompt: "soft conical spotlight from above, stage lighting, deep shadows", params: "radial-gradient(50% 60% at 50% 0%, rgba(255,255,255,.16), transparent 70%)", use: "发布会、产品揭示" },
+    { id: "lt-glow", name: "外发光", en: "Neon Glow", category: "光影", date: TODAY_SEED, summary: "强调色元素周围柔和外发光，暗底上的科技感。", prompt: "subtle neon glow around the accent elements", params: "box-shadow: 0 0 24px <accent 40%>; filter: drop-shadow(0 0 8px)", use: "暗场科技、HUD、终端" },
+    { id: "lt-soft-shadow", name: "大柔阴影", en: "Soft Ambient Shadow", category: "光影", date: TODAY_SEED, summary: "大范围低不透明度的柔和阴影，让白卡“浮”起来。", prompt: "large soft ambient shadows, floating white cards", params: "box-shadow: 0 30px 60px -20px rgba(10,37,64,.35)", use: "Mesh 白卡、Bento、黏土" },
+    { id: "lt-refraction", name: "玻璃折射高光", en: "Glass Refraction", category: "光影", date: TODAY_SEED, summary: "玻璃面板边缘有一道高光与轻微折射，背后色彩被模糊。", prompt: "frosted glass with bright edge highlight and refraction of colorful blobs behind", params: "backdrop-filter: blur(24px) saturate(180%); inset 0 1px 1px rgba(255,255,255,.9)", use: "液态玻璃、iOS 组件" },
+    { id: "lt-film-grain", name: "胶片颗粒", en: "Film Grain", category: "光影", date: TODAY_SEED, summary: "全画面叠加细腻噪点颗粒（每帧变化），增加质感与温度。", prompt: "subtle 35mm film grain overlay", params: "SVG feTurbulence 噪点，opacity .06–.12，每帧偏移 seed", use: "杂志风、复古、生活方式" },
+    { id: "lt-golden-hour", name: "黄金时刻暖光", en: "Golden Hour", category: "光影", date: TODAY_SEED, summary: "低角度暖橙色侧逆光，浪漫温暖。", prompt: "warm golden hour backlight, soft lens flare", params: "叠加 linear-gradient(暖橙→透明) + screen 混合", use: "情侣、旅行、回忆" },
+    { id: "lt-dappled", name: "叶影光斑", en: "Dappled Light", category: "光影", date: TODAY_SEED, summary: "树叶/窗格的阴影投射在画面上缓慢移动，安静治愈。", prompt: "soft dappled leaf shadows slowly moving across the scene", params: "叶影 PNG multiply 叠加 opacity .15–.2，12s 缓慢平移", use: "治愈、睡眠、日系" },
+    { id: "rh-beat-sync", name: "卡点节奏", en: "Beat Sync", category: "节奏", date: TODAY_SEED, summary: "画面切换、文字砸入、换色严格落在 BGM 鼓点上。", prompt: "cuts and text hits synced to the music beat", params: "先用 librosa/ffmpeg 取 BGM 节拍时间点，再把关键帧对齐", use: "高燃、动态大字、多巴胺" },
+    { id: "rh-hold", name: "定格停留", en: "Hold Frame", category: "节奏", date: TODAY_SEED, summary: "关键信息出现后保持 ≥1.5–2s 不动，确保看清（结尾 CTA ≥2s）。", prompt: "hold the final frame for 2 seconds", params: "关键读数 ≥1.5s，结尾 CTA ≥2s", use: "所有视频的卖点与结尾" },
+    { id: "rh-hook-3s", name: "3 秒钩子", en: "3-Second Hook", category: "节奏", date: TODAY_SEED, summary: "前 3s 必须给出痛点或结果（反问/对比/夸张数字），不放 Logo 开场。", prompt: "open with a strong pain-point hook in the first 3 seconds", params: "0–3s：痛点画面 + 大字问句；禁止黑场/Logo 开场", use: "所有投放视频" },
+    /* ---------- 第 1 期定时调研（2026-12-28）新增 ---------- */
+    { id: "lt-halation", name: "胶片红晕（Halation）", en: "Film Halation", category: "光影", date: "2026-12-28", summary: "高光与暗部交界处出现紧贴边缘的红橙色光晕（无防光晕层胶片如 CineStill 800T 的特征），比普通白色辉光更有胶片温度。", prompt: "subtle film halation, warm red-orange glow bleeding tightly around bright highlights, CineStill 800T look", params: "只作用于高光阈值以上区域：复制高光层 → 仅保留红橙 #FF5A36 → blur 6–14px → screen 混合 opacity .35–.6；CSS 近似：filter: drop-shadow(0 0 6px rgba(255,90,54,.55)) drop-shadow(0 0 16px rgba(255,90,54,.25))", use: "水印相机快门/成片定格、夜景霓虹、复古胶片风；避免作用在肤色中间调" },
+    { id: "lt-caustics", name: "水波焦散光", en: "Water Caustics", category: "光影", date: "2026-12-28", summary: "光穿过波动水面后在物体表面形成网状流动亮纹，是表达“水”的最直观光影。", prompt: "shimmering water caustics light pattern dancing across the surface, refracted sunlight through moving water", params: "SVG feTurbulence(fractalNoise, baseFrequency .015 .03, numOctaves 3) → feColorMatrix 提高对比成亮纹 → screen 混合 opacity .3–.5；renderAt 里用 t 驱动 baseFrequency 正弦变化（周期 ≥8s），不要用 SMIL 实时动画", use: "扬声器清洁（水滴/排水）、夏日泳池场景、清新科技背景" },
+    /* ---------- 第 2 期定时调研（2026-12-28）新增 ---------- */
+    { id: "lt-light-leak", name: "胶片漏光（Light Leak）", en: "Film Light Leak", category: "光影", date: "2026-12-28", summary: "暖橙/赤红柔光从画面边角渗入或快速掠过，兼具胶片氛围与自然转场遮挡作用。", prompt: "warm amber-orange 35mm film light leak glowing from the top-right corner, soft organic flare", params: "radial-gradient(60% 60% at 100% 0%, rgba(255,107,44,.48), transparent 68%) + mix-blend-mode: screen；转场时 0.35s 横扫过屏 opacity 0→.85→0", use: "水印相机直闪夜拍、情侣回忆转场、复古生活风" },
+    { id: "cam-dolly-zoom", name: "希区柯克变焦（滑动变焦）", en: "Dolly Zoom / Vertigo", category: "运镜", date: "2026-12-28", summary: "主体手机大小几乎不变，而背景网格/环境同步反向大幅缩放，制造强烈视觉吸力与空间纵深。", prompt: "dramatic dolly zoom vertigo effect, smartphone stays constant size while the background rapidly expands", params: "前景主体 scale 1.00→1.03，背景层反向 scale 1.35→0.95（或 0.9→1.45），0.8–1.2s power3.inOut", use: "前 3 秒痛点 Hook、扬声器声波冲击、专注模式瞬间屏蔽干扰" },
+    /* ---------- 第 3 期定时调研（2026-12-28）新增 ---------- */
+    { id: "cam-tilt-shift", name: "移轴微缩景深", en: "Tilt-Shift Focus", category: "运镜", date: "2026-12-28", summary: "画面上下边缘渐进虚化，仅保留中部一条清晰焦点带，强力把视线锁死在手机核心 UI 或单行文字上。", prompt: "shallow tilt-shift selective focus band keeping the center razor sharp while top and bottom softly blur", params: "遮罩层 backdrop-filter: blur(8px) + mask-image: linear-gradient(180deg,#000 0%,transparent 28%,transparent 72%,#000 100%)", use: "提词器聚焦当前句、长列表 UI 突出单行开关、微缩模型感" },
+    { id: "lt-anamorphic-flare", name: "变形宽银幕拉丝光斑", en: "Anamorphic Lens Flare", category: "光影", date: "2026-12-28", summary: "高光点拉出一道极细的水平青蓝/琥珀色镜头光丝，瞬间营造电影监视器与高级硬件发布的宽银幕质感。", prompt: "subtle horizontal cyan anamorphic lens flare streak across the top highlight, cinema lens look", params: "height 2–4px 水平线性渐变（transparent → #38BDF8 → #fff → #38BDF8 → transparent）+ blur 3px + screen 混合 opacity .45–.75", use: "提词器电影监视器、暗场发布会、科技硬件转场高光" },
+    /* ---------- 第 4 期定时调研（2026-12-28）新增 ---------- */
+    { id: "cam-isometric", name: "2.5D 等距俯视", en: "Isometric 2.5D View", category: "运镜", date: "2026-12-28", summary: "无透视畸变的 30° 等距轴测视角，让微缩共振台、悬浮卡片与手机呈现出精致玩具/实验室模型感。", prompt: "clean 2.5D isometric architectural view, subtle geometric grid, tactile miniature lab feel", params: "底座 transform: rotateX(55deg) rotateZ(-45deg)（手机本身保持正面可读或 ≤12° 微倾，不随底座大角度躺平）", use: "扬声器清洁声学台、多组件展示、Bento 立体化" },
+    { id: "lt-caustic-rim", name: "水珠折射高光", en: "Specular Water Droplet", category: "光影", date: "2026-12-28", summary: "给透明水珠叠加左上冷白点状高光 + 右下内折射亮弧，让 2D/HTML 水滴瞬间具备晶莹立体通透感。", prompt: "crystal-clear water droplets with sharp bright specular highlights and soft cyan internal refraction", params: "radial-gradient(circle at 32% 30%, #fff 0 18%, rgba(56,189,248,.35) 55%, rgba(14,165,233,.6) 100%) + inset -2px -3px 6px rgba(255,255,255,.85)", use: "扬声器清洁水珠排水、液态玻璃按钮、清新水感视觉" },
+    /* ---------- 第 5 期定时调研（2026-12-29）新增 ---------- */
+    { id: "lt-architectural-shadow", name: "建筑百叶窗斜影", en: "Architectural Blind Shadow", category: "光影", date: "2026-12-29", batch: 5, summary: "45° 斜向柔边窗格/百叶窗阴影横跨墙面缓慢移动，零成本营造午后自然光与高级建筑空间感。", prompt: "soft diagonal sunlit window-blind shadows cast gently across a matte plaster wall, calm afternoon light", params: "repeating-linear-gradient(135deg, rgba(45,36,30,.12) 0 42px, transparent 42px 96px) + filter: blur(10px)，12s 缓慢平移 30px", use: "屏幕控制陶土静心风、极简纸感、温暖家居/生活类" },
+    { id: "cam-overhead-flatlay", name: "90° 俯拍平铺", en: "Overhead Flatlay", category: "运镜", date: "2026-12-29", batch: 5, summary: "垂直 90° 俯视桌面平铺构图，所有元素（胶片、票根、硬件面板、手机）在同一平面整齐排布，画面干净有序。", prompt: "crisp 90-degree top-down overhead flatlay composition, balanced geometric arrangement on a textured surface", params: "零透视畸变，元素仅做平面 translate / ±4° 微旋 + 统一方向柔和投影", use: "35mm 胶片印相表、复古车票、手账拼贴、博朗硬件面板" },
+    /* ---------- 第 6 期定时调研（2026-12-29 · 全亮彩专场）新增 ---------- */
+    { id: "lt-sunbeam-prism", name: "日光棱镜彩虹光晕", en: "Sunbeam Prism Refraction", category: "光影", date: "2026-12-29", batch: 6, summary: "明亮日光穿过玻璃折射出一道极淡柔和的七彩棱镜光丝，让亮白或浅蓝画面瞬间多一层通透空气感。", prompt: "delicate sunlit rainbow prism light refraction streaking softly across a bright airy sky scene", params: "linear-gradient(125deg, transparent 35%, rgba(255,100,150,.18) 45%, rgba(255,220,100,.18) 50%, rgba(100,220,255,.22) 55%, transparent 65%) + blur(14px) + mix-blend-mode: screen", use: "晴空治愈风、亮白极简背景、液态玻璃" },
+    { id: "lt-soft-pastel-bloom", name: "马卡龙柔光晕染", en: "Pastel Soft Bloom", category: "光影", date: "2026-12-29", batch: 6, summary: "多层高明度低对比马卡龙色团（粉/杏/薄荷/天蓝）柔和漫射融合，营造轻盈甜美无压迫的亮色氛围。", prompt: "luminous high-key pastel color bloom softly blending strawberry pink, peach sorbet, and vanilla cream", params: "3 枚大半径 radial-gradient 色团（明度 >85%）+ filter: blur(60px)，6–10s 缓慢漂移", use: "情侣倒数日马卡龙风、薄荷清新提词器、屏幕控制晴空风" },
+    /* ---------- 第 7 期定时调研（2026-12-29 · 个人热点专场）新增 ---------- */
+    { id: "lt-signal-ripple", name: "信号同心扩散光环", en: "Signal Coverage Ripple", category: "光影", date: "2026-12-29", batch: 7, summary: "从手机中心向外平滑扩散的半透明青绿/天蓝同心光环，柔和直观表达无线信号覆盖范围与稳定性。", prompt: "clean concentric translucent turquoise signal coverage rings expanding smoothly outward behind the smartphone", params: "3–4 层同心圆 border: 2px solid rgba(14,165,233,.28) + 柔和渐隐阴影，scale 0.85→1.45 周期 2.4s 错相", use: "个人热点信号覆盖、Eero 纯净风、咖啡馆办公共享" },
+    { id: "cam-split-screen", name: "分屏痛点对比", en: "Split-Screen Compare", category: "运镜", date: "2026-12-29", batch: 7, summary: "左右或上下 50/50 硬切分屏，一侧展示断网/公共 Wi-Fi 卡顿转圈，另一侧开启热点秒加载，3 秒立住强转化痛点。", prompt: "crisp 50/50 split-screen comparison showing buffering slow public wifi on one side versus instant smooth personal hotspot on the other", params: "前 3s 分屏对比 → 第 3.2s 用分隔线横扫（clip-path 50%→100%）切入全屏正面解决方案", use: "个人热点机场/咖啡馆断网救星、扬声器清洁前后对比、提词器忘词对比" },
+    /* ---------- 第 8 期定时调研（2026-12-29）新增 ---------- */
+    { id: "lt-paper-drop", name: "多层剪纸投影", en: "Layered Paper Shadow", category: "光影", date: "2026-12-29", batch: 8, summary: "给叠放的矢量/剪纸图层加上统一光源方向的柔和短投影，纯 2D 图形立刻拥有手工纸艺立体厚度。", prompt: "delicate multi-layered matte paper craft with soft directional drop shadows between each cut paper layer", params: "filter: drop-shadow(0 -6px 12px rgba(30,41,59,.12))，各层阴影透明度由浅到深递增", use: "屏幕控制剪纸山峦、手账拼贴、马卡龙卡片堆叠" },
+    { id: "cam-frame-in-frame", name: "画中画框景", en: "Frame-in-Frame", category: "运镜", date: "2026-12-29", batch: 8, summary: "用亮黄矩形画框、建筑拱门或胶片齿孔二次框住核心主体，制造极强视觉纵深与杂志封面焦点。", prompt: "iconic frame-in-frame composition centering the smartphone cleanly inside a bold yellow gallery border", params: "外框先于主体 0.2s 落位（scale 1.2→1），主体在其内缓推 1.00→1.06", use: "水印相机黄框纪实档案、屏幕控制陶土拱门、胶片印相表" },
+    /* ---------- 第 12 期定时调研（2026-12-30）新增 ---------- */
+    { id: "lt-prism-spectrum", name: "三棱镜彩虹光谱", en: "Prism Spectrum Beam", category: "光影", date: "2026-12-30", batch: 12, summary: "丝绒暗场中一道纯白光束穿透玻璃三棱镜色散成锐利彩虹光扇，极具物理美学与焦点引导力。", prompt: "razor-sharp white light beam refracting through a triangular glass prism into a crisp rainbow spectrum fan against velvet black", params: "conic-gradient 或线性 5 色光谱带（#F43F5E→#FACC15→#22C55E→#38BDF8→#818CF8）+ mix-blend-mode: screen + 柔和边缘羽化", use: "扬声器清洁声波色散、暗场高端发布、音频频段可视化" },
+    { id: "cam-whip-zoom", name: "急推回弹", en: "Whip Zoom Bounce", category: "运镜", date: "2026-12-30", batch: 12, summary: "镜头在 0.3s 内急推至 1.26× 后带轻微弹性回落至 1.12×，比普通匀速推进更有卡点冲击与 Q 弹节奏。", prompt: "fast energetic whip zoom in with a subtle spring settle bounce onto the smartphone screen", params: "scale 1.00→1.26（0.25s expo.out）→1.12（0.2s back.out(2)），配合短促 whoosh 音效", use: "个人热点极速切换、点击器高燃转场、痛点 Hook 切功能" }
+  ];
+
+  /* ------------------------------------------------------------------
+   * 参考灵感库（定时调研写入，S 级附结合本品的概念样图）
+   * ------------------------------------------------------------------ */
+  const refs = [
+    { id: "ref-aceternity", title: "Aceternity UI · 动效组件库", category: "方法论与工具", tier: "常驻工具库", date: TODAY_SEED, products: ["all"], url: "https://ui.aceternity.com/components", cover: "linear-gradient(135deg,#0B1120,#312E81)", coverTitle: "Aceternity UI",
+      summary: "大量可直接复刻的高级动效组件：Wavy Background、3D Pin、Multi Step Loader、Spotlight、Lamp、Text Generate 等，是 HTML5 视频页面动效的高质量来源。",
+      prompts: { overview: "【参考对象】Aceternity UI 组件库\n【怎么用】调研时挑选与本品卖点契合的组件，拆出核心参数（时长、缓动、层级）写成 refs 条目，并在 videoPrompt 里说明如何改写成 renderAt(t) 逐帧版本。\n【优先关注】Spotlight / Lamp（暗场揭示）、3D Card / 3D Pin（透视卡片）、Text Generate Effect（逐词显现）、Wavy Background（声波）、Multi Step Loader（步骤序列）" } },
+    { id: "ref-magicui", title: "Magic UI · 营销页动效组件", category: "方法论与工具", tier: "常驻工具库", date: TODAY_SEED, products: ["all"], url: "https://magicui.design/docs/components", cover: "linear-gradient(135deg,#111827,#7C3AED)", coverTitle: "Magic UI",
+      summary: "Globe、Marquee、Number Ticker、Animated Beam、Bento Grid、Shimmer Button 等营销型组件，适合数据与卖点展示。",
+      prompts: { overview: "【参考对象】Magic UI\n【优先关注】Number Ticker（数字滚动）、Animated Beam（连接光束）、Globe（点阵地球）、Bento Grid、Shimmer Button、Orbiting Circles（环绕）\n【转化方法】把组件的 spring/ease 参数改写为确定性 renderAt(t)，不要依赖 requestAnimationFrame 实时时间。" } },
+    { id: "ref-godly", title: "Godly · 顶级网页设计合集", category: "全球大厂库", tier: "灵感源", date: TODAY_SEED, products: ["all"], url: "https://godly.website/", cover: "linear-gradient(135deg,#000,#3F3F46)", coverTitle: "godly.website",
+      summary: "收录全球最具设计感的落地页，适合提炼配色、排版骨架与滚动动效，转成视频风格。",
+      prompts: { overview: "【怎么用】每期浏览最新收录，挑 1–2 个视觉语言鲜明的站点，提炼：主色 3 个、字体气质、版式骨架、标志性动效，写成新的 styles 条目（不要照搬具体内容与排版）。" } },
+    { id: "ref-mobbin", title: "Mobbin · 真实 App 界面库", category: "App 爆款反推", tier: "灵感源", date: TODAY_SEED, products: ["all"], url: "https://mobbin.com/", cover: "linear-gradient(135deg,#0F172A,#0EA5E9)", coverTitle: "Mobbin",
+      summary: "海量真实 App 截图与流程，可参考同类工具 App（专注、相机、倒数日）的界面与引导呈现方式。",
+      prompts: { overview: "【怎么用】查同类竞品的 onboarding 与付费墙页面，提炼它们如何用视觉讲清卖点，作为分镜参考。" } },
+    { id: "ref-apple-ads", title: "Apple · App Store 产品页与广告片", category: "全球大厂库", tier: "灵感源", date: TODAY_SEED, products: ["all"], url: "https://www.apple.com/", cover: "linear-gradient(135deg,#000,#1D1D1F)", coverTitle: "Apple",
+      summary: "单句大字 + 产品特写 + 极简节奏的教科书，暗场与亮场两套语言都值得拆。",
+      prompts: { overview: "【怎么用】拆每个新品页的：开场句式、字号层级、镜头推近节奏、数字展示方式。对应 sty-apple-keynote / sty-bento。" } },
+    { id: "ref-stripe", title: "Stripe · 品牌与渐变系统", category: "全球大厂库", tier: "灵感源", date: TODAY_SEED, products: ["all"], url: "https://stripe.com/", cover: "linear-gradient(125deg,#635BFF,#FF7A59,#00D4FF)", coverTitle: "Stripe",
+      summary: "Mesh 渐变、斜切色带、白卡悬浮与精致数据可视化的标杆。",
+      prompts: { overview: "【怎么用】对应 sty-stripe-mesh。关注其 WebGL 渐变的色彩过渡节奏与卡片层级阴影。" } },
+    { id: "ref-linear", title: "Linear · 暗色产品叙事", category: "全球大厂库", tier: "灵感源", date: TODAY_SEED, products: ["all"], url: "https://linear.app/", cover: "radial-gradient(70% 60% at 50% 0%,#5E6AD2,#08090A)", coverTitle: "Linear",
+      summary: "近黑底、细描边、柔和顶光、渐变文字，暗色 UI 叙事的标杆。",
+      prompts: { overview: "【怎么用】对应 sty-linear-glow。关注 1px 描边与光的使用克制度。" } },
+    { id: "ref-motion-dev", title: "Motion（原 Framer Motion）· 动效范例", category: "方法论与工具", tier: "常驻工具库", date: TODAY_SEED, products: ["all"], url: "https://motion.dev/examples", cover: "linear-gradient(135deg,#1E1B4B,#DB2777)", coverTitle: "motion.dev",
+      summary: "大量 spring、布局动画、滚动驱动动效范例，可提炼缓动参数写入「常用动效」。",
+      prompts: { overview: "【怎么用】提炼 spring 的 stiffness/damping 对应的视觉感受，转成 cubic-bezier 或逐帧公式写入 motions。" } },
+    { id: "ref-gsap", title: "GSAP · 官方 Showcase 与缓动可视化", category: "方法论与工具", tier: "常驻工具库", date: TODAY_SEED, products: ["all"], url: "https://gsap.com/showcase/", cover: "linear-gradient(135deg,#0E100F,#0AE448)", coverTitle: "GSAP",
+      summary: "专业动效站点合集 + Ease Visualizer，挑缓动曲线的最佳工具。",
+      prompts: { overview: "【怎么用】用 https://gsap.com/docs/v3/Eases 可视化挑缓动；Showcase 里提炼分镜节奏。" } },
+    { id: "ref-ordinary-folk", title: "Ordinary Folk · 品牌动效工作室", category: "Ordinary Folk", tier: "灵感源", date: TODAY_SEED, products: ["all"], url: "https://ordinaryfolk.co/", cover: "linear-gradient(135deg,#FAFAF9,#D6D3D1)", coverTitle: "Ordinary Folk",
+      summary: "顶级品牌动效工作室（Webflow、Twilio 等），擅长 UI 动效叙事与手势插画，适合拆分镜节奏。",
+      prompts: { overview: "【怎么用】拆其 UI 动效作品的：镜头推近节奏、UI 局部放大方式、手势插画与真实 UI 的结合。" } },
+    /* ---------- 第 1 期定时调研（2026-12-28）新增 · S 级生产级深拆 ---------- */
+    { id: "ref-opal-261228", title: "Opal · 单色宝石里程碑（屏幕控制深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-28", products: ["screen"], url: "https://www.opal.so/", image: "assets/research_261228_02.jpg", cover: "radial-gradient(40% 40% at 50% 40%,#7B5CFF,#000 70%)", coverTitle: "Opal",
+      summary: "屏幕时间 App Opal 的品牌语言：纯黑白单色基底，渐变只在“里程碑时刻”出现（3D 多面宝石），标题银灰→白文字渐变。把“少用手机”包装成珍贵成就，适合屏幕控制做高级克制向投放。",
+      prompts: {
+        overview: `【参考对象】Opal（opal.so）屏幕时间 / 专注 App 的品牌与 UI 语言：纯黑 #000 + 纯白基底；渐变只在里程碑时刻出现（宝石 / 成就）；标题银灰→白文字渐变（#BCBBC0→#FFFFFF）。
+【适用产品】屏幕控制（专注 / 戒刷屏 / 睡眠）。Android 投放用挖孔直屏机型 + Material 圆角；iOS 投放换灵动岛机型（遵循 Google视频 技能系统隔离）。
+
+一、Design & Motion Tokens
+- 色彩：底 #000000｜主字 #FFFFFF｜辅字 #8E8E93｜标题渐变 #BCBBC0→#FFFFFF｜宝石渐变（仅里程碑）#7B5CFF → #3EE6D0 → #FF9AC8
+- 字体：Inter / 系统无衬线 600，主标题 72px 字距 -0.02em；数据 tabular-nums 96px Light
+- 质感：OLED 纯黑 + 极淡胶片颗粒（opacity .05）；宝石外发光 0 0 80px rgba(123,92,255,.45)
+- 动效：文字 blur-in 0.8s power2.out；宝石 scale .6→1 + rotateY 0→25° 1.2s back.out(1.6)；进度环 1.6s power1.inOut；全片无快切，最快转场 0.4s
+
+二、帧级分镜（18s · 30fps）
+- 0.0–2.5s（f0–75）黑场，银白渐变大字逐词 blur-in：“Opened 96 times today?”（痛点 Hook，数字为示意）
+- 2.5–5.0s（f75–150）大字缩小上移，手机从黑暗中缓推（cam-push-in 1→1.08），屏幕显示今日屏幕时间柱状图
+- 5.0–11.0s（f150–330）真实功能演示：选择要限制的 App → 设定专注时长 1:30:00 → 开启专注模式；每次点击 mo-tap-ripple，关键设置 mo-highlight-box
+- 11.0–14.0s（f330–420）专注完成：全片唯一一次出现色彩——宝石从屏幕上方升起旋转发光（里程碑时刻），下方 “Focus streak · 7 days”
+- 14.0–16.0s（f420–480）三条卖点灰白小字错峰上浮（mo-stagger-up）
+- 16.0–18.0s（f480–540）图标 + 产品名 + 白底黑字 CTA，停稳 ≥2s（rh-hold）
+
+三、三尺寸独立构图
+- 9:16：上 30% 渐变大字，中下手机占高 55%，宝石悬于手机上沿
+- 16:9：左 40% 大字与数据，右 60% 手机，宝石位于两者之间作视觉桥
+- 1:1：手机居中占 60%，宝石压在右上角
+
+四、素材槽位与音效卡点
+- 槽位：S1 今日屏幕时间页｜S2 选择 App 页｜S3 专注计时页｜S4 完成/连续天数页｜G1 宝石 3D 渲染透明 PNG（AI 生成后抠图）
+- 音效：0s 低频环境音铺底；每次点击柔和 tick；11.0s 宝石出现玻璃风铃 shimmer；16.0s 收尾单音钢琴
+
+五、投放合规红线
+- 不使用 Opal 名称、宝石 IP 与截图，只借鉴“单色 + 里程碑彩色”的节奏；宝石为本品自有视觉
+- 不暗示治疗成瘾 / 医疗效果；数字为示意时用真实功能可得数据；不写“免费 / 最快 / 100%”
+- 机型严格匹配投放系统（Android 挖孔直屏 / iOS 灵动岛）`,
+        imagePrompt: "Vertical 9:16 mobile app ad key visual, 'Monochrome Gem Milestone' style. Pure black OLED background, premium and calm, subtle film grain. Center: an Android smartphone (flat screen, small centered punch-hole camera, thin bezels, not an iPhone), front-facing, showing a minimal black-and-white focus timer UI: a thin ring timer '01:30:00', a small pill 'Focus Mode On', a grey daily screen-time bar chart. Above the phone floats one luminous faceted 3D gemstone with a jewel-tone gradient (violet #7B5CFF to aqua #3EE6D0 to pink #FF9AC8), the only color in the frame. Headline in silver-to-white gradient sans-serif: 'Time well kept.' Lots of negative space, no watermark, no store badges, no gibberish text.",
+        videoPrompt: `用 Playwright + HTML5/CSS/SVG 制作「屏幕控制」投放视频（window.renderAt(t) 逐帧 30fps，18s），参考 ref-opal-261228：
+1. :root 写入 --bg:#000; --ink:#fff; --sub:#8E8E93; --g1:#7B5CFF; --g2:#3EE6D0; --g3:#FF9AC8。全片黑白，只有 11–14s 宝石出现彩色。
+2. 三尺寸独立构图（9:16 1080×1920 / 16:9 1920×1080 / 1:1 1080×1080），按 overview 第三节分别排版，禁止同一版等比缩放。
+3. 标题使用 .op-title（银灰→白文字渐变），逐词 blur-in；所有数据 tabular-nums。
+4. 手机样机：Android 挖孔直屏（投 iOS 时换灵动岛），真实截图放入 S1–S4 槽位，正面可读，最大倾角 ≤8°。
+5. 宝石用 AI 生成的透明 PNG：renderAt 中 p=clamp((t-11)/1.2)，scale=.6+.4*backOut(p)，rotateY=25*p，外发光随 p 增强。
+6. 所有 CSS 动画在 renderAt 中统一 document.getAnimations() 暂停并设 currentTime=t*1000，不依赖实时时钟。
+7. BGM：舒缓 Ambient / Lo-fi 钢琴，按 Google视频 技能国家分类商用曲库选择，音效按 overview 第四节卡点。
+8. 文案本地化后检查长词语种换行；结尾 CTA 停稳 ≥2s。`,
+        codeSnippet: `<div class="op-stage">
+  <h1 class="op-title">Time well kept.</h1>
+  <div class="op-gem"></div>
+  <div class="op-phone"><img src="S3_focus.png" alt=""></div>
+</div>
+<style>
+.op-stage{background:#000;color:#fff;font-family:Inter,'Segoe UI',sans-serif}
+.op-title{font-weight:600;font-size:72px;letter-spacing:-.02em;background:linear-gradient(180deg,#FFFFFF,#BCBBC0);-webkit-background-clip:text;color:transparent}
+.op-gem{width:160px;height:200px;clip-path:polygon(50% 0,100% 30%,100% 70%,50% 100%,0 70%,0 30%);background:conic-gradient(from 200deg,#7B5CFF,#3EE6D0,#FF9AC8,#7B5CFF);filter:drop-shadow(0 0 40px rgba(123,92,255,.6));opacity:0}
+</style>
+<script>
+const clamp = x => Math.min(Math.max(x, 0), 1);
+const backOut = x => 1 + 2.6 * Math.pow(x - 1, 3) + 1.6 * Math.pow(x - 1, 2);
+window.renderAt = t => {
+  const p = clamp((t - 11) / 1.2);
+  const gem = document.querySelector('.op-gem');
+  gem.style.opacity = p;
+  gem.style.transform = 'scale(' + (0.6 + 0.4 * backOut(p)) + ') rotateY(' + (25 * p) + 'deg)';
+  document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; });
+};
+</script>`
+      } },
+    { id: "ref-halide-261228", title: "Halide · 模拟仪器相机（水印相机深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-28", products: ["watermark"], url: "https://halide.cam/", image: "assets/research_261228_04.jpg", cover: "linear-gradient(135deg,#1B1C1E,#3a3b3e)", coverTitle: "Halide",
+      summary: "专业相机 App Halide 的设计语言：雕刻感大写字体（致敬机身铭文）、拨盘/刻度尺式手势控制、胶片红晕与颗粒。把“时间/GPS 水印”包装成精密仪器读数，适合水印相机做专业可信向投放。",
+      prompts: {
+        overview: `【参考对象】Halide（halide.cam，Lux Optics）专业相机 App：定制雕刻感字体 Halide Router（致敬徕卡/蔡司机身与镜头铭文）、把物理拨盘转译为滑动手势、胶片模拟（颗粒 / 红晕 halation）、复古说明书式细节。
+【适用产品】水印相机（时间 / 日期 / GPS 水印，外勤、工程、旅行记录）。默认 Android 挖孔直屏；投 iOS 时换灵动岛机型。
+
+一、Design & Motion Tokens
+- 色彩：石墨底 #1B1C1E（拉丝金属纹理 opacity .15）｜象牙白主字 #EDEAE4｜信号黄 #FFC53D（刻度指针、水印强调条、CTA）｜红晕 #FF5A36（仅快门/定格瞬间）｜辅字 #7D7F84
+- 字体：雕刻感大写窄体（可商用替代 Barlow Condensed 600 / Oswald）字距 0.14em；所有读数 JetBrains Mono tabular-nums
+- 质感：拉丝金属 + 刻度尺 / 曝光拨盘（每格 6°，主刻度带数字）+ 取景框四角线；快门瞬间白闪 2 帧 + lt-halation
+- 动效：拨盘转动用分段 steps（每格 0.06s，模拟咔哒阻尼）+ 末段 power3.out；水印块从左下滑入 0.4s expo.out；GPS 数字滚动 1.0s
+
+二、帧级分镜（18s · 30fps）
+- 0.0–2.0s（f0–60）石墨金属底，曝光拨盘从右滑入并“咔哒”逐格转到 09:30；雕刻大写标题 PROOF IN EVERY SHOT 逐字母遮罩揭示
+- 2.0–5.0s（f60–150）手机正面推入，取景器显示施工现场；快门键按下 → 白闪 2 帧 + 红晕光
+- 5.0–12.0s（f150–360）真实功能演示：水印模板切换（时间 / 日期 / GPS / 项目名）→ 拍摄 → 水印块从左下角滑入；GPS 坐标数字滚动锁定；拨盘随模板切换逐格转动
+- 12.0–15.0s（f360–450）照片定格为冲印照片，三条卖点刻度标签（Time / GPS / Project）沿刻度尺依次亮起信号黄
+- 15.0–18.0s（f450–540）图标 + 产品名 + 信号黄 CTA，停稳 ≥2s
+
+三、三尺寸独立构图
+- 9:16：上标题，中手机占高 55%，下方拨盘只露上半圆横贯底部
+- 16:9：左手机，右侧竖向刻度尺 + 三条卖点刻度标签
+- 1:1：手机居中占 60%，拨盘作底边弧形
+
+四、素材槽位与音效卡点
+- 槽位：S1 取景器实拍（工地 / 外勤 / 旅行）｜S2 水印模板选择页｜S3 带水印成片｜S4 相册/导出页
+- 音效：拨盘每格机械咔哒（30ms）；快门机械声 + 2 帧白闪；水印滑入轻纸张摩擦声；15s 收尾低频 hit
+
+五、投放合规红线
+- 不使用 Halide 名称、界面截图与字体文件，只借鉴“仪器感 + 雕刻字 + 拨盘”的视觉语言
+- 水印时间 / 坐标格式按目标地区本地化；不暗示可伪造时间或位置；“防篡改”须为本品真实功能才可写；不写“100% 防伪 / 最快 / 免费”
+- 机型严格匹配投放系统`,
+        imagePrompt: "Vertical 9:16 mobile app ad key visual, 'Analog Instrument Camera' style. Dark graphite brushed-metal background with a soft warm halation glow. Center: an Android smartphone (flat screen, small centered punch-hole camera, thin bezels, not an iPhone), front-facing, showing a camera viewfinder of a construction site at golden hour with a clean watermark block at lower-left: '2026-12-28  09:30' and '37.7749° N, 122.4194° W' in white monospace on a translucent dark strip with a yellow accent bar. Below the phone, a large engraved analog exposure dial with tick marks in off-white and signal yellow #FFC53D. Engraved uppercase headline: 'PROOF IN EVERY SHOT'. No watermark logos, no store badges, no gibberish text.",
+        videoPrompt: `用 Playwright + HTML5/CSS/SVG 制作「水印相机」投放视频（window.renderAt(t) 逐帧 30fps，18s），参考 ref-halide-261228：
+1. :root 写入 --bg:#1B1C1E; --ink:#EDEAE4; --signal:#FFC53D; --halo:#FF5A36; --sub:#7D7F84。信号黄只给指针、水印强调条与 CTA。
+2. 三尺寸独立构图（9:16 / 16:9 / 1:1），按 overview 第三节分别排版，禁止同一版等比缩放。
+3. 拨盘用 SVG 绘制（每 6° 一格，主刻度带数字），renderAt 中 angle = 6*Math.floor(steps*p) 产生逐格咔哒，末段 power3.out 收住。
+4. 手机样机：Android 挖孔直屏（投 iOS 换灵动岛），S1–S4 真实截图正面可读；水印块是截图上的独立 DOM 层，便于本地化日期与坐标格式。
+5. 快门帧：白色全屏层 opacity 1→0 用 2 帧，同时给取景器高光加 lt-halation（drop-shadow 红橙）。
+6. 所有 CSS 动画在 renderAt 中统一 document.getAnimations() 暂停并设 currentTime=t*1000。
+7. BGM：克制的 Lo-fi / Cinematic Minimal，按 Google视频 技能国家分类商用曲库选择；音效按 overview 第四节卡点。`,
+        codeSnippet: `<svg class="hd-dial" viewBox="-200 -200 400 400"><g class="hd-ticks"></g><line class="hd-needle" x1="0" y1="-190" x2="0" y2="-150"/></svg>
+<div class="hd-wm"><i></i><span>2026-12-28  09:30</span><span class="hd-gps">37.7749° N, 122.4194° W</span></div>
+<style>
+.hd-dial{width:520px;background:radial-gradient(circle,#2a2b2e,#1B1C1E)}
+.hd-ticks line{stroke:#EDEAE4;stroke-width:2}.hd-ticks line.major{stroke-width:3}
+.hd-needle{stroke:#FFC53D;stroke-width:4}
+.hd-wm{font:500 22px 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;color:#fff;background:rgba(0,0,0,.45);padding:8px 14px 8px 18px;position:relative}
+.hd-wm i{position:absolute;left:0;top:0;bottom:0;width:4px;background:#FFC53D}
+</style>
+<script>
+const g = document.querySelector('.hd-ticks');
+for (let a = 0; a < 360; a += 6) {
+  const r1 = a % 30 === 0 ? 150 : 165;
+  const rad = a * Math.PI / 180;
+  const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  l.setAttribute('x1', r1 * Math.sin(rad)); l.setAttribute('y1', -r1 * Math.cos(rad));
+  l.setAttribute('x2', 180 * Math.sin(rad)); l.setAttribute('y2', -180 * Math.cos(rad));
+  if (a % 30 === 0) l.setAttribute('class', 'major');
+  g.appendChild(l);
+}
+window.renderAt = t => {
+  const p = Math.min(Math.max(t / 1.8, 0), 1);
+  const steps = 15;
+  g.style.transform = 'rotate(' + (-6 * Math.floor(steps * p)) + 'deg)';
+  document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; });
+};
+</script>`
+      } },
+    /* ---------- 第 2 期定时调研（2026-12-28）新增 ---------- */
+    { id: "ref-headspace-261228", title: "Headspace · 暖橙呼吸光环（屏幕控制深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-28", products: ["screen"], url: "https://www.headspace.com/", image: "assets/research_261228_08.jpg",
+      summary: "用 Headspace 标志性的暖杏橙天空 + 同心呼吸太阳光环，先安抚焦虑再切入深靛蓝专注倒计时屏，把“戒刷屏”从说教变成温柔的心理松绑。",
+      prompts: {
+        overview:
+`【参考对象】Headspace 暖橙呼吸插画系统（生产级 S 级深拆 · 概念样图 assets/research_261228_08.jpg）
+【适用产品】屏幕控制（Screen Control · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：暖杏橙顶 #FB923C → 柔桃底 #FED7AA | 太阳明黄 #FACC15 | 呼吸光环 rgba(255,255,255,.28) | 屏内深靛蓝 #23256B | 锁屏胶囊白 #F8FAFC
+- 字体排版：圆润现代无衬线 Bold 70px（Breathe. Then focus.），行高 1.15，居中留足呼吸感；倒计时数字用等宽居中 84px（tabular-nums）
+- 动效参数：太阳同心光环 3 层按 4.0s 正弦呼吸（scale 0.88↔1.14，错相 0.35s）；云朵以 12px/s 缓慢水平漂移；锁屏状态切换 0.45s back.out(1.6)
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.60s｜情绪钩子：暖杏橙背景展开，太阳同心光环缓缓呼气扩张，白色圆润大字「Breathe. Then focus.」错峰浮现
+- 2.60–5.50s｜真机登场：Android 挖孔直屏从下方柔和滑入（y +80px→0, power3.out），深靛蓝屏面与暖橙背景形成冷暖焦点对比
+- 5.50–12.50s｜真实功能演示：点击开启「Focus mode on」，底部 3 枚应用锁图标依次落锁（scale 0.8→1.08→1），25:00 专注圆环平滑推进
+- 12.50–15.80s｜静心收益：背景暖橙微微变柔和，呈现每日节省刷屏时长真实截图卡片，停稳 1.6s
+- 15.80–18.00s｜干净定版：产品图标 + 柔和白底深靛蓝 CTA 胶囊，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上 38% 呼吸太阳与云朵 + 中标题 + 下 52% 真机
+- 16:9 横版：左 46% 呼吸太阳插画与两行大字，右 54% 真机与 3 枚锁屏状态卡片（严禁小手机缩中间）
+- 1:1 方版：左上方太阳光环探入，右下方真机与标题平衡
+
+四、素材槽位与音效卡点
+- 槽位 A：本品真实专注计时/锁屏拦截录屏（剪净黑屏启动空帧与系统相册底栏）
+- 音效：0.00s 柔和呼气风铃 → 5.60s 轻脆落锁“咔哒” → 温暖低频 Lo-fi / 钢琴 BGM（口播时压低 -60%）
+
+五、投放合规红线
+- 严格区分 Android / iOS 机型与商店标识，零跨系统穿帮
+- 不承诺医疗/治失眠功效，不写“100% 戒掉手机”等绝对化用语
+- 非英语版本 100% 本地化，零英文假卡片残留`,
+        imagePrompt:
+`Vertical 9:16 mobile app advertising key visual inspired by Headspace mindfulness illustration style. Warm apricot-orange gradient sky (#FB923C to #FED7AA) with a friendly minimalist smiling sun surrounded by concentric translucent breathing halo rings and soft flat clouds. Clean bold rounded white headline "Breathe. Then focus." in the middle. Below, a sleek modern Android punch-hole smartphone front-facing, showing a calm deep indigo (#23256B) focus timer screen with a white circular progress ring reading "25:00", a pill badge "Focus mode on", and three lock icons. Calm, warm, therapeutic, clean vector polish, no watermark, no store badges.`,
+        videoPrompt:
+`按「Headspace · 暖橙呼吸光环（ref-headspace-261228）」制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 色彩变量锁定：--sky-top:#FB923C; --sky-bot:#FED7AA; --sun:#FACC15; --ui-indigo:#23256B; --ink:#FFFFFF。
+2. 开场 0–2.6s 用 mo-breathe-ring 渲染 3 层呼吸同心光环（确定性 sin(t) 驱动），标题用 mo-stagger-up 柔和上浮。
+3. 2.6–12.5s 切入本品真实屏幕控制/锁屏专注录屏，落锁按钮配 mo-tap-ripple 与 mo-progress-fill 倒计时圆环。
+4. 9:16/16:9/1:1 三尺寸独立重构排版；严格执行 Google视频 技能的 iOS/Android 机型隔离与多语种本地化字体。`,
+        codeSnippet:
+`<div class="sky">
+  <div class="sun"><i class="h3"></i><i class="h2"></i><i class="h1"></i></div>
+</div>
+<style>
+.sky{position:relative;width:1080px;height:1920px;background:linear-gradient(180deg,#FB923C 0%,#FED7AA 100%);overflow:hidden}
+.sun{position:absolute;left:50%;top:320px;transform:translate(-50%,-50%)}
+.sun i{position:absolute;left:50%;top:50%;border-radius:50%;background:rgba(255,255,255,.26);transform:translate(-50%,-50%)}
+.sun .h3{width:460px;height:460px}.sun .h2{width:350px;height:350px}.sun .h1{width:240px;height:240px;background:#FACC15}
+</style>
+<script>
+window.renderAt = t => {
+  ['.h1','.h2','.h3'].forEach((sel, i) => {
+    const s = 1 + 0.1 * Math.sin((t - i * 0.35) / 4 * Math.PI * 2);
+    document.querySelector(sel).style.transform = 'translate(-50%,-50%) scale(' + s + ')';
+  });
+};
+</script>`
+      } },
+    { id: "ref-broadcast-261228", title: "Broadcast Studio · ON AIR 口播间（提词器深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-28", products: ["prompter"], url: "https://www.descript.com/", image: "assets/research_261228_11.jpg",
+      summary: "暗调创作者桌面演播室 + 发光 ON AIR 红灯箱 + 前景横屏提词手机与底部广电红线 Lower Third，直观打爆“看稿不卡壳、直视镜头一条过”痛点。",
+      prompts: {
+        overview:
+`【参考对象】Broadcast Studio ON AIR 创作者口播间视觉范式（生产级 S 级深拆 · 概念样图 assets/research_261228_11.jpg）
+【适用产品】提词器（Teleprompter · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：演播室炭灰 #181B22 | 暖钨丝背光 #F59E0B | ON AIR / REC 信号红 #EF4444 | 提词高亮白 #FFFFFF | 未读台词灰 rgba(255,255,255,.42) | 字幕条深底 rgba(15,23,42,.92)
+- 字体排版：提词屏内大号清晰无衬线 44–54px（行距 1.35，最多 3 行）；底部 Lower Third 左侧 6px 红竖线 + 粗体白字 58px
+- 动效参数：ON AIR 红灯轻微呼吸（opacity .85↔1, 2s）；REC 红点 1s 闪烁；提词文字用 mo-karaoke-fill 逐词点亮向上平滑滚动；Lower Third 用 mo-lower-third 0.45s 滑入
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.50s｜开拍仪式感：ON AIR 灯箱亮起 + 提示音「哔」，博主抬头直视镜头开讲，底部红线 Lower Third 滑出「Look up. Speak naturally.」
+- 2.50–6.00s｜前景提词特写：前景脚架上的手机屏幕清晰滚动台词，当前句纯白点亮、前后句柔灰，右侧 ● REC 闪烁
+- 6.00–13.00s｜真实功能演示：切入本品真实提词录制界面，展示语速滑块调节、字号/透明度设置与跟读滚动效果
+- 13.00–15.80s｜一条过成果：切回博主自信收尾表情，叠加简短核心卖点条幅
+- 15.80–18.00s｜干净定版：产品图标 + 信号红点 CTA，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上 ON AIR 灯箱 + 中博主半身 + 下前景横置提词手机 + 底部 Lower Third
+- 16:9 横版：左 52% 博主口播实拍与 ON AIR 灯箱，右 48% 放大提词器真机 UI 与速度控制面板
+- 1:1 方版：博主居中偏上，前景横屏提词手机压在胸前下方，Lower Third 贴底
+
+四、素材槽位与音效卡点
+- 槽位 A：真人或高清生成创作者演播室口播素材（眼神直视镜头，光线温暖自然）
+- 槽位 B：本品真实提词器滚动与速度调节录屏
+- 音效：0.10s 演播室提示音 → 自然人声口播（清晰无回声）→ 轻快节拍背景乐压低至 -62%
+
+五、投放合规红线
+- 手机外观严格按目标系统匹配 Android 挖孔直屏或 iPhone 机型
+- 提词屏幕与底部 Lower Third 文案必须 100% 本地化为目标语言，严禁非英语版残留英文台词`,
+        imagePrompt:
+`Vertical 9:16 creator studio advertising key visual for a teleprompter app. Warm dark acoustic-paneled studio with a glowing red "ON AIR" lightbox on the back wall, soft warm tungsten practical lamps and a boom mic. A friendly presenter sits at a wooden desk smiling directly into the camera. In the foreground on a mini tripod sits a landscape Android smartphone displaying clean teleprompter text ("Welcome back everyone. / Today I'm sharing my / favorite studio setup.") with the middle line bright white, a red "REC" dot, and a speed slider. At the bottom, a broadcast lower-third bar with a red vertical accent stripe reads "Look up. Speak naturally." Cinematic studio lighting, sharp focus, no watermark.`,
+        videoPrompt:
+`按「Broadcast Studio · ON AIR 口播间（ref-broadcast-261228）」制作提词器投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 色彩锁定：--studio:#181B22; --amber:#F59E0B; --rec:#EF4444; --ink:#FFFFFF。
+2. 底部标题与卖点统一使用 mo-lower-third 广电红竖线滑入；提词文字滚动使用 mo-karaoke-fill 逐词点亮，确保节奏对齐口播。
+3. 9:16/16:9/1:1 三尺寸独立重构构图；严格执行 Google视频 技能的系统隔离与多语种本地化（台词与 Lower Third 均 100% 本地化）。`,
+        codeSnippet:
+`<div class="lt"><span class="stripe"></span><div class="panel">Look up. Speak naturally.</div></div>
+<style>
+.lt{display:flex;align-items:stretch;height:110px}
+.stripe{width:12px;background:#EF4444;transform-origin:top}
+.panel{flex:1;background:rgba(15,23,42,.92);color:#F8FAFC;font:800 44px/110px 'Segoe UI',sans-serif;padding:0 32px}
+</style>
+<script>
+const clamp = (v,a=0,b=1) => Math.max(a, Math.min(b, v));
+window.renderAt = t => {
+  const s = clamp(t / 0.25);
+  const p = 1 - Math.pow(1 - clamp((t - 0.15) / 0.45), 3);
+  document.querySelector('.stripe').style.transform = 'scaleY(' + s + ')';
+  document.querySelector('.panel').style.clipPath = 'inset(0 ' + (100 * (1 - p)) + '% 0 0)';
+};
+</script>`
+      } },
+    /* ---------- 第 3 期定时调研（2026-12-28）新增 ---------- */
+    { id: "ref-arc-frame-261228", title: "Arc · 噪点渐变风景画框（屏幕控制深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-28", products: ["screen"], url: "https://arc.net/", cover: "radial-gradient(circle at 28% 28%,#8B7CF6,transparent 55%),radial-gradient(circle at 75% 75%,#FBCFE8,transparent 55%),#FAF6F0", coverTitle: "Arc Frame",
+      summary: "暖米白纸感外框套住柔雾噪点渐变画布（丁香紫→暖桃粉），把“减少刷屏”包装成给自己留一块安静的风景画框，极度耐看且无说教感。",
+      prompts: {
+        overview:
+`【参考对象】Arc Browser 噪点渐变画框设计系统（生产级 S 级深拆 · 样图待补生）
+【适用产品】屏幕控制（Screen Control · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：纸感外框 #FAF6F0 | 渐变色团 丁香紫 #8B7CF6 / 柔粉 #FBCFE8 / 暖杏 #FDE68A | 磨砂面板 rgba(255,255,255,.65) | 深炭主字 #1F2937
+- 纹理质感：全画布叠加 SVG feTurbulence 细腻胶片噪点（opacity .06），消除渐变色带，赋予纸张打印触感
+- 几何圆角：内画框 28px，悬浮玻璃卡 16px，状态胶囊 999px
+- 动效参数：背景两团柔光 8s 缓慢漂移；磨砂卡片 0.55s power3.out 错峰浮入；噪点每 2 帧微移
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.50s｜画框呼吸开场：米白外框内缩显出噪点渐变画布，眉标「QUIET SPACE」与主标题「Calm your screen.」失焦渐清（mo-blur-in）
+- 2.50–5.50s｜真机与玻璃卡登场：正面真机柔和浮入，两侧弹出 2 张磨砂半透明状态卡（Social Apps Paused / 1h 45m saved today）
+- 5.50–12.50s｜真实功能演示：演示本品一键开启专注时段、屏蔽分心应用与定时解锁真实录屏
+- 12.50–15.80s｜安静收益定格：画布渐变色调柔和变暖，展示今日节省刷屏时长汇总
+- 15.80–18.00s｜干净定版：磨砂玻璃 CTA 胶囊 + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：四周留 36px 暖米白画框，上标题、中真机、下两张磨砂状态卡
+- 16:9 横版：暖米白画框内左 45% 标题与两张错层磨砂卡，右 55% 真机演示
+- 1:1 方版：画框居中，真机靠右，左侧堆叠标题与单张磨砂卡
+
+四、素材槽位与音效卡点
+- 槽位 A：本品真实专注时段与拦截开关录屏（剪净空帧与系统相册底栏）
+- 音效：0.00s 柔和白噪音/纸张轻翻 → 5.60s 轻柔开关滴答声 → 舒缓环境电子乐（人声时压低 -62%）
+
+五、投放合规红线
+- 严格区分 Android 挖孔直屏与 iPhone 机型及对应商店标识
+- 非英语版本 100% 本地化，磨砂状态卡严禁残留英文`,
+        imagePrompt:
+`Vertical 9:16 mobile app advertising key visual inspired by Arc Browser's grainy gradient frame aesthetic. Warm paper off-white outer border (#FAF6F0) framing an inner rounded atmospheric canvas filled with a soft periwinkle-violet to warm peach gradient bloom (#8B7CF6, #C4B5FD, #FBCFE8, #FDE68A) overlaid with fine 35mm film grain. Clean dark charcoal sans-serif headline "Calm your screen." at top. Below, a front-facing modern Android punch-hole smartphone showing a serene Screen Control focus timer UI, flanked by two translucent frosted-glass cards ("Social Apps Paused", "1h 45m saved today"). Airy, calm, no watermark, no store badges.`,
+        videoPrompt:
+`按「Arc · 噪点渐变风景画框（ref-arc-frame-261228）」制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 外层留白画框 #FAF6F0，内层 .arc-canvas 放柔光渐变 + SVG 噪点叠加层。
+2. 标题用 mo-blur-in，两张磨砂状态卡用 mo-stagger-up + cam-parallax 视差浮动。
+3. 9:16/16:9/1:1 独立重构布局；严格执行 Google视频 技能的机型隔离与本地化字体。`,
+        codeSnippet:
+`<div class="frame"><div class="canvas"><div class="bloom"></div><div class="panel">Social Apps Paused</div></div></div>
+<style>
+.frame{background:#FAF6F0;padding:36px;width:1080px;height:1920px;box-sizing:border-box}
+.canvas{position:relative;width:100%;height:100%;border-radius:32px;overflow:hidden;background:#F3E8FF}
+.bloom{position:absolute;inset:-30%;background:radial-gradient(circle at 30% 30%,rgba(139,124,246,.55),transparent 45%),radial-gradient(circle at 75% 75%,rgba(251,207,232,.75),transparent 50%);filter:blur(70px)}
+.panel{position:relative;z-index:2;background:rgba(255,255,255,.65);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:24px 32px;color:#1F2937}
+</style>`
+      } },
+    { id: "ref-alltrails-topo-261228", title: "AllTrails · 等高线地形图鉴（水印相机深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-28", products: ["watermark"], url: "https://www.alltrails.com/", cover: "linear-gradient(150deg,#2D4F3E,#1B3B2B)", coverTitle: "Topo Field",
+      summary: "羊皮纸等高线地形底图 + 醒目户外橙路线（白边描线）+ 海拔剖面小卡，把水印相机的 GPS 经纬度与海拔时间戳做成硬核户外/外勤地图实证。",
+      prompts: {
+        overview:
+`【参考对象】AllTrails 等高线地形地图与户外 UI 设计语言（生产级 S 级深拆 · 样图待补生）
+【适用产品】水印相机（Timestamp Camera · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：羊皮纸沙底 #F3EDE2 | 细等高线陶褐 rgba(139,94,60,.28) | 深松林绿主字 #1B3B2B | 户外安全橙路线 #E4572E（外包 3px 白边） | 悬浮白卡 #FBF9F1
+- 字体排版：粗体窄无衬线主标题（PROOF ON EVERY TRAIL.），海拔/坐标/时间采用等宽数字（ELEV 1,420M · 37.8651°N）
+- 动效参数：户外橙路线用 SVG stroke-dashoffset 沿地形轨迹绘制（1.2s, power2.out）；坐标锚点弹出（mo-spring-pop）；右下角海拔剖面图同步高亮当前落点
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.60s｜路线绘制开场：羊皮纸等高线底图缓慢推移，一道带白边的户外橙轨迹线穿过地形，终点弹出定位图钉与标题「PROOF ON EVERY TRAIL.」
+- 2.60–5.50s｜真机切入：正面真机浮现，满屏展示高清白天户外/外勤实拍照片 + 左下角清晰时间/GPS/海拔水印
+- 5.50–12.50s｜真实功能演示：切入本品真实拍照与水印模板切换录屏（日期、经纬度、地图小窗、海拔），右下角悬浮海拔剖面小卡同步联动
+- 12.50–15.80s｜水印防伪特写：局部推近 1.8× 展示时间与 GPS 坐标读数，停稳 1.6s
+- 15.80–18.00s｜干净定版：户外安全橙 CTA 胶囊 + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：等高线全屏底，上主标题与海拔徽章，下真机 + 右下角海拔剖面悬浮卡
+- 16:9 横版：左 48% 等高线轨迹动态绘制与标题/海拔剖面卡，右 52% 真机实拍水印演示
+- 1:1 方版：轨迹线绕过真机外侧，左上标题、右下海拔小卡
+
+四、素材槽位与音效卡点
+- 槽位 A：白天户外徒步/工程巡检/外勤打卡高清实拍（无第三方水印）
+- 槽位 B：本品真实拍照落印时间与 GPS 地图水印录屏
+- 音效：0.40s 地图定位轻脆提示音 → 5.80s 真实机械快门喀嚓声 → 轻快明朗民谣/吉他商用 BGM
+
+五、投放合规红线
+- 严禁跨系统穿帮（Android / iOS 机型与商店标识严格隔离）
+- 经纬度、日期格式与文案 100% 本地化匹配目标投放地区`,
+        imagePrompt:
+`Vertical 9:16 mobile app advertising key visual inspired by AllTrails topographic contour map and outdoor field guide aesthetic. Warm parchment sand (#F3EDE2) background with delicate terracotta topographic contour lines, subtle sage-green hill shading, and a vivid outdoor orange (#E4572E) trail line with white casing. Bold condensed dark pine-green (#1B3B2B) headline "PROOF ON EVERY TRAIL." and monospace badge "ELEV 1,420M · GPS VERIFIED". Below, a front-facing Android punch-hole phone showing a crisp daytime mountain trail photo with bottom-left timestamp and GPS coordinates watermark, plus a floating off-white rounded elevation profile mini-card. Clean, crisp text, no watermark, no store badges.`,
+        videoPrompt:
+`按「AllTrails · 等高线地形图鉴（ref-alltrails-topo-261228）」制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 色彩变量锁定：--sand:#F3EDE2; --pine:#1B3B2B; --trail:#E4572E; --card:#FBF9F1。
+2. 背景放 SVG 等高线 + 双层轨迹 path（底层 10px 纯白、上层 5px #E4572E），在 renderAt(t) 用 strokeDashoffset 绘制轨迹。
+3. 坐标与海拔数字使用 mo-number-roll，局部水印特写用 cam-push-in。
+4. 9:16/16:9/1:1 独立排版；严格遵守 Google视频 技能的机型隔离与本地化规范。`,
+        codeSnippet:
+`<svg viewBox="0 0 1080 1920" style="background:#F3EDE2">
+  <path id="casing" d="M120 1500 C320 1200, 760 1100, 880 620" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <path id="trail"  d="M120 1500 C320 1200, 760 1100, 880 620" fill="none" stroke="#E4572E" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<script>
+const L = document.getElementById('trail').getTotalLength();
+['casing','trail'].forEach(id => { const p = document.getElementById(id); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+window.renderAt = t => {
+  const k = Math.max(0, Math.min(1, t / 1.2));
+  const off = L * (1 - (1 - Math.pow(1 - k, 3)));
+  ['casing','trail'].forEach(id => document.getElementById(id).style.strokeDashoffset = off);
+};
+</script>`
+      } },
+    /* ---------- 第 4 期定时调研（2026-12-28）新增 ---------- */
+    { id: "ref-locket-widget-261228", title: "Locket · 桌面小组件墙（情侣倒数日深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-28", products: ["couple"], url: "https://locket.camera/", image: "assets/research_261228_15.jpg",
+      summary: "复刻 Locket Widget 爆款买量心法：柔光黄昏虚化壁纸 + 真实解锁主屏大尺寸合照倒数日小组件 + 纪念日胶囊与爱心气泡，直击“每天解锁手机第一眼就看见彼此”。",
+      prompts: {
+        overview:
+`【参考对象】Locket Widget 桌面实拍小组件爆款视觉范式（生产级 S 级深拆 · 概念样图 assets/research_261228_15.jpg）
+【适用产品】情侣倒数日（Couple Countdown · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：黄昏暖粉→奶油杏虚化背景 #E6A999 → #FBE7C6 | 标题纯白 #FFFFFF（配柔阴影） | 磨砂胶囊 rgba(255,255,255,.35) | 爱心红 #EF4444
+- 字体排版：圆润亲和无衬线 Bold 68px（Right on your home screen.）；小组件内天数用大号等宽粗体 52px（520 Days Together）
+- 几何圆角：大合照小组件 28px，纪念日胶囊 16px，爱心徽章 999px
+- 动效参数：手机解锁瞬间小组件弹性弹出（mo-spring-pop, back.out(1.8)）；右上角爱心气泡 0.25s 延迟弹出并轻幅呼吸；天数滚动定格（mo-number-roll）
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.40s｜解锁钩子：柔暖黄昏壁纸展开，标题「Right on your home screen.」轻盈上浮，手机亮屏
+- 2.40–5.50s｜小组件落位：桌面大号情侣合照倒数日小组件弹性落位，右上角弹出爱心表情徽章，下方浮出「Anniversary · 12d」磨砂胶囊
+- 5.50–12.50s｜真实功能演示：切入本品真实小组件添加、照片更换与纪念日提醒录屏，天数从 515 滚动定格到 520
+- 12.50–15.80s｜多样式小组件叠放：展示 2–3 种不同尺寸/配色桌面小组件预览（mo-card-stack）
+- 15.80–18.00s｜温暖定版：产品图标 + 奶油白底暖棕字 CTA 胶囊，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上居中大标题，下大尺寸真机主屏 + 跨机框悬浮爱心徽章
+- 16:9 横版：左 46% 标题与 2 枚放大独立小组件样卡，右 54% 真机主屏实演
+- 1:1 方版：真机略靠下居中，标题跨顶，爱心徽章贴右上角
+
+四、素材槽位与音效卡点
+- 槽位 A：自然生活感双人合照（避免过度精修影楼风，越像日常自拍转化越高）
+- 槽位 B：本品真实添加桌面小组件与纪念日设置录屏
+- 音效：2.45s 轻脆气泡弹出“啵”一声 → 温暖原声吉他/轻流行商用 BGM（人声口播时压低 -62%）
+
+五、投放合规红线
+- 严格区分 Android 主屏/挖孔直屏与 iPhone 主屏/灵动岛样式，严禁跨系统图标穿帮
+- 所有小组件文字、天数单位与胶囊文案 100% 本地化为目标语种`,
+        imagePrompt:
+`Vertical 9:16 mobile app advertising key visual inspired by Locket Widget home screen photo widget aesthetic. Softly blurred warm golden-hour pastel bokeh background, friendly rounded white headline "Right on your home screen." at top. Below, a front-facing modern Android punch-hole smartphone showing a clean home screen featuring a large rounded Couple Countdown photo widget with a candid smiling couple selfie reading "520 Days Together", a translucent frosted pill widget "Anniversary · 12d" underneath, and a floating rounded heart reaction badge overlapping the top-right corner of the phone. Warm, authentic, crisp text, no watermark, no store badges.`,
+        videoPrompt:
+`按「Locket · 桌面小组件墙（ref-locket-widget-261228）」制作情侣倒数日投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 背景采用暖粉→暖杏柔和渐变 + 轻微缓慢漂移光斑（cam-slow-drift）。
+2. 主屏小组件入场用 mo-spring-pop，天数计数用 mo-number-roll，多款小组件展示用 mo-card-stack。
+3. 9:16/16:9/1:1 三尺寸独立排版；严格遵守 Google视频 技能的 iOS/Android 机型隔离与多语种本地化。`,
+        codeSnippet:
+`<div class="widget"><img src="couple.jpg"><div class="cap"><b>520</b> Days Together</div></div>
+<style>
+.widget{position:relative;width:420px;height:420px;border-radius:36px;overflow:hidden;box-shadow:0 24px 48px rgba(120,53,15,.22)}
+.widget img{width:100%;height:100%;object-fit:cover}
+.widget .cap{position:absolute;left:20px;bottom:20px;color:#fff;font:700 26px 'Segoe UI',sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.widget b{font-size:44px;font-variant-numeric:tabular-nums}
+</style>`
+      } },
+    { id: "ref-notion-script-261228", title: "iA Writer × Notion · 奶油稿纸马克笔（提词器深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-28", products: ["prompter"], url: "https://ia.net/writer", image: "assets/research_261228_17.jpg",
+      summary: "把 iA Writer 专注模式与 Notion 奶油稿纸美学搬进提词器：未读行柔灰退让、当前朗读句被柔和荧光黄马克笔划过高亮，打造知识博主最爱的亮色极简口播质感。",
+      prompts: {
+        overview:
+`【参考对象】iA Writer Focus Mode × Notion 奶油稿纸极简排版（生产级 S 级深拆 · 概念样图 assets/research_261228_17.jpg）
+【适用产品】提词器（Teleprompter · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：奶油稿纸底 #FAF9F5 | 稿纸横线 rgba(31,41,55,.08) | 激活句墨黑 #1F2937 | 马克笔荧光黄 #FEF08A | 上下未读灰 #9CA3AF
+- 字体排版：经典人文衬线（Georgia / 思源宋体）用于台词与主标题（54px，行高 1.45），底部倍速滑块（1.0x）与进度时长（00:42）用简洁无衬线
+- 动效参数：当前句背后马克笔从左到右刷出（mo-marker-highlight, 0.55s power3.out）；换句时整段稿纸平滑上推 1 行（0.4s power2.inOut），上一句渐淡至 #9CA3AF
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.60s｜稿纸聚焦钩子：奶油横线稿纸铺满画面，三行文字浮现，中行「Speak with total clarity.」背后刷出荧光黄马克笔高亮（mo-marker-highlight）
+- 2.60–5.50s｜真机轻盈落位：哑光黑 Android 挖孔直屏居中上浮，屏内亮色提词器与背景稿纸视觉统一，当前句高亮清晰可读
+- 5.50–12.50s｜真实功能演示：切入本品真实提词滚动、1.0x→1.4x 语速滑块调节与悬浮窗录制录屏
+- 12.50–15.80s｜自然节奏定格：屏幕外呼应亮起一句简短痛点解决金句（马克笔划过）停稳 1.6s
+- 15.80–18.00s｜干净定版：墨黑胶囊 CTA + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上三行专注模式大字（中行马克笔高亮），下居中真机亮色提词 UI
+- 16:9 横版：左 48% 奶油横线稿纸与三行专注高亮大字，右 52% 真机与语速控制条放大卡
+- 1:1 方版：上两行聚焦大字，下真机居中
+
+四、素材槽位与音效卡点
+- 槽位 A：本品真实浅色/常规提词器滚动与速度滑块调节录屏
+- 音效：0.45s 轻柔马克笔沙沙划纸声 → 自然从容人声口播 → 轻快知性钢琴/Lo-fi 商用 BGM（压低 -62%）
+
+五、投放合规红线
+- 严格区分 Android / iOS 机型外观与商店标识
+- 稿纸三行标题与手机屏内提词文本 100% 本地化为目标语种，严禁非英语版残留英文台词`,
+        imagePrompt:
+`Vertical 9:16 editorial mobile app advertising key visual inspired by iA Writer and Notion Focus Mode on warm cream ruled manuscript paper (#FAF9F5). Top area shows three lines of serif typography: the top and bottom lines softly dimmed in light grey, while the middle active line "Speak with total clarity." is highlighted behind by a pastel yellow marker stroke (#FEF08A) in dark charcoal ink. Below sits a front-facing matte-black Android punch-hole smartphone displaying a clean light-mode Teleprompter UI with yellow-highlighted active script text and a minimalist 1.0x speed slider at bottom. Crisp readable text, no watermark, no store badges.`,
+        videoPrompt:
+`按「iA Writer × Notion · 奶油稿纸马克笔（ref-notion-script-261228）」制作提词器投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 背景锁定奶油纸底 #FAF9F5 + 水平 1px 淡灰横线；高亮色固定荧光黄 #FEF08A。
+2. 核心动效使用 mo-marker-highlight（从左到右刷出荧光黄底色），上下未读句透明度降至 0.42。
+3. 9:16/16:9/1:1 三尺寸独立排版；严格遵守 Google视频 技能的机型隔离与多语种本地化字体规范。`,
+        codeSnippet:
+`<div class="paper"><p class="dim">Every pause shapes the story.</p><p class="act"><span>Stay present with every word.</span></p><p class="dim">The audience listens to your rhythm.</p></div>
+<style>
+.paper{background:#FAF9F5;background-image:repeating-linear-gradient(180deg,transparent 0 71px,rgba(31,41,55,.07) 71px 72px);font:700 44px/72px Georgia,serif;padding:60px}
+.dim{color:#9CA3AF}.act span{position:relative;color:#1F2937;padding:4px 8px}
+.act span::before{content:'';position:absolute;inset:4px 0;background:#FEF08A;z-index:-1;transform-origin:left;transform:scaleX(var(--p,1))}
+</style>`
+      } },
+    /* ---------- 第 5 期定时调研（2026-12-29）新增 ---------- */
+    { id: "ref-mapbox-sat-261229", title: "Mapbox · 卫星遥感定位图（水印相机深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-29", batch: 5, products: ["watermark"], url: "https://www.mapbox.com/", cover: "radial-gradient(circle at 60% 45%,rgba(34,211,238,.25),transparent 50%),linear-gradient(150deg,#0C1A2A,#102A3A)", coverTitle: "SAT-LOCK GPS",
+      summary: "高空俯瞰卫星遥感底图 + 细白经纬网格 + 电光青 GPS 十字准星锁定，把水印相机的定位与时间戳做出卫星级防伪可信度。",
+      prompts: {
+        overview:
+`【参考对象】Mapbox 高空卫星遥感地图与 GPS 落点锁定 UI（生产级 S 级深拆 · 样图待补生）
+【适用产品】水印相机（Timestamp Camera · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：深海卫星暗底 #0C1A2A | 细经纬白线 rgba(255,255,255,.16) | 锁定准星电光青 #22D3EE | 主字纯白 #FFFFFF | 校验绿标 #10B981
+- 字体排版：锐利粗体大写主标题（EXACT PLACE. EXACT TIME.）+ 等宽青色坐标眉标（SAT-LOCK // 31.2304°N 121.4737°E）
+- 动效参数：高空卫星图从 1.35× 缓推锁定目标点（cam-push-in, 1.4s power3.out）；电光青十字准星缩紧脉冲 2 次；右下角真实水印照片滑入定格
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.60s｜卫星锁点开场：俯瞰卫星底图与经纬网格推进，电光青准星锁定坐标点，主标题「EXACT PLACE. EXACT TIME.」亮起
+- 2.60–5.50s｜真机叠落：Android 居中挖孔直屏居中浮现，展示清晰白天户外/外勤实拍与左下角卫星小地图+时间戳水印
+- 5.50–12.50s｜真实功能演示：切入本品真实拍照落印时间、经纬度、地址与地图小窗录屏
+- 12.50–15.80s｜水印局部核验：推近 1.8× 展示经纬度与 Verified GPS 时间戳停稳 1.6s
+- 15.80–18.00s｜干净定版：电光青描边 CTA + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：全屏卫星经纬网格底，上标题与坐标眉标，下真机居中
+- 16:9 横版：左 50% 卫星地图坐标锁定与标题，右 50% 真机拍照水印演示
+- 1:1 方版：准星位于左上，真机居中偏右
+
+四、素材槽位与音效卡点
+- 槽位 A：高清卫星/航拍俯瞰底图（无第三方地图 Logo）
+- 槽位 B：本品真实拍照落印时间与地图水印录屏
+- 音效：0.40s 清脆雷达/GPS 锁定滴答声 → 5.80s 机械快门声 → 科技感明快节奏商用 BGM
+
+五、投放合规红线
+- 严格区分 Android / iOS 机型与商店标识，零跨系统穿帮
+- 坐标、时间格式与文案 100% 本地化匹配目标地区`,
+        imagePrompt:
+`Vertical 9:16 mobile app advertising key visual inspired by Mapbox high-altitude satellite reconnaissance map aesthetic. Crisp top-down aerial satellite terrain photography overlaid with a fine white latitude/longitude coordinate grid and a glowing electric-cyan (#22D3EE) GPS crosshair pin. Bold white headline "EXACT PLACE. EXACT TIME." with monospace cyan eyebrow "SAT-LOCK // 31.2304°N 121.4737°E". Below, a front-facing Android punch-hole smartphone hovering over the map displaying a crisp daytime outdoor photo with a bottom-left mini satellite map + timestamp and GPS watermark. Sharp, trustworthy, no watermark, no store badges.`,
+        videoPrompt:
+`按「Mapbox · 卫星遥感定位图（ref-mapbox-sat-261229）」制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 色彩锁定：--sat:#0C1A2A; --cyan:#22D3EE; --ink:#FFFFFF。
+2. 背景卫星图配合经纬网格做 cam-push-in 缓推锁点，准星用 mo-orbit 脉冲环，坐标数字用 mo-number-roll。
+3. 9:16/16:9/1:1 独立重构布局；严格执行 Google视频 技能的机型隔离与本地化规范。`,
+        codeSnippet:
+`<div class="sat"><div class="grid"></div><div class="pin"></div></div>
+<style>
+.sat{position:relative;width:1080px;height:1920px;background:#0C1A2A;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px);background-size:90px 90px}
+.pin{position:absolute;left:50%;top:42%;width:24px;height:24px;margin:-12px;border-radius:50%;background:#22D3EE;box-shadow:0 0 0 12px rgba(34,211,238,.25),0 0 32px #22D3EE}
+</style>`
+      } },
+    { id: "ref-teleprompter-cue-261229", title: "Keynote · 演讲台洁白手卡（提词器深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-29", batch: 5, products: ["prompter"], url: "https://www.ted.com/", cover: "radial-gradient(60% 50% at 50% 0%,rgba(56,189,248,.22),transparent 70%),#0B1528", coverTitle: "KEYNOTE CUE",
+      summary: "深海午夜蓝舞台底 + 悬浮高对比洁白演讲手卡 + 顶部阅读细进度条，沉稳权威的商业/职场/知识口播范式。",
+      prompts: {
+        overview:
+`【参考对象】Keynote / TED 演讲台手卡视觉范式（生产级 S 级深拆 · 样图待补生）
+【适用产品】提词器（Teleprompter · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：午夜舞台蓝 #0B1528 | 顶部聚光 rgba(56,189,248,.22) | 洁白演讲手卡 #FFFFFF | 墨黑超大台词 #0F172A | 进度高亮蓝 #2563EB
+- 字体排版：大号易读无衬线台词 46–56px（行距 1.4，高对比）；眉标「KEYNOTE CUE CARD」大写字距 0.14em
+- 动效参数：洁白手卡如翻页般从下方轻柔上浮（mo-card-stack, 0.55s power3.out）；顶部细进度条平滑推进；当前句逐词平滑加深
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.40s｜舞台聚光开场：午夜蓝舞台顶部柔光亮起，主标题「Deliver like a pro.」利落上浮
+- 2.40–5.50s｜手卡与真机联袂：洁白演讲手卡在背后微倾托底，前景真机展示高对比白底提词界面与 1.0x 语速条
+- 5.50–12.50s｜真实功能演示：演示本品真实台词导入、倍速调节与清晰滚动提词录屏
+- 12.50–15.80s｜专业从容成果：三张手卡优雅堆叠展示多场景（汇报/课程/口播）
+- 15.80–18.00s｜稳重定版：皇家蓝胶囊 CTA + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上舞台标题，中洁白手卡与真机前后错层
+- 16:9 横版：左 46% 标题与两张错层演讲手卡，右 54% 真机大屏提词演示
+- 1:1 方版：标题贴顶，手卡与真机居中错层
+
+四、素材槽位与音效卡点
+- 槽位 A：本品真实提词滚动与语速设置录屏
+- 音效：柔和翻卡纸张声 → 沉稳清晰人声口播 → 现代商业轻电子商用 BGM（压低 -62%）
+
+五、投放合规红线
+- 严格区分 Android / iOS 机型外观与商店标识
+- 手卡台词与界面文案 100% 本地化为目标语种`,
+        imagePrompt:
+`Vertical 9:16 executive Keynote stage cue-card mobile app advertising key visual on deep midnight navy blue (#0B1528) with a soft top stage spotlight. Crisp white headline "Deliver like a pro." with sky-blue eyebrow "KEYNOTE CUE CARD". Center features a floating pure-white speaker cue card layered cleanly behind a front-facing Android punch-hole smartphone displaying a high-contrast clean white Teleprompter UI with large readable text, slim blue reading progress bar, and "1.0x" pace indicator. Authoritative, clean, no watermark, no store badges.`,
+        videoPrompt:
+`按「Keynote · 演讲台洁白手卡（ref-teleprompter-cue-261229）」制作提词器投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 背景锁定午夜蓝 #0B1528 + 顶部聚光（lt-spotlight）；手卡锁定纯白 #FFFFFF + 大柔阴影（lt-soft-shadow）。
+2. 手卡切换用 mo-card-stack，台词进度用 mo-progress-fill 与 mo-karaoke-fill。
+3. 9:16/16:9/1:1 独立排版；严格遵守 Google视频 技能的机型隔离与本地化规范。`,
+        codeSnippet:
+`<div class="cue"><div class="bar"><i style="width:62%"></i></div><p>Welcome everyone, today we launch our biggest update.</p></div>
+<style>
+.cue{background:#fff;color:#0F172A;border-radius:28px;padding:44px;box-shadow:0 30px 60px rgba(0,0,0,.45);font:700 42px/1.4 'Segoe UI',sans-serif}
+.bar{height:8px;background:#E2E8F0;border-radius:999px;overflow:hidden;margin-bottom:28px}.bar i{display:block;height:100%;background:#2563EB}
+</style>`
+      } },
+    /* ---------- 第 6 期定时调研（2026-12-29 · 全亮彩专场）新增 ---------- */
+    { id: "ref-coastal-postcard-261229", title: "夏日海岸明信片 · 航空邮戳（水印相机深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-29", batch: 6, products: ["watermark"], url: "https://dribbble.com/tags/postcard-design", image: "assets/research_261229_10.jpg",
+      summary: "阳光象牙白航空明信片底 + 地中海蔚蓝航空条纹边框 + 暖橘波浪邮戳，把水印相机的时间/地点戳做出明亮治愈的旅行打卡明信片质感。",
+      prompts: {
+        overview:
+`【参考对象】夏日海岸航空明信片与邮戳视觉范式（生产级 S 级深拆 · 概念样图 assets/research_261229_10.jpg）
+【适用产品】水印相机（Timestamp Camera · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：阳光象牙纸 #FFFBF0 | 地中海蔚蓝 #0284C7 | 深海蓝主字 #0369A1 | 活力橘邮戳 #F97316 | 棕榈叶影 rgba(3,105,161,.08)
+- 字体排版：明朗粗体海蓝主标题（STAMP EVERY JOURNEY.）+ 暖橘眉标（LIVE TIME & PLACE）+ 邮戳等宽日期（DEC 29 · GPS）
+- 动效参数：暖橘邮戳从 1.4× 盖章落定（mo-spring-pop, 0.35s）；棕榈叶影缓慢轻摆；照片水印随快门清脆落印
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.40s｜邮戳盖章开场：象牙白航空明信片展开，暖橘波浪邮戳「咚」一声盖下，海蓝大字浮现
+- 2.40–5.50s｜真机旅行实拍：银色 Android 挖孔直屏升起，满屏展示明媚海岸/户外旅行实拍 + 清爽白橘时间戳与地点水印
+- 5.50–12.50s｜真实功能演示：切入本品真实拍照落印时间、地点名称与经纬度水印模板切换录屏
+- 12.50–15.80s｜明信片水印特写：推近 1.8× 展示时间与地点水印细节停稳 1.6s
+- 15.80–18.00s｜阳光定版：海蓝底白字 CTA 胶囊 + 邮戳装饰，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：四周蔚蓝航空边框，上标题与橘色邮戳，下真机实拍居中
+- 16:9 横版：左 46% 明信片大字、邮戳与棕榈叶影，右 54% 真机旅行拍照演示
+- 1:1 方版：航空边框包边，上字下机紧凑平衡
+
+四、素材槽位与音效卡点
+- 槽位 A：阳光明媚的海岸/城市/户外旅行高清实拍（无第三方水印）
+- 槽位 B：本品真实拍照落印时间与地点水印录屏
+- 音效：0.35s 实体邮戳盖章声 → 5.60s 清脆快门声 → 轻快夏日吉他/热带流行商用 BGM
+
+五、投放合规红线
+- 严格区分 Android / iOS 机型与商店标识
+- 邮戳文字、日期格式与地点水印 100% 本地化匹配目标投放国家`,
+        imagePrompt:
+`Vertical 9:16 bright sunlit coastal summer postcard mobile app ad on ivory postcard paper (#FFFBF0) with Mediterranean azure-blue airmail border stripes, palm shadows, a cheerful tangerine-orange wavy postmark "DEC 29 · GPS", ocean-blue headline "STAMP EVERY JOURNEY.", and a silver Android punch-hole phone displaying a sunlit coastal travel photo with clean white-and-orange timestamp & GPS watermark. Sunny, fresh, no watermark, no store badges.`,
+        videoPrompt:
+`按「夏日海岸明信片 · 航空邮戳（ref-coastal-postcard-261229）」制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 色彩锁定：--paper:#FFFBF0; --azure:#0284C7; --deep:#0369A1; --orange:#F97316。
+2. 邮戳入场用 mo-spring-pop 模拟盖章，棕榈叶影用 lt-dappled 慢摆，水印特写用 cam-push-in。
+3. 9:16/16:9/1:1 独立排版；严格遵守 Google视频 技能的机型隔离与本地化规范。`,
+        codeSnippet:
+`<div class="postcard"><span class="postmark">DEC 29 · GPS</span></div>
+<style>
+.postcard{background:#FFFBF0;border:14px solid transparent;border-image:repeating-linear-gradient(135deg,#0284C7 0 18px,#FFFBF0 18px 30px,#F97316 30px 48px,#FFFBF0 48px 60px) 14}
+.postmark{display:inline-block;border:2.5px solid #F97316;color:#F97316;border-radius:999px;padding:6px 16px;font:800 18px monospace;transform:rotate(-8deg)}
+</style>`
+      } },
+    { id: "ref-mint-studio-261229", title: "薄荷清爽效率 · 柑橘橙口播间（提词器深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-29", batch: 6, products: ["prompter"], url: "https://dribbble.com/tags/mint-ui", image: "assets/research_261229_11.jpg",
+      summary: "打破提词器全是暗黑演播室的刻板印象：清新薄荷绿画布 + 纯白悬浮状态卡 + 柑橘橙高亮当前词，阳光自然的生活/美妆/知识博主口播爆款视觉。",
+      prompts: {
+        overview:
+`【参考对象】薄荷绿 × 柑橘橙亮色创作者工作室 UI 范式（生产级 S 级深拆 · 概念样图 assets/research_261229_11.jpg）
+【适用产品】提词器（Teleprompter · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：清爽薄荷绿底 #D1FAE5 | 纯白悬浮卡 #FFFFFF | 深森青主字 #064E3B | 活力柑橘橙高亮 #F97316
+- 字体排版：饱满现代无衬线深森青大字（Speak effortlessly.）+ 柑橘橙圆角胶囊眉标（SMART TELEPROMPTER）；屏内白底黑字提词卡 + 橙色逐词高亮
+- 动效参数：纯白状态卡（Audio Level / Script #1）错峰弹性弹出（mo-spring-pop）；屏内台词用橙色进度条平滑逐词点亮（mo-karaoke-fill）
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.40s｜清新亮场开拍：薄荷绿画布展开，柑橘橙胶囊与深森青标题「Speak effortlessly.」轻快弹出
+- 2.40–5.50s｜真机与悬浮卡登场：浅银 Android 挖孔直屏浮现，周围弹出「Audio Level: Optimal」「Script: Video Tips #1」两张纯白悬浮卡
+- 5.50–12.50s｜真实功能演示：阳光房间内微笑博主直视镜头录制，顶部半透明白卡清晰滚动台词，柑橘橙逐词高亮，底部演示 1.2x 倍速滑块与字号调节
+- 12.50–15.80s｜顺滑一条过：成果数据小标签轻弹呼应，停稳 1.6s
+- 15.80–18.00s｜元气定版：柑橘橙胶囊 CTA + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上胶囊眉标与双行大字，中下真机 + 两侧微倾纯白状态卡
+- 16:9 横版：左 46% 标题与 3 张纯白特性卡，右 54% 阳光博主真机提词录制演示
+- 1:1 方版：标题贴顶，真机居中，两枚白卡分列左右
+
+四、素材槽位与音效卡点
+- 槽位 A：明亮自然光室内微笑创作者口播素材（眼神直视镜头）
+- 槽位 B：本品真实浅色提词卡片与速度/字号调节录屏
+- 音效：轻快清脆 UI 点击声 → 清晰自然人声口播 → 阳光轻快流行/乌克丽丽商用 BGM（压低 -62%）
+
+五、投放合规红线
+- 严格区分 Android / iOS 机型外观与商店标识
+- 悬浮白卡与提词台词 100% 本地化为目标语种，严禁非英语版残留英文`,
+        imagePrompt:
+`Vertical 9:16 fresh mint-green and citrus-orange modern creator studio mobile app ad on pastel mint canvas (#D1FAE5) with floating white UI cards and energetic tangerine-orange (#F97316) pills, forest-teal headline "Speak effortlessly." and orange pill "SMART TELEPROMPTER", centered light-silver Android punch-hole phone showing a bright light-mode teleprompter UI with a smiling creator in a sunlit room, white script card with orange active-word highlight and speed bar. Fresh, bright, crisp text, no watermark, no store badges.`,
+        videoPrompt:
+`按「薄荷清爽效率 · 柑橘橙口播间（ref-mint-studio-261229）」制作提词器投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 色彩锁定：--mint:#D1FAE5; --forest:#064E3B; --citrus:#F97316; --card:#FFFFFF。
+2. 悬浮状态卡用 mo-spring-pop + cam-parallax，提词高亮用 mo-karaoke-fill（填充色改为 #F97316）。
+3. 9:16/16:9/1:1 独立排版；严格遵守 Google视频 技能的机型隔离与本地化规范。`,
+        codeSnippet:
+`<div class="mint-stage"><div class="float-card">Script: <b>Video Tips #1</b></div></div>
+<style>
+.mint-stage{background:#D1FAE5;color:#064E3B;padding:40px}
+.float-card{background:#fff;border-radius:18px;padding:18px 24px;box-shadow:0 16px 32px rgba(6,78,59,.1);display:inline-block}
+.float-card b{color:#F97316}
+</style>`
+      } },
+    /* ---------- 第 7 期定时调研（2026-12-29 · 个人热点专场）新增 ---------- */
+    { id: "ref-eero-mesh-261229", title: "Eero · 纯净信号覆盖球（个人热点深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-29", batch: 7, products: ["hotspot"], url: "https://eero.com/", image: "assets/research_261229_16.jpg",
+      summary: "借鉴 Eero / Google Nest Wi-Fi 旗舰硬件纯净美学：纯白到柔冰蓝渐变 + 柔和青蓝同心信号覆盖环 + 极简圆形信号表盘与流量条，传递零掉线的大厂稳定信任感。",
+      prompts: {
+        overview:
+`【参考对象】Eero / Google Nest Wi-Fi 纯净硬件信号美学（生产级 S 级深拆 · 概念样图 assets/research_261229_16.jpg）
+【适用产品】个人热点（Personal Hotspot · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：纯净亮白 #FFFFFF → 柔冰蓝 #E0F2FE | 稳定青蓝 #14B8A6 | 主字深海墨 #0F172A | 眉标柔和蓝 #64748B
+- 字体排版：克制大气的无衬线主标题（Steady connection. Zero drops.）+ 居中大写眉标（PORTABLE HOTSPOT）；流量读数用清晰无衬线（1.2 GB of 10 GB used）
+- 动效参数：背后 4 层青蓝同心覆盖环平滑向外呼吸扩散（lt-signal-ripple, 3.0s sine.inOut）；屏内圆形信号进度弧平滑闭合（mo-progress-fill）
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.50s｜纯净开场：纯白到冰蓝画布展开，主标题「Steady connection. Zero drops.」柔和失焦渐清（mo-blur-in）
+- 2.50–5.50s｜真机与信号环登场：珍珠白 Android 居中挖孔直屏浮现，背后 4 层青蓝同心信号环依次扩散开来
+- 5.50–12.50s｜真实功能演示：切入本品真实一键开启个人热点、稳定连接状态与流量使用条录屏
+- 12.50–15.80s｜可控流量定格：局部轻推展示流量条与开关状态，停稳 1.6s
+- 15.80–18.00s｜旗舰定版：青蓝胶囊 CTA + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上居中眉标与双行标题，下真机居中叠在青蓝同心信号环中心
+- 16:9 横版：左 45% 纯净标题与 2 条核心卖点标签，右 55% 同心信号环托起真机实演
+- 1:1 方版：标题置顶，信号环居中托起真机
+
+四、素材槽位与音效卡点
+- 槽位 A：本品真实个人热点开启、状态监控与流量设置录屏（剪净空帧与系统相册底栏）
+- 音效：2.60s 柔和清透连接提示音 → 温暖极简科技钢琴/电子商用 BGM（口播压低 -62%）
+
+五、投放合规红线
+- 严格区分 Android / iOS 机型外观与商店标识
+- 不编造虚假测速数据或免费流量承诺；非英语版本 100% 本地化`,
+        imagePrompt:
+`Vertical 9:16 minimalist flagship home-tech Personal Hotspot ad inspired by Eero and Google Nest Wi-Fi on luminous pure white to soft ice-blue gradient with smooth concentric translucent turquoise signal coverage rings, charcoal-navy headline "Steady connection. Zero drops.", pearl-white Android punch-hole smartphone displaying a clean white-and-teal circular signal gauge ("Connected · Stable") and data usage bar. Airy, trustworthy, crisp text, no watermark, no store badges.`,
+        videoPrompt:
+`按「Eero · 纯净信号覆盖球（ref-eero-mesh-261229）」制作个人热点投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 背景锁定纯白→柔冰蓝线性渐变，背后 4 层同心信号环用 lt-signal-ripple 柔和扩散。
+2. 屏内信号圆环用 mo-progress-fill，标题用 mo-blur-in，整体保持极简克制大厂气质。
+3. 9:16/16:9/1:1 独立排版；严格遵守 Google视频 技能的机型隔离与本地化规范。`,
+        codeSnippet:
+`<div class="eero"><div class="r r1"></div><div class="r r2"></div><div class="r r3"></div></div>
+<style>
+.eero{position:relative;width:1080px;height:1920px;background:linear-gradient(180deg,#fff,#E0F2FE);overflow:hidden}
+.r{position:absolute;left:50%;top:62%;border-radius:50%;border:2px solid rgba(20,184,166,.28);background:radial-gradient(circle,rgba(56,189,248,.08),transparent 70%);transform:translate(-50%,-50%)}
+.r1{width:560px;height:560px}.r2{width:820px;height:820px}.r3{width:1080px;height:1080px}
+</style>`
+      } },
+    { id: "ref-qr-instant-261229", title: "扫码秒连 · 多设备共享卡（个人热点深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-29", batch: 7, products: ["hotspot"], url: "https://dribbble.com/tags/qr-code-ui", image: "assets/research_261229_17.jpg",
+      summary: "清透薄荷冰蓝画布 + 手机屏内超大二维码连接卡 + 周围 3 枚绿色已连接设备徽章（Laptop ✓ / Tablet ✓ / Phone ✓），打爆“免输复杂密码、扫码 1 秒共享热点”高转化卖点。",
+      prompts: {
+        overview:
+`【参考对象】扫码秒连多设备共享卡片 UI 范式（生产级 S 级深拆 · 概念样图 assets/research_261229_17.jpg）
+【适用产品】个人热点（Personal Hotspot · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：清透冰蓝薄荷 #ECFEFF | 纯白卡片 #FFFFFF | 行动亮蓝 #0EA5E9 | 成功翡翠绿 #10B981 | 主字深靛青 #0F172A
+- 字体排版：醒目直白无衬线主标题（Scan once. Share Wi-Fi.）+ 亮蓝胶囊眉标（NO PASSWORD TYPING）；设备徽章采用简洁图标+设备名+绿色对勾
+- 动效参数：手机内二维码卡片 0.45s 弹性弹出（mo-spring-pop）；随后 Laptop ✓ / Tablet ✓ / Phone ✓ 3 枚白卡以 0.18s 错峰弹出并触发绿勾（mo-device-link）
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.40s｜痛点直击：冰蓝薄荷画布展开，亮蓝胶囊「NO PASSWORD TYPING」与标题「Scan once. Share Wi-Fi.」利落浮现
+- 2.40–5.50s｜二维码核心展示：浅银 Android 挖孔直屏升起，居中突出大尺寸二维码卡片「Scan to Connect」，周围 3 枚设备徽章依次亮起绿色 ✓
+- 5.50–12.50s｜真实功能演示：切入本品真实生成热点二维码、好友/电脑扫码秒连与已连接设备列表录屏
+- 12.50–15.80s｜已连接成果定格：「03 Devices Connected」与二维码分享卡停稳 1.6s
+- 15.80–18.00s｜清爽定版：亮蓝胶囊 CTA + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上胶囊与双行大字，中下真机居中突出二维码，3 枚设备徽章错落贴于手机左右边缘
+- 16:9 横版：左 46% 标题 + 放大的二维码卡片与 3 枚绿勾设备卡，右 54% 真机分享操作演示
+- 1:1 方版：标题置顶，真机居中，左右两侧分列设备徽章
+
+四、素材槽位与音效卡点
+- 槽位 A：本品真实二维码共享热点与多设备连接管理录屏（若本品无二维码功能，可改为一键复制密码/快速分享卡片）
+- 音效：2.80s 扫码“嘀”声 → 连续 3 声清脆连接成功气泡音 → 明快现代轻电子商用 BGM（口播压低 -62%）
+
+五、投放合规红线
+- 严禁编造本品未具备的二维码功能（务必先核对真实 App 截图）
+- 严格区分 Android / iOS 机型外观与商店标识；非英语版 100% 本地化所有设备标签`,
+        imagePrompt:
+`Vertical 9:16 fresh aqua-mint Personal Hotspot QR-sharing mobile app ad on pale aqua-mint (#ECFEFF) with crisp floating white cards, blue pill "NO PASSWORD TYPING", bold headline "Scan once. Share Wi-Fi.", light-silver Android punch-hole phone displaying a prominent "Scan to Connect" QR code card, and three floating green-checked device badges ("Laptop ✓", "Tablet ✓", "Phone ✓"). Bright, intuitive, crisp text, no watermark, no store badges.`,
+        videoPrompt:
+`按「扫码秒连 · 多设备共享卡（ref-qr-instant-261229）」制作个人热点投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 色彩锁定：--aqua:#ECFEFF; --blue:#0EA5E9; --green:#10B981; --ink:#0F172A。
+2. 核心动效使用 mo-device-link（连线+绿勾）与 mo-spring-pop（二维码卡弹性弹出）。
+3. 9:16/16:9/1:1 独立排版；严格遵守 Google视频 技能的真实功能核对、机型隔离与本地化规范。`,
+        codeSnippet:
+`<div class="badge"><span class="ic">💻</span>Laptop<i class="ok">✓</i></div>
+<style>
+.badge{display:inline-flex;align-items:center;gap:10px;background:#fff;padding:12px 18px;border-radius:999px;box-shadow:0 12px 28px rgba(15,23,42,.1);font:700 20px 'Segoe UI',sans-serif;color:#0F172A}
+.ok{font-style:normal;color:#10B981;font-weight:900}
+</style>`
+      } },
+    /* ---------- 第 8 期定时调研（2026-12-29）新增 ---------- */
+    { id: "ref-japanese-summer-261229", title: "日系夏日海风 · 胶片蓝白（情侣倒数日深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-29", batch: 8, products: ["couple"], url: "https://dribbble.com/tags/japanese-editorial", cover: "linear-gradient(180deg,#BAE6FD 0%,#F0F9FF 55%,#FFFFFF 100%)", coverTitle: "SUMMER FILM",
+      summary: "岩井俊二式日系海盐蓝白高明度电影色调 + 纯白拍立得细框 + 柔光海边情侣合照倒数日，极度清澈浪漫，直击东亚及全球年轻情侣审美。",
+      prompts: {
+        overview:
+`【参考对象】日系夏日胶片海风编辑视觉范式（生产级 S 级深拆 · 样图待补生）
+【适用产品】情侣倒数日（Couple Countdown · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：海盐天蓝 #BAE6FD → 浪花纯白 #FFFFFF | 深海墨蓝字 #0C4A6E | 柔光胶片高光 rgba(255,255,255,.85)
+- 字体排版：细腻诗意衬线/纤细无衬线深海蓝主标题（Every summer with you.）+ 极细大写眉标（OUR MEMORIES）
+- 动效参数：画面带极轻柔光晕与海风微摆（cam-slow-drift）；拍立得白框照片柔和浮入（mo-blur-in）；天数数字平稳滚动定格（mo-number-roll）
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.60s｜海风胶片开场：海盐蓝白背景柔光铺开，眉标与标题「Every summer with you.」如电影字幕般渐显
+- 2.60–5.50s｜真机与拍立得照：珍珠白真机轻盈升起，屏内纯白细框海边情侣合照展示「520 Days Together」
+- 5.50–12.50s｜真实功能演示：切入本品真实恋爱天数、下次旅行倒计时（Next Trip · 14 Days）与桌面小组件录屏
+- 12.50–15.80s｜夏日回忆定格：多张蓝白胶片合照轻柔洗牌（mo-card-stack），停稳 1.6s
+- 15.80–18.00s｜清澈定版：深海蓝胶囊 CTA + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上留白海盐天空与诗意标题，下珍珠白真机居中
+- 16:9 横版：左 46% 标题与两张蓝白胶片相片，右 54% 真机倒数日演示
+- 1:1 方版：标题置顶，真机居中偏下
+
+四、素材槽位与音效卡点
+- 槽位 A：高明度白天海边/晴空情侣自然合照（无第三方水印）
+- 槽位 B：本品真实倒数日与小组件设置录屏
+- 音效：柔和海浪微风起势 → 清澈日系钢琴/吉他商用 BGM（口播压低 -62%）
+
+五、投放合规红线
+- 严格区分 Android / iOS 机型外观与商店标识；全案 100% 本地化`,
+        imagePrompt:
+`Vertical 9:16 breezy Japanese summer cinema film & sea-salt blue Couple Countdown mobile app ad on luminous sea-salt sky blue (#BAE6FD) blending into pure white, deep-ocean-blue editorial headline "Every summer with you.", pearl-white Android punch-hole smartphone displaying a sunlit seaside candid couple photo inside a clean white film-bordered Couple Countdown UI reading "520 Days Together" and "Next Trip · 14 Days". Pure high-key freshness, crisp text, no watermark, no store badges.`,
+        videoPrompt:
+`按「日系夏日海风 · 胶片蓝白（ref-japanese-summer-261229）」制作情侣倒数日投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 色彩锁定：--sea:#BAE6FD; --white:#FFFFFF; --ocean:#0C4A6E。
+2. 标题用 mo-blur-in，照片用 mo-card-stack，天数计数用 mo-number-roll，全片配 lt-sunbeam-prism 柔光。
+3. 9:16/16:9/1:1 独立排版；严格遵守 Google视频 技能的机型隔离与本地化规范。`,
+        codeSnippet:
+`<div class="sea-bg"><div class="polaroid"><img src="summer.jpg"><p>520 Days Together</p></div></div>
+<style>
+.sea-bg{background:linear-gradient(180deg,#BAE6FD 0%,#FFFFFF 100%);color:#0C4A6E}
+.polaroid{background:#fff;padding:18px 18px 46px;box-shadow:0 20px 44px rgba(12,74,110,.14);border-radius:6px}
+</style>`
+      } },
+    { id: "ref-natgeo-frame-261229", title: "黄框纪实档案 · 画廊实拍（水印相机深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-29", batch: 8, products: ["watermark"], url: "https://www.nationalgeographic.com/", cover: "linear-gradient(180deg,#FFFFFF,#F8FAFC)", coverTitle: "YELLOW FRAME",
+      summary: "极简纯白画廊留白 + 标志性明黄矩形纪实画框锁住真机实拍，把水印相机的日期与 GPS 坐标打造成极具公信力的杂志级实证档案。",
+      prompts: {
+        overview:
+`【参考对象】纪实杂志亮黄矩形画框画廊美学（生产级 S 级深拆 · 样图待补生）
+【适用产品】水印相机（Timestamp Camera · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：画廊纯白底 #FFFFFF | 纪实明黄画框 #FACC15（边框 12–16px） | 杂志墨黑字 #0F172A | 档案编号灰 #64748B
+- 字体排版：锐利粗体墨黑主标题（CAPTURE REALITY. TIMESTAMPED.）+ 等宽档案眉标（ARCHIVE // 2026-12-29）
+- 动效参数：标志性亮黄矩形画框从外向内弹性缩紧锁住真机（mo-yellow-frame + cam-frame-in-frame, 0.45s back.out(1.6)）
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.40s｜黄框定格开场：纯白画廊底上明黄矩形画框弹性缩紧锁定中心（mo-yellow-frame），墨黑标题落定
+- 2.40–5.50s｜真机纪实实拍：真机在黄框内清晰呈现白天高清户外/现场实拍 + 底部清晰时间戳与经纬度水印
+- 5.50–12.50s｜真实功能演示：切入本品真实拍照落印时间、经纬度与地点水印录屏
+- 12.50–15.80s｜水印档案放大：局部推近 1.8× 核验时间与经纬度读数停稳 1.6s
+- 15.80–18.00s｜画廊定版：明黄底黑字 CTA + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：纯白留白画布，上标题与档案编号，下明黄画框套住真机
+- 16:9 横版：左 46% 杂志大字与档案说明，右 54% 明黄画框锁住真机实拍
+- 1:1 方版：明黄画框居中包边，上字下机
+
+四、素材槽位与音效卡点
+- 槽位 A：高清白天户外/建筑/外勤实拍（无第三方水印）
+- 槽位 B：本品真实水印相机拍照落印录屏
+- 音效：0.40s 清脆机械单反快门声 → 明朗纪实弦乐/轻节奏商用 BGM（口播压低 -62%）
+
+五、投放合规红线
+- 不使用 National Geographic 商标文字，仅借鉴经典黄框画廊视觉语言
+- 严格区分 Android / iOS 机型外观与商店标识；全案 100% 本地化`,
+        imagePrompt:
+`Vertical 9:16 iconic documentary yellow-border magazine gallery mobile app ad for a Timestamp Camera app on pure gallery white (#FFFFFF) with a bold vivid sunshine-yellow (#FACC15) rectangular frame centering a front-facing Android punch-hole phone displaying a crisp daytime outdoor photo with clean timestamp & GPS watermark, sharp black editorial headline "CAPTURE REALITY. TIMESTAMPED." above. Clean gallery polish, no trademark logos, no watermark, no store badges.`,
+        videoPrompt:
+`按「黄框纪实档案 · 画廊实拍（ref-natgeo-frame-261229）」制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 色彩锁定：--bg:#FFFFFF; --frame:#FACC15; --ink:#0F172A。
+2. 开场核心动效使用 mo-yellow-frame + cam-frame-in-frame 锁定真机，水印特写用 cam-push-in。
+3. 9:16/16:9/1:1 独立排版；严格遵守 Google视频 技能的机型隔离与本地化规范。`,
+        codeSnippet:
+`<div class="gallery"><div class="yframe"><div class="phone-slot"></div></div></div>
+<style>
+.gallery{background:#fff;display:flex;align-items:center;justify-content:center}
+.yframe{border:16px solid #FACC15;padding:36px;box-shadow:0 24px 56px rgba(15,23,42,.08)}
+</style>`
+      } },
+    /* ---------- 第 12 期定时调研（2026-12-30）新增 ---------- */
+    { id: "ref-stamp-book-261230", title: "纪念日邮票册 · 锯齿邮票墙（情侣倒数日深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-30", batch: 12, products: ["couple"], url: "https://dribbble.com/tags/postage-stamp", image: "assets/research_261230_04.jpg",
+      summary: "复古米白集邮册页 + 珊瑚红与天蓝两枚锯齿花边纪念邮票 + 波浪邮戳，把情侣恋爱天数与每个重要纪念日变成可珍藏的专属邮票。",
+      prompts: {
+        overview:
+`【参考对象】复古集邮册与锯齿纪念邮票视觉范式（生产级 S 级深拆 · 概念样图 assets/research_261230_04.jpg）
+【适用产品】情侣倒数日（Couple Countdown · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：集邮册暖白 #FAF6EE | 细线格框 #D6CFC0 | 珊瑚红邮票 #E8645A | 复古天蓝邮票 #6899B8 | 深墨蓝衬线字 #1E293B
+- 字体排版：经典优雅衬线主标题（Collect every milestone.）+ 珊瑚红胶囊眉标（LOVE STAMPS）；邮票内清晰标注「520 Days Together」
+- 动效参数：左右两枚锯齿邮票先后轻落贴在册页上（mo-spring-pop），随后波浪邮戳轻盖；真机内锯齿邮票框合照与天数滚定（mo-number-roll）
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.40s｜集邮开场：暖白集邮册展开，珊瑚红与天蓝两枚锯齿邮票贴落，波浪邮戳盖下，衬线大字浮现
+- 2.40–5.50s｜真机邮票框：珍珠白 Android 居中挖孔直屏升起，屏内锯齿花边邮票相框呈现情侣合照与「520 Days Together」
+- 5.50–12.50s｜真实功能演示：切入本品真实恋爱天数统计、纪念日时间线与桌面小组件录屏
+- 12.50–15.80s｜珍藏纪念定格：多枚不同纪念日邮票卡优雅展示，停稳 1.6s
+- 15.80–18.00s｜温暖定版：珊瑚红胶囊 CTA + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上两枚倾斜锯齿邮票夹住标题，下居中珍珠白真机
+- 16:9 横版：左 46% 集邮册标题与 3 枚纪念邮票，右 54% 真机倒数日实演
+- 1:1 方版：邮票点缀左上/右上角，真机居中
+
+四、素材槽位与音效卡点
+- 槽位 A：温暖自然光双人合照（无第三方水印）
+- 槽位 B：本品真实纪念日与时间线录屏
+- 音效：0.40s 邮票轻贴/邮戳盖章声 → 温暖浪漫原声吉他/钢琴商用 BGM（口播压低 -62%）
+
+五、投放合规红线
+- 严格区分 Android / iOS 机型外观与商店标识；全案 100% 本地化`,
+        imagePrompt:
+`Vertical 9:16 vintage philatelic postage stamp album Couple Countdown ad on warm cream stamp-album page with flanking coral-red and sky-blue perforated love stamps and wavy postmarks, serif headline "Collect every milestone.", pearl-white Android punch-hole phone displaying a perforated stamp frame couple photo and "520 Days Together". Tactile vintage print charm, crisp text, no watermark, no store badges.`,
+        videoPrompt:
+`按「纪念日邮票册 · 锯齿邮票墙（ref-stamp-book-261230）」制作情侣倒数日投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 背景锁定集邮册暖白 #FAF6EE + 细线画框；核心邮票使用 CSS radial-gradient 锯齿边。
+2. 邮票入场用 mo-spring-pop，天数计数用 mo-number-roll，时间线用 mo-stagger-up。
+3. 9:16/16:9/1:1 独立排版；严格遵守 Google视频 技能的机型隔离与本地化规范。`,
+        codeSnippet:
+`<div class="stamp"><img src="couple.jpg"><p>520 Days Together</p></div>
+<style>
+.stamp{background:#FFFDF9;padding:18px;filter:drop-shadow(0 8px 18px rgba(30,41,59,.12));
+  background-image:radial-gradient(circle at 0 50%,transparent 6px,#FFFDF9 6.5px);background-size:18px 18px}
+</style>`
+      } },
+    { id: "ref-weather-field-261230", title: "气象站实况 · 天气坐标卡（水印相机深拆）", category: "生产级深拆", tier: "生产级深拆", date: "2026-12-30", batch: 12, products: ["watermark"], url: "https://dribbble.com/tags/weather-ui", image: "assets/research_261230_05.jpg",
+      summary: "清透晴空冰蓝气象观测网格 + 温度/海拔/指南针实况栏 + 高清白天实拍自动落印时间、天气与经纬度，精准命中外勤、徒步与旅行实证场景。",
+      prompts: {
+        overview:
+`【参考对象】气象观测站与天气坐标实况卡片范式（生产级 S 级深拆 · 概念样图 assets/research_261230_05.jpg）
+【适用产品】水印相机（Timestamp Camera · Android / iOS 双端隔离）
+
+一、Design & Motion Tokens
+- 色彩层级：气象冰蓝白 #EFF6FF | 细观测刻度线 rgba(2,132,199,.14) | 观测天蓝 #0284C7 | 晴日暖琥珀 #F59E0B | 深海蓝主字 #0F172A
+- 字体排版：三行利落大写主标题（TIME. PLACE. WEATHER.）+ 等宽实况数据条（22°C · CLEAR · ALT 420M）
+- 动效参数：实况数据条内温度与海拔数字滚动锁定（mo-number-roll）；真机拍照闪光 2 帧后底部天气+时间+经纬度水印清晰落印
+
+二、帧级分镜时间轴（0.00s – 18.00s，30fps）
+- 0.00–2.40s｜气象观测开场：冰蓝细刻度网格展开，三行大字「TIME. PLACE. WEATHER.」与实况数据条依次浮现
+- 2.40–5.50s｜真机实拍落印：银色 Android 居中挖孔直屏升起，满屏展示晴朗户外实拍 + 左下角时间、22°C Sunny 与经纬度水印
+- 5.50–12.50s｜真实功能演示：切入本品真实拍照自动获取天气、温度、海拔、时间与 GPS 坐标水印录屏
+- 12.50–15.80s｜水印局部核验：局部推近 1.8× 展示时间/天气/坐标细节停稳 1.6s
+- 15.80–18.00s｜清澈定版：观测天蓝胶囊 CTA + 产品图标，停稳 ≥2.2s
+
+三、三尺寸独立构图
+- 9:16 竖版：上胶囊、三行大字与等宽气象条，下居中真机实拍
+- 16:9 横版：左 46% 标题与气象观测实况条，右 54% 真机户外水印实演
+- 1:1 方版：标题与气象条置顶，真机居中
+
+四、素材槽位与音效卡点
+- 槽位 A：高清晴朗白天户外/外勤实拍（无第三方水印）
+- 槽位 B：本品真实带天气/时间/GPS 水印拍照录屏（若本品不含天气字段，则改为时间+地址+经纬度）
+- 音效：0.40s 仪器滴答锁定声 → 5.60s 机械快门声 → 明朗轻快原声/电子商用 BGM
+
+五、投放合规红线
+- 严格区分 Android / iOS 机型外观与商店标识；温度单位（°C / °F）与文案 100% 适配目标地区`,
+        imagePrompt:
+`Vertical 9:16 meteorological weather-station field card Timestamp Camera ad on airy sky-ice blue (#EFF6FF) with technical grid ticks, sky-blue compass and sun-amber thermometer bar "22°C · CLEAR · ALT 420M", bold navy headline "TIME. PLACE. WEATHER.", silver Android punch-hole phone displaying a sunlit trail photo with "2026-12-30 09:30 · 22°C Sunny · 31.23°N" watermark. Bright, clean, crisp text, no watermark, no store badges.`,
+        videoPrompt:
+`按「气象站实况 · 天气坐标卡（ref-weather-field-261230）」制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 色彩锁定：--ice:#EFF6FF; --sky:#0284C7; --sun:#F59E0B; --ink:#0F172A。
+2. 实况条数字用 mo-number-roll，标题用 mo-stagger-up，水印特写用 cam-whip-zoom。
+3. 9:16/16:9/1:1 独立排版；严格遵守 Google视频 技能的真实功能核对、机型隔离与本地化规范。`,
+        codeSnippet:
+`<div class="wx-bar">🧭 🌡️ <b>22°C</b> · CLEAR · ALT <b>420M</b></div>
+<style>
+.wx-bar{display:inline-flex;gap:12px;border:1.5px solid #93C5FD;background:rgba(255,255,255,.85);padding:10px 20px;border-radius:10px;font:700 20px 'JetBrains Mono',monospace;color:#0F172A}
+</style>`
+      } }
+  ];
+
+  /* ------------------------------------------------------------------
+   * 调研日志（每期追加一条）
+   * ------------------------------------------------------------------ */
+  const logs = [
+    { date: TODAY_SEED, title: "【2026-12-27｜第 0 期｜工作台初始化】", summary: "搭建 Motion Atlas 工作台，写入种子库：14 套视觉风格、18 个动效积木、21 条运镜/光影/节奏术语、10 个常驻灵感源。后续由每周六、日 9:30 定时调研持续追加，并为每条新增内容生成结合本品的概念样图。", items: ["视觉风格：苹果发布会暗场、Stripe Mesh、Linear 暗夜微光、新粗野主义、Bento、液态玻璃、瑞士网格、动态大字、软 3D 黏土、终端绿、暖白杂志、多巴胺撞色、HUD 数据、日系抹茶", "动效积木全部提供 CSS 实时预览 + GSAP / renderAt 逐帧写法"] },
+    { date: "2026-12-28", title: "【2026-12-28｜第1期｜视觉动效定时调研】", summary: "第 1 期（试跑）：轮换来源 Raycast / Opal / Halide / Apple Music Sing / Nothing / Kittl 拼贴趋势，新增 4 套视觉风格 + 2 条 S 级生产级深拆（6 款产品各至少 1 条，均附 9:16 概念样图）、2 个动效积木、2 条光影术语，共 10 条。", items: ["视觉风格：sty-glossy-keycap 玻璃键帽·暗夜工作台（点击器）、sty-scrapbook 结构化手账拼贴（情侣倒数日）、sty-lyric-glow 歌词式逐词点亮（提词器）、sty-dot-matrix 点阵工业·信号红（扬声器清洁）", "S 级深拆：ref-opal-261228 单色宝石里程碑（屏幕控制）、ref-halide-261228 模拟仪器相机（水印相机）", "动效：mo-karaoke-fill 歌词式逐词填充、mo-eq-bars 点阵声波柱", "术语：lt-halation 胶片红晕、lt-caustics 水波焦散光", "样图：assets/research_261228_01–06.jpg（image-generator 生成，已逐张审图）"] },
+    { date: "2026-12-28", title: "【2026-12-28｜第2期｜视觉动效定时调研】", summary: "第 2 期：轮换来源 Behance Blueprint CAD / Headspace / Risograph Stencil.wiki / Lomography Direct Flash / Descript 演播室口播 / Awwwards Liquid Chrome，新增 4 套视觉风格 + 2 条 S 级生产级深拆（6 款产品各 1 条主适配，点击器配 16:9 横版样图、其余配 9:16 样图）、2 个动效积木、2 条运镜/光影术语，共 10 条。", items: ["视觉风格：sty-blueprint-cad 工程蓝图·坐标制图（点击器 16:9）、sty-risograph-duo 孔版双色印刷（情侣倒数日）、sty-direct-flash 夜拍直闪·35mm日期印（水印相机）、sty-liquid-chrome 液态铬银·Y2K流体金属（扬声器清洁）", "S 级深拆：ref-headspace-261228 暖橙呼吸光环（屏幕控制）、ref-broadcast-261228 ON AIR 口播间（提词器）", "动效：mo-breathe-ring 呼吸同心光环、mo-lower-third 广电条幅滑入", "术语：lt-light-leak 胶片漏光、cam-dolly-zoom 希区柯克变焦", "样图：assets/research_261228_07–12.jpg（07 为 1344×756 横版，08–12 为 756×1344 竖版，均已逐张审图）"] },
+    { date: "2026-12-28", title: "【2026-12-28｜第3期｜视觉动效定时调研】", summary: "第 3 期：轮换来源 Braun × Teenage Engineering 工业面板 / Arc 噪点渐变画框 / 复古铁路车票根 / AllTrails 等高线地形 / ARRI·Blackmagic 电影监视器 OSD / 声学示波器，新增 4 套视觉风格 + 2 条 S 级生产级深拆（6 款产品各 1 条主适配）、2 个动效积木、2 条运镜/光影术语，共 10 条。本期生图服务端 503 容量暂满，已按 SOP 跳过样图并以高保真 CSS 预览展示，后续可随时补生。", items: ["视觉风格：sty-braun-tactile 工业硬件面板·博朗实体旋钮（点击器 16:9）、sty-ticket-stub 复古车票·纪念日票根（情侣倒数日）、sty-cinema-osd 电影监视器·导演取景框（提词器）、sty-oscilloscope 声学示波器·荧光波形仪（扬声器清洁）", "S 级深拆：ref-arc-frame-261228 Arc噪点渐变风景画框（屏幕控制）、ref-alltrails-topo-261228 AllTrails等高线地形图鉴（水印相机）", "动效：mo-oscilloscope 示波器正弦声波、mo-ticket-tear 票根齿孔撕开", "术语：cam-tilt-shift 移轴微缩景深、lt-anamorphic-flare 变形宽银幕拉丝光斑", "样图：Nano Banana 服务端临时 503 容量不足，已按 SOP 跳过并保留完整 imagePrompt，卡片以 CSS 实时预览显示"] },
+    { date: "2026-12-28", title: "【2026-12-28｜第4期｜视觉动效定时调研】", summary: "第 4 期：轮换来源 n8n 节点工作流 / reMarkable·Daylight 电子墨水屏 / Locket 桌面小组件 / 工业安全检验标牌 / iA Writer·Notion 奶油稿纸高亮 / Spline 2.5D 等距声学台，新增 4 套视觉风格 + 2 条 S 级生产级深拆（6 款产品各 1 条主适配，全部生成并审验通过 6 张概念样图）、2 个动效积木、2 条运镜/光影术语，共 10 条。", items: ["视觉风格：sty-node-flow 节点工作流·光束连线画布（点击器 16:9）、sty-eink-paper 电子墨水屏·极简纯纸感（屏幕控制）、sty-industrial-tag 工业检验标牌·警示黄模板（水印相机）、sty-iso-sound 2.5D等距声学台·清澈水波（扬声器清洁）", "S 级深拆：ref-locket-widget-261228 Locket桌面小组件墙（情侣倒数日）、ref-notion-script-261228 奶油稿纸马克笔（提词器）", "动效：mo-bezier-beam 节点连线光束、mo-marker-highlight 马克笔划过高亮", "术语：cam-isometric 2.5D等距俯视、lt-caustic-rim 水珠折射高光", "样图：assets/research_261228_13–18.jpg（13 为 1344×756 横版，14–18 为 756×1344 竖版，全部逐张审图通过）"] },
+    { date: "2026-12-29", title: "【2026-12-29｜第5期｜视觉动效定时调研】", summary: "第 5 期（同时升级卡片右上角自动「新」角标 UI，按 batch 期号自动显示/取消）：轮换来源 拉力赛机械仪表盘 / Aesop 莫兰迪陶土建筑 / 35mm Kodak 接触印相表 / Mapbox 卫星遥感定位 / Keynote 演讲台洁白手卡 / Cymatics 克拉尼声波图，新增 4 套视觉风格 + 2 条 S 级生产级深拆 + 2 个动效积木 + 2 条运镜/光影术语，共 10 条。", items: ["视觉风格：sty-chrono-deck 机械仪表盘·拉力赛计数器（点击器 16:9）、sty-terracotta-calm 莫兰迪陶土·极简建筑拱门（屏幕控制）、sty-contact-sheet 35mm胶片印相表·红蜡笔圈选（情侣倒数日）、sty-cymatics 克拉尼声波图·物理共振几何（扬声器清洁）", "S 级深拆：ref-mapbox-sat-261229 Mapbox卫星遥感定位图（水印相机）、ref-teleprompter-cue-261229 Keynote演讲台洁白手卡（提词器）", "动效：mo-cymatics-pulse 克拉尼声波共振环、mo-film-advance 35mm胶片过片步进", "术语：lt-architectural-shadow 建筑百叶窗斜影、cam-overhead-flatlay 90°俯拍平铺", "样图：成功生成并审验 4 张（research_261229_01/02/03/06，01 为 16:9 横版）；04/05 遇服务端 503 已按 SOP 以 CSS 预览展示并保留完整 imagePrompt"] },
+    { date: "2026-12-29", title: "【2026-12-29｜第6期｜全亮彩视觉专场调研】", summary: "第 6 期（全亮色/高明度彩色专场，同步写入长期色彩多样性规则：每期至少 4 套亮彩、最多 2 套暗色）：新增包豪斯原色撞色 / 晴空云朵蓝 / 草莓奶油马卡龙 / 夏日海岸明信片 / 薄荷绿×柑橘橙 / 鲜果汽水泡 6 套全亮彩风格与深拆 + 2 个亮彩动效 + 2 条日光/马卡龙光影术语，共 10 条（batch: 6，右上角「新」角标自动切换至本期）。", items: ["视觉风格：sty-bauhaus-blocks 包豪斯原色撞色（点击器 16:9）、sty-sky-serenity 晴空云朵·日光棱镜（屏幕控制）、sty-pastel-sorbet 草莓奶油·马卡龙（情侣倒数日）、sty-citrus-splash 鲜果汽水泡·青柠冰蓝（扬声器清洁）", "S 级深拆：ref-coastal-postcard-261229 夏日海岸明信片（水印相机）、ref-mint-studio-261229 薄荷清爽效率口播间（提词器）", "动效：mo-color-wipe 多色波浪色带切屏、mo-bubble-pop 汽水气泡上升爆开", "术语：lt-sunbeam-prism 日光棱镜彩虹光晕、lt-soft-pastel-bloom 马卡龙柔光晕染", "样图：6 张全部生成并审图通过（research_261229_07–12.jpg，07 为 1344×756 横版，08–12 为 756×1344 竖版）"] },
+    { date: "2026-12-29", title: "【2026-12-29｜第7期｜个人热点 App 专属视觉专场】", summary: "第 7 期（新增第 7 款产品「个人热点 hotspot」，严格遵守 5 亮彩 + 1 深色配比）：新增咖啡馆移动办公 / 极速脉冲波亮紫黄 / 机场登机口 / Eero 纯净信号球 / 扫码秒连共享卡 / 全息信号雷达 6 套个人热点专属风格与深拆 + 2 个热点核心动效 + 2 条信号/分屏术语，共 10 条（batch: 7，右上角「新」角标自动切换至本期）。", items: ["视觉风格：sty-wifi-cafe 咖啡馆移动办公·暖拿铁信号绿、sty-signal-pop 极速脉冲波·亮紫电光黄、sty-airport-board 机场登机口·旅途不断网、sty-cyber-radar 全息信号雷达·极速夜航", "S 级深拆：ref-eero-mesh-261229 Eero纯净信号覆盖球、ref-qr-instant-261229 扫码秒连多设备共享卡", "动效：mo-wifi-arcs Wi-Fi信号弧逐层点亮、mo-device-link 多设备连线打勾", "术语：lt-signal-ripple 信号同心扩散光环、cam-split-screen 分屏痛点对比", "样图：6 张全部生成并逐张审图通过（research_261229_13–18.jpg，均为 756×1344 竖版）"] },
+    { date: "2026-12-29", title: "【2026-12-29｜第8期｜视觉动效定时调研】", summary: "第 8 期（遵循 5 亮彩 + 1 深色配比，覆盖个人热点与全产品线）：新增露营房车满格信号 / 糖果积木块流水线 / 剪纸层叠山峦 / 日系夏日胶片海风 / 黄框纪实档案 / 霓虹播客棚 6 套风格与深拆 + 2 个动效积木 + 2 条运镜/光影术语，共 10 条（batch: 8，右上角「新」角标自动切换至本期）。", items: ["视觉风格：sty-camp-signal 露营房车·户外满格信号（个人热点）、sty-candy-module 糖果积木块·模块化流水线（点击器 16:9）、sty-papercut-hills 剪纸层叠山峦·晨雾纸艺（屏幕控制）、sty-podcast-neon 霓虹播客棚·紫青双色棚灯（提词器）", "S 级深拆：ref-japanese-summer-261229 日系夏日海风胶片（情侣倒数日）、ref-natgeo-frame-261229 黄框纪实档案（水印相机）", "动效：mo-paper-parallax 剪纸层叠视差、mo-yellow-frame 黄框取景定格", "术语：lt-paper-drop 多层剪纸投影、cam-frame-in-frame 画中画框景", "样图：第 1 波 3 张生成并审图通过（research_261229_19/20/21，20 为 16:9 横版）；第 2 波 3 张遇服务端 503 已按 SOP 以 CSS 预览展示并保留完整 imagePrompt"] },
+    { date: "2026-12-29", title: "【2026-12-29｜第9期｜纯视觉风格专场（6 套）】", summary: "第 9 期（按需仅新增视觉风格，5 亮彩 + 1 深色，6 张样图全部生成并审图通过）：新增北欧织物拼块 / 网球场记分板 / 水彩晨露 / 法式樱桃波点 / 植物标本图鉴 / 黑胶唱片封套 6 套全新高差异化风格（batch: 9，右上角「新」角标自动切换至本期）。", items: ["sty-nordic-quilt 北欧织物拼块·暖亚麻几何（个人热点）", "sty-court-score 网球场记分板·草地荧光黄（点击器 16:9）", "sty-watercolor-wash 水彩晨露·湿画法柔晕（屏幕控制）", "sty-french-cherry 法式樱桃波点·奶油甜品盒（情侣倒数日）", "sty-botanical-archive 植物标本图鉴·博物学档案（水印相机）", "sty-vinyl-sleeve 黑胶唱片封套·复古 Hi-Fi（提词器/扬声器清洁）", "样图：research_261229_22–27.jpg 全部生成并逐张审图通过（23 为 1344×756 横版，其余为 756×1344 竖版）"] },
+    { date: "2026-12-29", title: "【2026-12-29｜第10期｜纯视觉风格专场（6 套）】", summary: "第 10 期（按需仅新增视觉风格，5 亮彩 + 1 深色）：新增意式水磨石 / 国际地铁线路图 / 透光亚克力拼片 / 阿尔卑斯刺绣徽章 / 葡萄牙彩绘花砖 / 激光等高声浪 6 套全新高差异化风格（batch: 10，右上角「新」角标自动切换至本期）。", items: ["sty-terrazzo 意式水磨石·彩石家居风（个人热点）", "sty-transit-map 国际地铁线路图·站点路径（点击器 16:9）", "sty-acrylic-layers 透光亚克力拼片·彩色折射（屏幕控制）", "sty-alpine-patch 阿尔卑斯刺绣徽章·探险帆布（水印相机）", "sty-azulejo-tile 葡萄牙彩绘花砖·蓝白釉面（情侣倒数日）", "sty-laser-wave 激光等高声浪·青红线框（扬声器清洁）", "样图：成功生成并审验 4 张（research_261229_28/29/30/32，29 为 16:9 横版）；花砖与激光声浪 2 张遇服务端 503 已按 SOP 以 CSS 预览展示并保留完整 imagePrompt"] },
+    { date: "2026-12-29", title: "【2026-12-29｜第11期｜小红书工具类 App 爆款视觉 20 套大专场】", summary: "第 11 期（按需一次性收录 20 套小红书爆款工具类 App 视觉风格，16 套亮彩/清爽色 + 4 套深色，batch: 11，右上角「新」角标自动切换至本期）：涵盖效率极简（奶油桌面/备忘录清单/方格手账/神仙桌面小组件/白板卡片）、高截停大字报（撕纸拼贴/三色便利贴/黑黄干货/红蓝印章/红绿避坑分屏）、清新潮流（开心果奶绿/蜜桃乌龙/克莱因蓝白/香芋奶紫/千禧银贴纸/新中式宣纸黛青）与暗场高阶（极客桌搭挂灯/黑透磨砂/复古CCD/机能炭黑绿）。", items: ["效率极简 5 套：sty-xhs-cream-desk / sty-xhs-apple-note / sty-xhs-grid-diary / sty-xhs-glass-widget / sty-xhs-notion-card", "强截停大字报 5 套：sty-xhs-torn-paper / sty-xhs-sticky-note / sty-xhs-bold-yellow / sty-xhs-red-stamp / sty-xhs-split-vs", "清新多巴胺与潮流 6 套：sty-xhs-matcha-milk / sty-xhs-peach-soda / sty-xhs-klein-white / sty-xhs-lilac-mist / sty-xhs-y2k-sticker / sty-xhs-chinese-zen", "暗场高阶 4 套：sty-xhs-dark-desk / sty-xhs-glass-dark / sty-xhs-film-ccd / sty-xhs-carbon-lime"] },
+    { date: "2026-12-30", title: "【2026-12-30｜第12期｜视觉动效定时调研】", summary: "第 12 期（遵循 5 亮彩 + 1 深色配比，6 张概念样图全部一次达标）：新增新干线极速银蓝 / 瑞士机械节拍器 / 阳光玻璃花房 / 纪念日邮票册 / 气象站实况坐标卡 / 暗室光学棱镜 6 套全新风格与深拆 + 2 个动效积木 + 2 条运镜/光影术语，共 10 条（batch: 12，右上角「新」角标自动切换至本期）。", items: ["视觉风格：sty-shinkansen-flow 新干线流线·极速银蓝（个人热点）、sty-metronome-beat 瑞士节拍器·奶油机械律动（点击器 16:9）、sty-sunroom-green 阳光玻璃花房·绿植透光（屏幕控制）、sty-prism-beam 暗室光学棱镜·虹彩光谱（扬声器清洁）", "S 级深拆：ref-stamp-book-261230 纪念日邮票册（情侣倒数日）、ref-weather-field-261230 气象站实况坐标卡（水印相机）", "动效：mo-metronome-swing 机械节拍器摆针、mo-speed-lines 高速流线疾驰", "术语：lt-prism-spectrum 三棱镜彩虹光谱、cam-whip-zoom 急推回弹", "样图：research_261230_01–06.jpg 全部生成并逐张审图通过（02 为 1344×756 点击器横版，其余为 756×1344 竖版）"] },
+    { date: "2026-12-30", title: "【2026-12-30｜第13期｜小红书工具类 App 视觉风格 20 套（第二弹）】", summary: "第 13 期（与第 11 期零重复，再收录 20 套小红书爆款工具类 App 视觉风格，16 套亮彩/清爽色 + 4 套深色，batch: 13，右上角「新」角标自动切换至本期）：涵盖效率打卡（月历打卡墙/无纸化分屏/热敏小票/牛皮文件夹/问答气泡）、2026 流行色彩（黄油蓝莓/海盐芝士/杏仁奶茶/蓝莓酸奶/青柠薄荷冰/美拉德橘棕）、创意排版（2×放大镜细节/时尚杂志封面/彩色漫画气泡/麻绳拍立得/进度条对比）与暗场氛围（黑金细线/蓝调时刻/赛博透视格/电影黑边黄字幕）。", items: ["效率打卡 5 套：sty-xhs-calendar-grid / sty-xhs-ipad-study / sty-xhs-receipt-list / sty-xhs-folder-tabs / sty-xhs-chat-bubble", "2026 流行色彩 6 套：sty-xhs-butter-blue / sty-xhs-sea-salt / sty-xhs-apricot-tea / sty-xhs-berry-yogurt / sty-xhs-mint-lemon / sty-xhs-terracotta-sun", "创意强钩子 5 套：sty-xhs-magnifying / sty-xhs-magazine-cover / sty-xhs-comic-burst / sty-xhs-polaroid-line / sty-xhs-progress-rank", "暗场氛围 4 套：sty-xhs-obsidian-gold / sty-xhs-midnight-blue / sty-xhs-neon-grid / sty-xhs-cinema-sub"] },
+    { date: "2026-12-30", title: "【2026-12-30｜第14期｜跨界破圈视觉风格大专场（6 套）】", summary: "第 14 期（彻底跳出极简/手账舒适圈，引入 6 种跨界高冲击视觉流派，batch: 14，右上角「新」角标自动切换至本期）：90s 复古桌面系统 OS 9、80s 意大利孟菲斯几何、潮流全息镭射银卡、日本昭和复古招贴海报、FLIR 红外热成像仪、16-Bit 像素掌机风。", items: ["sty-retro-mac9 复古千禧桌面·Classic OS 9 像素窗（点击器 16:9）", "sty-memphis-80s 80年代孟菲斯·锯齿波浪撞色（个人热点）", "sty-holo-foil 全息镭射银卡·幻彩金属反光（扬声器清洁）", "sty-showa-retro 昭和复古海报·日式电车广告（情侣倒数日）", "sty-thermal-ir 红外热成像仪·能量热力光谱（扬声器清洁/个人热点）", "sty-pixel-16bit 16-Bit 像素掌机·治愈像素风（屏幕控制）"] },
+    { date: "2026-12-31", title: "【2026-12-31｜第15期｜用户精选小红书 UI 视觉风格（5 套）+ 个人喜好分类上线】", summary: "第 15 期（上线「个人喜好」专属分页，收录 5 条用户手工/插画/拼贴类个人喜好，并将用户指定的 5 套高完成度小红书 UI 灵感正式归类入「视觉风格」库，batch: 15，均附纯净作品参考图）：柔彩多巴胺 Bento、朦胧光感柔焦弥散光、柔和天光渐变、海外电子凭证票根卡、微醺冰蓝玫粉 3D 果冻 Bento。", items: ["sty-dopamine-bento-ui 柔彩多巴胺 Bento·错落三屏（白水柒）", "sty-hazy-glow-aura 朦胧光感·柔焦弥散光（时柒）", "sty-soft-sky-gradient 柔和天光渐变·轻盈数据卡（时柒）", "sty-overseas-boarding 海外电子凭证·高秩序票根卡（温佳.wynja）", "sty-mojito-jelly-bento 微醺冰蓝玫粉·3D 果冻 Bento（温酒大人）"] }
+  ];
+
+  /* ------------------------------------------------------------------
+   * 个人喜好（用户主动分享的喜欢风格 / 图片 / 视频 / 链接，AI 归纳学习后收录于此）
+   * ------------------------------------------------------------------ */
+  const personal = [
+    {
+      id: "fav-kraft-skyline-261231",
+      title: "牛皮纸面粉白 × 亮蓝手绘贴纸 UI（边缘设计师·宁姨馒头）",
+      category: "网页链接",
+      mediaType: "link",
+      date: "2026-12-31",
+      batch: 15,
+      products: ["couple", "screen", "watermark", "hotspot", "prompter"],
+      palette: [
+        { hex: "#C9B293", role: "牛皮纸暖麦底" },
+        { hex: "#FAF8F4", role: "面粉白圆角主卡" },
+        { hex: "#F2EAE1", role: "浅麦灰子模块" },
+        { hex: "#69A3DC", role: "清透亮蓝线稿/主按钮" },
+        { hex: "#4A433D", role: "暖炭棕标题正文" }
+      ],
+      url: "https://www.xiaohongshu.com/discovery/item/6aebf841000000001a021ffd?source=webshare&xhsshare=pc_web&xsec_token=ABmRkEuIkzHkPRWrWCeEQnukKc8nIYNbSILGN66OeZw-o=&xsec_source=pc_share",
+      image: "assets/personal_261231_01.jpg",
+      summary: "低饱和牛皮纸纤维纹理 + 面粉纯白圆角卡片，点缀单色清透亮天蓝手绘简笔线稿与白边「冰箱贴」图标，呈现极致干净、轻盈又有手作温度的治愈系界面美学。",
+      highlights: "1）冷暖极致反差：大面积暖麦牛皮纸与面粉白里只用「清透亮天蓝」一种彩色做线稿与胶囊 CTA，瞬间传递「干净、纯粹、无负担」的信任感；2）白边贴纸化图标：每个功能点都画成拟人/脑洞简笔蓝线图并加粗白描边（冰箱贴质感），天然适合做投放视频里的弹出贴纸动效；3）双字体情绪分工：手写体写温暖 Slogan，干净细无衬线写 UI 功能与说明，既有温度又不乱。",
+      userNote: "小红书收藏（作者：边缘设计师，3 图图文笔记：总览排版 + 面粉实拍散落贴纸 + UI 导航组件局部放大）",
+      prompts: {
+        overview:
+`【个人喜好收录】牛皮纸面粉白 × 亮蓝手绘贴纸 UI（fav-kraft-skyline-261231）
+【原始来源】小红书 · 边缘设计师《原创｜干净的 面点小程序界面设计🌾》（图文 3 张）
+【适配产品】情侣倒数日 / 屏幕控制 / 水印相机 / 个人热点（轻治愈反差风）/ 提词器
+
+一、核心审美与 Design Tokens
+- 背景基底：低饱和手工牛皮纸/小麦暖底（#C9B293 ~ #D8C4A8），带柔和纸张纤维噪点，外层微留白框
+- 容器层级：面粉纯白圆角主卡片（#FAF8F4，border-radius: 20px–24px，极轻柔和阴影）+ 浅麦暖灰子功能卡（#F2EAE1，radius: 14px）
+- 唯一强调色：清透亮天蓝（#69A3DC / #7EB3E6）统一承担全部手绘线条插画、图标、未选中/选中导航与胶囊 CTA 按钮
+- 文字层级：暖炭棕（#4A433D）写主标题，暖灰褐（#8A8076）写副文案；情绪标语用手写毛笔/钢笔体，界面功能用干净细无衬线体
+- 标志性元素：「冰箱贴」质感白描边单色蓝线简笔画（2px–2.5px 天蓝圆头描边 + 5px 纯白贴纸外轮廓 + 轻微柔投影），每个功能卖点具象成可爱脑洞小物件
+
+二、迁移到投放视频的视觉与动效玩法
+- 开场 0–2s：牛皮纸质感铺底，手写体大标题逐笔写出，2–3 枚带白边的天蓝手绘功能贴纸像贴冰箱贴一样「啪嗒」Q 弹落位（配合轻微 ±4° 倾角）
+- 中段 2–11s：面粉白圆角 UI 卡片与本品真机界面干净滑入，底部/旁侧用浅麦灰小卡分条展示核心卖点，选中状态由蓝线描边平滑切为天蓝实心填充
+- 场景转场：可借鉴原笔记图 2 的「浅米白实拍材质底 + 散落白边蓝线贴纸 + 手写标注」手法，在真机演示与痛点场景间做轻盈贴纸转场
+- 结尾 11–15s：纯净弹窗式收口卡片居中定格 + 亮蓝胶囊按钮轻呼吸脉冲，整体干净克制、零视觉压迫
+
+三、推荐搭配工作台积木
+- 动效积木：mo-stagger-up（卡片轻柔上浮）、mo-spring-pop（冰箱贴图标 Q 弹落位）、mo-marker-highlight（暖手写重点标注）
+- 运镜光影：cam-overhead-flatlay（桌面/纸面俯拍平铺感）、lt-paper-drop（多层纸片柔和投影）
+
+四、避雷提醒
+- 严禁加入第二种高饱和撞色（如亮红/荧光绿），全片彩色只能锁定在「清透天蓝」这一支，才能保住原作品最迷人的「干净感」
+- 手绘贴纸线条粗细需保持一致（圆角端点 round cap），避免出现粗细杂乱或写实摄影与线稿混搭脏乱`,
+        imagePrompt:
+`Clean minimalist mobile app advertising key visual inspired by handmade kraft paper and crisp sky-blue line-art stickers. Warm natural textured kraft paper background (#C9B293) with soft fiber grain, clean flour-white rounded UI cards (#FAF8F4) and pale wheat sub-cards (#F2EAE1). Charming monochromatic sky-blue (#69A3DC) hand-drawn doodle icons with thick white die-cut fridge-magnet sticker borders and soft drop shadows floating neatly around a clean modern smartphone mockup. Warm charcoal-brown (#4A433D) clean sans-serif UI text paired with gentle handwritten accent headline, soft sky-blue pill CTA button. Airy, pure, tactile, cozy editorial aesthetic, generous negative space, no watermark, no store badges.`,
+        videoPrompt:
+`按「牛皮纸面粉白 × 亮蓝手绘贴纸（fav-kraft-skyline-261231）」风格制作投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 严格锁定色板：--kraft:#C9B293; --flour:#FAF8F4; --wheat:#F2EAE1; --sky:#69A3DC; --ink:#4A433D。
+2. 背景铺细腻牛皮纸纹理 + 轻微内框边距；主卡片用面粉白 22px 圆角，子模块用浅麦灰 14px 圆角。
+3. 把 App 的 3–4 个核心卖点转成「白边天蓝手绘贴纸 SVG」（stroke="#69A3DC" stroke-linecap="round" + 白色外描边 + 柔投影），用 Q 弹缩放+微倾角依次贴到画面上。
+4. 保持干净克制的留白与暖炭棕文字排版，CTA 用亮蓝圆润胶囊按钮。
+5. 真机机型、三尺寸排版与本地化字体严格遵守 Google视频 技能规范。`,
+        codeSnippet:
+`:root {
+  --kraft-bg: #C9B293;     /* 牛皮纸暖麦底 */
+  --flour-card: #FAF8F4;   /* 面粉纯白主卡 */
+  --wheat-sub: #F2EAE1;    /* 浅麦灰子模块 */
+  --sky-line: #69A3DC;     /* 清透亮蓝线稿与主按钮 */
+  --ink-brown: #4A433D;    /* 暖炭棕标题正文 */
+}
+.kraft-stage {
+  background: var(--kraft-bg);
+  background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 0);
+  background-size: 18px 18px;
+}
+.flour-card {
+  background: var(--flour-card);
+  border-radius: 22px;
+  box-shadow: 0 10px 28px rgba(74, 67, 61, 0.08);
+  color: var(--ink-brown);
+}
+.sticker-icon {
+  display: inline-flex;
+  padding: 8px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  filter: drop-shadow(0 6px 12px rgba(74, 67, 61, 0.12));
+  color: var(--sky-line);
+}
+.sky-pill-btn {
+  background: var(--sky-line);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 10px 36px;
+  font-weight: 600;
+}`
+      }
+    },
+    {
+      id: "fav-charcoal-chibi-261231",
+      title: "黑白炭笔噪点 QQ 人 × 呆萌厌世手绘拼贴（请叫我二妞子）",
+      category: "网页链接",
+      mediaType: "link",
+      date: "2026-12-31",
+      batch: 15,
+      products: ["screen", "couple", "hotspot", "clicker", "prompter"],
+      palette: [
+        { hex: "#FCFCFC", role: "纯白画纸底" },
+        { hex: "#4D4D4D", role: "粗粒炭笔深灰描边" },
+        { hex: "#8E8E8E", role: "中灰颗粒平涂（发色/鞋袜）" },
+        { hex: "#D6D6D6", role: "浅灰柔影与纹理" },
+        { hex: "#C8B39A", role: "撕边牛皮纸/格子胶带点缀" }
+      ],
+      url: "https://www.xiaohongshu.com/discovery/item/6b2e461b0000000013008063?source=webshare&xhsshare=pc_web&xsec_token=ABJ5WBiT526WskR64-BdON1LRs-Qz4Ce_Pn2HBeG_m180=&xsec_source=pc_share",
+      image: "assets/personal_261231_02.jpg",
+      summary: "纯白画纸 + 粗粒感炭笔/蜡笔噪点黑白灰二头身 Q 版人物，搭配半眯「呆萌微厌世」豆豆眼、随性手写英文字与撕边牛皮纸胶带拼贴，自带极强网感与冷幽默情绪共鸣。",
+      highlights: "1）高辨识度极简黑白灰：完全抛弃复杂上色，仅靠炭笔粗糙颗粒线稿 + 中灰平涂 + 大面积纯白留白，在花哨信息流里一眼截停；2）表情包级情绪张力：扁圆脸 + 矩形半眯微厌世眼 + 呆萌厚底小靴，天然适配「吐槽痛点→爽感解决」的广告剧情；3）撕纸手账拼贴骨架：封面结合撕边牛皮纸与棕色方格胶带，特别适合做逐帧 6fps 手绘线稿微抖（Line Boil）与纸片贴入动效。",
+      userNote: "小红书收藏（作者：请叫我二妞子，2 图图文笔记：图 1 撕边牛皮纸+格子胶带手账拼贴开稿图；图 2 纯白底 2×2 四宫格 QQ 人立绘例图）",
+      prompts: {
+        overview:
+`【个人喜好收录】黑白炭笔噪点 QQ 人 × 呆萌厌世手绘拼贴（fav-charcoal-chibi-261231）
+【原始来源】小红书 · 请叫我二妞子《没有一个人要吗（捂嘴嗯唧着跑开）》（图文 2 张）
+【适配产品】屏幕控制（熬夜刷屏厌世脸吐槽）/ 情侣倒数日（双人 Q 版互动）/ 个人热点（断网抓狂小人）/ 点击器（手点累呆萌表情）/ 提词器（忘词尴尬小人）
+
+一、核心审美与 Design Tokens
+- 色彩体系：纯白纸底（#FCFCFC）+ 炭笔深灰描边（#4D4D4D）+ 中灰颗粒平涂（#8E8E8E）+ 浅灰阴影（#D6D6D6）；拼贴过场可叠加撕边牛皮纸（#C8B39A）与复古棕色方格纸胶带
+- 笔触质感：粗粒噪点炭笔 / 干蜡笔质感（带锯齿颗粒边缘），线宽均匀偏粗（3–4px 视觉感），手绘不完全闭合的松弛感
+- 角色造型语言：二头身扁圆脸 Q 版小人，核心标志是「横向半眯长圆豆豆眼（略带无语/呆萌冷幽默）」+ 小腮红 + 简洁格子裙/字母 T 恤/厚底小靴
+- 字体与标注：粗炭笔手写英文/中文大字（如 "LIKE THIS"），搭配手绘横线与小卷曲箭头
+
+二、迁移到投放视频的视觉与动效玩法
+- 开场 0–2.5s（强痛点钩子）：纯白底或撕边牛皮纸底，呆萌微厌世炭笔小人以 6fps 手绘线稿微抖（Line Boil）出场，手写箭头指向痛点吐槽文案（如熬夜刷屏/没网/忘词），自带小红书爆款表情包停播感
+- 中段 2.5–11s（反差反转）：纸胶带撕开 / 2×2 四宫格切换，切入干净清爽的本品真机界面演示，小人站在手机框旁围观、比赞或表情从「半眯厌世」瞬间变成「亮眼开心」
+- 结尾 11–15s（轻盈收口）：撕边白纸卡 + 格子胶带贴合定格，展示产品图标与简洁手写风 CTA
+
+三、推荐搭配工作台积木
+- 动效积木：mo-stagger-up（四宫格小人依次蹦出）、mo-spring-pop（贴纸/表情弹跳）、mo-marker-highlight（手写下划线/圈选）
+- 运镜光影：cam-overhead-flatlay（手账纸面平拍）、lt-paper-drop（撕纸拼贴微投影）
+
+四、避雷提醒
+- 不要把黑白炭笔小人和高饱和赛博霓虹混用，保留纯白大留白或暖牛皮纸底，才能保住「干净可爱又搞笑」的松弛质感
+- 线稿抖动幅度要克制（±1–2px 轻微噪点帧切换），避免晃眼影响手机界面阅读`,
+        imagePrompt:
+`Charming minimalist monochrome charcoal-crayon doodle illustration style on crisp pure white paper (#FCFCFC). Cute 2-head-tall chibi character (QQ-style) with a slightly wide round face, deadpan half-lidded pill-shaped eyes, cute tiny blush, thick textured charcoal-gray outlines (#4D4D4D), and grainy medium-gray flat shading (#8E8E8E) for hair and shoes. Paired with torn kraft paper collage scrap (#C8B39A), brown gingham washi tape, sketchy handwritten English accents and curly arrows, standing beside a clean minimalist smartphone mockup. Cozy deadpan humor editorial comic vibe, crisp white negative space, no watermark, no store badges.`,
+        videoPrompt:
+`按「黑白炭笔噪点 QQ 人 × 呆萌厌世手绘拼贴（fav-charcoal-chibi-261231）」风格制作投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 严格锁定黑白灰主调：--paper:#FCFCFC; --charcoal:#4D4D4D; --midgray:#8E8E8E; --shadow:#D6D6D6; --kraft:#C8B39A。
+2. 用 SVG feTurbulence + feDisplacementMap 滤镜为线条与文字赋予真实炭笔颗粒噪点质感，并在 renderAt(t) 中每 5 帧（6fps）切换一次 seed 实现经典手绘 Line Boil 微抖动画。
+3. 结合撕边牛皮纸块与棕色方格胶带做拼贴转场，开场用呆萌厌世 Q 版角色引出用户痛点，再利落切入本品真实录屏演示。
+4. 真机机型、三尺寸排版与本地化字体严格遵守 Google视频 技能规范。`,
+        codeSnippet:
+`:root {
+  --paper-bg: #FCFCFC;     /* 纯白画纸底 */
+  --charcoal: #4D4D4D;     /* 炭笔深灰描边 */
+  --mid-gray: #8E8E8E;     /* 中灰颗粒平涂 */
+  --soft-gray: #D6D6D6;    /* 浅灰阴影 */
+  --kraft-scrap: #C8B39A;  /* 撕边牛皮纸点缀 */
+}
+/* 炭笔手绘噪点 SVG 滤镜（配合 renderAt 每 5 帧换 seed 实现 6fps 手绘微抖） */
+.charcoal-sketch {
+  filter: url(#charcoal-boil);
+  color: var(--charcoal);
+}
+.torn-paper-card {
+  background: var(--kraft-scrap);
+  box-shadow: 0 8px 20px rgba(77, 77, 77, 0.12);
+  clip-path: polygon(1% 2%, 98% 0%, 100% 97%, 2% 100%);
+}`
+      }
+    },
+    {
+      id: "fav-odd-friends-paper-261231",
+      title: "纸品信件拼贴 × 暖棕雾霾蓝宠物小程序（Hui sign·ODD FRIENDS）",
+      category: "网页链接",
+      mediaType: "link",
+      date: "2026-12-31",
+      batch: 15,
+      products: ["couple", "watermark", "screen", "hotspot"],
+      palette: [
+        { hex: "#EDE6DC", role: "燕麦纸张暖米底" },
+        { hex: "#6F4E37", role: "焦糖深棕品牌主色" },
+        { hex: "#8AB6D6", role: "雾霾天蓝点缀与贴纸" },
+        { hex: "#FAF8F5", role: "信纸象牙白折页卡" },
+        { hex: "#3A2B22", role: "暖咖啡正文深字" }
+      ],
+      url: "https://www.xiaohongshu.com/discovery/item/6aca21e10000000018028d90?source=webshare&xhsshare=pc_web&xsec_token=ABV1j1PBHczcsVJ9EdEvREtH2y1NrbLihfsscP1HS1DJA=&xsec_source=pc_share",
+      image: "assets/personal_261231_03.jpg",
+      summary: "把线下纸品触感搬进移动端：燕麦纸底 + 焦糖暖棕 + 雾霾天蓝，用撕边胶带字标、立体折纸邀请函、邮票信封、厚实双色剪纸图标与实拍抠图拼贴，做出「像收到朋友来信」的松弛生活感。",
+      highlights: "1）拟物纸品组件打破呆板矩形：折叠邀请函、撕页日历、卷角卡与三折页地图，天然适合做 3D 翻折展开动效；2）暖棕 × 雾霾蓝复古日常撞色：低饱和极耐看，兼顾温暖陪伴感与清新感；3）实拍抠图+白边贴纸+剪纸双色图标混排：让真机实拍与插画视觉无缝融合。",
+      userNote: "小红书收藏（作者：Hui sign，3 张横向作品集展板：01 HELLO FRIENDS / 02 EVERYDAY TOGETHER / 03 FRIENDS HERE & OFFLINE）",
+      prompts: {
+        overview:
+`【个人喜好收录】纸品信件拼贴 × 暖棕雾霾蓝（fav-odd-friends-paper-261231）
+【原始来源】小红书 · Hui sign《ODD FRIENDS宠物品牌｜小程序设计》（图文 3 张）
+【适配产品】情侣倒数日（信件/纪念日折纸邀请函）/ 水印相机（邮票明信片打卡）/ 屏幕控制（温和日常陪伴）/ 个人热点（轻松随行）
+
+一、核心审美与 Design Tokens
+- 色彩体系：燕麦纸张暖米底（#EDE6DC）+ 象牙白信纸卡（#FAF8F5）+ 焦糖深棕主色（#6F4E37）+ 雾霾天蓝辅助色（#8AB6D6）+ 暖咖啡深字（#3A2B22）
+- 图形语言：手撕胶带毛边歪斜字标、厚实剪纸感双色几何图标（蓝棕配色）、带白边实拍抠图贴纸、折纸邀请函与邮票边
+- 字体层级：极细大字距英文眉标（01 / HELLO, FRIENDS）+ 干净现代无衬线中文 + 邀请函局部英文手写体
+
+二、迁移到投放视频的视觉与动效玩法
+- 开场 0–2.5s：燕麦纸底上「三折纸邀请函 / 信封」沿中缝 3D 翻折展开，手撕胶带标题贴片带微倾角贴入
+- 中段 2.5–11s：真机沉浸式暖调实拍卡片与折角便签、撕页日历交替滑入，底部用厚实蓝棕剪纸风图标导航高亮切换
+- 结尾 11–15s：象牙白圆角胶囊 CTA（焦糖棕底白字）+ 邮票印章落款定格`,
+        imagePrompt:
+`Editorial tactile paper-craft mobile app ad key visual on warm oatmeal paper (#EDE6DC). Caramel brown (#6F4E37) and dusty sky blue (#8AB6D6) cozy palette. An ivory three-fold paper invitation card (#FAF8F5), torn masking-tape typography, chunky two-tone paper-cut icons, white-bordered photo cutout stickers, and a clean modern smartphone mockup. Warm analog lifestyle warmth, soft paper shadows, no watermark, no store badges.`,
+        videoPrompt:
+`按「纸品信件拼贴 × 暖棕雾霾蓝（fav-odd-friends-paper-261231）」风格制作投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 锁定色板：--oat:#EDE6DC; --paper:#FAF8F5; --brown:#6F4E37; --blue:#8AB6D6; --ink:#3A2B22。
+2. 用 CSS perspective + rotateY 制作折纸信件/卡片翻开入场，配合白边贴纸图标弹跳与细横线极细英文眉标。
+3. 真机机型、三尺寸排版与本地化字体严格遵守 Google视频 技能规范。`,
+        codeSnippet:
+`:root {
+  --oat-bg: #EDE6DC;      /* 燕麦纸张底 */
+  --ivory-card: #FAF8F5;  /* 信纸象牙白 */
+  --caramel: #6F4E37;     /* 焦糖深棕 */
+  --dusty-blue: #8AB6D6;  /* 雾霾天蓝 */
+  --ink: #3A2B22;
+}
+.fold-card {
+  background: var(--ivory-card);
+  border-radius: 16px;
+  box-shadow: 0 14px 32px rgba(111, 78, 55, 0.14);
+  transform-origin: left center;
+}`
+      }
+    },
+    {
+      id: "fav-koala-terracotta-261231",
+      title: "复古赤陶红 × 燕麦纸雾霾蓝手绘 IP UI（celia_Du·考拉甜品店）",
+      category: "网页链接",
+      mediaType: "link",
+      date: "2026-12-31",
+      batch: 15,
+      products: ["couple", "screen", "watermark", "prompter"],
+      palette: [
+        { hex: "#ECE3D5", role: "暖燕麦纸张肌理底" },
+        { hex: "#9E2A2B", role: "深砖红/赤陶红主色与线稿" },
+        { hex: "#FFFDF9", role: "奶油白圆角屏幕与卡底" },
+        { hex: "#8FAFD0", role: "雾霾浅灰蓝辅助卡片" },
+        { hex: "#F7E5AE", role: "奶油浅鹅黄暖光点缀" }
+      ],
+      url: "https://www.xiaohongshu.com/discovery/item/69620218000000000d009f34?source=webshare&xhsshare=pc_web&xsec_token=AB46dC2k5gawItt_h7wc1kie9zGfwDoARY5rBPteeUqx8=&xsec_source=pc_share",
+      image: "assets/personal_261231_04.jpg",
+      summary: "法式/日系复古画册感配色：燕麦纤维纸底 + 深砖赤陶红单色手绘 IP 线稿与古典衬线标题，搭配奶油白大圆角卡片、雾霾灰蓝次级卡与一抹奶油鹅黄，甜而不腻、极有品牌精致度。",
+      highlights: "1）红蓝黄复古黄金三角：赤陶红主导视觉重心与会员大卡，雾霾蓝平衡凉感，奶油黄只做极小暖光/跳过按钮点缀，色彩层次极高级；2）单色手绘 IP 贯穿全界面：从开屏到 6 枚菜单图标到底部 Tab 统一红棕手绘线条，未选中浅灰→选中红棕变色，极易迁移为视频里的品牌微动画；3）古典衬线展板标题 + 圆润手写气泡，自带精品画册高级感。",
+      userNote: "小红书收藏（作者：celia_Du，5 图完整小程序 UI 展板：总览图 + 首页双屏 + 开屏页 + 标签栏状态对比 + 6 枚手绘菜单图标）",
+      prompts: {
+        overview:
+`【个人喜好收录】复古赤陶红 × 燕麦纸雾霾蓝手绘 IP（fav-koala-terracotta-261231）
+【原始来源】小红书 · celia_Du《小程序设计/考拉甜品店营业啦～》（图文 5 张）
+【适配产品】情侣倒数日（法式复古浪漫）/ 屏幕控制（温暖治愈手作感）/ 水印相机（胶片画册风）/ 提词器（文艺播客感）
+
+一、核心审美与 Design Tokens
+- 背景基底：暖米燕麦复古纤维纸底（#ECE3D5），带微弱纸张颗粒
+- 品牌主色：深砖红/赤陶红（#9E2A2B）用于单色手绘线稿、古典衬线大标题、全宽重点营销卡与选中态图标
+- 容器与辅色：奶油白屏幕底（#FFFDF9）+ 雾霾灰蓝次级双列卡（#8FAFD0）+ 奶油鹅黄小胶囊点缀（#F7E5AE）
+- 排版结构：大圆角卡片分区，全宽深砖红高对比横条卡与双列雾霾蓝卡交替排布，底部悬浮胶囊导航
+
+二、迁移到投放视频的视觉与动效玩法
+- 开场 0–2s：燕麦纸底浮现赤陶红古典衬线标题，手绘小图标 + 雾霾蓝对话气泡（Welcome!）轻盈弹出
+- 中段 2–11s：奶油白圆角 UI 卡纵向展开，深砖红重点卖点横幅卡与雾霾蓝双列小卡交错滑入，底部导航图标由浅灰线框切换为赤陶红点亮
+- 结尾 11–15s：纯净奶油白开屏卡片居中，赤陶红手绘图形微呼吸 + 鹅黄/砖红胶囊 CTA 收口`,
+        imagePrompt:
+`Warm French-Japanese vintage editorial mobile app ad key visual on textured oat paper (#ECE3D5). Deep terracotta brick-red (#9E2A2B) monochromatic hand-drawn cute line-art illustrations and classic serif titles, creamy off-white rounded UI cards (#FFFDF9), dusty slate-blue (#8FAFD0) accent tiles and speech bubbles, tiny butter-yellow (#F7E5AE) pill highlights. Cozy boutique cafe warmth, clean spacing, modern smartphone mockup, no watermark, no store badges.`,
+        videoPrompt:
+`按「复古赤陶红 × 燕麦纸雾霾蓝手绘 IP（fav-koala-terracotta-261231）」风格制作投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 锁定色板：--oat:#ECE3D5; --terracotta:#9E2A2B; --cream:#FFFDF9; --slate-blue:#8FAFD0; --butter:#F7E5AE。
+2. 标题采用古典衬线体（Georgia/Songti）+ 赤陶红色，功能卡片采用 20px 奶油白圆角；交替使用赤陶红全宽高亮条与雾霾蓝双列卡片拉开视觉节奏。
+3. 真机机型、三尺寸排版与本地化字体严格遵守 Google视频 技能规范。`,
+        codeSnippet:
+`:root {
+  --oat-paper: #ECE3D5;   /* 燕麦纤维纸底 */
+  --terracotta: #9E2A2B;  /* 深砖赤陶红主色 */
+  --cream-card: #FFFDF9;  /* 奶油白圆角卡 */
+  --slate-blue: #8FAFD0;  /* 雾霾灰蓝辅卡 */
+  --butter: #F7E5AE;      /* 奶油鹅黄点缀 */
+}
+.terracotta-banner {
+  background: var(--terracotta);
+  color: var(--cream-card);
+  border-radius: 16px;
+  padding: 16px 20px;
+}`
+      }
+    },
+    {
+      id: "fav-dark-frame-cafe-261231",
+      title: "深炭黑海报框 × 黑白手绘极简白屏三机并列（FirePos·咖啡店）",
+      category: "网页链接",
+      mediaType: "link",
+      date: "2026-12-31",
+      batch: 15,
+      products: ["hotspot", "clicker", "watermark", "prompter", "cleaner"],
+      palette: [
+        { hex: "#222222", role: "深炭黑灰外框海报底" },
+        { hex: "#FFFFFF", role: "纯白极简真机屏与粗标题" },
+        { hex: "#888888", role: "中灰层次强调字" },
+        { hex: "#EFE7DC", role: "暖卡其手账风弹窗底" },
+        { hex: "#111111", role: "纯黑墨块涂鸦与胶囊按钮" }
+      ],
+      url: "https://www.xiaohongshu.com/discovery/item/68c77271000000001b03d65e?source=webshare&xhsshare=pc_web&xsec_token=ABgwkEZTNplZU5CXw9Gg2JAQdrl7o2_ftvOxsyNZp3m5A=&xsec_source=pc_share",
+      image: "assets/personal_261231_05.jpg",
+      summary: "强转化商业展板结构：深炭黑外底 + 顶部超大白灰撞色粗黑标题 + 圆角白底 App 图标，下方横向并列 3 台亮白极简真机（最右侧半裁切延展画幅），屏内融合纯黑墨块涂鸦与暖卡其复古弹窗。",
+      highlights: "1）高转化投放首图骨架：上 35% 超大粗体卖点标题+圆角白底 Logo 图标，下 65% 三台真机并列（右侧半出画制造信息丰富感），直接套用到工具类 App 信息流广告极能打；2）外暗内亮强反差：深炭黑外底把纯白手机屏衬得极通透聚焦，不抢真机内容；3）纯黑胶囊按钮+暖米复古小弹窗：黑白极简里藏一点手绘墨块涂鸦，专业又不死板。",
+      userNote: "小红书收藏（作者：FirePos爨火，3 张暗底真机组合海报：三机总览 + 双机错落点单页 + 双机错落会员储值页）",
+      prompts: {
+        overview:
+`【个人喜好收录】深炭黑海报框 × 极简白屏三机并列（fav-dark-frame-cafe-261231）
+【原始来源】小红书 · FirePos爨火《各行各业都在用的几百元小程序，咖啡店》（图文 3 张）
+【适配产品】个人热点 / 点击器（16:9 横版多屏展示）/ 水印相机 / 提词器 / 新排水扬声器清洁
+
+一、核心审美与 Design Tokens
+- 外框海报：深炭黑灰底（#222222），顶部粗壮无衬线大字（纯白 #FFFFFF + 中灰 #888888 双色层级），左侧配圆角纯白 App 图标卡 + 副标卖点
+- 屏内界面：极简纯白底（#FFFFFF）+ 纯黑墨块手绘涂鸦/细线图标 + 纯黑胶囊按钮（#111111），弹窗叠加暖米卡其底（#EFE7DC）制造层次
+- 多机构图：首帧三台真机横向并列（右侧半裁切增强延展感），中段切换双机高低错落对比展示不同功能页
+
+二、迁移到投放视频的视觉与动效玩法
+- 开场 0–2s：深炭黑底上超大白灰双色卖点标题利落砸入，圆角白底 App 图标弹跳亮出
+- 中段 2–11s：三台亮白真机依次从底部错落滑起（Stagger），再镜头推近至主真机全屏清晰演示真实功能；支持双机一高一低对比「操作前 vs 操作后」
+- 结尾 11–15s：拉回深炭黑双机/三机定版 + 纯白大标题与清晰 App 图标稳停`,
+        imagePrompt:
+`High-converting commercial mobile app ad poster on deep charcoal dark gray background (#222222). Bold white (#FFFFFF) and muted gray (#888888) oversized sans-serif headline at top, rounded white app icon badge with concise subtitle below, and three crisp bright-white minimalist smartphone mockups aligned horizontally across the bottom (the rightmost phone half-cropped off-edge for horizontal flow). Inside screens: ultra-clean white UI with black ink-doodle accents, warm khaki popup card (#EFE7DC), and solid black pill buttons (#111111). Sharp contrast, professional, clean, no watermark, no store badges.`,
+        videoPrompt:
+`按「深炭黑海报框 × 极简白屏三机并列（fav-dark-frame-cafe-261231）」风格制作投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 锁定色板：--dark-frame:#222222; --white:#FFFFFF; --muted-gray:#888888; --khaki-pop:#EFE7DC; --ink-black:#111111。
+2. 采用外暗内亮强聚焦结构：深炭黑底承托纯白极简真机，利用三机横排（右半出画）与双机高低错落构图展示多界面卖点。
+3. 真机机型、三尺寸排版与本地化字体严格遵守 Google视频 技能规范。`,
+        codeSnippet:
+`:root {
+  --dark-bg: #222222;     /* 深炭黑外框底 */
+  --pure-white: #FFFFFF;  /* 真机白屏与主标题 */
+  --mid-gray: #888888;    /* 灰调层级强调字 */
+  --khaki-pop: #EFE7DC;   /* 暖卡其弹窗底 */
+  --ink-black: #111111;   /* 纯黑按钮与线稿 */
+}
+.hero-headline span.dim { color: var(--mid-gray); }
+.three-phones { display: flex; gap: 20px; align-items: flex-end; transform: translateX(24px); }`
+      }
+    }
+  ];
+
+  const aiInstruction =
+`做这条视频之前，请先打开本地视觉工作台学习风格参考：
+1. 阅读 D:\\工作\\motion-atlas\\AI_STYLE_GUIDE.md（使用规范）
+2. 阅读同目录 data.js（优先看 personal「个人喜好」了解我的审美偏好，再看 styles / motions / terms / refs），并查看 assets/ 下与本产品相关的概念样图
+3. 按产品筛选后挑 2–3 套差异化风格，说明选择理由，再给出分镜方案；确认后严格按所选风格的 tokens、动效积木与运镜术语制作
+4. 做完把使用记录追加到 使用记录.md，避免下次重复同一风格`;
+
+  window.ATLAS = { products, styles, personal, motions, terms, refs, logs, aiInstruction, buildStylePrompts };
+})();
