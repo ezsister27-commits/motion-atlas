@@ -35,6 +35,8 @@ button{font-family:inherit;cursor:pointer}
 .head p{color:var(--ink2);margin-top:4px}
 .aihint{margin-top:14px;padding:12px 16px;border:1px dashed #93C5FD;background:#EFF6FF;border-radius:10px;color:#1E3A8A;font-size:13px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .aihint code{font-family:var(--mono);background:#DBEAFE;padding:1px 6px;border-radius:5px}
+.aihint.deny{border-color:#FCA5A5;background:#FEF2F2;color:#991B1B}
+.aihint.deny code{background:#FEE2E2;color:#7F1D1D}
 .filters{display:flex;gap:10px;align-items:center;margin:22px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .chips{display:flex;gap:4px;flex-wrap:wrap;flex:1}
 .chip{border:0;background:none;padding:7px 14px;border-radius:8px;color:var(--ink2);font-size:14px}
@@ -255,7 +257,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PROD = Object.fromEntries(A.products.map(p => [p.id, p]));
 const prodName = id => PROD[id] ? PROD[id].name : id;
-const ALL_ITEMS = [...A.styles, ...(A.personal||[]), ...A.refs, ...A.motions, ...A.terms];
+const ALL_ITEMS = [...A.styles, ...(A.personal||[]), ...(A.artworks||[]), ...A.refs, ...A.motions, ...A.terms];
 const LATEST = ALL_ITEMS.map(x => x.date || "").sort().pop();
 const LATEST_BATCH = Math.max(0, ...ALL_ITEMS.map(x => Number(x.batch) || 0));
 const isLatest = x => LATEST_BATCH > 0 ? Number(x.batch) === LATEST_BATCH : x.date === LATEST;
@@ -266,6 +268,7 @@ const state = { tab: "styles", chip: "全部", q: "", onlyNew: false, sort: "des
 const TABS = {
   styles:  { name: "视觉风格", list: A.styles, title: "视觉风格与样片", desc: "可直接套用到投放视频的整套视觉系统（色板 / 字体 / 质感 / 版式 / 时间轴）。点击画面看大图，一键复制配置发给 AI。", chipKey: "category" },
   personal:{ name: "个人喜好", list: A.personal || [], title: "个人喜好", desc: "你主动发给 AI 的喜欢风格、图片、视频与链接，经 AI 归纳配色、排版与动效要点后沉淀于此。AI 做视频前会优先参考这里的审美偏好。", chipKey: "category" },
+  artworks:{ name: "画稿", list: A.artworks || [], title: "画稿", desc: "仅用于个人画稿、插画、设定与约稿灵感的私人归档欣赏区。⛔ 已设置严格隔离规则：所有视频制作任务禁止读取本分区。", chipKey: "category" },
   motions: { name: "常用动效", list: A.motions, title: "常用动效积木", desc: "可复用的 CSS / GSAP 动效积木，实时预览，复制即可嵌入 renderAt(t) 渲染页面。", chipKey: "category" },
   terms:   { name: "运镜与光影", list: A.terms, title: "运镜、光影与节奏术语", desc: "统一的镜头语言与光影术语，写 Prompt 和分镜时直接引用 ID。", chipKey: "category" },
   refs:    { name: "参考灵感库", list: A.refs, title: "参考灵感库", desc: "定期调研的大厂 / 独立开发者 / 动效组件库案例，附结合本品的概念样图与可复刻结构化指令。", chipKey: "category" },
@@ -404,6 +407,30 @@ function cardPersonal(p){
         <button class="link" data-open="${p.id}">看拆解</button><button class="btn dark sm" data-copy="${p.id}">复制学习要点</button></div>
     </div></article>`;
 }
+function cardArtwork(a){
+  const badgeMap = { image: "画稿原图", video: "▶ 动态画稿", link: "画稿链接", style: "画风记录" };
+  const badge = badgeMap[a.mediaType] || a.category || "画稿";
+  const thumb = a.image
+    ? `<img src="${esc(a.image)}" alt="" loading="lazy"><span class="badge">${esc(badge)}</span>`
+    : `<div class="pv" style="background:${a.cover||"linear-gradient(135deg,#334155,#1E293B)"};color:#fff;justify-content:center;flex-direction:column;gap:6px">
+         <div class="deco dots" style="--dc:rgba(255,255,255,.08)"></div>
+         <div class="tt" style="z-index:2;font-size:24px;text-align:center">${esc(a.coverTitle||a.title)}</div>
+         <div class="st" style="z-index:2;text-align:center">${esc(a.artist||a.url||"")}</div>
+       </div><span class="badge">${esc(badge)}</span>`;
+  return `<article class="card ${isLatest(a)?"is-new":""}">${newCorner(a)}
+    <div class="thumb" data-open="${a.id}" data-view="${a.video?"video":(a.image?"img":"overview")}">${thumb}</div>
+    <div class="body">
+      <div class="meta"><span style="color:#B91C1C;font-weight:700">⛔ 仅画稿归档 · 禁视频读取</span><span class="dot">·</span>${isNew(a)}<span>${esc(a.category)}</span>${starBtn(a)}</div>
+      <div class="title">${esc(a.title)}</div><div class="sid">${esc(a.id)}${a.artist?` · 画师：${esc(a.artist)}`:""}</div>
+      <div class="desc">${esc(a.summary)}</div>
+      ${paletteHtml(a.palette)}
+      ${a.highlights?`<div class="kv"><b>画风笔记：</b>${esc(a.highlights)}</div>`:""}
+      ${a.userNote?`<div class="kv"><b>我的备注：</b>${esc(a.userNote)}</div>`:""}
+      <div class="foot"><span class="src">${esc(a.date||"")} 归档</span>
+        ${a.url?`<a class="link" href="${esc(a.url)}" target="_blank">原址 ↗</a>`:""}
+        <button class="link" data-open="${a.id}">查看大图/笔记</button><button class="btn dark sm" data-copy="${a.id}">复制笔记</button></div>
+    </div></article>`;
+}
 function renderLogs(){
   return A.logs.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(l => `<div class="log"><h4>${esc(l.title)}</h4><p>${esc(l.summary)}</p>${l.items?`<ul>${l.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}</div>`).join("") || `<div class="empty">暂无调研日志</div>`;
 }
@@ -412,22 +439,37 @@ function render(){
   renderTabs(); renderChips();
   $("#h1").innerHTML = `${t.title}<small>共 ${t.list.length} 条 · 最新一期 ${LATEST}</small>`;
   $("#hp").textContent = t.desc;
+  const hint = $(".aihint");
+  if(state.tab === "artworks"){
+    hint.className = "aihint deny";
+    hint.innerHTML = `⛔ <b>隔离规则生效中：</b>本「画稿」分区（<code>data.js → artworks</code>）已设为<b>禁止视频制作读取</b>，<code>catalog.md</code> 自动过滤且 <code>fengge</code> / <code>Google视频</code> 技能均已锁定红线，不会在制作投放视频时被 AI 读取或引用。`;
+  } else {
+    hint.className = "aihint";
+    hint.innerHTML = `🤖 <b>给 AI 的用法：</b>做视频前先读 <code>AI_STYLE_GUIDE.md</code> 与 <code>data.js</code>，从「视觉风格」里挑 2–3 套差异化方向，再配「常用动效 + 运镜光影」。<button class="btn sm" id="copyAi">复制「让 AI 先看工作台」指令</button>`;
+    const btn = $("#copyAi"); if(btn) btn.onclick = () => copy(A.aiInstruction, "已复制，粘贴给 AI 即可");
+  }
   const grid = $("#grid");
   if(state.tab === "logs"){ grid.style.display = "block"; grid.innerHTML = renderLogs(); return; }
   grid.style.display = "";
   const L = filtered();
-  const fn = {styles: cardStyle, personal: cardPersonal, motions: cardMotion, terms: cardTerm, refs: cardRef}[state.tab];
+  const fn = {styles: cardStyle, personal: cardPersonal, artworks: cardArtwork, motions: cardMotion, terms: cardTerm, refs: cardRef}[state.tab];
   if(!L.length && state.tab === "personal" && !A.personal.length){
     grid.innerHTML = `<div class="empty-guide"><h3>♥ 还没有收录「个人喜好」</h3>
       <p>随时把你刷到喜欢的<b>风格描述、图片截图、参考视频或网页链接</b>发给 AI，说一句「帮我学习归纳并放到工作台的个人喜好里」，AI 会自动提取配色、字体、版式与动效要点沉淀到这里。</p>
       <div class="eg-tags"><span>🖼 图片参考</span><span>🎬 视频拆解</span><span>🔗 网页链接</span><span>🎨 视觉风格</span></div></div>`;
     return;
   }
+  if(!L.length && state.tab === "artworks" && !(A.artworks||[]).length){
+    grid.innerHTML = `<div class="empty-guide"><h3>🎨 还没有归档「画稿」</h3>
+      <p>这里专门收纳你喜欢的<b>插画、角色设定、约稿参考、手绘原稿或画师链接</b>。本分区已与视频制作完全隔离，<b>AI 做视频时严禁读取这里的内容</b>。</p>
+      <div class="eg-tags"><span>🖼 画稿原图</span><span>✏️ 角色/插画</span><span>🔗 画师链接</span><span>⛔ 禁止视频读取</span></div></div>`;
+    return;
+  }
   grid.innerHTML = L.length ? L.map(fn).join("") : `<div class="empty">没有匹配的条目</div>`;
 }
 
 // ---- 详情弹窗 ----
-const byId = id => [...A.styles, ...(A.personal||[]), ...A.motions, ...A.terms, ...A.refs].find(x => x.id === id);
+const byId = id => [...A.styles, ...(A.personal||[]), ...(A.artworks||[]), ...A.motions, ...A.terms, ...A.refs].find(x => x.id === id);
 let cur = null, curTab = null;
 function sectionsOf(x){
   const S = [];
