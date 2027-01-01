@@ -3048,6 +3048,418 @@ ${s.css || ""}`;
       },
       "image": "assets/research_270102_18.jpg",
       "css": ".sonic-bg{background:#EAF4FB}.sonic-moire{background:repeating-radial-gradient(circle,rgba(10,94,176,.45) 0 1.5px,transparent 1.5px 7px)}.sonic-cta{background:#FF7F50;color:#fff;border-radius:999px}"
+    },
+    {
+      "id": "sty-vestaboard-flap",
+      "name": "机械翻牌板 · 彩块计数墙",
+      "en": "Mechanical Split-Flap Board",
+      "category": "暗场科技",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 19,
+      "products": [
+        "clicker",
+        "prompter"
+      ],
+      "palette": [
+        {
+          "hex": "#18181B",
+          "role": "哑光炭黑底板"
+        },
+        {
+          "hex": "#27272A",
+          "role": "翻牌凹槽深灰"
+        },
+        {
+          "hex": "#F8FAFC",
+          "role": "奶白高对比字符"
+        },
+        {
+          "hex": "#EF4444",
+          "role": "信号红彩片"
+        },
+        {
+          "hex": "#FACC15",
+          "role": "柠檬黄强调与按钮"
+        },
+        {
+          "hex": "#2563EB",
+          "role": "钴蓝彩片"
+        }
+      ],
+      "fonts": "等宽工业无衬线 JetBrains Mono / Roboto Mono（字符与计数，tabular-nums）+ 粗体无衬线 Inter Bold（功能标签）",
+      "fontsEn": "bold monospace split-flap display letters, clean geometric sans-serif UI labels",
+      "texture": "每格中间带 2px 物理分割阴影线与微弱塑料哑光颗粒，侧边带金属转轴高光，红黄蓝纯色翻片组成顶部节奏色带",
+      "phone": "哑光黑直屏居中挖孔 Android 手机（或按投放系统严格对应），无大倾角，屏内显示极简暗底 01/02/03 圆形点击点位与柠檬黄 START 胶囊按钮",
+      "layout": {
+        "v": "9:16 视觉风格参考构图（点击器实际投放仅做 16:9 横版）：上 30% 红黄蓝翻片彩带 + TAP × 24 翻牌字符，下 70% 居中直屏演示",
+        "h": "16:9 点击器主力投放构图：左 52% 全屏拟物翻牌计数字幕墙（实时翻牌跳数与红黄蓝节拍色块），右 48% 直屏点击演示 + 黄胶囊 CTA",
+        "s": "1:1 构图：顶部一行红黄蓝彩块与翻牌读数，下方居中紧凑手机样机展示三点循环流程"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "黑底翻牌槽快速咔哒级联翻出痛点数字与红黄蓝彩带（mo-split-flap），建立物理机械节奏钩子"
+        ],
+        [
+          "2–5s",
+          "哑光直屏手机居中滑入，屏内 01/02/03 点击目标环逐个点亮并触发涟漪（mo-tap-ripple）"
+        ],
+        [
+          "5–10s",
+          "顶部翻牌实时随每次点击递增计数（00→24），切换间隔毫秒值，突出定时重复操作效率"
+        ],
+        [
+          "10–14s",
+          "切换至多点循环与停止条件界面，手机微幅推镜保持正面清晰可读"
+        ],
+        [
+          "14–16s",
+          "柠檬黄 START 胶囊按钮扫过流光并定格 2 秒，收束核心功能名称与下载引导（无违规承诺）"
+        ]
+      ],
+      "motions": [
+        "mo-split-flap",
+        "mo-tap-ripple",
+        "mo-number-roll",
+        "mo-shimmer-cta"
+      ],
+      "terms": [
+        "cam-static-lock",
+        "lt-rim",
+        "rh-beat-sync",
+        "rh-hold"
+      ],
+      "avoid": "点击器严禁任何游戏挂机/社媒刷赞/抢票/领金币等暗示；实际投放严格仅做 16:9 横版（9:16 样图仅供视觉风格参考）；严禁在暗底上滥用霓虹发光破坏哑光硬件质感。",
+      "summary": "哑光炭黑机械翻牌墙 + 红黄蓝三色彩片色带 + 柠檬黄启动键，把点击器的稳定节拍做成让人上瘾的物理机械律动（本期唯一暗色方向）。",
+      "scenes": "点击器 16:9 节奏计数演示、效率工具定时任务、提词器演播室倒计时",
+      "imgDesc": "Matte charcoal-black Vestaboard mechanical split-flap tile wall with horizontal center split lines, a playful primary-color stripe of red, yellow, and blue tiles above crisp white monospace 'TAP × 24' tiles, framing a sleek matte-black flat-screen Android punch-hole phone displaying circular 01/02/03 tap target rings and a bold yellow START pill button.",
+      "source": {
+        "name": "Vestaboard",
+        "url": "https://www.vestaboard.com/"
+      },
+      "preview": {
+        "bg": "linear-gradient(180deg,#18181B,#0F0F12)",
+        "ink": "#F8FAFC",
+        "label": "SPLIT-FLAP",
+        "title": "TAP × 24",
+        "sub": "机械翻牌节奏",
+        "ctaText": "START",
+        "cta": "background:#FACC15;color:#18181B;border-radius:999px;font-weight:800",
+        "phone": "background:#18181B;border:2px solid #3F3F46;border-radius:16px;color:#F8FAFC;box-shadow:0 16px 36px rgba(0,0,0,.55)",
+        "font": "mono",
+        "deco": "grid",
+        "dc": "rgba(255,255,255,.08)"
+      },
+      "image": "assets/research_270102_19.jpg",
+      "css": ".vb-wall{background:#18181B;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:28px 36px}.vb-tile{background:#27272A;border-radius:4px;position:relative;color:#F8FAFC;font-family:'JetBrains Mono',monospace;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.5)}.vb-tile::after{content:'';position:absolute;left:0;right:0;top:50%;height:2px;background:#09090B}"
+    },
+    {
+      "id": "sty-pantone-swatch",
+      "name": "潘通色卡扇 · 恋爱色号纪念卡",
+      "en": "Pantone Swatch Deck",
+      "category": "高燃排版",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 19,
+      "products": [
+        "couple",
+        "watermark"
+      ],
+      "palette": [
+        {
+          "hex": "#FAF9F5",
+          "role": "棉白卡纸底"
+        },
+        {
+          "hex": "#FF6F61",
+          "role": "活珊瑚主纪念色"
+        },
+        {
+          "hex": "#FFD166",
+          "role": "日光柠檬色卡"
+        },
+        {
+          "hex": "#5AC2C9",
+          "role": "Pantone 2027 水青色卡"
+        },
+        {
+          "hex": "#F9B4C2",
+          "role": "柔和樱花粉色卡"
+        },
+        {
+          "hex": "#1B1B1B",
+          "role": "瑞士黑无衬线文字"
+        }
+      ],
+      "fonts": "Helvetica Neue / Inter Bold（色号代码与纪念天数）+ Noto Sans SC Medium（本地化中文标签）",
+      "fontsEn": "clean Swiss sans-serif swatch codes, crisp geometric bold numerals",
+      "texture": "300g 棉质卡纸微颗粒，每枚色卡底部保留标志性纯白信息栏与清晰柔和的纸层叠落投影，底部金属铆钉锚点",
+      "phone": "银白直屏居中挖孔 Android 手机（或按系统严格对应），平铺居中叠压于展开的色卡扇上方，屏内展示活珊瑚×奶油双拼 365 DAYS 纪念卡",
+      "layout": {
+        "v": "9:16 竖版：4 枚色卡自底部金属铆钉扇形展开，中心叠压直屏手机展示倒数日天数与进度条",
+        "h": "16:9 横版：左 55% 横向错落扇开 4 张恋爱色号卡并逐张切换主题，右 45% 居中直屏手机 + 简洁卖点标题与 CTA",
+        "s": "1:1 方版：色卡扇对称铺开作为饱满背景框，中心直屏突出核心天数与双人里程碑"
+      },
+      "timeline": [
+        [
+          "0–2.2s",
+          "4 张叠合的色卡自底部铆钉清脆弹性展开成扇形（mo-swatch-fan），逐张显露色号 DAY 365 / LOVE 01"
+        ],
+        [
+          "2.2–5s",
+          "银白直屏稳稳落位在色卡扇中央，屏内 365 DAYS 数字滚至目标天数并弹出小心形"
+        ],
+        [
+          "5–9s",
+          "点按切换色卡主题（珊瑚→柠檬→水青），手机界面同步换肤，直观演示个性化纪念日小组件"
+        ],
+        [
+          "9–13s",
+          "展开双人里程碑时间轴（初遇/旅行/周年），使用柔和桌面微倾俯滑运镜（cam-desk-slide）"
+        ],
+        [
+          "13–16s",
+          "画面收束为活珊瑚色卡主卡与简洁 CTA，定格 2 秒"
+        ]
+      ],
+      "motions": [
+        "mo-swatch-fan",
+        "mo-number-roll",
+        "mo-spring-pop",
+        "mo-stagger-up"
+      ],
+      "terms": [
+        "cam-desk-slide",
+        "cam-overhead-flatlay",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "避免把色卡做成暗沉荧光霓虹；色号白边栏文字须保持高对比深黑清晰可读；严禁使用“永久免费/100%不丢失”等绝对化表述。",
+      "summary": "棉白画布上自铆钉扇形展开的珊瑚/柠檬/水青/淡粉潘通色卡，把情侣倒数日做成美术馆文创店般鲜明亮眼的色彩收藏册。",
+      "scenes": "情侣倒数日主题换肤、纪念日桌面小组件、水印相机色彩滤镜合集",
+      "imgDesc": "Bright sunlit studio flatlay on warm cotton-white paper featuring four tactile Pantone-style rectangular color swatch cards (coral red, lemon yellow, aqua teal, blush pink) fanned out from a metallic bottom rivet with crisp white bottom label bands reading DAY 365, LOVE 01, PURE 02, WARM 03, beneath a sleek silver flat-screen Android punch-hole phone displaying a clean 365 DAYS couple anniversary card.",
+      "source": {
+        "name": "Pantone Graphics",
+        "url": "https://www.pantone.com/products/graphics"
+      },
+      "preview": {
+        "bg": "linear-gradient(135deg,#FAF9F5 0%,#FFF1EE 50%,#E8F8F9 100%)",
+        "ink": "#1B1B1B",
+        "label": "SWATCH · 365",
+        "title": "365 DAYS",
+        "sub": "色卡扇纪念册",
+        "ctaText": "Pick Color",
+        "cta": "background:#FF6F61;color:#FFFFFF;border-radius:10px",
+        "phone": "background:#FFFFFF;border:2px solid #D6D3D1;border-radius:18px;color:#1B1B1B;box-shadow:0 18px 34px rgba(27,27,27,.12)",
+        "font": "display",
+        "deco": "dots",
+        "dc": "rgba(255,111,97,.16)"
+      },
+      "image": "assets/research_270102_21.jpg",
+      "css": ".ps-bg{background:#FAF9F5}.ps-card{background:#FFFFFF;border-radius:6px;padding:6px 6px 26px;box-shadow:0 14px 28px rgba(27,27,27,.12);transform-origin:bottom center}.ps-chip{height:100%;border-radius:4px}.ps-code{font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.04em;color:#1B1B1B}"
+    },
+    {
+      "id": "sty-monocle-brief",
+      "name": "全球周刊 · 权威社论提词卡",
+      "en": "Global Editorial Brief",
+      "category": "印刷版画",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 19,
+      "products": [
+        "prompter",
+        "watermark"
+      ],
+      "palette": [
+        {
+          "hex": "#F7F6F2",
+          "role": "报刊米白纸底"
+        },
+        {
+          "hex": "#F5C400",
+          "role": "经典刊物芥末黄条带"
+        },
+        {
+          "hex": "#1A1A1A",
+          "role": "铅印墨黑主字"
+        },
+        {
+          "hex": "#B91C1C",
+          "role": "专栏朱红 LIVE 圆点"
+        },
+        {
+          "hex": "#D8D4C8",
+          "role": "1px 精密栏线网格"
+        }
+      ],
+      "fonts": "权威过渡衬线 Georgia / Plantin / 思源宋体（主标题与提词正文）+ Helvetica Neue 大写微字（栏目标签）",
+      "fontsEn": "authoritative transitional serif headlines, clean uppercase grotesque micro labels",
+      "texture": "0px 锐利直角报纸模块 + 1px 纵横铅印细栏线分割 + 哑光新闻纸微纤维质感，绝无圆角泡泡与廉价阴影",
+      "phone": "哑光黑直屏居中挖孔 Android 手机（或按系统严格对应），平放在米白报刊格栅中央，屏内显示奶油底大号衬线口播稿并配柔和明黄逐词高亮",
+      "layout": {
+        "v": "9:16 竖版：顶部芥末黄通栏刊头条 + 左衬线大标题/右 LIVE 朱红徽标与栏目索引，下方居中直屏展示提词正文",
+        "h": "16:9 横版：左 50% 严格两栏社论标题与匀速语速读数卡，右 50% 直屏提词滚动预览，中间 1px 垂直细线分隔",
+        "s": "1:1 方版：顶部黄条刊头 + 左侧简洁标题 + 右下直屏口播稿高亮预览"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "顶部芥末黄刊头条带快速遮罩擦入（mo-mask-wipe），1px 网格线依次画出，朱红 LIVE 圆点微闪"
+        ],
+        [
+          "2–5s",
+          "衬线主标题 Speak Clear. 稳重上浮入场，哑光黑直屏手机落位格栅中央"
+        ],
+        [
+          "5–11s",
+          "屏内大号衬线文案平稳滚动，芥末黄柔和荧光条随口播节奏逐词扫过当前句（mo-marker-highlight）"
+        ],
+        [
+          "11–14s",
+          "切换语速与字体大小调节微图标，对比清晰易读的眼动追踪视线路径"
+        ],
+        [
+          "14–16s",
+          "底栏以杂志期刊收尾条框定格 CTA，停留 2 秒"
+        ]
+      ],
+      "motions": [
+        "mo-mask-wipe",
+        "mo-marker-highlight",
+        "mo-lower-third",
+        "mo-stagger-up"
+      ],
+      "terms": [
+        "cam-static-lock",
+        "lt-soft-shadow",
+        "rh-hold",
+        "rh-hook-3s"
+      ],
+      "avoid": "严格坚持 0px 直角刊物模块（手机本身圆角除外），不要混入糖果渐变或波浪贴纸；衬线正文行距保持 1.45 以上确保口播清晰。",
+      "summary": "报刊米白 + 1px 铅印细格 + 经典芥末黄通栏条带与衬线口播稿，把提词器拍出全球高端商业周刊的知性权威感。",
+      "scenes": "提词器知识口播/商业演讲/新闻播报、水印相机纪实专题封面",
+      "imgDesc": "Crisp Monocle-inspired editorial magazine print grid poster on warm newsprint off-white paper (#F7F6F2) with sharp 1px hairline grid dividers (#D8D4C8), zero-radius corners, a signature mustard-yellow top banner (#F5C400) reading 'ISSUE 19 · BRIEFING', serif headline 'Speak Clear.', tiny crimson dot 'LIVE', and a centered matte-black flat-screen Android punch-hole phone displaying a cream teleprompter script with soft mustard-yellow highlighted words.",
+      "source": {
+        "name": "Monocle",
+        "url": "https://monocle.com/"
+      },
+      "preview": {
+        "bg": "#F7F6F2",
+        "ink": "#1A1A1A",
+        "label": "ISSUE 19 · BRIEF",
+        "title": "Speak Clear.",
+        "sub": "社论提词刊物",
+        "ctaText": "Read Script",
+        "cta": "background:#F5C400;color:#1A1A1A;border-radius:0px;font-weight:700",
+        "phone": "background:#FAF8F3;border:2px solid #1A1A1A;border-radius:14px;color:#1A1A1A;box-shadow:0 14px 28px rgba(26,26,26,.14)",
+        "font": "serif",
+        "deco": "grid",
+        "dc": "rgba(26,26,26,.10)"
+      },
+      "image": "assets/research_270102_23.jpg",
+      "css": ".mb-page{background:#F7F6F2;border:1px solid #D8D4C8}.mb-bar{background:#F5C400;color:#1A1A1A;font-family:'Helvetica Neue',sans-serif;font-weight:700;letter-spacing:.12em}.mb-head{font-family:Georgia,serif;color:#1A1A1A;line-height:1.05}.mb-hl{background:linear-gradient(transparent 14%,#FBE274 14%,#FBE274 88%,transparent 88%)}"
+    },
+    {
+      "id": "sty-bo-acoustic",
+      "name": "北欧声学雕塑 · 银铝橡木涟漪",
+      "en": "Scandinavian Acoustic Sculpture",
+      "category": "高端发布",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 19,
+      "products": [
+        "cleaner",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#F3F0EA",
+          "role": "晨光亚麻美术馆墙面"
+        },
+        {
+          "hex": "#D4D8DD",
+          "role": "拉丝阳极氧化银铝盘"
+        },
+        {
+          "hex": "#C29B6B",
+          "role": "丹麦温润竖纹橡木底座"
+        },
+        {
+          "hex": "#3B9BB8",
+          "role": "清澈声波水蓝"
+        },
+        {
+          "hex": "#262A30",
+          "role": "克制石墨灰标题"
+        }
+      ],
+      "fonts": "几何人文无衬线 Inter Light / Regular（大字宽距标题 CLEAR SOUND）+ tabular 等宽数字（165 Hz 读数）",
+      "fontsEn": "refined airy light geometric sans-serif headline, wide letter-spacing, crisp minimal tabular numerals",
+      "texture": "真实晨光漫射墙面斜影 + 同心圆拉丝银铝金属反光高光（lt-brushed-metal）+ 竖纹实木橡木基座 + 底部微距透明水珠",
+      "phone": "银色直屏居中挖孔 Android 手机（或按系统严格对应），直立微倚于橡木底座，屏内显示米白底极简 165 Hz 蓝色同心波纹环与简洁播放控件",
+      "layout": {
+        "v": "9:16 竖版：顶部克制宽距标题，中部大型拉丝银铝声学圆盘与水蓝涟漪，银白手机立于橡木圆台，底部点缀细微水滴",
+        "h": "16:9 横版：左 46% 银铝声学盘与手机立台构成美术馆静物主体，右 54% 大面积暖亚麻留白排版频率说明与播放 CTA",
+        "s": "1:1 方版：以银铝圆盘为视觉圆心居中构图，标题置于顶沿留白，水滴与底座压住底沿"
+      },
+      "timeline": [
+        [
+          "0–2.4s",
+          "微距特写手机底部细小水珠与柔和晨光斜影（cam-macro-to-wide），隐喻进水闷音痛点"
+        ],
+        [
+          "2.4–5.6s",
+          "镜头优雅拉远揭示完整银铝声学盘与竖纹橡木底座，金属高光随光线轻扫（lt-brushed-metal）"
+        ],
+        [
+          "5.6–11s",
+          "屏内 165 Hz 声波键启动，清澈水蓝同心声环向银铝圆盘外围平缓扩散，水珠轻颤滑离"
+        ],
+        [
+          "11–14s",
+          "频率曲线切换至清亮音质测试段，画面通透安静无刺眼频闪"
+        ],
+        [
+          "14–16s",
+          "收束于暖亚麻画布极简标题与温和 CTA，定格 2 秒"
+        ]
+      ],
+      "motions": [
+        "mo-breathe-ring",
+        "mo-progress-fill",
+        "mo-blur-in",
+        "mo-tap-ripple"
+      ],
+      "terms": [
+        "lt-brushed-metal",
+        "cam-macro-to-wide",
+        "lt-architectural-shadow",
+        "rh-hold"
+      ],
+      "avoid": "严禁做出“100%排水/瞬间修好硬件”等绝对承诺，仅可视化低频声波辅助振动概念；避免廉价蓝紫赛博光效破坏北欧实木与银铝的奢华静谧感。",
+      "summary": "晨光亚麻墙 + 拉丝同心圆银铝声学盘 + 丹麦竖纹橡木底座与水蓝涟漪，把扬声器声波排水拍出 Bang & Olufsen 级美术馆奢华感。",
+      "scenes": "扬声器清洁高端声学大片、屏幕控制静心声景、高单价订阅品牌形象片",
+      "imgDesc": "Bright Scandinavian luxury industrial design studio photograph inspired by Bang & Olufsen acoustics: warm sunlit linen wall (#F3F0EA) with soft window shadows, a large circular brushed anodized silver aluminum disc with concentric acoustic grooves and translucent aqua-blue wave rings (#3B9BB8), a slatted Danish oak pedestal (#C29B6B) holding a sleek silver flat-screen Android punch-hole phone displaying a clean '165 Hz' aqua pulse ring UI, tiny glistening water droplets near the bottom bezel, minimal graphite sans-serif headline 'CLEAR SOUND'.",
+      "source": {
+        "name": "Bang & Olufsen",
+        "url": "https://www.bang-olufsen.com/"
+      },
+      "preview": {
+        "bg": "linear-gradient(180deg,#F3F0EA,#E5E0D6)",
+        "ink": "#262A30",
+        "label": "ACOUSTIC · 165Hz",
+        "title": "CLEAR SOUND",
+        "sub": "北欧银铝橡木",
+        "ctaText": "Play Tone",
+        "cta": "background:#3B9BB8;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#F7F5F0;border:2px solid #CBD5E1;border-radius:18px;color:#3B9BB8;box-shadow:0 18px 40px rgba(38,42,48,.16)",
+        "font": "display",
+        "deco": "dots",
+        "dc": "rgba(59,155,184,.16)"
+      },
+      "image": "assets/research_270102_24.jpg",
+      "css": ".bo-wall{background:#F3F0EA}.bo-disc{border-radius:50%;background:repeating-radial-gradient(circle,#D4D8DD 0 2px,#C6CBD2 2px 4px);box-shadow:0 20px 50px rgba(38,42,48,.15)}.bo-oak{background:repeating-linear-gradient(90deg,#C29B6B 0 6px,#AE8759 6px 8px)}"
     }
     ];
   styles.forEach(s => { s.prompts = Object.assign(buildStylePrompts(s), s.prompts || {}); });
@@ -3348,6 +3760,32 @@ ${s.css || ""}`;
       "html": "<div class=\"mo-step-snap\"><div class=\"mo-step-snap-card\"><span class=\"mo-step-snap-eyebrow\">SCRIPT · 01</span><div class=\"mo-step-snap-line\"><span>Read Smooth.</span></div></div><i class=\"mo-step-snap-dot\"></i></div>",
       "css": ".mo-step-snap{width:230px;height:115px;background:#EFECE4;border:1px solid #D6D0C4;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.mo-step-snap-card{background:#FAF8F2;border:2px solid #141414;padding:12px 18px;box-shadow:4px 4px 0 rgba(20,20,20,.16);animation:mo-step-snap-tilt 2.2s steps(6) infinite}.mo-step-snap-eyebrow{display:block;font:700 9px Consolas,monospace;letter-spacing:.12em;color:#64748B;margin-bottom:5px}.mo-step-snap-line{position:relative;display:inline-block;font:900 18px 'Arial Black',sans-serif;color:#141414;z-index:1}.mo-step-snap-line::before{content:'';position:absolute;left:-4px;right:-4px;bottom:1px;top:3px;background:#FFE135;z-index:-1;transform-origin:left center;animation:mo-step-snap-hl 2.2s steps(6) infinite}.mo-step-snap-dot{position:absolute;right:20px;top:20px;width:14px;height:14px;border-radius:50%;border:2.5px solid #E63946;animation:mo-step-snap-ring 2.2s steps(4) infinite}@keyframes mo-step-snap-hl{0%,12%{transform:scaleX(0)}42%,86%{transform:scaleX(1)}100%{transform:scaleX(0)}}@keyframes mo-step-snap-tilt{0%,45%{transform:rotate(-1.5deg)}50%,100%{transform:rotate(1.2deg)}}@keyframes mo-step-snap-ring{0%,38%{opacity:0;transform:scale(.5)}52%,86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}",
       "gsap": "// renderAt（确定性 12fps 量化）：const qt=Math.floor(t*12)/12; const p=(qt%2.2)/2.2; const sx=p<0.12?0:(p<0.42?(p-0.12)/0.3:(p<0.86?1:0)); hl.style.transform=`scaleX(${sx.toFixed(2)})`; card.style.transform=`rotate(${p<0.5?-1.5:1.2}deg)`;"
+    },
+    {
+      "id": "mo-swatch-fan",
+      "name": "色卡扇展开弹开",
+      "category": "产品展示",
+      "date": "2027-01-02",
+      "batch": 19,
+      "summary": "复刻 Pantone 实体色卡扇与金属铆钉物理展开：4 张色卡锚定底部圆心从叠合态弹性扇开至 -32° / -11° / +11° / +32°，节奏轻快高级。",
+      "params": "transform-origin: bottom center · 角度 -32° / -11° / +11° / +32° · 2.6s cubic-bezier(.34,1.56,.64,1) 循环",
+      "use": "情侣倒数日主题换肤展示、水印相机滤镜色卡、多风格合集封面开场",
+      "html": "<div class=\"mo-swatch-fan\"><div class=\"mo-swatch-fan-card mo-swatch-fan-c1\"><span class=\"mo-swatch-fan-bar\">DAY 365</span></div><div class=\"mo-swatch-fan-card mo-swatch-fan-c2\"><span class=\"mo-swatch-fan-bar\">LOVE 01</span></div><div class=\"mo-swatch-fan-card mo-swatch-fan-c3\"><span class=\"mo-swatch-fan-bar\">PURE 02</span></div><div class=\"mo-swatch-fan-card mo-swatch-fan-c4\"><span class=\"mo-swatch-fan-bar\">WARM 03</span></div><i class=\"mo-swatch-fan-rivet\"></i></div>",
+      "css": ".mo-swatch-fan{position:relative;width:220px;height:120px;background:#FAF9F5;border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;overflow:hidden;border:1px solid #EAE6DC}.mo-swatch-fan-card{position:absolute;bottom:14px;width:36px;height:78px;border-radius:4px;padding:3px 3px 20px;box-sizing:border-box;background:#FFF;box-shadow:0 6px 14px rgba(27,27,27,.14);transform-origin:50% 92%;display:flex;align-items:flex-end;justify-content:center}.mo-swatch-fan-card::before{content:'';position:absolute;inset:3px 3px 18px 3px;border-radius:2px}.mo-swatch-fan-c1::before{background:#FF6F61}.mo-swatch-fan-c2::before{background:#FFD166}.mo-swatch-fan-c3::before{background:#5AC2C9}.mo-swatch-fan-c4::before{background:#F9B4C2}.mo-swatch-fan-bar{position:relative;z-index:1;font:700 6px/1 Inter,sans-serif;color:#1B1B1B;letter-spacing:.03em;margin-bottom:5px;white-space:nowrap}.mo-swatch-fan-rivet{position:absolute;bottom:18px;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F1F5F9,#64748B);box-shadow:0 1px 2px rgba(0,0,0,.35);z-index:5}.mo-swatch-fan-c1{animation:mo-swatch-fan-1 2.8s cubic-bezier(.34,1.56,.64,1) infinite}.mo-swatch-fan-c2{animation:mo-swatch-fan-2 2.8s cubic-bezier(.34,1.56,.64,1) infinite}.mo-swatch-fan-c3{animation:mo-swatch-fan-3 2.8s cubic-bezier(.34,1.56,.64,1) infinite}.mo-swatch-fan-c4{animation:mo-swatch-fan-4 2.8s cubic-bezier(.34,1.56,.64,1) infinite}@keyframes mo-swatch-fan-1{0%,12%,90%,100%{transform:rotate(0deg)}38%,72%{transform:rotate(-38deg)}}@keyframes mo-swatch-fan-2{0%,12%,90%,100%{transform:rotate(0deg)}40%,72%{transform:rotate(-13deg)}}@keyframes mo-swatch-fan-3{0%,12%,90%,100%{transform:rotate(0deg)}42%,72%{transform:rotate(13deg)}}@keyframes mo-swatch-fan-4{0%,12%,90%,100%{transform:rotate(0deg)}44%,72%{transform:rotate(38deg)}}",
+      "gsap": "// renderAt(t) 确定性写法：\nconst cards = [...document.querySelectorAll('.mo-swatch-fan-card')];\nconst targets = [-38, -13, 13, 38];\nconst p = Math.min(1, Math.max(0, (t - 0.3) / 0.55));\nconst back = 1 + 2.70158 * Math.pow(p - 1, 3) + 1.70158 * Math.pow(p - 1, 2);\ncards.forEach((el, i) => { el.style.transform = `rotate(${targets[i] * back}deg)`; });"
+    },
+    {
+      "id": "mo-journal-stamp",
+      "name": "日志邮戳盖章回弹",
+      "category": "强调",
+      "date": "2027-01-02",
+      "batch": 19,
+      "summary": "模拟 Day One 典藏照片卡落印瞬间：暖琥珀邮戳从高处快速压落并微回弹定格，同步扩散一圈浅印泥压痕光环，瞬间赋予画面时间戳仪式感。",
+      "params": "scale 1.7→0.94→1.00 · rotate -20°→-8° · opacity 0→.92 · ring scale 0.8→1.45 · 2.2s 循环",
+      "use": "水印相机 GPS/日期戳落印、纪念日达成徽章、测评盖章确认",
+      "html": "<div class=\"mo-journal-stamp\"><div class=\"mo-journal-stamp-photo\"><span class=\"mo-journal-stamp-meta\">KYOTO · 14:20</span><i class=\"mo-journal-stamp-ring\"></i><div class=\"mo-journal-stamp-seal\"><span>01.02</span><small>VERIFIED</small></div></div></div>",
+      "css": ".mo-journal-stamp{width:220px;height:120px;background:#FDFBF7;border:1px solid #E7E2D6;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.mo-journal-stamp-photo{position:relative;width:154px;height:86px;background:linear-gradient(160deg,#BAE6FD 0%,#E0F2FE 55%,#FDE68A 100%);border-radius:6px;border:5px solid #FFFFFF;box-shadow:0 8px 20px rgba(31,41,55,.12);display:flex;align-items:flex-end;padding:6px 8px;box-sizing:border-box}.mo-journal-stamp-meta{font:700 8px/1 'JetBrains Mono',monospace;color:#1F2937;background:rgba(255,255,255,.88);padding:3px 5px;border-radius:3px}.mo-journal-stamp-seal{position:absolute;right:8px;bottom:6px;width:44px;height:44px;border-radius:50%;border:2px solid #D97706;color:#D97706;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Inter,sans-serif;background:rgba(253,251,247,.32);animation:mo-journal-stamp-hit 2.2s cubic-bezier(.22,1,.36,1) infinite}.mo-journal-stamp-seal span{font-size:10px;font-weight:800;line-height:1}.mo-journal-stamp-seal small{font-size:5px;letter-spacing:.1em;margin-top:2px}.mo-journal-stamp-ring{position:absolute;right:8px;bottom:6px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(217,119,6,.55);pointer-events:none;animation:mo-journal-stamp-ring 2.2s ease-out infinite}@keyframes mo-journal-stamp-hit{0%,15%{opacity:0;transform:scale(1.75) rotate(-22deg)}34%{opacity:.95;transform:scale(.93) rotate(-6deg)}44%,84%{opacity:.9;transform:scale(1) rotate(-8deg)}94%,100%{opacity:0;transform:scale(1) rotate(-8deg)}}@keyframes mo-journal-stamp-ring{0%,30%{opacity:0;transform:scale(.85)}35%{opacity:.65;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.55)}}",
+      "gsap": "// renderAt(t) 确定性写法：\nconst el = document.querySelector('.mo-journal-stamp-seal');\nconst p = Math.min(1, Math.max(0, (t - 0.35) / 0.28));\nconst s = p < 0.7 ? 1.75 - (0.82 * (p / 0.7) ** 2) : 0.93 + 0.07 * ((p - 0.7) / 0.3);\nconst r = -22 + 14 * Math.min(1, p * 1.25);\nel.style.opacity = String(Math.min(0.92, p * 3));\nel.style.transform = `scale(${s}) rotate(${r}deg)`;"
     }
     ];
 
@@ -3455,6 +3893,30 @@ ${s.css || ""}`;
       "prompt": "crisp sunlit optical acoustic moiré interference pattern formed by overlapping concentric blue wave lines radiating outward from a smartphone",
       "params": "CSS repeating-radial-gradient 双层（线宽 1.4–2px，间距 ≥7px 避开 H.264 压缩伪影），mix-blend-mode: multiply",
       "use": "扬声器清洁声波背景、个人热点覆盖波场、高端音频品牌视觉"
+    },
+    {
+      "id": "lt-brushed-metal",
+      "name": "拉丝阳极氧化金属高光",
+      "en": "Brushed Anodized Aluminum Sheen",
+      "category": "光影",
+      "date": "2027-01-02",
+      "batch": 19,
+      "summary": "源自 Bang & Olufsen 等北欧奢华声学硬件的细腻同心圆/横向拉丝银铝质感，叠加柔和斜向扫光带，高级冷静且零廉价塑料感。",
+      "prompt": "refined brushed anodized silver aluminum disc with fine concentric machined grooves catching a soft diffused diagonal studio sheen",
+      "params": "repeating-radial-gradient(circle,#D4D8DD 0 1.8px,#C5CBD2 1.8px 3.6px) + conic-gradient 柔和高光扇（opacity .28），避免高对比硬镜面反光",
+      "use": "扬声器清洁高端声学盘、硬件风工具背景、极简科技片头材质"
+    },
+    {
+      "id": "cam-desk-slide",
+      "name": "桌面微倾俯滑",
+      "en": "Editorial Desk Gliding Top-Down",
+      "category": "运镜",
+      "date": "2027-01-02",
+      "batch": 19,
+      "summary": "介于 90° 纯俯拍平铺与 45° 强透视之间的 18°–25° 编辑桌面斜俯滑移镜头，既保留手机界面极高可读性，又能带出色卡、拍立得与纸品的立体厚度。",
+      "prompt": "gentle 20-degree tilted editorial desk camera gliding smoothly across tactile paper cards and a front-readable flat smartphone",
+      "params": "perspective: 1200px · rotateX(16deg→8deg) + translateY(24px→-12px) · 2.4–3.6s power2.inOut（确保屏内文字始终清晰可读）",
+      "use": "情侣倒数日色卡扇、水印相机拍立得日志卡、屏幕控制多日程卡展示"
     }
     ];
 
@@ -4574,6 +5036,46 @@ window.renderAt = t => {
         "videoPrompt": "按「Flighty · 航显级坐标实况卡（ref-flighty-telemetry-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. 写入色板变量：--bg:#0E1117; --card:#FFFFFF; --ok:#16A34A; --amber:#F59E0B; --grid:#64748B。\n2. 水印卡两侧用 radial-gradient 切出精致内凹半圆缺口；时间与坐标强制 font-variant-numeric: tabular-nums。\n3. 标题用 mo-blur-in，坐标读数用 mo-split-flap 或 mo-number-roll 锁定，关键帧保持 ≥1.6s。\n4. 成片坐标与时区必须按投放国家真实匹配；三尺寸 9:16/16:9/1:1 独立排版，严守 iOS/Android 隔离规范。",
         "codeSnippet": ":root{--bg:#0E1117;--card:#FFFFFF;--ok:#16A34A;--amber:#F59E0B;--grid:#64748B}\n.fl-card{background:var(--card);color:#0E1117;border-radius:14px;font-variant-numeric:tabular-nums}\n.fl-pill{background:var(--amber);color:#0E1117;border-radius:999px;font-weight:700}"
       }
+    },
+    {
+      "id": "ref-amie-joyful-270102",
+      "title": "Amie · 愉悦日历柔彩时间块（屏幕控制深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 19,
+      "products": [
+        "screen"
+      ],
+      "url": "https://amie.so/",
+      "image": "assets/research_270102_20.jpg",
+      "summary": "以「愉悦生产力」破除戒刷屏焦虑感：日光暖象牙底上悬浮鼠尾草绿/淡薰衣草/暖蜜桃圆角日程块，搭配物理弹簧微动与极简专注圆环，温暖轻盈又有秩序。",
+      "prompts": {
+        "overview": "【参考对象】Amie 愉悦生产力日历 App 视觉与动效系统（概念样图 assets/research_270102_20.jpg）\n【适用产品】屏幕控制（Screen Control）——专注时段、应用限额、健康作息节奏\n\n一、Design & Motion Tokens\n- 色彩体系：日光暖象牙底 #F9F8F6 | 纯白卡片 #FFFFFF | 炭墨主字 #1C1917 | 鼠尾草绿块 #D1FAE5（文字 #065F46）| 淡薰衣草块 #EDE9FE（文字 #5B21B6）| 暖蜜桃块 #FFEDD5（文字 #9A3412）\n- 字体层级：主标题 Inter Bold 64px（-0.03em 紧凑字距）| 胶囊徽章 18px Medium | 卡片时间 tabular-nums 20px | 说明文字 Noto Sans SC Regular\n- 圆角与投影：日程块 border-radius 20px | 柔和日光漫射影 0 18px 38px -12px rgba(28,25,23,.10)\n- 动效曲线：弹簧入场 cubic-bezier(.34,1.56,.64,1) 0.48s；错峰 stagger 0.09s；悬浮漂移 sine.inOut 5s\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.4s｜Hook 切入：暖象牙画布上晨光斜影缓移，三块混乱叠压的红灰提醒卡被轻轻拂开，标题「Focus Time」+「25 MIN」鼠尾草绿胶囊弹性弹出\n- 2.4–5.8s｜主屏揭示：银白居中挖孔直屏 Android 手机稳稳落位，屏内 25:00 圆环计时器顺滑加载（mo-progress-fill）\n- 5.8–10.5s｜核心价值：Read（鼠尾草绿）/ Study（薰衣草）/ Rest（蜜桃橙）三枚时间块从手机外围错落轻浮归位，屏内专注状态切换并勾出小对勾（mo-stagger-up + cam-desk-slide）\n- 10.5–13.0s｜情绪收束：屏外浮起简洁勾选图标与「25m」标签，展现一天轻松有序而非高压管控的体感\n- 13.0–15.0s｜结尾定格：手机轻退 4%，下方柔和 CTA 按钮定格 2 秒\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（真实专注计时器截图）、Slot-B（应用拦截/日程安排列表截图）、Slot-C（多语种标题与 25 MIN 徽章文案）\n- 音效：明亮轻量马林巴琴/原声木吉他 BGM（96 BPM），时间块归位配极轻纸片「轻弹 pop」拟音\n\n四、投放合规红线\n- 严格区分 iOS/Android 外观（概念样图为 Android 居中挖孔直屏，投 iOS 须改为对应灵动岛机型）\n- 不承诺医学治疗拖延症或“100%戒断手机成瘾”，仅展示时间规划与专注辅助体验\n- 真实屏幕画面保持正面清晰可读，禁止过斜透视或遮挡状态栏",
+        "imagePrompt": "Vertical 9:16 joyful minimalist mobile app poster inspired by Amie calendar app aesthetic. Crisp sunlit off-white canvas (#F9F8F6) framed with delicate pastel rounded time-block cards gently floating in soft depth: sage green (#D1FAE5), soft lavender (#EDE9FE), and warm peach (#FFEDD5), casting diffused daylight shadows. Clean bold charcoal sans-serif headline 'Focus Time' with a small sage-green pill badge '25 MIN'. Centered sleek white-silver Android smartphone with flat straight screen, thin bezels, and tiny centered punch-hole front camera displaying a minimal 25:00 focus ring timer and colorful pastel schedule blocks (Read, Study, Rest). Bright morning daylight, crisp legible typography, zero gibberish, no watermark, no 'free' or '100%' promises.",
+        "videoPrompt": "按「Amie · 愉悦日历柔彩时间块（ref-amie-joyful-270102）」风格制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 严格锁定 #F9F8F6 / #FFFFFF / #1C1917 / #D1FAE5 / #EDE9FE / #FFEDD5 色板，不得混入暗黑底色。\n2. 搭配动效：mo-stagger-up、mo-progress-fill、mo-spring-pop；镜头：cam-desk-slide、lt-soft-shadow、lt-architectural-shadow。\n3. 三尺寸独立构图：9:16 上标题下居中手机与左右浮卡；16:9 左 48% 粉彩时间块阵与卖点标题 + 右 52% 清晰直屏；1:1 紧凑双栏卡片与计时圆环。\n4. 严禁实时时钟，所有弹簧位姿与进度环 dashoffset 必须由 renderAt(t) 按时间 t 确定性计算。\n5. 手机外观严格匹配当前投放系统（Android 直屏挖孔 / iOS 灵动岛）。",
+        "codeSnippet": ":root{--bg:#F9F8F6;--card:#FFFFFF;--ink:#1C1917;--sage:#D1FAE5;--lav:#EDE9FE;--peach:#FFEDD5}\n.am-block{border-radius:20px;padding:16px 20px;box-shadow:0 18px 38px -12px rgba(28,25,23,.10);color:var(--ink)}\n.am-sage{background:var(--sage)}.am-lav{background:var(--lav)}.am-peach{background:var(--peach)}\n/* renderAt(t) */\nconst p = Math.min(1, Math.max(0, (t - 0.6) / 1.4));\nring.style.strokeDashoffset = String(circumference * (1 - p));"
+      }
+    },
+    {
+      "id": "ref-dayone-exif-270102",
+      "title": "Day One · 记忆日志 EXIF 邮戳卡（水印相机深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 19,
+      "products": [
+        "watermark"
+      ],
+      "url": "https://dayoneapp.com/",
+      "image": "assets/research_270102_22.jpg",
+      "summary": "借用 Day One 经典「照片自动读取 EXIF 元数据」手账哲学：典藏纸白 + 窗边阳光斜影 + 晴空蓝圆标 + 暖琥珀太阳海浪邮戳，把冷冰冰的时间戳拍出值得收藏的旅行档案感。",
+      "prompts": {
+        "overview": "【参考对象】Day One Journal 记忆卡片与 EXIF 地点/时间/天气邮戳系统（概念样图 assets/research_270102_22.jpg）\n【适用产品】水印相机（Timestamp Camera）——旅行打卡、生活记录、外勤/探店真实留档\n\n一、Design & Motion Tokens\n- 色彩体系：典藏纸白底 #FDFBF7 | 晴空标志蓝 #3AA6E8 | 浅麻衬底 #F2EFE9 | 暖琥珀邮戳 #D97706 | 墨蓝灰主字 #1F2937\n- 字体层级：海报标题 Inter SemiBold 54px（微宽字距 +0.04em）| 日期蓝圆章 26px Medium | 屏内水印卡 JetBrains Mono 15px tabular-nums\n- 材质与装饰：细腻亚麻棉纸纹理 + 45° 柔焦窗边日光斜影 + 拍立得白边相片与 SVG 极细线条琥珀邮戳\n- 动效参数：邮戳落印 mo-journal-stamp（scale 1.75→0.93→1.00，0.28s 急压回弹）；快门闪白 0.12s opacity .85→0\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.2s｜Hook 开场：暖白棉纸上窗影轻移，大字「MEMORY STAMP」与晴空蓝「01.02」圆标干净浮现\n- 2.2–5.5s｜取景拍摄：炭灰居中挖孔直屏 Android 手机入镜，取景器显示明亮海边咖啡馆，左下角实时挂载白色圆角水印卡（地点/时间/气温）\n- 5.5–8.5s｜落印定格：轻点白色快门键，微快门闪白后右下角滑出一张拍立得实体照片卡，暖琥珀太阳海浪圆章「咔」地盖下（mo-journal-stamp）\n- 8.5–12.5s｜模板切换：桌面微倾俯滑（cam-desk-slide），演示日期、坐标、天气多版式水印快速切换，信息清晰无遮挡\n- 12.5–15.0s｜结尾收束：相片卡与手机优雅并排停稳，CTA 按钮定格 2 秒\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（实拍风景/外勤场景原图）、Slot-B（真实水印相机 UI 截图）、Slot-C（按目标投放地区真实匹配的地名/时间/温度）\n- 音效：清脆温暖独立原声 BGM（100 BPM），快门配真实相机「咔嚓」，邮戳落下配低沉柔和木质印章「咚」声\n\n四、投放合规红线\n- 概念样图中的 KYOTO / 14:20 / 22°C 仅作版式占位，正式投放必须按目标国家/语种真实匹配当地城市、时区与气候\n- 不使用“100%防篡改/法院绝对采信/永久免费”等夸大承诺\n- 严格遵守 iOS/Android 机型外观隔离",
+        "imagePrompt": "Vertical 9:16 bright daylight editorial poster inspired by Day One journal memory cards and archival EXIF photo stamps. Warm archival cream cotton paper (#FDFBF7) with subtle linen texture and soft sunlit window shadows. Clean dark ink-charcoal headline 'MEMORY STAMP' with a sky-blue circular date badge (#3AA6E8) reading '01.02'. Centered sleek graphite Android smartphone with flat straight screen, thin bezels, and tiny centered punch-hole front camera showing a sunny coastal cafe camera viewfinder stamped with a crisp white bottom-left card 'KYOTO / 14:20 / 22°C'. Beside the bottom right, a printed Polaroid coffee photo card with a delicate warm amber sun-and-wave circular stamp seal (#D97706). Bright warm archival craftsmanship, legible minimal text, zero gibberish, no watermark.",
+        "videoPrompt": "按「Day One · 记忆日志 EXIF 邮戳卡（ref-dayone-exif-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #FDFBF7 / #3AA6E8 / #F2EFE9 / #D97706 / #1F2937 色板。\n2. 搭配动效：mo-journal-stamp、mo-blur-in、mo-stagger-up；镜头：cam-desk-slide、lt-architectural-shadow、lt-soft-shadow。\n3. 三尺寸独立构图：9:16 上标题+居中取景手机+右下拍立得叠放；16:9 左 52% 清晰直屏取景器 + 右 48% 滑出 2 张拍立得邮戳卡与卖点标题；1:1 居中并排手机与拍立得。\n4. 正式投放文案与城市/时间水印必须按目标国家真实本地化。\n5. 全部动画通过 renderAt(t) 确定性驱动。",
+        "codeSnippet": ":root{--paper:#FDFBF7;--sky:#3AA6E8;--linen:#F2EFE9;--amber:#D97706;--ink:#1F2937}\n.do-stamp{width:76px;height:76px;border-radius:50%;border:2.5px solid var(--amber);color:var(--amber);display:grid;place-items:center;font-family:'JetBrains Mono',monospace}\n.do-meta{background:rgba(255,255,255,.92);border-radius:10px;padding:8px 12px;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:13px}"
+      }
     }
     ];
 
@@ -4629,6 +5131,22 @@ window.renderAt = t => {
         "动效：mo-moire-ripple 摩尔纹声波叠晃、mo-step-snap 12fps 阶梯定格高亮",
         "术语：rh-posterize-12fps 定格帧率感（12fps）、lt-moire-interference 光学摩尔纹波场",
         "样图：assets/research_270102_13–18.jpg（均为 756×1344 竖版；其中 17 号已采用复核修复版 v2，全部审图通过）"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "title": "【2027-01-02｜第19期｜视觉动效定时调研】",
+      "summary": "第 19 期定时调研（轮换全新来源：Vestaboard、Amie、Pantone Graphics、Day One、Monocle、Bang & Olufsen；严守色彩多样性：5 亮彩/暖白/日光 + 1 哑光炭黑机械撞色，batch: 19，网页自动为本期亮起「新」角标并取消第 18 期角标）：新增 4 套视觉风格 + 2 条 S 级生产级深拆 + 2 个可运行动效积木 + 2 条运镜/光影术语，覆盖全部 6 款产品。",
+      "items": [
+        "sty-vestaboard-flap 机械翻牌板·彩块计数墙（点击器，9:16 样图参考/实际投放 16:9，本期唯一暗色）",
+        "ref-amie-joyful-270102 Amie·愉悦日历柔彩时间块（屏幕控制，生产级深拆）",
+        "sty-pantone-swatch 潘通色卡扇·恋爱色号纪念卡（情侣倒数日）",
+        "ref-dayone-exif-270102 Day One·记忆日志 EXIF 邮戳卡（水印相机，生产级深拆）",
+        "sty-monocle-brief 全球周刊·权威社论提词卡（提词器）",
+        "sty-bo-acoustic 北欧声学雕塑·银铝橡木涟漪（扬声器清洁）",
+        "动效：mo-swatch-fan 色卡扇展开弹开、mo-journal-stamp 日志邮戳盖章回弹",
+        "术语：lt-brushed-metal 拉丝阳极氧化金属高光、cam-desk-slide 桌面微倾俯滑",
+        "样图：assets/research_270102_19–24.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并审图通过）"
       ]
     }
     ];
