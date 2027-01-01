@@ -5416,6 +5416,120 @@ window.renderAt = t => {
 .hero-headline span.dim { color: var(--mid-gray); }
 .three-phones { display: flex; gap: 20px; align-items: flex-end; transform: translateX(24px); }`
       }
+    },
+    {
+      id: "fav-creamy-pinkblue-cafe-270102",
+      title: "韩系奶油粉蓝 × 格纹手绘线稿咖啡店 UI（FROFRO·Mentalità Coffee）",
+      category: "网页链接",
+      mediaType: "link",
+      date: "2027-01-02",
+      batch: 20,
+      products: ["couple", "screen", "watermark", "hotspot", "prompter"],
+      palette: [
+        { hex: "#FAF7F0", role: "奶油米白画布与主卡底" },
+        { hex: "#68A8DF", role: "晴空天蓝主标题与胶囊按钮" },
+        { hex: "#E598B3", role: "樱花柔粉线稿与活动大字" },
+        { hex: "#D6E8F8", role: "蓝白野餐格纹装饰边" },
+        { hex: "#7A6A5E", role: "暖咖灰柔和说明正文" }
+      ],
+      url: "https://www.xiaohongshu.com/discovery/item/6a851676000000003301a732?source=webshare&xhsshare=pc_web&xsec_token=CBDU1SsA3RuKsSb_TmtqcWJ3brJWDf2_GBe-xhUPIYA2A=&xsec_source=pc_share",
+      image: "assets/personal_270102_01.jpg",
+      summary: "韩系/日系奶油治愈风：暖米白大圆角卡片叠加柔和实景咖啡馆照片，用晴空天蓝 + 樱花柔粉双色手绘线稿、蓝白小格纹、10 格集点卡与圆润手写美术字，清新减龄又极有生活温度。",
+      highlights: "1）清新减龄的粉蓝双主色：在奶油米白底上只用「晴空蓝（主交互/按钮）」和「樱花粉（装饰/线稿/活动大字）」分工协作，甜而不腻；2）蓝白格纹 + 集点卡 + 实景照片叠底：用实拍生活照片作柔焦外底衬托扁平软萌 UI 卡，既有真实场景带入感又干净通透；3）三列等分手绘图标卡 + 10 格进度打卡条：极易迁移成投放视频里的功能矩阵与习惯打卡进度动效。",
+      userNote: "小红书收藏（作者：FROFRO，6 图完整小程序与充值海报设计：首图总览 + 宠粉活动弹窗 + 双屏首页 + 悬浮模块卡 + 会员中心 + AI 矢量源文件实况图）",
+      prompts: {
+        overview:
+`【个人喜好收录】韩系奶油粉蓝 × 格纹手绘线稿（fav-creamy-pinkblue-cafe-270102）
+【原始来源】小红书 · FROFRO《🛋️咖啡店-小程序页面设计》（图文 6 张）
+【适配产品】情侣倒数日（粉蓝浪漫打卡）/ 屏幕控制（轻盈治愈专注）/ 水印相机（实景照片+韩系手账叠卡）/ 个人热点（清新年轻风）/ 提词器
+
+一、核心审美与 Design Tokens
+- 画布与卡片：奶油米白（#FAF7F0）大圆角卡片（radius: 20px），外底可叠加低对比柔焦暖调实景生活照片
+- 双主色分工：晴空天蓝（#68A8DF）承担主标题、通栏胶囊按钮、核心数字与蓝白格纹底边；樱花柔粉（#E598B3）承担手绘功能线稿、活动大字与蝴蝶结/星芒小贴纸
+- 字体混排：圆润俏皮手写美术字写品牌/活动大标 + 细圆无衬线写中文功能项 + 极小全大写英文副标（PICK UP / DELIVER）
+
+二、迁移到投放视频的视觉与动效玩法
+- 开场 0–2.5s：暖调实景背景上滑入奶油米白圆角卡片，晴空蓝/樱花粉手绘线稿描边动画画出核心图标，四角星芒与小花轻盈闪烁
+- 中段 2.5–11s：三列等分功能卡依次弹起 + 横向 10 格打卡进度条逐格点亮，切入本品清晰真机功能演示
+- 结尾 11–15s：蓝白格纹底边收口卡片 + 晴空蓝通栏胶囊 CTA 按钮稳停`,
+        imagePrompt:
+`Korean-Japanese creamy cozy mobile app ad key visual on warm cream-white rounded cards (#FAF7F0) layered over a softly blurred sunlit cafe table background. Fresh sky-blue (#68A8DF) and sakura pastel pink (#E598B3) monochromatic doodle line-art icons, gingham blue-white plaid strip accent, cute handwritten display title, rounded clean sans-serif UI text, and a modern smartphone mockup. Sweet, airy, gentle editorial charm, no watermark, no store badges.`,
+        videoPrompt:
+`按「韩系奶油粉蓝 × 格纹手绘线稿（fav-creamy-pinkblue-cafe-270102）」风格制作投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 锁定色板：--cream:#FAF7F0; --sky:#68A8DF; --pink:#E598B3; --plaid:#D6E8F8; --ink:#7A6A5E。
+2. 卡片采用 20px 奶油白圆角 + 轻柔投影，底部/边框局部点缀蓝白小格纹，功能点配粉蓝圆润手绘线稿 SVG。
+3. 真机机型、三尺寸排版与本地化字体严格遵守 Google视频 技能规范。`,
+        codeSnippet:
+`:root {
+  --cream-card: #FAF7F0;  /* 奶油米白主卡 */
+  --sky-blue: #68A8DF;    /* 晴空蓝按钮/主标 */
+  --sakura-pink: #E598B3; /* 樱花粉线稿/强调 */
+  --plaid-blue: #D6E8F8;  /* 蓝白格纹辅色 */
+  --warm-ink: #7A6A5E;    /* 暖咖灰正文 */
+}
+.gingham-bar {
+  background-image: linear-gradient(90deg, rgba(104,168,223,.25) 50%, transparent 50%),
+                    linear-gradient(rgba(104,168,223,.25) 50%, transparent 50%);
+  background-size: 16px 16px;
+}`
+      }
+    },
+    {
+      id: "fav-meowloft-torn-cafe-270102",
+      title: "焦糖棕蜂蜜黄 × 撕纸拼贴奶白手绘猫 UI（盈动易象·Meowloft）",
+      category: "网页链接",
+      mediaType: "link",
+      date: "2027-01-02",
+      batch: 20,
+      products: ["couple", "screen", "watermark", "hotspot", "prompter"],
+      palette: [
+        { hex: "#F5EFE4", role: "奶油米白纸张与手绘白猫" },
+        { hex: "#EFC15B", role: "暖姜蜂蜜黄重点功能卡" },
+        { hex: "#6E4627", role: "深焙焦糖棕主色与大板块" },
+        { hex: "#3B2415", role: "深棕黑粗手绘描边与正文" },
+        { hex: "#B68E68", role: "浅焦糖拿铁过渡底色" }
+      ],
+      url: "https://www.xiaohongshu.com/discovery/item/6aa7be10000000001103170b?source=webshare&xhsshare=pc_web&xsec_token=CBVJFT0I-rVd5Evl41rSuyDyemgHV7ImdH6XaknyOZPyU=&xsec_source=pc_share",
+      image: "assets/personal_270102_02.jpg",
+      summary: "温暖治愈的三色手账风：深焙焦糖棕 + 暖姜蜂蜜黄 + 奶油米白，打破常规矩形改用不规则手撕纸边缘与手绘网格底纹，粗轮廓奶白小猫 IP 趴在卡片边角互动，松弛萌趣又极具记忆点。",
+      highlights: "1）极简三色温暖公式：焦糖棕压稳底色与列表、蜂蜜黄点亮核心资产/进度卡、奶油米白做留白与白色小猫，视觉聚焦度极高；2）不规则撕纸边缘容器：所有功能块都带手撕纸锯齿波浪轮廓与纸张微噪点，比常规圆角矩形更有温度和辨识度；3）IP 扒框破界交互：粗描边奶白小猫趴在卡片顶部、探头进杯子或举着按钮，天然适合做投放视频里的破框贴纸引导动效。",
+      userNote: "小红书收藏（作者：盈动易象 科技，3 图完整 UI 展板：6 屏总览 + Meowloft 貓樂主页双屏 + 个人中心双屏，含手绘集点卡与会员资产卡）",
+      prompts: {
+        overview:
+`【个人喜好收录】焦糖棕蜂蜜黄 × 撕纸拼贴奶白手绘猫（fav-meowloft-torn-cafe-270102）
+【原始来源】小红书 · 盈动易象 科技《咖啡店UI☕奶呼呼手绘小猫🐱太治愈了！》（图文 3 张）
+【适配产品】情侣倒数日（萌宠陪伴手账）/ 屏幕控制（温暖戒刷屏集点打卡）/ 水印相机（胶片撕纸日记）/ 个人热点 / 提词器
+
+一、核心审美与 Design Tokens
+- 三色主体系：奶油米白纸底（#F5EFE4）+ 暖姜蜂蜜黄高亮卡（#EFC15B）+ 深焙焦糖棕主功能块（#6E4627），配深棕黑（#3B2415）粗手绘轮廓线
+- 容器特征：不规则手撕纸锯齿/波浪轮廓容器 + 手绘微网格底纹 + 柔和纸张颗粒噪点
+- 角色与字体：圆润饱满的卡通手绘标题字 + 干净无衬线功能列表；粗描边奶白小猫作为视觉引导员趴在卡片边缘、举起 CTA 或探头提示
+
+二、迁移到投放视频的视觉与动效玩法
+- 开场 0–2.5s：焦糖拿铁暖底上，手撕纸卡片沿锯齿边缘「撕拉」弹出，奶白手绘小猫伸懒腰滑到卡片顶边趴住
+- 中段 2.5–11s：蜂蜜黄重点卖点卡与集点进度图标逐枚点亮，切入本品真机界面清晰演示，小猫爪爪指向核心操作按钮
+- 结尾 11–15s：奶油米白撕纸卡 + 蜂蜜黄/焦糖棕双色 CTA 胶囊收口，温暖治愈定格`,
+        imagePrompt:
+`Cozy warm hand-drawn torn-paper collage mobile app ad key visual in a 3-color palette: creamy off-white paper (#F5EFE4), honey-ginger yellow (#EFC15B), and roasted caramel brown (#6E4627) with thick dark-brown doodle outlines (#3B2415). Irregular deckle-edge torn paper UI cards, subtle hand-drawn grid backdrop, charming chubby white doodle cat character peeking over card edges, rounded playful display lettering, and a clean smartphone mockup. Warm cafe sketchbook vibe, no watermark, no store badges.`,
+        videoPrompt:
+`按「焦糖棕蜂蜜黄 × 撕纸拼贴奶白手绘猫（fav-meowloft-torn-cafe-270102）」风格制作投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：
+1. 严格锁定三色暖系：--cream:#F5EFE4; --honey:#EFC15B; --caramel:#6E4627; --ink:#3B2415。
+2. 用 SVG 不规则撕纸边缘（torn paper clip-path）替代死板直角卡片，搭配深棕粗描边可爱小插画破框引导视线。
+3. 真机机型、三尺寸排版与本地化字体严格遵守 Google视频 技能规范。`,
+        codeSnippet:
+`:root {
+  --cream-paper: #F5EFE4;  /* 奶油米白纸底 */
+  --honey-yellow: #EFC15B; /* 暖姜蜂蜜黄高亮卡 */
+  --caramel-brown: #6E4627;/* 深焙焦糖棕主色 */
+  --doodle-ink: #3B2415;   /* 深棕黑粗描边 */
+}
+.torn-card {
+  background: var(--honey-yellow);
+  border: 2.5px solid var(--doodle-ink);
+  border-radius: 14px 18px 15px 17px;
+  box-shadow: 0 6px 0 rgba(59, 36, 21, 0.14);
+}`
+      }
     }
   ];
 
