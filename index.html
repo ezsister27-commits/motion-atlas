@@ -142,7 +142,7 @@ select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10p
   <div class="logo">视觉与动效图鉴<small>Motion Atlas</small></div>
   <nav class="tabs" id="tabs"></nav>
   <label class="search">🔍<input id="q" placeholder="搜索风格、术语、产品或色值"><kbd>/</kbd></label>
-  <button class="btn brand" id="addStyleBtn">+ 新增风格</button>
+  <button class="btn brand" id="addStyleBtn">+ 随手收录</button>
   <button class="btn" id="favBtn">★ 收藏</button>
 </div></header>
 
@@ -166,8 +166,8 @@ select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10p
   <div class="mb" id="mb"></div>
   <div class="mf"><button class="link" id="mclose">关闭</button><button class="link" id="mcopyAll">复制全套</button><button class="btn dark" id="mcopy">复制当前分栏</button></div>
 </div></div>
-<div class="mask" id="addMask"><div class="modal" style="width:min(760px,100%)">
-  <div class="mh"><h3>新增视觉风格 / 个人喜好</h3><button class="x" id="addX">✕</button></div>
+<div class="mask" id="addMask"><div class="modal" style="width:min(680px,100%)">
+  <div class="mh"><h3>随手收录（丢图 / 贴链接即可，无需填字）</h3><button class="x" id="addX">✕</button></div>
   <div class="mb">
     <div class="add-grid">
       <div class="add-field">
@@ -175,48 +175,57 @@ select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10p
         <select id="fTarget">
           <option value="personal">个人喜好（推荐，AI 优先参考）</option>
           <option value="styles">视觉风格（整套视觉系统）</option>
+          <option value="artworks">画稿（⛔ 仅私人归档，禁止视频读取）</option>
         </select>
       </div>
       <div class="add-field">
-        <label>风格分类标签</label>
-        <input type="text" id="fCat" placeholder="如：高转化海报 / 极简杂志 / 3D科技" value="在线收录">
-      </div>
-      <div class="add-field">
-        <label>风格名称（中文）*</label>
-        <input type="text" id="fName" placeholder="如：暖米复古卡片风">
-      </div>
-      <div class="add-field">
-        <label>英文名（可选）</label>
-        <input type="text" id="fEn" placeholder="如：Warm Retro Card">
+        <label>分类标签（可选）</label>
+        <input type="text" id="fCat" placeholder="默认：随手收录" value="随手收录">
       </div>
       <div class="add-field full">
-        <label>适配产品（可多选，不选默认全产品）</label>
-        <div class="prod-checks" id="fProds"></div>
-      </div>
-      <div class="add-field full">
-        <label>主色板（点击取色）</label>
-        <div class="color-row">
-          <span class="color-pick"><input type="color" id="fc1" value="#0F172A"><span>主底</span></span>
-          <span class="color-pick"><input type="color" id="fc2" value="#FFFFFF"><span>卡片</span></span>
-          <span class="color-pick"><input type="color" id="fc3" value="#2563EB"><span>主色</span></span>
-          <span class="color-pick"><input type="color" id="fc4" value="#F59E0B"><span>强调</span></span>
-        </div>
-      </div>
-      <div class="add-field full">
-        <label>样图上传（可选，自动压缩为 JPG）</label>
+        <label>上传图片（可选，支持直接 Ctrl+V 粘贴截图，自动压缩为 JPG）</label>
         <input type="file" id="fImg" accept="image/*">
+        <div id="fImgPreview" style="display:none;margin-top:8px;align-items:center;gap:10px;font-size:12.5px;color:#059669"></div>
       </div>
       <div class="add-field full">
-        <label>一句话视觉总结 *</label>
-        <textarea id="fSummary" placeholder="描述这个风格的配色、排版结构、画面氛围或动效感觉..."></textarea>
+        <label>参考原链接 / 小红书分享口令（可选，直接整段粘贴即可自动提取链接与标题）</label>
+        <textarea id="fUrl" rows="2" placeholder="直接粘贴 https://... 或整段小红书分享口令（如：62 【标题 - 作者 | 小红书】 https://...）"></textarea>
       </div>
       <div class="add-field full">
-        <label>核心亮点 / 备注（可选）</label>
-        <textarea id="fNote" placeholder="你最喜欢它的哪一点？准备怎么用到投放视频里？"></textarea>
-      </div>
-      <div class="add-field full">
-        <label>参考原链接（可选，如小红书 / Dribbble / 网站链接）</label>
-        <input type="url" id="fUrl" placeholder="https://...">
+        <details style="border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#F8FAFC">
+          <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2)">展开填写名称 / 配色 / 总结（全部可选，不填可留给 AI 后续一键补全）</summary>
+          <div class="add-grid" style="margin-top:12px">
+            <div class="add-field">
+              <label>名称（可选，不填自动提取）</label>
+              <input type="text" id="fName" placeholder="如：暖米复古卡片风">
+            </div>
+            <div class="add-field">
+              <label>英文名（可选）</label>
+              <input type="text" id="fEn" placeholder="如：Warm Retro Card">
+            </div>
+            <div class="add-field full">
+              <label>适配产品（可选，不选默认全产品）</label>
+              <div class="prod-checks" id="fProds"></div>
+            </div>
+            <div class="add-field full">
+              <label>主色板（可选，点击取色）</label>
+              <div class="color-row">
+                <span class="color-pick"><input type="color" id="fc1" value="#0F172A"><span>主底</span></span>
+                <span class="color-pick"><input type="color" id="fc2" value="#FFFFFF"><span>卡片</span></span>
+                <span class="color-pick"><input type="color" id="fc3" value="#2563EB"><span>主色</span></span>
+                <span class="color-pick"><input type="color" id="fc4" value="#F59E0B"><span>强调</span></span>
+              </div>
+            </div>
+            <div class="add-field full">
+              <label>一句话视觉总结（可选）</label>
+              <textarea id="fSummary" placeholder="不填也没关系，后续可喊 AI 一键归纳配色与动效要点..."></textarea>
+            </div>
+            <div class="add-field full">
+              <label>备注 / 喜欢原因（可选）</label>
+              <textarea id="fNote" placeholder="随手记一句你喜欢的点（可留空）"></textarea>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -224,7 +233,7 @@ select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10p
     <span id="addStatus" style="margin-right:auto;font-size:12.5px;color:var(--ink2)"></span>
     <button class="link" id="addTokenBtn" style="display:none">设置 GitHub Token</button>
     <button class="link" id="addCancel">取消</button>
-    <button class="btn brand" id="addSaveBtn">保存并同步</button>
+    <button class="btn brand" id="addSaveBtn">一键保存并同步</button>
   </div>
 </div></div>
 
@@ -238,7 +247,7 @@ const A = window.ATLAS;
 // 合并自定义/线上新增条目（双向同步独立文件，零冲突）
 (function mergeCustom(){
   const custom = Array.isArray(window.ATLAS_CUSTOM) ? window.ATLAS_CUSTOM : [];
-  const existIds = new Set([...A.styles, ...(A.personal||[]), ...A.refs].map(x => x.id));
+  const existIds = new Set([...A.styles, ...(A.personal||[]), ...(A.artworks||[]), ...A.refs].map(x => x.id));
   for (const item of custom) {
     if (!item || !item.id || existIds.has(item.id)) continue;
     existIds.add(item.id);
@@ -247,6 +256,9 @@ const A = window.ATLAS;
         item.prompts = A.buildStylePrompts(item);
       }
       A.styles.push(item);
+    } else if (item.target === "artworks") {
+      if (!A.artworks) A.artworks = [];
+      A.artworks.push(item);
     } else {
       if (!A.personal) A.personal = [];
       A.personal.push(item);
@@ -628,13 +640,64 @@ async function ghApi(path, token, method = "GET", body = null) {
   return await res.json();
 }
 
+let pastedImgFile = null;
+function showImgPreview(file) {
+  const box = $("#fImgPreview");
+  if (!file) { box.style.display = "none"; box.innerHTML = ""; return; }
+  const u = URL.createObjectURL(file);
+  box.style.display = "flex";
+  box.innerHTML = `<img src="${u}" style="height:44px;border-radius:6px;border:1px solid var(--line)"><span>已选中图片（${Math.round(file.size/1024)} KB），可直接点击一键保存 ✓</span>`;
+}
+$("#fImg").onchange = e => { pastedImgFile = null; showImgPreview(e.target.files[0] || null); };
+document.addEventListener("paste", e => {
+  if (!$("#addMask").classList.contains("on")) return;
+  const items = (e.clipboardData || {}).items || [];
+  for (const it of items) {
+    if (it.type && it.type.startsWith("image/")) {
+      const f = it.getAsFile();
+      if (f) { pastedImgFile = f; showImgPreview(f); toast("已粘贴截图 ✓"); break; }
+    }
+  }
+});
+
+function parseShareInput(raw) {
+  const text = (raw || "").trim();
+  const urlMatch = text.match(/https?:\/\/[^\s"'<>]+/i);
+  const url = urlMatch ? urlMatch[0] : "";
+  let title = "";
+  const bracketMatch = text.match(/【([^】]+)】/);
+  if (bracketMatch) {
+    title = bracketMatch[1].replace(/\s*\|\s*小红书.*$/, "").trim();
+  }
+  return { url, title };
+}
+
 $("#addSaveBtn").onclick = async () => {
-  const name = $("#fName").value.trim();
-  const summary = $("#fSummary").value.trim();
-  if (!name || !summary) { toast("请填写「风格名称」和「一句话视觉总结」"); return; }
+  const rawUrl = $("#fUrl").value.trim();
+  const parsed = parseShareInput(rawUrl);
+  const url = parsed.url || (rawUrl.startsWith("http") ? rawUrl : "");
+  const imgFile = pastedImgFile || $("#fImg").files[0] || null;
+  let name = $("#fName").value.trim();
+  let summary = $("#fSummary").value.trim();
+  const note = $("#fNote").value.trim();
+
+  if (!imgFile && !url && !name && !summary && !note) {
+    toast("请至少上传一张图、粘贴一个链接，或随便写一句备注");
+    return;
+  }
+
+  const now = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  const dateStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+  const timeShort = `${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const stamp = `${String(now.getFullYear()).slice(-2)}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+
+  const needsAI = !summary;
+  if (!name) name = parsed.title || `随手收录 · ${timeShort}`;
+  if (!summary) summary = note || (url ? "已随手收录链接，待 AI 提取配色与视觉要点" : "已随手收录图片，待 AI 提取配色与视觉要点");
 
   const target = $("#fTarget").value;
-  const cat = $("#fCat").value.trim() || "在线收录";
+  const cat = $("#fCat").value.trim() || (url ? "网页链接" : (imgFile ? "图片参考" : "随手收录"));
   const en = $("#fEn").value.trim() || name;
   const prods = [...document.querySelectorAll("#fProds input:checked")].map(x => x.value);
   const products = prods.length ? prods : ["all"];
@@ -644,42 +707,37 @@ $("#addSaveBtn").onclick = async () => {
     { hex: $("#fc3").value.toUpperCase(), role: "主色" },
     { hex: $("#fc4").value.toUpperCase(), role: "强调" }
   ];
-  const note = $("#fNote").value.trim();
-  const url = $("#fUrl").value.trim();
-  const now = new Date();
-  const pad = n => String(n).padStart(2, "0");
-  const dateStr = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
-  const stamp = `${String(now.getFullYear()).slice(-2)}${pad(now.getMonth()+1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
-  const id = (target === "styles" ? "sty-custom-" : "fav-custom-") + stamp;
+  const prefix = target === "styles" ? "sty-custom-" : (target === "artworks" ? "art-custom-" : "fav-custom-");
+  const id = prefix + stamp;
 
-  const imgFile = $("#fImg").files[0] || null;
   let imgB64 = "";
   let imgPath = "";
   if (imgFile) {
     $("#addStatus").textContent = "正在压缩样图...";
     imgB64 = await compressImageToBase64(imgFile);
-    imgPath = `assets/custom_${stamp}.jpg`;
+    imgPath = target === "artworks" ? `assets/artwork_custom_${stamp}.jpg` : `assets/custom_${stamp}.jpg`;
   }
 
+  const mediaType = imgPath ? "image" : (url ? "link" : "style");
   const entry = {
-    id, target, name, en, category: cat, tier: "A", date: dateStr, batch: 99,
-    products, palette, summary,
-    highlights: note || summary,
-    userNote: note,
+    id, target, name, title: name, en, category: cat, mediaType, tier: "A", date: dateStr, batch: 99, needsAI,
+    ...(target === "artworks" ? {} : { products }),
+    palette, summary,
+    highlights: note || (needsAI ? "待 AI 归纳配色、字体与动效要点" : summary),
+    userNote: note || (rawUrl && rawUrl !== url ? rawUrl : ""),
     url,
     image: imgPath,
-    fonts: "Inter / Microsoft YaHei / PingFang SC",
-    texture: summary,
-    phone: "现代无边框全面屏（按目标系统严格隔离 iOS / Android）",
-    layout: { v: "9:16 竖版大主视觉", h: "16:9 横版左右分栏", s: "1:1 方版居中聚焦" },
-    timeline: [["0-3s","Hook 强视觉入场"],["3-12s","核心功能真机清晰演示"],["12-16s","卖点总结与行动号召"]],
-    avoid: "严禁机型穿帮或文字溢出",
-    preview: { bg: palette[0].hex, ink: palette[1].hex, label: en, phone: `background:${palette[1].hex};color:${palette[0].hex};border-radius:14px` },
+    ...(target === "styles" ? {
+      fonts: "Inter / Microsoft YaHei / PingFang SC",
+      texture: summary,
+      phone: "现代无边框全面屏（按目标系统严格隔离 iOS / Android）",
+      layout: { v: "9:16 竖版大主视觉", h: "16:9 横版左右分栏", s: "1:1 方版居中聚焦" },
+      timeline: [["0-3s","Hook 强视觉入场"],["3-12s","核心功能真机清晰演示"],["12-16s","卖点总结与行动号召"]],
+      avoid: "严禁机型穿帮或文字溢出",
+      preview: { bg: palette[0].hex, ink: palette[1].hex, label: en, phone: `background:${palette[1].hex};color:${palette[0].hex};border-radius:14px` }
+    } : {}),
     prompts: {
-      overview: `【${target === "styles" ? "视觉风格" : "个人喜好"}】${name}（${id}）\n【一句话】${summary}\n【色板】${palette.map(c => c.role + " " + c.hex).join(" | ")}\n【亮点】${note || summary}${url ? "\n【参考链接】" + url : ""}`,
-      imagePrompt: `Mobile app ad visual in "${en}" style. ${summary}. Palette: ${palette.map(c => c.hex).join(", ")}.`,
-      videoPrompt: `按「${name}（${id}）」风格制作投放视频，锁定色板：${palette.map(c => c.hex).join(", ")}。${note || summary}`,
-      codeSnippet: `:root {\n  --bg: ${palette[0].hex};\n  --card: ${palette[1].hex};\n  --primary: ${palette[2].hex};\n  --accent: ${palette[3].hex};\n}`
+      overview: `【${target === "styles" ? "视觉风格" : (target === "artworks" ? "画稿归档 · ⛔ 禁止视频制作读取" : "个人喜好")}】${name}（${id}）\n【说明】${summary}${note ? "\n【备注】" + note : ""}${url ? "\n【参考链接】" + url : ""}`
     }
   };
 
@@ -729,11 +787,13 @@ $("#addSaveBtn").onclick = async () => {
     }
 
     if (target === "styles") A.styles.push(entry);
+    else if (target === "artworks") { if (!A.artworks) A.artworks = []; A.artworks.push(entry); }
     else { if (!A.personal) A.personal = []; A.personal.push(entry); }
     state.tab = target;
     state.chip = "全部";
     renderTabs(); render();
     closeAddModal();
+    pastedImgFile = null; showImgPreview(null);
     $("#fName").value = ""; $("#fEn").value = ""; $("#fSummary").value = ""; $("#fNote").value = ""; $("#fUrl").value = ""; $("#fImg").value = "";
     toast(IS_LOCAL ? "已保存并自动同步到线上 ✓" : "已发布到线上！公司电脑会自动同步到本地 ✓");
   } catch (e) {
