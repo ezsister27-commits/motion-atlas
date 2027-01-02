@@ -3875,6 +3875,414 @@ ${s.css || ""}`;
       },
       "image": "assets/research_270102_30.jpg",
       "css": ".en-stage{background:#0B0D14;color:#F1F5F9}.en-ring{fill:none;stroke:url(#enGrad);stroke-width:1.2;opacity:.75}"
+    },
+    {
+      "id": "sty-swatch-pop",
+      "name": "斯沃琪波普 · 亮彩机械表盘",
+      "en": "Swatch Pop Clock Dial",
+      "category": "高燃排版",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 21,
+      "products": [
+        "clicker",
+        "prompter"
+      ],
+      "palette": [
+        {
+          "hex": "#FAFAFA",
+          "role": "纯白哑光画布"
+        },
+        {
+          "hex": "#1652F0",
+          "role": "钴蓝主表圈与启动键"
+        },
+        {
+          "hex": "#FFD21E",
+          "role": "明黄刻度弧与高光"
+        },
+        {
+          "hex": "#FF3B30",
+          "role": "波普猩红强调点"
+        },
+        {
+          "hex": "#00C2D1",
+          "role": "电青半透表圈环"
+        },
+        {
+          "hex": "#111827",
+          "role": "表盘粗黑读数"
+        }
+      ],
+      "fonts": "数字与标题 Inter ExtraBold（-0.03em 紧凑字距，tabular-nums 等宽数字）；标签 Inter Bold 全大写宽字距 +0.08em；中文 Noto Sans SC Bold",
+      "texture": "哑光纯白摄影棚底面 + 扁平瑞士波普几何色块圆弧 + 边缘半透明亮面彩色塑料圆环折射柔影",
+      "phone": "Android 居中挖孔直屏（样图为 9:16 竖版风格概念参考；点击器实际投放严格仅做 16:9 横版，按对应端外观切换）",
+      "layout": {
+        "v": "9:16 仅作视觉风格参考：纯白几何圆环四周排布，居中直屏展示表盘点击器与 1/2 触点圆标",
+        "h": "16:9 实际投放主构图：左 42% 超大波普粗黑卖点标题 + 动效秒针徽章与 START 胶囊，右 58% 清晰横/竖置真机演示多点节拍连击",
+        "s": "1:1 居中表盘圆环围合精简卖点与真机（仅用于通用场景）"
+      },
+      "timeline": [
+        [
+          "0–2.2s",
+          "纯白画布上钴蓝/明黄/猩红圆弧按节拍弹入，标题直击重复手动点击痛点"
+        ],
+        [
+          "2.2–6.0s",
+          "表盘秒针按 mo-clock-tick 咔嗒步进，屏内「1」「2」触点圆标随刻度同步触发涟漪"
+        ],
+        [
+          "6.0–10.5s",
+          "切换单点/多点/间隔毫秒参数，表盘彩弧分段亮起直观演示节奏精度"
+        ],
+        [
+          "10.5–13.0s",
+          "半透明彩塑料圆环缓慢旋转收拢，强化轻快无负担的潮玩工具体感"
+        ],
+        [
+          "13.0–15.0s",
+          "钴蓝黄边 START / 立即体验胶囊按钮稳稳停留 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-clock-tick",
+        "mo-tap-ripple",
+        "mo-spring-pop",
+        "mo-number-roll"
+      ],
+      "terms": [
+        "rh-beat-sync",
+        "cam-overhead-flatlay",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "严禁出现「最快」「100%防封」「永久免费」及任何游戏外挂或社媒刷量暗示；点击器实际 Google 投放仅输出 16:9 横版成片。",
+      "summary": "灵感源自 Swatch Pop Art 波普彩表：纯白画布撞钴蓝/明黄/猩红/电青几何表盘与半透塑料彩圈，把重复点击工具做成明快解压的机械节拍器。",
+      "scenes": "自动点击器 16:9 横版主力买量、多点定时操作演示、年轻化亮彩效率工具破圈",
+      "imgDesc": "Overhead sunlit crisp white matte studio surface (#FAFAFA) decorated with Swiss pop-art geometric circles and bold color-block clock dial segments in cobalt blue (#1652F0), sunshine yellow (#FFD21E), poppy red (#FF3B30), and electric cyan (#00C2D1), with translucent glossy plastic accent rings. Centered modern flat punch-hole Android smartphone displaying a clean clock-dial auto clicker UI with '120', 'AUTO CLICK', 'START', and round tap badges '1' and '2'.",
+      "source": {
+        "name": "Swatch",
+        "url": "https://www.swatch.com/"
+      },
+      "preview": {
+        "bg": "radial-gradient(circle at 12% 18%,#1652F0 0 18%,transparent 19%),radial-gradient(circle at 90% 82%,#FFD21E 0 22%,transparent 23%),radial-gradient(circle at 86% 18%,#FF3B30 0 9%,transparent 10%),#FAFAFA",
+        "ink": "#111827",
+        "label": "POP DIAL · 120MS",
+        "title": "Click On Beat.",
+        "sub": "亮彩机械波普表盘",
+        "ctaText": "START",
+        "cta": "background:#1652F0;color:#FFFFFF;border:3px solid #FFD21E;border-radius:999px",
+        "phone": "background:#FFFFFF;border:2px solid #111827;border-radius:18px;color:#1652F0;box-shadow:0 12px 26px rgba(17,24,39,.14)",
+        "font": "display",
+        "deco": "dots",
+        "dc": "rgba(0,194,209,.28)"
+      },
+      "image": "assets/research_270102_31.jpg",
+      "css": ".sw-stage{background:#FAFAFA;color:#111827}.sw-ring{border:8px solid #1652F0;border-top-color:#FFD21E;border-right-color:#FF3B30;border-radius:50%}"
+    },
+    {
+      "id": "sty-enamel-keepsake",
+      "name": "珐琅纪念徽章 · 柔粉烫金饰卡",
+      "en": "Enamel Pin Keepsake",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 21,
+      "products": [
+        "couple",
+        "watermark"
+      ],
+      "palette": [
+        {
+          "hex": "#FAF6F0",
+          "role": "珍珠奶油亚麻底"
+        },
+        {
+          "hex": "#C9A25B",
+          "role": "拉丝暖金掐丝边"
+        },
+        {
+          "hex": "#E58C9E",
+          "role": "雾玫粉烤漆珐琅"
+        },
+        {
+          "hex": "#8DB596",
+          "role": "鼠尾草绿叶片釉"
+        },
+        {
+          "hex": "#6A8EAE",
+          "role": "暮蓝色弯月釉面"
+        },
+        {
+          "hex": "#5C4B3B",
+          "role": "暖可可铭文文字"
+        }
+      ],
+      "fonts": "核心天数 Playfair Display / Cormorant Garamond 衬线大字（#C9A25B 或 #5C4B3B）；标签 Inter Medium 全大写 +0.12em；中文 思源宋体 / Noto Serif SC",
+      "texture": "细密暖白亚麻棉纸纹理 + 1px 拉丝暖金圆角饰框 + 凸起金属包边与光滑烤漆珐琅光泽反射",
+      "phone": "Android 居中挖孔直屏（香槟银窄边，投 iOS 须替换为对应灵动岛外观）",
+      "layout": {
+        "v": "9:16 上下均衡留白：居中直屏饰卡展示「520」核心天数，四角点缀爱心/弯月/叶片实体珐琅胸针",
+        "h": "16:9 左 46% 衬线大字标题 + 纪念日徽章陈列盘，右 54% 居中直屏饰卡轻迎光倾转",
+        "s": "1:1 珠宝托盘式居中构图，手机与两枚小徽章对称平衡"
+      },
+      "timeline": [
+        [
+          "0–2.2s",
+          "日光斜影拂过珍珠亚麻桌布，一枚粉金爱心珐琅徽章轻落屏幕中央（mo-spring-pop）"
+        ],
+        [
+          "2.2–6.0s",
+          "拉丝金框随镜头微倾掠过柔和流光（mo-enamel-sheen + cam-tilt-card），天数数字从 0 轻滚至 520"
+        ],
+        [
+          "6.0–10.5s",
+          "下方「MAY 20」「TRIP」两枚里程碑小圆章先后弹入，展现收集两人共同纪念徽章的仪式感"
+        ],
+        [
+          "10.5–13.0s",
+          "切换桌面小组件与纪念日提醒样式，始终保持克制低饱和精品珠宝质感"
+        ],
+        [
+          "13.0–15.0s",
+          "暖金细边胶囊按钮与徽章阵列安静定格 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-enamel-sheen",
+        "mo-number-roll",
+        "mo-spring-pop",
+        "mo-stagger-up"
+      ],
+      "terms": [
+        "cam-tilt-card",
+        "lt-architectural-shadow",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "禁止堆砌廉价荧光粉爱心、浮夸彩带爆破或土味玫瑰；保持留白呼吸感与哑光/烤漆对比，金边高光切忌过曝发白。",
+      "summary": "汲取 2026–2027 精品文创硬质珐琅胸针趋势：珍珠亚麻底 + 拉丝暖金掐丝边 + 雾玫粉/鼠尾草绿/暮蓝烤漆徽章，把情侣倒数日拍出传家首饰盒般的精致浪漫。",
+      "scenes": "情侣倒数日情感向品牌片、纪念日主题皮肤展示、水印相机文艺记录卡",
+      "imgDesc": "Overhead sunlit pearl-cream textured linen stationery surface (#FAF6F0) with delicate real hard-enamel lapel pins outlined in raised brushed gold (#C9A25B): dusty-rose heart (#E58C9E), sage-green leaf (#8DB596), dusk-blue crescent moon (#6A8EAE). Centered flat punch-hole Android smartphone displaying an heirloom Couple Countdown UI with gold hairline frame, '520', 'DAYS TOGETHER', and pastel milestone pins 'MAY 20' and 'TRIP'.",
+      "source": {
+        "name": "The Gray Muse (Enamel Keepsake Trend)",
+        "url": "https://thegraymuse.com/"
+      },
+      "preview": {
+        "bg": "linear-gradient(155deg,#FAF6F0 0%,#F3EDE3 100%)",
+        "ink": "#5C4B3B",
+        "label": "ENAMEL · KEEPSAKE",
+        "title": "520 Days.",
+        "sub": "柔粉烫金珐琅徽章",
+        "ctaText": "SAVE DATE",
+        "cta": "background:#E58C9E;color:#FFFFFF;border:1.5px solid #C9A25B;border-radius:999px",
+        "phone": "background:#FFFDF9;border:2px solid #C9A25B;border-radius:20px;color:#5C4B3B;box-shadow:0 16px 32px rgba(92,75,59,.14)",
+        "font": "serif",
+        "deco": "spot",
+        "dc": "rgba(229,140,158,.22)"
+      },
+      "image": "assets/research_270102_33.jpg",
+      "css": ".ek-card{background:#FFFDF9;border:1.5px solid #C9A25B;border-radius:20px;color:#5C4B3B}.ek-pin{background:#E58C9E;border:2px solid #C9A25B;border-radius:999px}"
+    },
+    {
+      "id": "sty-substack-editorial",
+      "name": "独立专栏 · 暖橙出版提词稿",
+      "en": "Independent Newsletter Editorial",
+      "category": "印刷版画",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 21,
+      "products": [
+        "prompter",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#FAF8F4",
+          "role": "暖象牙编辑棉纸底"
+        },
+        {
+          "hex": "#FF6719",
+          "role": "独立出版标志炽橙"
+        },
+        {
+          "hex": "#1A1918",
+          "role": "深墨印刷正文主字"
+        },
+        {
+          "hex": "#8A857C",
+          "role": "退隐上下文浅灰字"
+        },
+        {
+          "hex": "#E4E0D8",
+          "role": "石板灰竖栏细网格"
+        }
+      ],
+      "fonts": "提词口播正文 Georgia / Lora / 思源宋体 Regular–Medium（极佳行高 1.48）；时间码与控件 Inter Medium / JetBrains Mono tabular-nums",
+      "texture": "哑光暖白书刊纸张肌理 + 中央一列精细竖向方格基准栏 + 窗边自然斜光暖影 + 橙色陶瓷笔架点缀",
+      "phone": "Android 居中挖孔直屏（深炭细边框，投 iOS 须改为对应灵动岛外观）",
+      "layout": {
+        "v": "9:16 居中细格专栏纵贯上下，直屏内突出左侧炽橙竖向游标条与清晰当前读行",
+        "h": "16:9 左 44% 独立专栏衬线大标题与橙色导读竖条 + 右 56% 高清居中口播稿直屏滚动演示",
+        "s": "1:1 极简居中稿纸栏，放大当前读行与 PLAY 炽橙胶囊"
+      },
+      "timeline": [
+        [
+          "0–2.2s",
+          "暖象牙纸面上灰色淡出多行文稿，炽橙竖条唰地滑落锁定首行清晰黑字"
+        ],
+        [
+          "2.2–7.0s",
+          "随匀速口播逐行上推，当前行全黑锐利、前后行自然褪至浅灰，顶部 01:15 橙色进度条同步推进"
+        ],
+        [
+          "7.0–11.0s",
+          "轻触调节字体大小与滚屏语速（mo-karaoke-fill + mo-marker-highlight），直击「拍口播不卡壳」核心价值"
+        ],
+        [
+          "11.0–13.0s",
+          "演示悬浮窗提词/镜像模式小卡切换，版面始终干净克制"
+        ],
+        [
+          "13.0–15.0s",
+          "炽橙 PLAY / 开始录制胶囊按钮在暖白留白中停稳 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-karaoke-fill",
+        "mo-marker-highlight",
+        "mo-progress-fill",
+        "mo-stagger-up"
+      ],
+      "terms": [
+        "cam-static-lock",
+        "lt-architectural-shadow",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "避免满屏霓虹荧光高亮或急促闪烁转场；保持长文阅读的知性安静感，橙色仅限读行游标、进度条与主按钮使用。",
+      "summary": "借鉴 Substack 独立创作者出版美学：暖象牙编辑棉纸 + 石灰细格竖栏 + 标志炽橙读行游标与衬线正文，把提词器做出专栏作家般的知性从容。",
+      "scenes": "知识博主口播提词器、商业访谈与播客录制、高效安静阅读类屏幕控制投放",
+      "imgDesc": "Clean warm ivory matte editorial paper desk (#FAF8F4) with a vertical column of minimalist stone-gray grid lines (#E4E0D8), soft morning architectural shadows, and an orange ceramic pen rest off-edge. Centered flat punch-hole Android smartphone showing an independent-newsletter Teleprompter UI with orange progress bar '01:15', orange left accent bar highlighting dark serif lines 'Speak with / calm clarity / every single take', dimmed neighbor lines, and orange 'PLAY' pill button.",
+      "source": {
+        "name": "Substack",
+        "url": "https://substack.com/"
+      },
+      "preview": {
+        "bg": "linear-gradient(90deg,#FAF8F4 0 30%,#F2EFE8 30% 70%,#FAF8F4 70%)",
+        "ink": "#1A1918",
+        "label": "EDITORIAL · SCRIPT",
+        "title": "Speak Clear.",
+        "sub": "暖橙专栏游标提词",
+        "ctaText": "PLAY",
+        "cta": "background:#FF6719;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFFEFC;border:1.5px solid #1A1918;border-radius:16px;color:#1A1918;box-shadow:0 14px 28px rgba(26,25,24,.10)",
+        "font": "serif",
+        "deco": "grid",
+        "dc": "rgba(228,224,216,.8)"
+      },
+      "image": "assets/research_270102_35.jpg",
+      "css": ".sub-stage{background:#FAF8F4;color:#1A1918}.sub-cursor{border-left:5px solid #FF6719;padding-left:14px;font-family:Georgia,serif}"
+    },
+    {
+      "id": "sty-hockney-pool",
+      "name": "霍克尼泳池 · 日光碧波水花",
+      "en": "Hockney Poolside Caustics",
+      "category": "高燃排版",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 21,
+      "products": [
+        "cleaner",
+        "couple"
+      ],
+      "palette": [
+        {
+          "hex": "#2BB8C8",
+          "role": "碧蓝泳池绿松石"
+        },
+        {
+          "hex": "#F0FCFD",
+          "role": "清透晴空瓷白屏底"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "白格池砖与跃动水花"
+        },
+        {
+          "hex": "#FF6A4A",
+          "role": "珊瑚橙泳池梯与主按钮"
+        },
+        {
+          "hex": "#12344D",
+          "role": "深海蓝频段数字"
+        }
+      ],
+      "fonts": "频段核心数字 Inter ExtraBold tabular-nums；卖点短句 Montserrat / Inter Bold；中文 思源黑体 Bold",
+      "texture": "加州烈日白瓷马赛克方格泳池底 + 锐利晶莹的日光焦散波光网 + 平面波普风格纯白跃动水花（A Bigger Splash）",
+      "phone": "Android 居中挖孔直屏（银白防水直边气质，不承诺专业潜水防水等级；投 iOS 须改为对应灵动岛外观）",
+      "layout": {
+        "v": "9:16 泳池俯拍全景：上方露一角珊瑚橙泳池扶梯，居中直屏悬浮碧波之上，底部扬声器向外溅出利落纯白波普水花",
+        "h": "16:9 左 46% 泳池波光大字卖点 + 声波频段示数，右 54% 居中手机演示 165Hz 声波排水溅花",
+        "s": "1:1 紧密正方形马赛克水波纹中居中直屏与底部对称水花"
+      },
+      "timeline": [
+        [
+          "0–2.0s",
+          "烈日碧波焦散波光闪动（lt-pool-caustics），手机底部突然冒出闷音水滴提示，大字直击进水痛点"
+        ],
+        [
+          "2.0–5.8s",
+          "点击珊瑚橙「CLEAN」键，屏内同心碧蓝声波环迅速向外扩散，底部溅开平面波普白水花"
+        ],
+        [
+          "5.8–10.5s",
+          "165 Hz 频率数字滚落并配双层波环呼吸（mo-bubble-pop + mo-generative-orbit），呈现水珠振落过程"
+        ],
+        [
+          "10.5–13.0s",
+          "展示不同强度音频模式切换卡片，色彩始终清澈透亮无压抑暗黑"
+        ],
+        [
+          "13.0–15.0s",
+          "阳光瓷白屏 + 珊瑚橙主按钮定格 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-bubble-pop",
+        "mo-tap-ripple",
+        "mo-number-roll",
+        "mo-spring-pop"
+      ],
+      "terms": [
+        "lt-pool-caustics",
+        "lt-caustic-rim",
+        "cam-overhead-flatlay",
+        "rh-hold"
+      ],
+      "avoid": "严禁做出「100%瞬间修好进水手机」「硬件级绝对防水」等夸大承诺，仅清晰展示低频声波辅助排出表面水珠的原理；避免浑浊灰蓝水色。",
+      "summary": "融合 David Hockney 泳池画作与 Poolsuite 复古加州日光美学：碧蓝绿松石瓷砖池面 + 晶莹焦散波光网 + 珊瑚橙扶梯与纯白波普水花，让人一眼感受排水后的清澈爽透。",
+      "scenes": "扬声器清洁夏日爆款投放、年轻化清爽功能短片、情侣夏日海边/泳池纪念皮肤参考",
+      "imgDesc": "Overhead sunlit California swimming pool scene inspired by David Hockney and Poolsuite: bright turquoise pool water (#2BB8C8) over white square mosaic tiles illuminated by shimmering sunlight caustic ripples, with a coral-orange pool ladder corner (#FF6A4A). Centered flat punch-hole Android smartphone hovering cleanly above water with crisp stylized pure-white water droplets splashing outward from the bottom speaker edge; screen shows '165 Hz', 'WATER EJECT', concentric turquoise wave rings, and coral-orange 'CLEAN' pill.",
+      "source": {
+        "name": "Poolsuite (Hockney Poolside Aesthetic)",
+        "url": "https://poolsuite.net/"
+      },
+      "preview": {
+        "bg": "linear-gradient(160deg,#4BD0DE 0%,#2BB8C8 55%,#1A99AE 100%)",
+        "ink": "#FFFFFF",
+        "label": "POOLSIDE · 165Hz",
+        "title": "Splash Out.",
+        "sub": "霍克尼日光碧波水花",
+        "ctaText": "CLEAN",
+        "cta": "background:#FF6A4A;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#F0FCFD;border:2px solid #FFFFFF;border-radius:18px;color:#12344D;box-shadow:0 16px 32px rgba(18,52,77,.25)",
+        "font": "display",
+        "deco": "grid",
+        "dc": "rgba(255,255,255,.28)"
+      },
+      "image": "assets/research_270102_36.jpg",
+      "css": ".hp-pool{background:linear-gradient(160deg,#4BD0DE,#1A99AE);color:#12344D}.hp-cta{background:#FF6A4A;color:#FFFFFF;border-radius:999px}"
     }
     ];
   styles.forEach(s => { s.prompts = Object.assign(buildStylePrompts(s), s.prompts || {}); });
@@ -4227,6 +4635,32 @@ ${s.css || ""}`;
       "html": "<div class=\"mo-generative-orbit\"><div class=\"mo-generative-orbit-ring mo-generative-orbit-r1\"></div><div class=\"mo-generative-orbit-ring mo-generative-orbit-r2\"></div><div class=\"mo-generative-orbit-ring mo-generative-orbit-r3\"></div><span class=\"mo-generative-orbit-label\">165 Hz</span></div>",
       "css": ".mo-generative-orbit{position:relative;width:220px;height:122px;background:#0B0D14;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #1E293B}.mo-generative-orbit-ring{position:absolute;border-radius:50%;border:1.2px solid rgba(56,189,248,.65)}.mo-generative-orbit-r1{width:144px;height:76px;animation:mo-generative-orbit-spin1 6s linear infinite}.mo-generative-orbit-r2{width:128px;height:86px;border-color:rgba(129,140,248,.65);animation:mo-generative-orbit-spin2 8s linear infinite reverse}.mo-generative-orbit-r3{width:64px;height:64px;border-color:rgba(241,245,249,.7);box-shadow:0 0 18px rgba(56,189,248,.28);animation:mo-generative-orbit-pulse 3s ease-in-out infinite}.mo-generative-orbit-label{position:relative;z-index:2;font:600 11px/1 'JetBrains Mono',monospace;color:#F1F5F9;letter-spacing:.08em}@keyframes mo-generative-orbit-spin1{to{transform:rotate(360deg)}}@keyframes mo-generative-orbit-spin2{to{transform:rotate(360deg)}}@keyframes mo-generative-orbit-pulse{0%,100%{transform:scale(.94);opacity:.65}50%{transform:scale(1.08);opacity:1}}",
       "gsap": "// renderAt(t) 确定性写法：\nr1.style.transform = `rotate(${(t * 60) % 360}deg)`;\nr2.style.transform = `rotate(${(-t * 45) % 360}deg)`;\nconst b = 0.5 - 0.5 * Math.cos((t / 3) * Math.PI * 2);\nr3.style.transform = `scale(${0.94 + 0.14 * b})`;"
+    },
+    {
+      "id": "mo-clock-tick",
+      "name": "机械表针咔嗒跳格",
+      "category": "数据",
+      "date": "2027-01-02",
+      "batch": 21,
+      "summary": "模拟 Swatch 波普石英表秒针每格精准咔嗒步进，伴随极短 6° 机械回弹阻尼与触点脉冲圆标亮起，把定时点击节奏直观可视化。",
+      "params": "步进 30°/拍 · 0.08s 快速跳格 + 0.09s 微过冲 6° 回落 · 周期 2.4s（12fps+ 清晰可读）",
+      "use": "点击器定时频率演示、专注倒计时秒针、打卡节拍反馈",
+      "html": "<div class=\"mo-clock-tick\"><div class=\"mo-clock-tick-dial\"><span class=\"mo-clock-tick-arc\"></span><i class=\"mo-clock-tick-hand\"></i><b class=\"mo-clock-tick-pin\"></b></div><div class=\"mo-clock-tick-info\"><strong>120</strong><small>AUTO CLICK</small></div></div>",
+      "css": ".mo-clock-tick{width:220px;height:122px;background:#FAFAFA;border:1px solid #E5E7EB;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:18px;overflow:hidden}.mo-clock-tick-dial{position:relative;width:78px;height:78px;border-radius:50%;background:#FFFFFF;border:7px solid #1652F0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(22,82,240,.14)}.mo-clock-tick-arc{position:absolute;inset:-7px;border-radius:50%;border:7px solid transparent;border-top-color:#FFD21E;border-right-color:#FF3B30;animation:mo-clock-tick-ring 2.4s steps(4,end) infinite}.mo-clock-tick-hand{position:absolute;bottom:50%;left:calc(50% - 2px);width:4px;height:24px;border-radius:4px;background:#FF3B30;transform-origin:50% 100%;animation:mo-clock-tick-step 2.4s cubic-bezier(.34,1.6,.64,1) infinite}.mo-clock-tick-pin{width:10px;height:10px;border-radius:50%;background:#111827;position:relative;z-index:2}.mo-clock-tick-info{display:flex;flex-direction:column;font-family:Inter,sans-serif;color:#111827}.mo-clock-tick-info strong{font-size:26px;font-weight:900;line-height:1;letter-spacing:-.03em}.mo-clock-tick-info small{font-size:9px;font-weight:800;letter-spacing:.1em;color:#1652F0;margin-top:4px}@keyframes mo-clock-tick-step{0%,18%{transform:rotate(0deg)}25%,43%{transform:rotate(90deg)}50%,68%{transform:rotate(180deg)}75%,93%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}@keyframes mo-clock-tick-ring{to{transform:rotate(360deg)}}",
+      "gsap": "// renderAt(t) 确定性写法（每 0.6s 精准跳 90° 并带微过冲阻尼）：\nconst step = Math.floor(t / 0.6);\nconst local = Math.min(1, (t % 0.6) / 0.16);\nconst back = 1 + 2.2 * Math.pow(local - 1, 3) + 1.2 * Math.pow(local - 1, 2);\nconst deg = step * 90 + 90 * back;\nhand.style.transform = `rotate(${deg}deg)`;"
+    },
+    {
+      "id": "mo-enamel-sheen",
+      "name": "珐琅金边流光扫过",
+      "category": "强调",
+      "date": "2027-01-02",
+      "batch": 21,
+      "summary": "模拟硬质烤漆珐琅徽章在日光下轻轻侧晃迎光：一道柔和暖白高光斜帯沿拉丝金边卡片优雅掠过，搭配轻微 3D 俯仰倾转，高级又不浮夸。",
+      "params": "perspective 600px · rotateY -8°↔8° · 高光斜带 skewX(-24deg) translateX -140%→220% · 2.8s ease-in-out",
+      "use": "情侣倒数日纪念徽章、成就勋章卡、高端会员与 CTA 卡片高亮",
+      "html": "<div class=\"mo-enamel-sheen\"><div class=\"mo-enamel-sheen-card\"><span class=\"mo-enamel-sheen-heart\"></span><strong>520</strong><small>DAYS TOGETHER</small><i class=\"mo-enamel-sheen-gloss\"></i></div></div>",
+      "css": ".mo-enamel-sheen{width:220px;height:122px;background:#FAF6F0;border:1px solid #EAE2D3;border-radius:12px;display:flex;align-items:center;justify-content:center;perspective:600px;overflow:hidden}.mo-enamel-sheen-card{position:relative;width:136px;height:86px;border-radius:16px;background:#FFFDF9;border:2px solid #C9A25B;box-shadow:0 12px 24px rgba(92,75,59,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:mo-enamel-sheen-tilt 2.8s ease-in-out infinite}.mo-enamel-sheen-heart{width:18px;height:18px;border-radius:50%;background:#E58C9E;border:2px solid #C9A25B;margin-bottom:4px;box-shadow:inset 0 2px 3px rgba(255,255,255,.7)}.mo-enamel-sheen-card strong{font:700 22px/1 Georgia,serif;color:#5C4B3B}.mo-enamel-sheen-card small{font:600 7px/1 Inter,sans-serif;letter-spacing:.12em;color:#8E7B67;margin-top:4px}.mo-enamel-sheen-gloss{position:absolute;top:-20%;left:-50%;width:42%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),transparent);transform:skewX(-24deg);pointer-events:none;animation:mo-enamel-sheen-pass 2.8s ease-in-out infinite}@keyframes mo-enamel-sheen-tilt{0%,100%{transform:rotateY(-8deg)}50%{transform:rotateY(8deg)}}@keyframes mo-enamel-sheen-pass{0%,18%{transform:translateX(-40%) skewX(-24deg);opacity:0}35%{opacity:1}72%,100%{transform:translateX(380%) skewX(-24deg);opacity:0}}",
+      "gsap": "// renderAt(t) 确定性写法：\nconst phase = (t % 2.8) / 2.8;\nconst angle = -8 + 16 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));\ncard.style.transform = `rotateY(${angle.toFixed(2)}deg)`;\nconst p = Math.min(1, Math.max(0, (phase - 0.18) / 0.54));\ngloss.style.transform = `translateX(${-40 + 420 * p}%) skewX(-24deg)`;\ngloss.style.opacity = String(p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0);"
     }
     ];
 
@@ -4382,6 +4816,30 @@ ${s.css || ""}`;
       "prompt": "calm meditative motion rhythm following a slow breathing cadence, gently expanding and settling with zero jarring cuts or flicker",
       "params": "12s 周期：吸气 0–33% (sine.out) · 屏息 33–50% · 呼气 50–100% (sine.inOut)；幅度 scale ±0.06–0.12",
       "use": "屏幕控制专注计时、扬声器清洁低频波环、舒缓生活类工具投放"
+    },
+    {
+      "id": "lt-pool-caustics",
+      "name": "泳池焦散波光网",
+      "en": "Poolside Tile Caustics",
+      "category": "光影",
+      "date": "2027-01-02",
+      "batch": 21,
+      "summary": "源自加州烈日马赛克泳池与 David Hockney 画作的高明度折光纹理：白格方砖之上跳跃着清澈明亮的绿松石日光焦散亮纹，瞬间营造夏日排水清透爽感。",
+      "prompt": "crisp sunlit turquoise swimming pool mosaic tile background with bright sparkling geometric sunlight caustic light ripples reflecting sharply across clear water",
+      "params": "SVG feTurbulence(baseFrequency 0.022 0.032, numOctaves 2) + 高亮阈值滤镜 screen 混合 opacity .35–.55；renderAt 里用正弦缓慢漂移（周期 ≥8s）",
+      "use": "扬声器清洁夏日清爽主题、排水水花背景、泳池度假风情侣回忆卡片"
+    },
+    {
+      "id": "cam-tilt-card",
+      "name": "卡片微倾迎光转",
+      "en": "Specular Tilt Turn",
+      "category": "运镜",
+      "date": "2027-01-02",
+      "batch": 21,
+      "summary": "模拟手持珐琅纪念卡、实体票根或精品金属饰卡在阳光下轻轻左右晃动 8°–12°，让高光带与倾角反向同步漂移，一眼凸显烤漆、金边与凹凸工艺。",
+      "prompt": "subtle handheld product tilt rotating a brushed-gold keepsake card ±10 degrees toward warm sunlight while a soft specular reflection glides smoothly across the glossy enamel rim",
+      "params": "perspective: 900–1200px · rotateY(-10deg↔10deg) · 周期 2.8–4.0s sine.inOut · 高光斜带同步 translateX -40%→380%",
+      "use": "情侣倒数日纪念徽章、水印相机拍立得/邮戳成片、会员权益与礼品卡特写"
     }
     ];
 
@@ -5581,6 +6039,46 @@ window.renderAt = t => {
         "videoPrompt": "按「Strava · 活力橙轨迹实拍叠层卡（ref-strava-overlay-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #EDF2F7 / #FC4C02 / #FFFFFF / #1F2937 色板，确保户外亮光主调与橙色高辨识度。\n2. 动效组合：mo-route-trace、mo-number-roll、mo-stagger-up；术语：cam-push-in、lt-soft-shadow、rh-beat-sync。\n3. 三尺寸独立构图：9:16 上标题+居中取景直屏+横穿橙轨迹；16:9 左 42% 巨字与等高线轨迹卡 + 右 58% 清晰直屏；1:1 取景框与叠卡放大居中。\n4. 正式投放需按地区替换真实日期格式与当地风景/工程素材，禁止虚构夸大防伪承诺。\n5. 轨迹 stroke-dashoffset 与快门闪光全部由 renderAt(t) 确定性驱动。",
         "codeSnippet": ":root{--sky:#EDF2F7;--orange:#FC4C02;--ink:#1F2937;--glass:rgba(15,23,42,.50)}\n.stv-overlay{background:var(--glass);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px 20px;color:#fff}\n.stv-route{fill:none;stroke:var(--orange);stroke-width:3.5;stroke-linecap:round}\n/* renderAt(t) */\nconst p = Math.min(1, Math.max(0, (t - 0.5) / 1.1));\nroute.style.strokeDashoffset = String(pathLen * (1 - p));"
       }
+    },
+    {
+      "id": "ref-forest-focus-270102",
+      "title": "Forest · 日光森林专注成长（屏幕控制深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 21,
+      "products": [
+        "screen"
+      ],
+      "url": "https://forestapp.cc/",
+      "image": "assets/research_270102_32.jpg",
+      "summary": "拆解经典专注标杆 Forest 的自然日光视觉与正向反馈闭环：暖米原木桌面 + 晨光叶影 + 翠绿环形计时器包裹发芽小树苗，搭配简洁透明的「45m / DAY 7」成长微卡，用温润生命感替代惩罚性管控焦虑。",
+      "prompts": {
+        "overview": "【参考对象】Forest 专注计时与数字健康 App 视觉与反馈系统（概念样图 assets/research_270102_32.jpg）\n【适用产品】屏幕控制（Screen Control）——番茄专注、应用限额、每日健康屏幕时间打卡\n\n一、Design & Motion Tokens\n- 色彩体系：暖米木纹底 #F7F4EB | 晨光嫩白屏底 #F9FBF7 | 翠绿进度弧 #4FA36B | 深松绿主字 #235D3A | 暖陶土丘 #C49A6C | 半透白微卡 rgba(255,255,255,.78)\n- 字体层级：主标题 Inter Bold 60px（-0.02em）| 计时器读数 tabular-nums 56px Bold | 微卡数值 20px SemiBold | 胶囊 CTA 18px Medium\n- 材质与光影：自然原木暖桌面 + 左上 35° 晨光斑驳叶影（lt-dappled）+ 真实发芽陶瓷小盆栽前景柔焦衬托\n- 动效参数：进度环 stroke-dashoffset 匀速平滑推进（mo-progress-fill）；树苗按成长阶段轻微缩放弹萌 0.6→1.06→1.00（cubic-bezier(.34,1.56,.64,1)）；叶影 12s 缓慢平移\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.2s｜Hook 切入：暖阳木桌上叶影轻晃，弹出简短痛点问句「总忍不住刷手机？」随后自然淡出切入清晨阳光\n- 2.2–5.8s｜主屏揭示：炭黑居中挖孔直屏 Android 手机稳稳落位，屏内 25:00 翠绿进度圆环与小树苗干净就位\n- 5.8–10.2s｜成长反馈：点击「PLANT」胶囊键，圆环顺滑推进，中央小树苗由嫩芽轻柔舒展成挺拔枝叶；右侧依次滑出「45m」「DAY 7」两枚磨砂透明微卡（mo-stagger-up）\n- 10.2–13.0s｜场景收束：简短展示本周专注森林/屏幕限额看板，传递「轻松坚持、看得见积累」的正向情绪\n- 13.0–15.0s｜结尾定格：手机柔和居中微收，翠绿 PLANT / 立即体验胶囊按钮停留 ≥2s\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（真实专注计时器截图）、Slot-B（应用限额/专注统计周报截图）、Slot-C（本地化主标题、时长标签与按钮文案）\n- 音效：明亮温暖的木吉他/轻快尤克里里 BGM（88 BPM），种下树苗配柔和雨林水滴「叮」与泥土沙沙微拟音\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（概念样图为 Android 居中挖孔直屏，投 iOS 须改为对应灵动岛外观）\n- 严禁承诺「治疗手机成瘾/医学专注改善/100%自律/永久免费」等夸大用语，仅表达时间管理与专注辅助工具体验\n- 真实录屏保持正面清晰可读，叶影不可遮挡核心计时数字",
+        "imagePrompt": "Vertical 9:16 bright natural daylight flat-lay poster inspired by Forest focus app visual identity. Sunlit warm cream wooden desk (#F7F4EB) with delicate dappled green leaf shadows, small ceramic pot with a tiny real sprout softly blurred in the upper left corner. Centered sleek modern flat punch-hole Android smartphone displaying a serene cream focus timer UI (#F9FBF7): sage-to-emerald circular progress ring (#4FA36B / #235D3A) framing a minimal flat-illustrated green growing sapling on a small soil mound (#C49A6C), bold numeral '25:00', caption 'FOCUS', and emerald pill button 'PLANT'. Two clean translucent glass micro-cards beside the phone reading '45m' and 'DAY 7'. Airy calm editorial photography, zero gibberish, no watermark.",
+        "videoPrompt": "按「Forest · 日光森林专注成长（ref-forest-focus-270102）」风格制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 严格锁定 #F7F4EB / #F9FBF7 / #4FA36B / #235D3A / #C49A6C 色板，禁止混入暗黑科技底色。\n2. 动效组合：mo-progress-fill、mo-spring-pop、mo-stagger-up；术语：lt-dappled、lt-soft-shadow、cam-slow-drift、rh-hold。\n3. 三尺寸独立构图：9:16 上方盆栽叶影留白 + 居中直屏 + 右侧双微卡；16:9 左 46% 大字卖点与微卡矩阵 + 右 54% 高清直屏；1:1 居中直屏与盆栽叶影对角平衡。\n4. 进度环 dashoffset、叶影偏移与小树苗生长比例必须全部由 renderAt(t) 确定性计算，禁止实时时钟。\n5. 手机外观严格匹配当前投放系统（Android 居中挖孔直屏 / iOS 灵动岛）。",
+        "codeSnippet": ":root{--desk:#F7F4EB;--screen:#F9FBF7;--green:#4FA36B;--pine:#235D3A;--soil:#C49A6C}\n.fr-ring{fill:none;stroke:var(--green);stroke-width:10;stroke-linecap:round}\n.fr-chip{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid rgba(35,93,58,.12);border-radius:12px;padding:8px 14px;color:var(--pine)}\n/* renderAt(t) */\nconst p = Math.min(1, Math.max(0, (t - 0.5) / 4.0));\nring.style.strokeDashoffset = String(circumference * (1 - p));\nsprout.style.transform = `scale(${0.65 + 0.35 * (1 - Math.pow(1 - p, 3))})`;"
+      }
+    },
+    {
+      "id": "ref-komoot-trail-270102",
+      "title": "Komoot · 户外观测海拔水印图（水印相机深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 21,
+      "products": [
+        "watermark"
+      ],
+      "url": "https://www.komoot.com/",
+      "image": "assets/research_270102_34.jpg",
+      "summary": "拆解欧洲顶流户外路线规划平台 Komoot 的通透实景信息卡体系：晴空高山草甸作为全画幅无界背景，直屏取景器无缝透出实景山道，底部挂载白透圆角海拔剖面线水印卡与红橙 Highlight 锚点，明快户外、专业可信。",
+      "prompts": {
+        "overview": "【参考对象】Komoot 户外路线规划 App 的海拔剖面线、Highlight 红点与亮绿户外 UI 系统（概念样图 assets/research_270102_34.jpg）\n【适用产品】水印相机（Timestamp Camera）——徒步打卡、户外旅行、工程勘察与实时海拔/时间/地点留档\n\n一、Design & Motion Tokens\n- 色彩体系：晴空背景雾白 #EBF4FB | Komoot 徒步亮绿 #4D8A0C | 深松文字墨绿 #1F3510 | 实景点红橙 #E04F26 | 半透白水印卡 rgba(255,255,255,.88)\n- 字体层级：海报标题 Inter ExtraBold 58px | 水印大时刻/海拔 JetBrains Mono 24px tabular-nums | 小标牌 13px SemiBold 全大写\n- 质感与构图：通透浅景深户外实景直通屏内取景框（画幅一体化窗口感）；底部 16px 大圆角白透卡片内置 SVG 绿色平滑海拔曲线 + 红橙定位针（Highlight Marker）\n- 动效参数：海拔曲线 stroke-dashoffset 1.2s ease-out；定位针弹性落定 scale 0→1.18→1.00；快门白闪 0.10s opacity .82→0\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.2s｜Hook 切入：阳光高山草甸微推（cam-push-in），大字提出户外拍照/巡检缺少时间与海拔记录的真实痛点\n- 2.2–5.5s｜窗口揭示：银白居中挖孔直屏 Android 手机入镜，取景器完美对接背景实景山道，顶部显示 0.5x/1x/2x 清晰变焦标\n- 5.5–9.5s｜水印落印：快门轻响闪白，底部白透圆角水印卡弹出（TRAIL CAM / 14:20 / 1,280 m / 2027-01-02），绿色海拔曲线自左向右顺滑描线并弹出红橙定位针（mo-route-trace + mo-journal-stamp）\n- 9.5–12.8s｜模板快切：左右滑切「徒步海拔 / 工程留档 / 日常时间」3 套高清水印样式，信息始终清晰不遮主体风景\n- 12.8–15.0s｜结尾定格：手机稳居中央，亮绿拍照/立即体验胶囊 CTA 定格 ≥2s\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（目标投放地区真实户外/工地高清实拍图）、Slot-B（真实水印相机 UI 截图）、Slot-C（按国家/地区真实本地化的时间格式、英制/公制海拔单位与地名）\n- 音效：明亮自由的户外独立民谣/轻快打击乐 BGM（110 BPM），快门配真实相机「咔嚓」，曲线描完配清脆定位「嘀」声\n\n四、投放合规红线\n- 概念样图中的 TRAIL CAM / 14:20 / 1,280 m / 2027-01-02 仅作版式占位，正式投放必须按目标市场真实本地化城市、日期制式与合理海拔数值\n- 严禁出现「100%防伪造/法院绝对采信/永久免费」等夸大承诺\n- 严格隔离 iOS/Android 机型外观（当前概念样图为 Android 居中挖孔直屏）",
+        "imagePrompt": "Vertical 9:16 crisp bright outdoor alpine daylight poster inspired by Komoot trail app UI. Softly blurred sunlit green mountain meadow and clear blue limestone ridge background seamlessly aligned with the live camera viewfinder inside a centered sleek modern flat punch-hole Android smartphone. Bottom third of the viewfinder overlays a crisp translucent white rounded watermark card featuring a trail-green (#4D8A0C) elevation sparkline curve, bright red-orange (#E04F26) highlight pin dot, and razor-sharp dark forest metadata 'TRAIL CAM', '14:20', '1,280 m', '2027-01-02'. Clean 0.5x/1x/2x pill above card and white shutter button below. Vibrant fresh outdoor daylight, zero gibberish, no watermark.",
+        "videoPrompt": "按「Komoot · 户外观测海拔水印图（ref-komoot-trail-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #EBF4FB / #4D8A0C / #1F3510 / #E04F26 色板，保持户外日光清透明亮感。\n2. 动效组合：mo-route-trace、mo-number-roll、mo-stagger-up；术语：cam-push-in、lt-soft-shadow、rh-beat-sync、rh-hold。\n3. 三尺寸独立构图：9:16 全屏山野背景贯穿居中直屏与底部海拔水印卡；16:9 左 44% 清晰大字与放大海拔曲线徽章 + 右 56% 高清直屏取景；1:1 居中直屏叠加微缩海拔卡片。\n4. 正式投放须按地区本地化日期格式与公/英制海拔单位，严禁夸大防伪承诺。\n5. 曲线 stroke-dashoffset、定位针弹性缩放与快门闪光全部由 renderAt(t) 确定性驱动。",
+        "codeSnippet": ":root{--trail:#4D8A0C;--forest:#1F3510;--pin:#E04F26;--card:rgba(255,255,255,.90)}\n.km-wm{background:var(--card);backdrop-filter:blur(12px);border-radius:16px;padding:14px 18px;color:var(--forest);box-shadow:0 10px 24px rgba(31,53,16,.12)}\n.km-elev{fill:none;stroke:var(--trail);stroke-width:3;stroke-linecap:round}\n/* renderAt(t) */\nconst p = Math.min(1, Math.max(0, (t - 0.8) / 1.2));\nelevPath.style.strokeDashoffset = String(len * (1 - p));"
+      }
     }
     ];
 
@@ -5668,6 +6166,22 @@ window.renderAt = t => {
         "动效：mo-polaroid-eject 相纸吐出显影、mo-generative-orbit 生成式几何声波环",
         "术语：lt-instant-develop 即时显影渐明、rh-breath-cadence 呼吸节拍律动",
         "样图：assets/research_270102_25–30.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并逐张审图通过）"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "title": "【2027-01-02｜第21期｜视觉动效定时调研】",
+      "summary": "第 21 期定时调研（轮换全新来源：Swatch、Forest、The Gray Muse 珐琅徽章趋势、Komoot、Substack、Poolsuite / David Hockney 泳池美学；全亮彩专场：6/6 均为亮色/彩色/撞色/日光工艺，batch: 21，网页自动为本期亮起「新」角标并取消第 20 期角标）：新增 4 套视觉风格 + 2 条 S 级生产级深拆 + 2 个可运行动效积木 + 2 条运镜/光影术语，覆盖全部 6 款产品。",
+      "items": [
+        "sty-swatch-pop 斯沃琪波普·亮彩机械表盘（点击器，9:16 样图参考/实际投放 16:9）",
+        "ref-forest-focus-270102 Forest·日光森林专注成长（屏幕控制，生产级深拆）",
+        "sty-enamel-keepsake 珐琅纪念徽章·柔粉烫金饰卡（情侣倒数日）",
+        "ref-komoot-trail-270102 Komoot·户外观测海拔水印图（水印相机，生产级深拆）",
+        "sty-substack-editorial 独立专栏·暖橙出版提词稿（提词器）",
+        "sty-hockney-pool 霍克尼泳池·日光碧波水花（扬声器清洁）",
+        "动效：mo-clock-tick 机械表针咔嗒跳格、mo-enamel-sheen 珐琅金边流光扫过",
+        "术语：lt-pool-caustics 泳池焦散波光网、cam-tilt-card 卡片微倾迎光转",
+        "样图：assets/research_270102_31–36.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并逐张审图通过）"
       ]
     }
     ];
