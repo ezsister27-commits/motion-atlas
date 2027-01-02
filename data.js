@@ -4687,6 +4687,406 @@ ${s.css || ""}`;
       },
       "image": "assets/research_270102_42.jpg",
       "css": ".fl-glass{background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 6px,rgba(72,196,207,.16) 6px 12px);backdrop-filter:blur(10px)}.fl-cta{background:#1E5EFF;color:#fff;border-radius:999px}"
+    },
+    {
+      "id": "sty-lofree-dotkey",
+      "name": "复古圆点键 · 奶茶机械数字盘",
+      "en": "Lofree Dot Mechanical Pastel",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 23,
+      "products": [
+        "clicker",
+        "prompter"
+      ],
+      "palette": [
+        {
+          "hex": "#F5EFE6",
+          "role": "暖奶茶奶油纸底"
+        },
+        {
+          "hex": "#7C9070",
+          "role": "开心果鼠尾草绿键帽"
+        },
+        {
+          "hex": "#D96B43",
+          "role": "复古陶土橙开始键"
+        },
+        {
+          "hex": "#2C2420",
+          "role": "深焙咖啡墨主字"
+        },
+        {
+          "hex": "#C9A46B",
+          "role": "香槟黄铜旋钮点缀"
+        }
+      ],
+      "fonts": "几何粗无衬线主标题（Inter / Segoe UI 700–800，字距 -0.02em）搭配清晰等宽数字（tabular-nums）呈现间隔毫秒数与执行次数",
+      "texture": "暖奶茶桌面柔光漫反射 + 哑光复古圆形机械键帽（凹面触感 + 柔和投影）+ 细拉丝香槟黄铜旋钮，营造温暖治愈的工业文具美学",
+      "phone": "Android 居中挖孔直屏正面平放居中，浅奶油极简 UI 呈现 1/2 鼠尾草绿点击目标圆环、200ms/x20 参数胶囊与陶土橙 START 按钮",
+      "layout": {
+        "v": "上 1/4 眉标与三段式短口号大字，下 3/4 奶茶底俯拍居中直屏手机与四周散落圆点键帽（点击器样图仅作视觉参考，实投严格仅做 16:9）",
+        "h": "左 42% 大字标题与真实可交互参数键帽阵列，右 58% Android 横/竖屏实拍演示与黄铜旋钮呼应（点击器主力投放构图）",
+        "s": "手机居中占据视觉核心，左右四角对称布置鼠尾草绿/陶土橙圆点键帽增强机械节奏"
+      },
+      "timeline": [
+        [
+          "0.0–1.8s",
+          "晨光斜影轻扫奶茶桌面，三枚圆点键帽依次按压弹起（mo-squishy-press），标题「TAP. SET. FLOW.」利落落位"
+        ],
+        [
+          "1.8–4.8s",
+          "Android 居中挖孔直屏稳稳入镜，点击目标圆环 1/2 随键帽按压同步点亮波纹（mo-tap-ripple）"
+        ],
+        [
+          "4.8–10.5s",
+          "演示设定点击间隔 200ms 与重复次数 x20，黄铜旋钮刻度感轻转同步滚动参数数字（mo-crank-counter）"
+        ],
+        [
+          "10.5–13.0s",
+          "展示暂停/保存配置等实用工具流程，严格规避游戏/金币/社媒暗示"
+        ],
+        [
+          "13.0–15.0s",
+          "陶土橙 START 胶囊键按压定格，产品图标与名称停留 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-squishy-press",
+        "mo-tap-ripple",
+        "mo-crank-counter",
+        "mo-stagger-up"
+      ],
+      "terms": [
+        "cam-overhead-flatlay",
+        "lt-soft-shadow",
+        "lt-brushed-metal",
+        "rh-hold"
+      ],
+      "avoid": "点击器实际投放严格仅做 16:9 横版；严禁任何游戏外挂、领金币、社媒刷赞暗示；键帽配色保持低饱和奶茶暖系，避免做成高饱和霓虹电竞风。",
+      "summary": "借鉴 Lofree 复古圆点机械数字盘美学：暖奶茶底色 + 鼠尾草绿/陶土橙哑光圆形键帽 + 拉丝黄铜旋钮，把自动化点击工具做出温暖可触的桌面文具高级感。",
+      "scenes": "点击器 16:9 差异化暖系主视觉、提词器外接蓝牙翻页演示、效率工具轻复古投放",
+      "imgDesc": "Vertical 9:16 studio commercial mobile app key visual on warm milk-tea cream backdrop (#F5EFE6) with morning daylight shadows. Eyebrow 'AUTO CLICKER' and headline 'TAP. SET. FLOW.' Centered flat-screen punch-hole Android smartphone showing clean cream UI ('AUTO CLICK', sage targets '1' & '2', pills '200ms' & 'x20', terracotta 'START' button), surrounded by matte round mechanical dot keycaps in sage green (#7C9070), cream, terracotta orange (#D96B43), and a brushed champagne-brass knob (#C9A46B).",
+      "source": {
+        "name": "Lofree Digit Calculator & Mechanical Design",
+        "url": "https://www.lofree.co/"
+      },
+      "preview": {
+        "bg": "#F5EFE6",
+        "ink": "#2C2420",
+        "label": "DOTKEY · 200ms",
+        "title": "TAP. SET.",
+        "sub": "奶茶圆点键 · 鼠尾草绿 × 陶土橙",
+        "ctaText": "START",
+        "cta": "background:#D96B43;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FAF7F2;border:1.5px solid #2C2420;border-radius:18px;color:#7C9070;box-shadow:0 12px 26px rgba(44,36,32,.14)",
+        "font": "display",
+        "deco": "dots",
+        "dc": "rgba(124,144,112,.14)"
+      },
+      "image": "assets/research_270102_43.jpg",
+      "css": ".lf-desk{background:var(--c1);color:var(--c4)}.lf-cap{border-radius:50%;background:var(--c2);box-shadow:inset 0 2px 3px rgba(255,255,255,.38),0 6px 12px rgba(44,36,32,.18)}.lf-cta{background:var(--c3);color:#fff;border-radius:999px}"
+    },
+    {
+      "id": "sty-bando-retro",
+      "name": "复古波浪格 · 活力多巴胺手账",
+      "en": "ban.do Retro Checkerboard Planner",
+      "category": "高燃排版",
+      "tier": "A",
+      "date": "2027-01-02",
+      "batch": 23,
+      "products": [
+        "couple",
+        "watermark"
+      ],
+      "palette": [
+        {
+          "hex": "#FFF9EE",
+          "role": "奶油手账纸白底"
+        },
+        {
+          "hex": "#F26B9E",
+          "role": "甜樱桃粉棋盘格"
+        },
+        {
+          "hex": "#FFD84D",
+          "role": "阳光向日葵黄格纹"
+        },
+        {
+          "hex": "#2E6BF5",
+          "role": "电光钴蓝内凹花框"
+        },
+        {
+          "hex": "#6B1F43",
+          "role": "深树莓莓果粗标题"
+        }
+      ],
+      "fonts": "圆润饱满粗黑展示字体（Fredoka / Rounded Bold 风格）写大天数与标题，内卡辅字使用清晰圆体无衬线",
+      "texture": "边缘粉黄双色棋盘格画框 + 钴蓝复古内凹角门票细线 + 哑光白边模切贴纸（小雏菊、星芒、波浪飘带），元气明快、情绪价值拉满",
+      "phone": "Android 居中挖孔直屏居中贴合奶油手账底板，屏幕呈现大字 365 DAYS、双人极简手绘头像、爱心图标与 Next Date · Apr 12 卡片",
+      "layout": {
+        "v": "粉黄棋盘格全周包边，内框上方粗莓果标题，居中直屏手机，四周错落 4–5 枚白边模切贴纸",
+        "h": "左 46% 复古花框主标题与贴纸日历角标，右 54% 手机居中展示倒数天数与小组件切换",
+        "s": "缩减棋盘格宽度保持内部宽敞，大字标题压上沿，手机居中突出 365 DAYS 核心数字"
+      },
+      "timeline": [
+        [
+          "0.0–1.8s",
+          "粉黄棋盘格边框向四周铺开，钴蓝复古内凹角细框由 SVG 描线绘出（mo-stroke-draw）"
+        ],
+        [
+          "1.8–4.8s",
+          "标题「COUNT EVERY JOY」与 Android 直屏轻快弹入（mo-spring-pop），小雏菊与星芒贴纸错峰落位"
+        ],
+        [
+          "4.8–10.2s",
+          "365 天纪念日数字快速滚动定格（mo-number-roll），演示添加下一个纪念日与桌面小组件"
+        ],
+        [
+          "10.2–13.0s",
+          "丝带贴纸轻拂换出甜蜜日程提醒列表"
+        ],
+        [
+          "13.0–15.0s",
+          "莓果色标题与粉黄棋盘格全画面欢快定格 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-spring-pop",
+        "mo-stroke-draw",
+        "mo-number-roll",
+        "mo-orbit"
+      ],
+      "terms": [
+        "rh-beat-sync",
+        "cam-tilt-card",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "棋盘格只做外边框装饰，切勿铺满屏幕核心文案后方影响阅读；贴纸数量控制在 4–6 枚避免凌乱；实投时日期与头像须支持多地区本地化。",
+      "summary": "借鉴 ban.do 乐观多巴胺文具美学：粉黄双色棋盘格边框 + 钴蓝复古内凹票框 + 甜莓圆体大字与白边贴纸，把情侣倒数日做出扑面而来的欢快仪式感。",
+      "scenes": "情侣倒数日节日/周年投放、年轻人生活记录 App、亮彩多巴胺高点击首帧",
+      "imgDesc": "Vertical 9:16 cheerful retro checkerboard stationery planner key visual on warm cream paper (#FFF9EE) framed by pink (#F26B9E) and sunny yellow (#FFD84D) checkerboard borders and electric cobalt (#2E6BF5) notched retro inner line. Bold deep-berry (#6B1F43) headline 'COUNT EVERY JOY' and eyebrow 'COUPLE DAYS'. Centered flat punch-hole Android smartphone displaying 'Couple Countdown', '365 DAYS', two minimal couple avatars with pink heart, and 'Next Date · Apr 12' card. Matte die-cut daisy, sparkle, and ribbon stickers around edges.",
+      "source": {
+        "name": "ban.do Playful Stationery & Planner Aesthetic",
+        "url": "https://www.bando.com/"
+      },
+      "preview": {
+        "bg": "repeating-conic-gradient(#F26B9E 0 25%,#FFD84D 0 50%) 0 0/22px 22px",
+        "ink": "#6B1F43",
+        "label": "COUPLE · 365d",
+        "title": "JOYFUL.",
+        "sub": "粉黄棋盘格 × 钴蓝复古花框",
+        "ctaText": "COUNT",
+        "cta": "background:#2E6BF5;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFF9EE;border:2px solid #2E6BF5;border-radius:16px;color:#6B1F43;box-shadow:0 10px 22px rgba(107,31,67,.20)",
+        "font": "display",
+        "deco": "dots",
+        "dc": "rgba(255,255,255,.22)"
+      },
+      "image": "assets/research_270102_45.jpg",
+      "css": ".bd-frame{background:var(--c1);border:3px solid var(--c4);border-radius:18px;box-shadow:0 0 0 12px var(--c2)}.bd-title{color:var(--c5);font-weight:800}.bd-checker{background:repeating-conic-gradient(var(--c2) 0 25%,var(--c3) 0 50%) 0 0/24px 24px}"
+    },
+    {
+      "id": "sty-bear-editorial",
+      "name": "温暖红石墨 · 极简书稿提词纸",
+      "en": "Bear Red Graphite Editorial",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 23,
+      "products": [
+        "prompter",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#FCFAF7",
+          "role": "棉白书稿稿纸底"
+        },
+        {
+          "hex": "#CC4541",
+          "role": "朱红石墨强调线"
+        },
+        {
+          "hex": "#FBE8E7",
+          "role": "柔粉当前行高亮带"
+        },
+        {
+          "hex": "#2E2E30",
+          "role": "墨灰清晰正文"
+        },
+        {
+          "hex": "#9C9895",
+          "role": "暖铅灰辅助横格"
+        }
+      ],
+      "fonts": "人文衬线大标题（Georgia / Charter / Source Serif）配极易扫读的洁净无衬线口播正文，底部语速读数使用等宽数字",
+      "texture": "棉白信笺微细横线格纹 + 清晨斜窗柔和光影 + 一支钢笔尖与折叠手卡边缘探入，温润克制、阅读零疲劳",
+      "phone": "Android 居中挖孔直屏居中放置，屏内极简提词界面以柔粉底带 + 左侧朱红竖条精准标记当前正在朗读的口播行，底部显示 120 WPM 与朱红播放键",
+      "layout": {
+        "v": "上 1/4 朱红眉标与衬线优雅大标题，下 3/4 棉白横格底居中直屏手机，右下角探出钢笔与卡片边角",
+        "h": "左 42% 衬线大字与语速说明卡，右 58% 放大展示清晰可读的提词台词与朱红竖条跟随滚动",
+        "s": "手机居中突出柔粉高亮行特写，顶部简洁衬线短标，左右留出充足呼吸棉白"
+      },
+      "timeline": [
+        [
+          "0.0–1.8s",
+          "清晨窗影缓缓铺上棉白横格稿纸，朱红竖条自上而下利落绘出（mo-stroke-draw），标题柔和淡入"
+        ],
+        [
+          "1.8–4.8s",
+          "Android 直屏平稳呈现，三行大字口播稿排布清晰舒适，对比度极高"
+        ],
+        [
+          "4.8–10.5s",
+          "柔粉高亮带与朱红左书签条平滑下移切换当前句（mo-marker-highlight），底部 120 WPM 可调语速顺滑演示"
+        ],
+        [
+          "10.5–13.0s",
+          "轻点朱红播放键，展示悬浮录屏与字号无级调节的安静高效感"
+        ],
+        [
+          "13.0–15.0s",
+          "钢笔与书稿静谧收框，主标题与 CTA 稳停 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-marker-highlight",
+        "mo-blur-in",
+        "mo-stroke-draw",
+        "mo-stagger-up"
+      ],
+      "terms": [
+        "lt-dappled",
+        "cam-push-in",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "避免把提词正文缩得过小或低对比；高亮粉底须保持柔和通透不抢字；严禁承诺「一条过/100%爆款」等夸大口播结果词。",
+      "summary": "借鉴 Apple Design Award 获奖应用 Bear（Red Graphite 经典主题）的治愈写作气质：棉白横格书稿 + 朱红竖条书签 + 柔粉当前行高亮，打造不刺眼、极易跟读的高级提词视觉。",
+      "scenes": "提词器知识博主/教育口播向投放、温和知性创作者效率短片、屏幕控制护眼阅读模式",
+      "imgDesc": "Vertical 9:16 warm minimalist editorial writing-paper mobile app key visual on soft cotton off-white ruled paper (#FCFAF7) with calm window daylight shadows. Vermilion eyebrow 'TELEPROMPTER' and charcoal serif headline 'SPEAK WITH EASE'. Centered flat punch-hole Android smartphone displaying readable dark-charcoal script lines where the active middle line is highlighted by a soft blush-pink band (#FBE8E7) and left vermilion cue bar (#CC4541), plus bottom '120 WPM' and red play button. Subtle fountain pen nib and folded cream card peek at bottom corner.",
+      "source": {
+        "name": "Bear App · Red Graphite Writing Aesthetic",
+        "url": "https://bear.app/"
+      },
+      "preview": {
+        "bg": "#FCFAF7",
+        "ink": "#2E2E30",
+        "label": "EDITOR · 120 WPM",
+        "title": "Speak Ease.",
+        "sub": "棉白横格稿纸 · 朱红石墨书签",
+        "ctaText": "READ",
+        "cta": "background:#CC4541;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFFFFF;border:1.5px solid #2E2E30;border-radius:16px;color:#CC4541;box-shadow:0 12px 26px rgba(46,46,48,.12)",
+        "font": "serif",
+        "deco": "grid",
+        "dc": "rgba(156,152,149,.16)"
+      },
+      "image": "assets/research_270102_47.jpg",
+      "css": ".br-paper{background:repeating-linear-gradient(180deg,transparent 0 27px,rgba(156,152,149,.18) 28px),var(--c1)}.br-cue{background:var(--c3);border-left:4px solid var(--c2);color:var(--c4);padding:8px 14px}"
+    },
+    {
+      "id": "sty-devialet-acoustic",
+      "name": "深海香槟声压波 · 雕塑声学（本期唯一暗色）",
+      "en": "Devialet Sculptural Sonic Wave",
+      "category": "暗场科技",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 23,
+      "products": [
+        "cleaner",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#0A1120",
+          "role": "深海曜黑曜蓝背景"
+        },
+        {
+          "hex": "#D9B675",
+          "role": "香槟流金金属轮廓光"
+        },
+        {
+          "hex": "#38D9E8",
+          "role": "电光水青声压波纹"
+        },
+        {
+          "hex": "#EDF1F7",
+          "role": "拉丝银白主标题"
+        },
+        {
+          "hex": "#1B2840",
+          "role": "深钢蓝次级环境光"
+        }
+      ],
+      "fonts": "挺拔利落现代几何无衬线（Inter 700–800，略收紧字距），频率 165 Hz 使用精准等宽 tabular-nums 呈现",
+      "texture": "深海曜蓝建筑级暗场 + 香槟金与电光水青双色金属轮廓光 + 手机两侧对称炸裂的透明声波水浪与悬停微水珠，兼具奢华硬件工业感与物理真实力道",
+      "phone": "Android 居中挖孔直屏哑光枪灰边框居中，屏内同心发光双色声压环围绕大字 165 Hz / WATER EJECT / ACTIVE 状态胶囊",
+      "layout": {
+        "v": "上 1/4 银白利落大标题与眉标，下 3/4 居中直屏四周对称绽放水青声波环与悬停水珠",
+        "h": "左 42% 深海大字标题与频率读数，右 58% 横向对称声压冲击波环包裹手机特写",
+        "s": "手机居中强化双色发光圆形声压环，四角保留深海留白凸显金属高光"
+      },
+      "timeline": [
+        [
+          "0.0–1.8s",
+          "深海曜蓝背景中香槟金细环微亮，银白大字「CLEAR THE SOUND」沉稳推入（cam-push-in）"
+        ],
+        [
+          "1.8–4.8s",
+          "Android 直屏轮廓被双色金属光勾亮（lt-rim），165 Hz 读数滚动就位（mo-number-roll）"
+        ],
+        [
+          "4.8–10.5s",
+          "点击触发 ACTIVE 排水脉冲，水青同心声压波向外爆裂扩散（mo-cymatics-pulse），微水珠沿轨道溅散飞离（mo-offset-orbit）"
+        ],
+        [
+          "10.5–13.0s",
+          "切换柔和除尘/音频检测波形，展示理性物理原理"
+        ],
+        [
+          "13.0–15.0s",
+          "声波收束至静谧金色圆环，CTA 与品牌名停稳 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-cymatics-pulse",
+        "mo-offset-orbit",
+        "mo-number-roll",
+        "mo-tap-ripple"
+      ],
+      "terms": [
+        "lt-caustic-rim",
+        "lt-rim",
+        "cam-push-in",
+        "rh-hold"
+      ],
+      "avoid": "严禁出现「100%排出/彻底修复进水主板」等违规承诺，仅表达低频声波辅助振动排出扬声器孔表面水珠；本期仅此 1 条暗色，避免批量暗黑同质化。",
+      "summary": "本期唯一暗色备选：借鉴法国声学雕塑品牌 Devialet（帝瓦雷 Phantom）工业光影，深海曜蓝暗底 + 香槟金/电光水青双色发光声压环与悬停飞溅水珠，质感媲美高端音频硬件发布会。",
+      "scenes": "扬声器清洁高端声学科技感投放、音频硬件联感开场片、夜间强对比高冲击首帧",
+      "imgDesc": "Vertical 9:16 sculptural luxury acoustic engineering mobile app key visual on deep abyssal obsidian-navy background (#0A1120). Crisp silver-white headline 'CLEAR THE SOUND' and eyebrow 'SPEAKER CLEANER'. Centered flat punch-hole Android smartphone with brushed gunmetal frame displaying a luminous circular pressure-wave ring in champagne gold (#D9B675) and aqua cyan (#38D9E8), '165 Hz', 'WATER EJECT', and 'ACTIVE' pill. Symmetrical translucent cyan sonic shockwaves and suspended micro water droplets rim-lit by champagne gold surround the device.",
+      "source": {
+        "name": "Devialet Phantom Sculptural Acoustics",
+        "url": "https://www.devialet.com/"
+      },
+      "preview": {
+        "bg": "radial-gradient(60% 50% at 50% 60%,rgba(56,217,232,.28),rgba(217,182,117,.14) 45%,transparent 75%),#0A1120",
+        "ink": "#EDF1F7",
+        "label": "SONIC · 165 Hz",
+        "title": "Clear Sound.",
+        "sub": "深海曜蓝 · 香槟金水青声压波",
+        "ctaText": "ACTIVE",
+        "cta": "background:linear-gradient(90deg,#D9B675,#38D9E8);color:#0A1120;border-radius:999px;font-weight:800",
+        "phone": "background:#0F172A;border:1.5px solid #D9B675;border-radius:18px;color:#38D9E8;box-shadow:0 0 28px rgba(56,217,232,.35)",
+        "font": "display",
+        "deco": "spot",
+        "dc": "rgba(56,217,232,.22)"
+      },
+      "image": "assets/research_270102_48.jpg",
+      "css": ".dv-stage{background:radial-gradient(circle at 50% 58%,rgba(56,217,232,.22),transparent 58%),var(--c1)}.dv-ring{border:2px solid var(--c2);box-shadow:0 0 24px rgba(56,217,232,.55),inset 0 0 20px rgba(217,182,117,.35);border-radius:50%}"
     }
     ];
   styles.forEach(s => { s.prompts = Object.assign(buildStylePrompts(s), s.prompts || {}); });
@@ -5091,6 +5491,32 @@ ${s.css || ""}`;
       "html": "<div class=\"mo-fluted-refract\"><i class=\"mo-fluted-refract-orb\"></i><span class=\"mo-fluted-refract-ring\"></span><div class=\"mo-fluted-refract-ribs\"></div><b class=\"mo-fluted-refract-tag\">165 Hz</b></div>",
       "css": ".mo-fluted-refract{position:relative;width:220px;height:122px;background:#F4F6F8;border:1px solid #DCE1E7;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.mo-fluted-refract-orb{position:absolute;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#48C4CF 0%,#1E5EFF 58%,transparent 74%);filter:blur(12px);opacity:.78;animation:mo-fluted-refract-drift 4s ease-in-out infinite}.mo-fluted-refract-ring{position:absolute;width:64px;height:64px;border-radius:50%;border:2px solid rgba(30,94,255,.55);animation:mo-fluted-refract-pulse 2.2s ease-out infinite}.mo-fluted-refract-ribs{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.58) 0 3px,rgba(255,255,255,.06) 3px 8px,rgba(24,34,48,.08) 8px 10px);backdrop-filter:blur(2px);pointer-events:none}.mo-fluted-refract-tag{position:relative;z-index:2;font:700 12px/1 'JetBrains Mono',monospace;color:#182230;background:rgba(255,255,255,.88);padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(24,34,48,.12)}@keyframes mo-fluted-refract-drift{0%,100%{transform:translateX(-34px)}50%{transform:translateX(34px)}}@keyframes mo-fluted-refract-pulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.65);opacity:0}}",
       "gsap": "// renderAt(t) 确定性写法：\nconst x = -34 * Math.cos((t / 4) * Math.PI * 2);\norb.style.transform = `translateX(${x.toFixed(2)}px)`;\nconst p = (t % 2.2) / 2.2;\nring.style.transform = `scale(${(0.55 + 1.1 * p).toFixed(3)})`;\nring.style.opacity = String((1 - p).toFixed(3));"
+    },
+    {
+      "id": "mo-offset-orbit",
+      "name": "路径曲线巡航",
+      "category": "强调",
+      "date": "2027-01-02",
+      "batch": 23,
+      "summary": "基于现代浏览器原生 CSS Motion Path（offset-path + offset-distance）技术（参考 Codrops）：发光太阳点或微水珠严格贴合任意自定义 SVG 贝塞尔弧线匀速或缓动巡航，无需手算三角坐标即可做出丝滑轨迹。",
+      "params": "offset-path: path('M 22 92 Q 110 8 198 92') · offset-distance 0%→100% · 3.4s cubic-bezier(.4,0,.2,1) · 兼容 renderAt(t) 直接插值百分比",
+      "use": "屏幕控制金色时刻太阳弧进度、点击器自动路径轨迹演示、扬声器声波水珠飞离轨道、旅行水印航线动画",
+      "html": "<div class=\"mo-offset-orbit\"><svg viewBox=\"0 0 220 122\" class=\"mo-offset-orbit-svg\"><path d=\"M 24 94 Q 110 14 196 94\" fill=\"none\" stroke=\"rgba(245,166,35,.32)\" stroke-width=\"3\" stroke-dasharray=\"5 5\"/><path d=\"M 24 94 Q 110 14 196 94\" fill=\"none\" stroke=\"#F5A623\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg><span class=\"mo-offset-orbit-dot\"></span><em class=\"mo-offset-orbit-label\">18:00 Sunset</em></div>",
+      "css": ".mo-offset-orbit{position:relative;width:220px;height:122px;border-radius:12px;background:linear-gradient(180deg,#E8F3FA 0%,#FBF2DF 70%,#FAD8B6 100%);border:1px solid #EBD7BE;overflow:hidden}.mo-offset-orbit-svg{position:absolute;inset:0;width:100%;height:100%}.mo-offset-orbit-dot{position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:#F5A623;border:2.5px solid #FFFFFF;box-shadow:0 0 14px rgba(245,166,35,.85);offset-path:path('M 24 94 Q 110 14 196 94');offset-distance:0%;animation:mo-offset-orbit-move 3.4s ease-in-out infinite alternate}.mo-offset-orbit-label{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font:700 11px/1 Inter,sans-serif;font-style:normal;color:#2B2926;background:rgba(255,255,255,.78);padding:5px 10px;border-radius:999px}@keyframes mo-offset-orbit-move{from{offset-distance:0%}to{offset-distance:100%}}",
+      "gsap": "// renderAt(t) 确定性写法（直接驱动 offset-distance）：\nconst u = (t % 6.8) / 3.4;\nconst raw = u <= 1 ? u : 2 - u;\nconst ease = 0.5 - 0.5 * Math.cos(raw * Math.PI);\ndot.style.offsetDistance = `${(ease * 100).toFixed(2)}%`;"
+    },
+    {
+      "id": "mo-stroke-draw",
+      "name": "SVG 描线自绘",
+      "category": "入场",
+      "date": "2027-01-02",
+      "batch": 23,
+      "summary": "经典且极具手作仪式感的矢量线条自绘技法（Codrops / SVG 进阶规范）：通过控制 stroke-dasharray 与 stroke-dashoffset 从路径总长归零，让复古票框、朱红竖条、心形轮廓或对勾在画面中一笔利落勾勒成型。",
+      "params": "stroke-dasharray = L · stroke-dashoffset: L → 0 · 1.2s power2.out · 支持多层错峰延后 0.15s",
+      "use": "复古票框开场绘制、水印相机红标定格框、情侣倒数日心形轮廓、提词器朱红书签线入场",
+      "html": "<div class=\"mo-stroke-draw\"><svg viewBox=\"0 0 220 122\" class=\"mo-stroke-draw-svg\"><rect x=\"18\" y=\"14\" width=\"184\" height=\"94\" rx=\"14\" fill=\"none\" stroke=\"#2E6BF5\" stroke-width=\"2.5\" pathLength=\"100\" class=\"mo-stroke-draw-frame\"/><path d=\"M 88 62 L 104 78 L 136 44\" fill=\"none\" stroke=\"#CC4541\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"100\" class=\"mo-stroke-draw-check\"/></svg></div>",
+      "css": ".mo-stroke-draw{position:relative;width:220px;height:122px;border-radius:12px;background:#FCFAF7;border:1px solid #E8E2D9;display:flex;align-items:center;justify-content:center;overflow:hidden}.mo-stroke-draw-svg{width:100%;height:100%}.mo-stroke-draw-frame{stroke-dasharray:100;stroke-dashoffset:100;animation:mo-stroke-draw-go 2.8s cubic-bezier(.22,1,.36,1) infinite}.mo-stroke-draw-check{stroke-dasharray:100;stroke-dashoffset:100;animation:mo-stroke-draw-ok 2.8s cubic-bezier(.22,1,.36,1) infinite}@keyframes mo-stroke-draw-go{0%{stroke-dashoffset:100;opacity:.3}45%,82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@keyframes mo-stroke-draw-ok{0%,30%{stroke-dashoffset:100}62%,82%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}",
+      "gsap": "// renderAt(t) 确定性写法（SVG 需设置 pathLength='100'）：\nconst pFrame = Math.min(1, Math.max(0, t / 0.8));\nframe.style.strokeDashoffset = String(((1 - (1 - Math.pow(1 - pFrame, 3))) * 100).toFixed(2));\nconst pCheck = Math.min(1, Math.max(0, (t - 0.5) / 0.5));\ncheck.style.strokeDashoffset = String(((1 - pCheck) * 100).toFixed(2));"
     }
     ];
 
@@ -5294,6 +5720,30 @@ ${s.css || ""}`;
       "prompt": "calm horizontal horizon tracking glide following a smooth ocean-blue sine curve while a glowing amber sun anchor dot travels serenely along the crest line",
       "params": "translateX(0→-180px) 线性平滑横移 + 锚点按正弦高度随动；周期 4.5–7.2s，禁止急停急拉",
       "use": "屏幕控制专注时长推进、情绪/睡眠曲线演示、旅行水印轨迹开篇"
+    },
+    {
+      "id": "lt-golden-arc",
+      "name": "太阳弧晨昏渐变",
+      "en": "Solar Arc Ambient Shift",
+      "category": "光影",
+      "date": "2027-01-02",
+      "batch": 23,
+      "summary": "借鉴自然日光追踪应用 Lumy 的环境光色哲学：背景与主光晕随时间进度从晨雾浅金、晴空蔚蓝柔和流转至金色时刻琥珀与暮光珊瑚橙，赋予效率工具呼吸感与时间流逝的诗意。",
+      "prompt": "serene golden-hour atmospheric sky gradient transitioning softly from airy dawn cream (#FBF2DF) and pale sky blue (#7FB3D5) into glowing sunlit amber (#F5A623) and peach coral (#F07C54) halo behind a translucent solar arc curve",
+      "params": "径向太阳光晕 radial-gradient 半径 55–75% · 色温在 3200K–6500K 间平滑插值 · 叠加极低透明度模糊光斑避免生硬色阶断层",
+      "use": "屏幕控制专注/睡眠时段切换、情侣倒数日晨昏纪念日情绪底板、水印相机日出日落标签视觉"
+    },
+    {
+      "id": "cam-aperture-pull",
+      "name": "画廊白边拉镜",
+      "en": "Gallery Frame Pull-Out",
+      "category": "运镜",
+      "date": "2027-01-02",
+      "batch": 23,
+      "summary": "如翻开欧洲摄影画册般极具克制感的揭示运镜：首帧满幅呈现高清实拍微距照片，随后平滑缩小拉远至 78–82%，四周同步收束出 museum-white 纯白宽边与底部等宽 EXIF 参数栏及唯一红点。",
+      "prompt": "refined slow pull-out camera reveal starting from a full-bleed sunlit architectural photograph and smoothly receding to unveil wide warm museum-white gallery matting borders with crisp monospace EXIF metadata and a single crimson dot accent below",
+      "params": "scale: 1.18 → 0.80 · 0.9–1.3s cubic-bezier(.22,1,.36,1) · 外白边 opacity 与 padding 同步展开，收尾留 ≥1.2s 静止观赏",
+      "use": "水印相机画廊级 EXIF 样张揭示、情侣倒数日年度纪念照收束、高端极简品牌片转场"
     }
     ];
 
@@ -6573,6 +7023,46 @@ window.renderAt = t => {
         "videoPrompt": "按「Riverside · 紫光柔雾声控提词间（ref-riverside-studio-270102）」风格制作提词器投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #0F111A / #8B5CF6 / #22C55E / #F8FAFC / #94A3B8 色板，严控紫光饱和度保持高端播客棚气质。\n2. 动效组合：mo-karaoke-fill、mo-eq-bars、mo-blur-in；术语：lt-rim、lt-glow、cam-push-in、rh-hold。\n3. 三尺寸独立构图：9:16 上标题+居中直屏与紫雾背光；16:9 左 42% 标题+电平装饰 + 右 58% 高清直屏口播演示；1:1 居中直屏高亮当前行特写。\n4. 紫雾高亮行位移、绿色呼吸点与声波柱高度全部由 renderAt(t) 确定性驱动。\n5. 手机外观严格匹配当前投放系统（Android 居中挖孔直屏 / iOS 灵动岛）。",
         "codeSnippet": ":root{--bg:#0F111A;--violet:#8B5CF6;--live:#22C55E;--ink:#F8FAFC;--muted:#94A3B8}\n.rv-active{background:rgba(139,92,246,.32);border:1px solid rgba(139,92,246,.45);border-radius:999px;padding:4px 16px;color:var(--ink)}\n.rv-dot{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 10px rgba(34,197,94,.7)}\n/* renderAt(t) */\nconst glow = 0.72 + 0.28 * Math.sin(t * 3.8);\nliveDot.style.opacity = String(glow.toFixed(2));"
       }
+    },
+    {
+      "id": "ref-lumy-golden-270102",
+      "title": "Lumy · 金色时刻太阳弧专注盘（屏幕控制深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 23,
+      "products": [
+        "screen"
+      ],
+      "url": "https://lumy.app/",
+      "image": "assets/research_270102_44.jpg",
+      "summary": "拆解日光追踪标杆 Lumy 的天光美学：晨雾淡金到晴空蔚蓝的自然过渡 + 极简琥珀太阳轨迹弧 + 半透磨砂 Sunset 悬浮卡，把屏幕控制做出跟随昼夜自然光呼吸的温柔松弛感。",
+      "prompts": {
+        "overview": "【参考对象】Lumy（太阳轨迹/金色时刻视觉追踪工具）（概念样图 assets/research_270102_44.jpg）\n【适用产品】屏幕控制（Screen Control）——专注计时、日落休息提醒、柔和戒刷屏时段管理\n\n一、Design & Motion Tokens\n- 色彩体系：晨雾淡金底 #FBF2DF | 晴空蔚蓝顶光 #7FB3D5 | 金色时刻琥珀弧 #F5A623 | 暮光珊瑚橘晕 #F07C54 | 暖炭灰主字 #2B2926 | 半透暖白卡 rgba(255,255,255,.72)\n- 字体层级：主标题 Inter Bold 62px（-0.025em）| 眉标大写 14px Medium | 核心时长 45 min 46px Bold tabular-nums | 悬浮卡 Sunset 18:00 22px SemiBold\n- 质感与构图：通透大气自然光渐变底 + 屏内发光琥珀半圆弧线与圆形太阳滑块 + 屏外右上角轻巧半透磨砂 Sunset 浮卡（严格保持高可读对比）\n- 动效参数：太阳锚点沿 SVG 二次贝塞尔弧线平滑巡航（mo-offset-orbit）；环境天光从浅蓝晨雾向暖琥珀平滑微移（lt-golden-arc）\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.0s｜Hook 切入：柔和晴蓝到晨金光晕缓缓展开，暖炭灰标题「SCREEN CONTROL / FOLLOW YOUR LIGHT」温柔淡入（mo-blur-in）\n- 2.0–5.0s｜主屏揭示：Android 居中挖孔直屏稳稳入镜，居中 45 min 与金色半圆弧线静谧亮起\n- 5.0–10.5s｜核心演示：太阳滑块沿弧线缓缓滑行（mo-offset-orbit），右侧同步浮现半透卡「Sunset 18:00」，示意到达日落时段自动进入 Quiet Mode\n- 10.5–13.0s｜场景过渡：简短切换「晨间专注 / 日落休息」两档柔光色温预览，杜绝压抑暗黑说教感\n- 13.0–15.0s｜结尾定格：太阳光晕柔和稳收，Quiet Mode 胶囊与 CTA 停留 ≥2s\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（真实专注计时截图）、Slot-B（真实定时屏蔽/晚间模式截图）、Slot-C（本地化主标题与时间标签，按目标地区真实格式如 24h/12h 展示）\n- 音效：温暖通透的木吉他/电钢琴轻盈氛围曲（76 BPM），进入 Quiet Mode 配清润风铃轻响\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（当前概念样图为 Android 居中挖孔直屏，投 iOS 须切换对应灵动岛外观）\n- 严禁出现「100%戒瘾/治愈拖延/永久免费」等夸大用语，仅传达顺应自然节律的温柔屏幕时间辅助",
+        "imagePrompt": "Vertical 9:16 commercial mobile app key visual in a serene natural golden-hour solar-arc aesthetic. Smooth sky gradient from dawn cream (#FBF2DF) to sunlit sky blue (#7FB3D5) with glowing amber (#F5A623) and peach coral (#F07C54) halo. Centered flat punch-hole Android smartphone showing minimalist Screen Control focus UI with glowing solar arc curve, 'FOCUS ARC', '45 min', and 'Quiet Mode' pill. Translucent frosted card 'Sunset 18:00' floating beside right edge. Clean charcoal headline 'FOLLOW YOUR LIGHT' and eyebrow 'SCREEN CONTROL'. Zero gibberish.",
+        "videoPrompt": "按「Lumy · 金色时刻太阳弧专注盘（ref-lumy-golden-270102）」风格制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #FBF2DF / #7FB3D5 / #F5A623 / #F07C54 / #2B2926 天光色板。\n2. 动效组合：mo-offset-orbit、mo-blur-in、mo-stagger-up；术语：lt-golden-arc、lt-soft-shadow、rh-hold。\n3. 三尺寸独立构图：9:16 上标题+居中直屏与右上磨砂浮卡；16:9 左 44% 清晰大字与天光色带 + 右 56% 手机直屏；1:1 居中直屏强化金色太阳弧。\n4. 太阳锚点 offset-distance 与背景渐变色温均由 renderAt(t) 确定性驱动，严禁实时定时器。\n5. 手机外观严格匹配当前投放系统（Android 居中挖孔直屏 / iOS 灵动岛）。",
+        "codeSnippet": ":root{--dawn:#FBF2DF;--sky:#7FB3D5;--amber:#F5A623;--coral:#F07C54;--ink:#2B2926}\n.lm-card{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:14px;box-shadow:0 12px 28px rgba(43,41,38,.08)}\n/* renderAt(t) */\nconst p = Math.min(1, Math.max(0, (t - 2) / 8));\nsunOrb.style.offsetDistance = `${(p * 100).toFixed(2)}%`;"
+      }
+    },
+    {
+      "id": "ref-leica-gallery-270102",
+      "title": "Leica · 红标画廊级 EXIF 白边卡（水印相机深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 23,
+      "products": [
+        "watermark"
+      ],
+      "url": "https://leica-camera.com/",
+      "image": "assets/research_270102_46.jpg",
+      "summary": "拆解德系影像标杆 Leica 的极简画廊哲学：暖白博物馆墙面 + 拉丝银铬边框 + 宽幅留白白边相片框 + 底部精准等宽 EXIF 参数栏与唯一克制红点，瞬间拉升水印相机的影像高级感与真实防伪权威感。",
+      "prompts": {
+        "overview": "【参考对象】Leica Camera（德系极简画廊留白与红点标识美学）（概念样图 assets/research_270102_46.jpg，样图中无任何第三方商标文字，仅借鉴其画廊版式比例与红点克制法则）\n【适用产品】水印相机（Timestamp Camera）——旅行摄影打卡、建筑外勤归档、画廊风日期地点防伪成片\n\n一、Design & Motion Tokens\n- 色彩体系：画廊暖白底 #FAF9F7 | 徕卡红点唯一强调 #E2001A | 拉丝银铬机身 #D6D8DC | 深炭墨黑主标 #18181A | 光学中灰辅标 #71717A\n- 字体层级：主标题 Helvetica Neue / Inter 500–600 58px（大留白呼吸感）| 眉标大写 13px 字距 0.16em | EXIF 底部栏 JetBrains Mono 14px tabular-nums（日期 / 时间 / 地点）\n- 质感与构图：极简零装饰画廊墙面 + 柔和架构级微投影 + 宽幅白边相纸包裹晴朗建筑庭院照片 + 唯一一枚小圆红点压住右下角视觉重心\n- 动效参数：首帧满幅实拍微距缓慢缩小拉远收束出宽白边（cam-aperture-pull）；EXIF 参数栏逐字稳落，红点最后轻亮定格\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.2s｜Hook 切入：满幅晴朗建筑实拍轻轻缩小拉远（cam-aperture-pull），暖白画廊宽边平滑展开，「FRAME THE MOMENT」沉静浮现\n- 2.2–5.5s｜主屏揭示：银铬直屏 Android 手机入镜，白边相框底部等宽 EXIF 元数据「2027.01.02 · 14:20 · CITY PLAZA」清晰落位\n- 5.5–10.5s｜功能演示：展示切换 2–3 套极简画廊边框模板、开关 GPS/海拔/时间防伪水印与一键保存成片，每次快门配极微红点闪烁提示\n- 10.5–13.0s｜场景延展：并排两张不同地点实拍白边样张对比，强化归档秩序感\n- 13.0–15.0s｜结尾定格：纯白画廊主卡片 + 唯一红点与简洁 CTA 稳停 ≥2s\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（目标市场真实建筑/街头/外勤清晰照片）、Slot-B（本地化日期格式、时区、地点名称与真实水印界面截图）\n- 音效：克制高级的极简氛围钢琴（84 BPM），快门瞬间配清脆真实的机械金属快门「咔嚓」声\n\n四、投放合规红线\n- 严禁在成片或文案中冒用任何相机品牌商标名或声称官方联名；样图中的日期/时间/地点（2027.01.02 / 14:20 / CITY PLAZA）仅为版式占位，实投须按地区真实本地化并保证手机状态栏时间一致\n- 严格隔离 iOS/Android 机型外观（当前概念样图为 Android 居中挖孔直屏，投 iOS 须改用对应灵动岛外观）",
+        "imagePrompt": "Vertical 9:16 ultra-minimalist European fine-art photography gallery ad poster on warm gallery white matte background (#FAF9F7). Refined dark charcoal (#18181A) grotesque headline 'FRAME THE MOMENT' and muted gray (#71717A) eyebrow 'TIMESTAMP CAMERA'. Centered slim brushed silver-chrome (#D6D8DC) flat punch-hole Android smartphone showing a crisp sunlit architectural courtyard photo inside a wide white gallery matting border; below inside the border sit sharp monospace metadata '2027.01.02  14:20  CITY PLAZA' beside one tiny crimson red dot (#E2001A). Zero brand logos, zero gibberish.",
+        "videoPrompt": "按「Leica · 红标画廊级 EXIF 白边卡（ref-leica-gallery-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #FAF9F7 / #E2001A / #D6D8DC / #18181A / #71717A 画廊极简色板，红点严禁大面积铺开。\n2. 动效组合：mo-stroke-draw、mo-blur-in、mo-typewriter；术语：cam-aperture-pull、lt-soft-shadow、rh-hold。\n3. 三尺寸独立构图：9:16 上标题+居中直屏宽白边相框；16:9 左 40% 极简标题与 EXIF 规格说明 + 右 60% 横向双张白边成片并列；1:1 居中正方形画廊白边成片特写。\n4. 拉镜 scale 收束与 EXIF 字符逐个显现全部由 renderAt(t) 确定性驱动。\n5. 严格隔离手机系统外观且不得包含任何第三方相机品牌 Logo。",
+        "codeSnippet": ":root{--paper:#FAF9F7;--red:#E2001A;--silver:#D6D8DC;--ink:#18181A;--muted:#71717A}\n.lc-frame{background:#fff;padding:18px 18px 28px;box-shadow:0 20px 44px rgba(24,24,26,.09)}\n.lc-exif{display:flex;align-items:center;justify-content:space-between;font:500 12px/1 'JetBrains Mono',monospace;color:var(--ink);margin-top:14px}\n.lc-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}"
+      }
     }
     ];
 
@@ -6692,6 +7182,22 @@ window.renderAt = t => {
         "动效：mo-tide-wave 潮汐双层波曲线扫移、mo-fluted-refract 长虹玻璃竖棱声波折射",
         "术语：lt-fluted-glass 长虹玻璃竖棱折射、cam-horizon-glide 海岸地平线横移",
         "样图：assets/research_270102_37–42.jpg（6 张均为 756×1344 标准 9:16 竖版，全部审图通过）"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "title": "【2027-01-02｜第23期｜视觉动效定时调研】",
+      "summary": "第 23 期定时调研（轮换全新来源：Lofree 洛斐、Lumy、ban.do、Leica Camera、Bear App、Devialet，动效借鉴 Codrops CSS Motion Path 与 SVG 描线自绘；严守色彩多样性：5 亮彩/暖白/撞色/日光 + 1 深海香槟声学暗色备选，batch: 23，网页自动为本期亮起「新」角标并取消第 22 期角标）：新增 4 套视觉风格 + 2 条 S 级生产级深拆 + 2 个可运行动效积木 + 2 条光影/运镜术语，6 张 9:16 概念样图全部一次生成并逐张审图通过。",
+      "items": [
+        "sty-lofree-dotkey 复古圆点键·奶茶机械数字盘（点击器，9:16 样图参考/实际投放 16:9）",
+        "ref-lumy-golden-270102 Lumy·金色时刻太阳弧专注盘（屏幕控制，生产级深拆）",
+        "sty-bando-retro 复古波浪格·活力多巴胺手账（情侣倒数日）",
+        "ref-leica-gallery-270102 Leica·红标画廊级 EXIF 白边卡（水印相机，生产级深拆）",
+        "sty-bear-editorial 温暖红石墨·极简书稿提词纸（提词器）",
+        "sty-devialet-acoustic 深海香槟声压波·雕塑声学（扬声器清洁，本期唯一暗色）",
+        "动效：mo-offset-orbit 路径曲线巡航、mo-stroke-draw SVG 描线自绘",
+        "术语：lt-golden-arc 太阳弧晨昏渐变、cam-aperture-pull 画廊白边拉镜",
+        "样图：assets/research_270102_43–48.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并逐张审图通过）"
       ]
     }
     ];
