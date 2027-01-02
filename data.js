@@ -6717,6 +6717,424 @@ ${s.css || ""}`;
         "codeSnippet": ":root{--bg:#EEF3F6;--alu:#D8DFE6;--cyan:#06B6D4;--white:#FFFFFF;--ink:#0F172A}\n.ta-frame{background:rgba(255,255,255,.55);border:1.5px solid var(--alu);box-shadow:inset 0 1px 0 #fff,0 20px 40px rgba(15,23,42,.08);backdrop-filter:blur(10px)}"
       },
       "image": "assets/research_270102_72.jpg"
+    },
+    {
+      "id": "sty-rotring-drafting",
+      "name": "红环精密绘图 · 德系机械点按",
+      "en": "rOtring Red-Ring Drafting",
+      "category": "印刷版画",
+      "tier": "S",
+      "date": "2027-01-03",
+      "batch": 28,
+      "products": [
+        "clicker",
+        "watermark"
+      ],
+      "palette": [
+        {
+          "hex": "#F7F6F2",
+          "role": "毫米格纸白底"
+        },
+        {
+          "hex": "#D8DCE2",
+          "role": "建筑细格线"
+        },
+        {
+          "hex": "#1C1F24",
+          "role": "制图墨黑字"
+        },
+        {
+          "hex": "#D92B2B",
+          "role": "标志红环强调"
+        },
+        {
+          "hex": "#C6CBD2",
+          "role": "拉丝钢银尺"
+        }
+      ],
+      "fonts": "几何无衬线粗体（Inter Bold 64–92px，字距 -0.02em）+ 等宽工程参数（JetBrains Mono tabular-nums，120 ms / x10 / 01–03）",
+      "texture": "明亮毫米方格绘图纸基底，搭配置于两侧的哑光炭黑六角绘图笔（细红环装饰）与拉丝钢尺边缘，极简红色十字准星标注，零多余装饰与零阴影堆砌",
+      "phone": "Android 居中挖孔直屏手机正面平放，屏内呈现点位圆环 01→02→03 细黑折线路径、底部等宽参数栏（120 ms / x10）与红环圆形开始键",
+      "layout": {
+        "v": "9:16 概念样图参考：顶部居中红色眉标 + 墨黑主标，中部直屏手机平置格纸，左右分列钢尺与六角红环笔",
+        "h": "16:9 实际投放主构图：左 42% 制图标题与坐标参数卡（01/02/03 步进清单 + 120 ms 间隔读数），右 58% 横幅绘图桌面与居中直屏操作演示",
+        "s": "1:1 方版：格纸正中直屏手机 + 四角十字准星标注 + 底部红环开始键特写"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "毫米格纸自左向右展开（mo-slat-blinds），红色十字准星卡位定格"
+        ],
+        [
+          "2–5s",
+          "直屏手机平稳落位，01/02/03 三个圆环靶点按顺序弹出并以细黑折线相连（mo-stroke-draw）"
+        ],
+        [
+          "5–11s",
+          "等宽间隔与次数滚动就位（120 ms / x10，mo-number-roll），红环圆形开始键按压触发轻涟漪（mo-tap-ripple）"
+        ],
+        [
+          "11–14s",
+          "路径节点沿折线平稳循环一次，凸显自动化效率节奏"
+        ],
+        [
+          "14–16s",
+          "画面收束至清晰全景与红环 CTA，定格 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-slat-blinds",
+        "mo-stroke-draw",
+        "mo-number-roll",
+        "mo-tap-ripple"
+      ],
+      "terms": [
+        "cam-overhead-flatlay",
+        "cam-slat-wipe",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "点击器实际投放严格仅做 16:9 横版（9:16 样图仅作视觉风格参考）；严禁任何游戏、自动点赞、领金币或刷量暗示；绘图笔身与界面严禁出现 rOtring 等第三方商标。",
+      "summary": "毫米方格纸白底 + 德系哑光炭黑六角绘图笔标志红环 + 十字准星折线路径，把点击器做出建筑制图级精密机械感。",
+      "scenes": "点击器 16:9 效率自动化主投、水印相机工程测量标尺风、高精度工具形象片",
+      "imgDesc": "Vertical 9:16 bright German technical drafting precision key visual on off-white millimeter graph paper (#F7F6F2) with delicate gray grid lines (#D8DCE2). Centered flat-screen punch-hole Android smartphone showing Auto Clicker UI with circular pins 01, 02, 03 linked by thin dark line, bottom bar 120 ms, x10, red play circle (#D92B2B). Flanking matte charcoal hexagonal drafting pen with thin red ring (no logo) and brushed steel ruler edge. Bold headline PRECISE TAPS and red eyebrow DRAFTING · GRID.",
+      "source": {
+        "name": "rOtring German Technical Drafting Design",
+        "url": "https://www.rotring.com/"
+      },
+      "preview": {
+        "bg": "#F7F6F2",
+        "ink": "#1C1F24",
+        "label": "DRAFTING · GRID",
+        "title": "PRECISE TAPS",
+        "sub": "毫米格纸 × 德系红环绘图笔",
+        "ctaText": "120 ms",
+        "cta": "background:#D92B2B;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFFFFF;border:2px solid #1C1F24;border-radius:14px;color:#D92B2B;box-shadow:0 14px 28px rgba(28,31,36,.12)",
+        "font": "mono",
+        "deco": "grid",
+        "dc": "rgba(28,31,36,.07)"
+      },
+      "prompts": {
+        "overview": "红环精密绘图 · 德系机械点按（sty-rotring-drafting）｜适配点击器（主，实际投放 16:9 / 9:16 样图仅作概念参考）/ 水印相机｜色板 #F7F6F2 / #D8DCE2 / #1C1F24 / #D92B2B / #C6CBD2｜德国建筑制图格纸与经典红环美学，极简理性且辨识度极高。",
+        "imagePrompt": "Vertical 9:16 bright German technical drafting key visual for an Auto Clicker productivity app. Off-white millimeter graph paper (#F7F6F2) with delicate light gray grid (#D8DCE2). Centered flat-screen Android punch-hole phone displaying clean light grid UI with pins '01', '02', '03' connected by thin charcoal lines, bottom panel '120 ms', 'x10', bold red circular play button (#D92B2B). Flanking unbranded matte charcoal hexagonal drafting pen with thin red ring accent and brushed steel ruler edge, tiny red crosshairs. Headline 'PRECISE TAPS', eyebrow 'DRAFTING · GRID'. Zero gaming hints, zero logos.",
+        "videoPrompt": "按「红环精密绘图 · 德系机械点按（sty-rotring-drafting）」制作点击器 16:9 横版投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #F7F6F2/#D8DCE2/#1C1F24/#D92B2B/#C6CBD2；左 42% 排主标与参数卡，右 58% 演示 01/02/03 折线路径；组合 mo-slat-blinds + mo-stroke-draw + mo-number-roll + mo-tap-ripple；严禁游戏/刷量/领金币暗示及第三方商标。",
+        "codeSnippet": ":root{--bg:#F7F6F2;--grid:#D8DCE2;--ink:#1C1F24;--red:#D92B2B;--steel:#C6CBD2}\n.rt-paper{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:20px 20px}\n.rt-pin{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:700 12px/1 'JetBrains Mono',monospace}"
+      },
+      "image": "assets/research_270103_01.jpg"
+    },
+    {
+      "id": "sty-hay-danish",
+      "name": "丹麦彩格家居 · 奶油黄茄红撞色",
+      "en": "HAY Danish Color Crate",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-03",
+      "batch": 28,
+      "products": [
+        "couple",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#FAF6EE",
+          "role": "暖燕麦桌面白"
+        },
+        {
+          "hex": "#F7DE79",
+          "role": "黄油奶黄主格"
+        },
+        {
+          "hex": "#82B9E3",
+          "role": "晴空粉蓝次格"
+        },
+        {
+          "hex": "#DF4A36",
+          "role": "番茄亮红强调"
+        },
+        {
+          "hex": "#C5B8EA",
+          "role": "柔和薰衣草"
+        },
+        {
+          "hex": "#23201E",
+          "role": "深炭黑字"
+        }
+      ],
+      "fonts": "圆润现代北欧无衬线（Plus Jakarta Sans / Inter 700–800，字距 -0.02em），纪念日天数采用特粗高对比数字（365 DAYS）",
+      "texture": "暖燕麦哑光桌面俯拍，四周整齐排布奶油黄、晴空蓝、番茄红与薰衣草紫模块化几何托盘/彩格块，自然北欧日光投下柔和斜影，清爽摩登不甜腻",
+      "phone": "Android 居中挖孔直屏手机融入彩格矩阵中央，屏内以彩色圆角 Bento 砖块呈现双人头像剪影、黄油黄「365 DAYS」主卡、晴空蓝「Next Trip · 14d」与番茄红爱心砖",
+      "layout": {
+        "v": "9:16 竖版：顶部番茄红眉标 + 深炭主标，中下方彩格矩阵环绕居中直屏手机",
+        "h": "16:9 横版：左 42% 彩格堆叠与大号纪念日文案，右 58% 手机与倒数日小组件拼板展开",
+        "s": "1:1 方版：3×3 丹麦彩格阵，正中嵌入手机屏与黄油黄主卡"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "暖燕麦桌面日光渐亮，四周彩格托盘从边缘轻盈卡位（mo-stagger-up）"
+        ],
+        [
+          "2–5s",
+          "直屏手机从中心格子微弹落位（mo-spring-pop），双人极简头像线连结"
+        ],
+        [
+          "5–11s",
+          "黄油黄主卡数字滚动定格「365 DAYS」（mo-number-roll），晴空蓝行程卡与番茄红爱心块依次亮起"
+        ],
+        [
+          "11–14s",
+          "彩格轻微百叶错移切换下一张纪念日卡片（mo-slat-blinds）"
+        ],
+        [
+          "14–16s",
+          "明亮清爽的北欧生活全景定格 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-stagger-up",
+        "mo-spring-pop",
+        "mo-number-roll",
+        "mo-slat-blinds"
+      ],
+      "terms": [
+        "cam-overhead-flatlay",
+        "lt-soft-shadow",
+        "cam-slat-wipe",
+        "rh-hold"
+      ],
+      "avoid": "严禁出现 HAY 等第三方家居品牌商标；色彩保持北欧哑光柔和撞色，避免高饱和荧光霓虹；情侣文案温柔自然不油腻。",
+      "summary": "暖燕麦桌面 + 黄油黄/晴空蓝/番茄红/薰衣草丹麦彩格几何矩阵，摆脱甜腻粉紫套路，让情侣倒数日拥有当代设计商店级清爽高级感。",
+      "scenes": "情侣倒数日差异化明亮主投、纪念日桌面小组件墙、屏幕控制温和生活节奏",
+      "imgDesc": "Vertical 9:16 vibrant Danish contemporary furniture color-block flat-lay on warm oatmeal tabletop (#FAF6EE) with soft Nordic daylight shadows. Minimalist matte modular grid blocks in butter yellow (#F7DE79), sky blue (#82B9E3), tomato red (#DF4A36), and lavender (#C5B8EA) surrounding a centered punch-hole Android smartphone. Screen shows couple countdown widgets: two minimal avatars, butter-yellow 365 DAYS tile, sky-blue Next Trip · 14d tile, tomato-red heart tile. Headline Every Day, eyebrow DAYS · TOGETHER.",
+      "source": {
+        "name": "HAY Danish Contemporary Color System",
+        "url": "https://hay.com/"
+      },
+      "preview": {
+        "bg": "#FAF6EE",
+        "ink": "#23201E",
+        "label": "DAYS · TOGETHER",
+        "title": "Every Day",
+        "sub": "丹麦彩格 × 奶黄蓝红撞色",
+        "ctaText": "365 DAYS",
+        "cta": "background:#DF4A36;color:#FFFFFF;border-radius:10px",
+        "phone": "background:#FFFFFF;border:2px solid #23201E;border-radius:16px;color:#DF4A36;box-shadow:0 12px 26px rgba(35,32,30,.12)",
+        "font": "display"
+      },
+      "prompts": {
+        "overview": "丹麦彩格家居 · 奶油黄茄红撞色（sty-hay-danish）｜适配情侣倒数日（主）/ 屏幕控制｜色板 #FAF6EE / #F7DE79 / #82B9E3 / #DF4A36 / #C5B8EA / #23201E｜以丹麦当代家居色彩体系打破传统粉紫模板，营造明亮治愈的几何秩序。",
+        "imagePrompt": "Vertical 9:16 cheerful Danish contemporary color-block flat-lay mobile app key visual for a Couple Countdown app on warm oatmeal matte tabletop (#FAF6EE) bathed in soft Nordic daylight. Curated modular tray blocks in butter yellow (#F7DE79), sky blue (#82B9E3), tomato red (#DF4A36), and soft lavender (#C5B8EA) neatly framing a centered flat-screen Android punch-hole phone. UI displays two minimal silhouette avatars, large butter-yellow tile '365 DAYS', sky-blue tile 'Next Trip · 14d', and tomato-red heart tile. Headline 'Every Day', eyebrow 'DAYS · TOGETHER'. Zero logos.",
+        "videoPrompt": "按「丹麦彩格家居 · 奶油黄茄红撞色（sty-hay-danish）」制作情侣倒数日投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #FAF6EE/#F7DE79/#82B9E3/#DF4A36/#C5B8EA/#23201E；组合 mo-stagger-up + mo-spring-pop + mo-number-roll + mo-slat-blinds；搭配轻快原声木琴/尤克里里 BGM，节奏明亮温暖。",
+        "codeSnippet": ":root{--bg:#FAF6EE;--butter:#F7DE79;--sky:#82B9E3;--tomato:#DF4A36;--lilac:#C5B8EA;--ink:#23201E}\n.hay-tile{border-radius:18px;background:var(--butter);color:var(--ink);font:800 32px/1 'Plus Jakarta Sans',sans-serif;box-shadow:0 10px 24px rgba(35,32,30,.08)}"
+      },
+      "image": "assets/research_270103_03.jpg"
+    },
+    {
+      "id": "sty-pitch-deck",
+      "name": "Pitch 演示画布 · 柔雾彩晕口播卡",
+      "en": "Pitch Studio Slide Glow",
+      "category": "现代科技",
+      "tier": "S",
+      "date": "2027-01-03",
+      "batch": 28,
+      "products": [
+        "prompter",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#FBFBFF",
+          "role": "画廊纯白底"
+        },
+        {
+          "hex": "#5057FF",
+          "role": "电光钴蓝光晕"
+        },
+        {
+          "hex": "#FF9E7D",
+          "role": "蜜桃柔雾光晕"
+        },
+        {
+          "hex": "#6EE7C8",
+          "role": "薄荷清雾光晕"
+        },
+        {
+          "hex": "#17162B",
+          "role": "墨紫黑主字"
+        }
+      ],
+      "fonts": "清爽现代无衬线（Inter SemiBold/Bold 56–76px，字距 -0.025em），提词正文高可读性行高 1.38，左侧钴蓝细竖条引导视线",
+      "texture": "画廊纯白画布上铺陈大半径高斯模糊有机彩晕（电光钴蓝/蜜桃橙/薄荷青），左右轻倾悬浮两张极简圆角幻灯占位卡片，通透轻盈且充满现代协作软件质感",
+      "phone": "Android 居中挖孔直屏手机正面居中，顶部留有克制深靛蓝预览渐变缘，中央为纯白圆角提词脚本卡，当前句墨黑加粗配钴蓝竖线，下一句柔和灰显，底部极简珊瑚红圆点录制键",
+      "layout": {
+        "v": "9:16 竖版：顶部钴蓝胶囊眉标 + 大标，中部彩晕托起手机，两侧轻倾悬浮幻灯副卡",
+        "h": "16:9 横版：左 40% 演示文稿主标与核心卖点，右 60% 手机与横向脚本卡片流展开",
+        "s": "1:1 方版：三色彩晕正中手机特写，突出钴蓝视线引导竖条"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "纯白画布亮起，钴蓝/蜜桃/薄荷三团柔雾彩晕平稳浮现（mo-blur-in）"
+        ],
+        [
+          "2–5s",
+          "直屏手机居中上浮，左右两张幻灯副卡带微倾角错峰滑入（mo-card-stack）"
+        ],
+        [
+          "5–11s",
+          "屏内提词正文逐行高亮推进，钴蓝左侧竖条随句滑移，下方句子从淡灰平滑点亮"
+        ],
+        [
+          "11–14s",
+          "录制圆点轻 pulse 呼吸示意开录状态，镜头轻推聚焦清晰排版（cam-push-in）"
+        ],
+        [
+          "14–16s",
+          "画廊白净全景与 cobalt 胶囊定格 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-blur-in",
+        "mo-card-stack",
+        "mo-stagger-up",
+        "mo-tap-ripple"
+      ],
+      "terms": [
+        "lt-soft-shadow",
+        "cam-push-in",
+        "cam-slat-wipe",
+        "rh-hold"
+      ],
+      "avoid": "严禁出现 Pitch 等第三方软件商标；彩晕模糊半径须大而柔和，绝不遮挡正文可读性；避免把提词卡做成暗沉 PPT 模板。",
+      "summary": "画廊纯白底 + 钴蓝蜜桃薄荷有机柔雾彩晕 + 悬浮演示卡片骨架，把提词器口播脚本做出大厂发布会演示软件级精致感。",
+      "scenes": "提词器创作者/职场演示主投、演讲稿逐卡提词、屏幕控制轻盈效率片",
+      "imgDesc": "Vertical 9:16 bright modern presentation-deck studio key visual on gallery white (#FBFBFF) with soft diffused organic aurora blurs in electric cobalt (#5057FF), peach coral (#FF9E7D), and fresh mint (#6EE7C8). Centered punch-hole Android smartphone showing clean Teleprompter UI: white script card reading Keep your gaze steady with cobalt vertical highlight bar, grey line and speak naturally., coral-red record dot at bottom. Two subtly tilted floating white card mockups beside phone. Headline Read Smooth, pill SCRIPT · SLIDES.",
+      "source": {
+        "name": "Pitch Presentation Brand & Motion System",
+        "url": "https://pitch.com/"
+      },
+      "preview": {
+        "bg": "radial-gradient(45% 45% at 22% 35%,rgba(80,87,255,.28),transparent),radial-gradient(45% 45% at 82% 65%,rgba(255,158,125,.32),transparent),#FBFBFF",
+        "ink": "#17162B",
+        "label": "SCRIPT · SLIDES",
+        "title": "Read Smooth",
+        "sub": "纯白画布 × 有机彩晕提词卡",
+        "ctaText": "Record",
+        "cta": "background:#5057FF;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFFFFF;border:1.5px solid rgba(23,22,43,.14);border-radius:16px;color:#5057FF;box-shadow:0 16px 34px rgba(80,87,255,.16)",
+        "font": "display"
+      },
+      "prompts": {
+        "overview": "Pitch 演示画布 · 柔雾彩晕口播卡（sty-pitch-deck）｜适配提词器（主）/ 屏幕控制｜色板 #FBFBFF / #5057FF / #FF9E7D / #6EE7C8 / #17162B｜把枯燥提词界面升级为高明度现代 SaaS 演示卡片流。",
+        "imagePrompt": "Vertical 9:16 bright gallery-white (#FBFBFF) mobile app key visual inspired by modern presentation studios. Large soft organic blurred color auras in electric cobalt (#5057FF), soft peach (#FF9E7D), and fresh mint (#6EE7C8) floating behind a centered Android punch-hole phone. Screen shows clean Teleprompter UI: white rounded script card reading 'Keep your gaze steady' in dark ink (#17162B) with cobalt vertical left highlight bar, muted line 'and speak naturally.', coral-red round record dot below. Two subtly tilted floating white card mockups flank the phone. Headline 'Read Smooth', cobalt pill 'SCRIPT · SLIDES'. Zero logos.",
+        "videoPrompt": "按「Pitch 演示画布 · 柔雾彩晕口播卡（sty-pitch-deck）」制作提词器投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #FBFBFF/#5057FF/#FF9E7D/#6EE7C8/#17162B；组合 mo-blur-in + mo-card-stack + mo-stagger-up；模拟演说卡片推进与左侧钴蓝视线指示条，搭配轻快干净的极简电子节拍。",
+        "codeSnippet": ":root{--bg:#FBFBFF;--cobalt:#5057FF;--peach:#FF9E7D;--mint:#6EE7C8;--ink:#17162B}\n.pt-aura{background:radial-gradient(40% 45% at 25% 40%,rgba(80,87,255,.28),transparent),radial-gradient(38% 42% at 78% 60%,rgba(255,158,125,.30),transparent),radial-gradient(36% 36% at 62% 85%,rgba(110,231,200,.28),transparent),var(--bg)}\n.pt-bar{border-left:3.5px solid var(--cobalt);padding-left:14px;color:var(--ink)}"
+      },
+      "image": "assets/research_270103_05.jpg"
+    },
+    {
+      "id": "sty-sennheiser-cobalt",
+      "name": "森海钴蓝声场 · 精密波形舱",
+      "en": "Sennheiser Cobalt Acoustic",
+      "category": "暗场科技",
+      "tier": "S",
+      "date": "2027-01-03",
+      "batch": 28,
+      "products": [
+        "cleaner",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#0B121D",
+          "role": "深曜蓝黑底"
+        },
+        {
+          "hex": "#037CC2",
+          "role": "经典声学钴蓝"
+        },
+        {
+          "hex": "#58C7FF",
+          "role": "冰青高光波线"
+        },
+        {
+          "hex": "#EEF4F9",
+          "role": "钛银白主字"
+        },
+        {
+          "hex": "#7B8FA6",
+          "role": "雾钢灰辅字"
+        }
+      ],
+      "fonts": "精密工业无衬线粗体（Inter Bold 60–84px），频率读数 165 Hz 与眉标采用 JetBrains Mono 等宽数字",
+      "texture": "深曜蓝黑声学暗室居中透出柔和钴蓝光晕，手机下缘向左右铺开多轨平行精密正弦声波线阵，带微弱高光的水珠轻盈浮起脱离底缘，克制专业而非廉价赛博霓虹",
+      "phone": "Android 居中挖孔直屏手机正面微发光，深蓝屏面中央为冰青圆环与贯穿左右的细腻频谱波纹，居中显示「165 Hz」，下方钴蓝胶囊按钮「PLAY TONE」",
+      "layout": {
+        "v": "9:16 竖版：顶部冰青等宽眉标 + 钛白大标，中部直屏手机，下缘多轨钴蓝声波横贯全宽并托起水珠",
+        "h": "16:9 横版：左 38% 标题与声波参数说明，右 62% 手机与延展全宽精密正弦声波线阵",
+        "s": "1:1 方版：聚焦「165 Hz」发光圆环与底缘声波托珠特写"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "深曜暗室中央亮起柔和钴蓝光晕，精密声波曲线从水平基线缓幅起振（mo-wave-array）"
+        ],
+        [
+          "2–5s",
+          "直屏手机正面浮现，圆环频率读数快速收敛至「165 Hz」（mo-number-roll）"
+        ],
+        [
+          "5–11s",
+          "按下钴蓝「PLAY TONE」键触发脉冲（mo-tap-ripple），底缘多轨正弦线阵振幅增强，晶莹水珠随波轻振浮离"
+        ],
+        [
+          "11–14s",
+          "频率与波纹平稳收束回归洁净水平线，体现声学清晰度"
+        ],
+        [
+          "14–16s",
+          "钛白大标与精密钴蓝圆环定格 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-wave-array",
+        "mo-number-roll",
+        "mo-tap-ripple",
+        "mo-blur-in"
+      ],
+      "terms": [
+        "lt-glow",
+        "lt-caustic-rim",
+        "cam-push-in",
+        "rh-hold"
+      ],
+      "avoid": "本期唯一暗色方向（1/6）；严禁出现 Sennheiser 等第三方音频品牌标志；严禁承诺「100% 排水/永久修好进水硬件」等违规话术；波线保持 1px 细腻克制，绝不做成高饱和电竞 RGB。",
+      "summary": "深曜蓝黑声学舱 + 经典钴蓝与冰青多轨正弦波形线阵 + 悬浮高光水珠，把扬声器声波排水做出德系精密音响工程级质感。",
+      "scenes": "扬声器清洁高端声学工程风主投、白噪音/音频工具、暗场对比差异化方案",
+      "imgDesc": "Vertical 9:16 refined deep cobalt acoustic engineering key visual on matte navy-slate backdrop (#0B121D) with soft cobalt glow (#037CC2) and ice-cyan accents (#58C7FF). Centered flat-screen Android punch-hole phone displaying minimalist Speaker Cleaner UI with glowing frequency ring 165 Hz and cobalt pill PLAY TONE. Fine multi-layered parallel cobalt and ice-cyan sine acoustic wave curves fan across bottom edge lifting tiny clear glossy water droplets with specular highlights. Titanium white headline Clear Wave and eyebrow ACOUSTIC · PULSE. Zero logos, not cyberpunk.",
+      "source": {
+        "name": "Sennheiser Acoustic Identity & Waveform Heritage",
+        "url": "https://www.sennheiser.com/"
+      },
+      "preview": {
+        "bg": "radial-gradient(60% 50% at 50% 45%,rgba(3,124,194,.42),transparent 72%),#0B121D",
+        "ink": "#EEF4F9",
+        "label": "ACOUSTIC · PULSE",
+        "title": "Clear Wave",
+        "sub": "精密钴蓝声场 × 多轨正弦线阵",
+        "ctaText": "PLAY TONE",
+        "cta": "background:#037CC2;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#0F1826;border:1.5px solid #58C7FF;border-radius:16px;color:#58C7FF;box-shadow:0 0 36px rgba(3,124,194,.38)",
+        "font": "mono"
+      },
+      "prompts": {
+        "overview": "森海钴蓝声场 · 精密波形舱（sty-sennheiser-cobalt，本期唯一暗色 1/6）｜适配扬声器清洁（主）/ 屏幕控制｜色板 #0B121D / #037CC2 / #58C7FF / #EEF4F9 / #7B8FA6｜以经典声学钴蓝与细密正弦线阵具象化看不见的音频频率。",
+        "imagePrompt": "Vertical 9:16 sleek deep cobalt acoustic engineering key visual for a Speaker Cleaner app on deep matte navy-slate backdrop (#0B121D) with focused cobalt glow (#037CC2) and ice-cyan rim accents (#58C7FF). Centered Android punch-hole flat-screen phone showing minimalist UI with glowing circular ring reading '165 Hz', subtle horizontal waveforms inside, and cobalt rounded button 'PLAY TONE'. Multi-layered fine cobalt and cyan sine wave curves sweep behind bottom edge lifting tiny glistening water droplets. Titanium white headline 'Clear Wave', cyan monospace eyebrow 'ACOUSTIC · PULSE'. Refined audio studio feel, not cyberpunk, zero logos.",
+        "videoPrompt": "按「森海钴蓝声场 · 精密波形舱（sty-sennheiser-cobalt）」制作扬声器清洁投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #0B121D/#037CC2/#58C7FF/#EEF4F9/#7B8FA6；组合 mo-wave-array + mo-number-roll + mo-tap-ripple；配清澈柔和的 165Hz 扫频纯音与轻微水珠音效；严禁承诺 100% 排水或硬件修复。",
+        "codeSnippet": ":root{--bg:#0B121D;--cobalt:#037CC2;--cyan:#58C7FF;--ink:#EEF4F9;--muted:#7B8FA6}\n.sc-ring{border:2px solid var(--cyan);border-radius:50%;box-shadow:0 0 28px rgba(88,199,255,.35),inset 0 0 18px rgba(3,124,194,.25);color:var(--ink)}"
+      },
+      "image": "assets/research_270103_06.jpg"
     }
     ];
   styles.forEach(s => { s.prompts = Object.assign(buildStylePrompts(s), s.prompts || {}); });
@@ -7251,6 +7669,32 @@ ${s.css || ""}`;
       "html": "<div class=\"mo-iris-reveal\"><div class=\"mo-iris-reveal-base\">TAP</div><div class=\"mo-iris-reveal-top\">CLEAR</div></div>",
       "css": ".mo-iris-reveal{position:relative;width:220px;height:122px;border-radius:12px;overflow:hidden;border:1px solid #D5E0EC;font:900 26px/1 'Inter','Segoe UI',sans-serif;letter-spacing:.08em}.mo-iris-reveal-base{position:absolute;inset:0;background:#1A73E8;color:#FFFFFF;display:flex;align-items:center;justify-content:center}.mo-iris-reveal-top{position:absolute;inset:0;background:linear-gradient(135deg,#F6DF4C,#FF6B4A);color:#1E242B;display:flex;align-items:center;justify-content:center;clip-path:circle(0% at 50% 50%);animation:mo-iris-reveal-open 2.8s cubic-bezier(.77,0,.175,1) infinite}@keyframes mo-iris-reveal-open{0%,12%{clip-path:circle(0% at 50% 50%)}45%,72%{clip-path:circle(85% at 50% 50%)}92%,100%{clip-path:circle(0% at 50% 50%)}}",
       "gsap": "// 确定性 renderAt(t)（t 为秒，周期 2.8s，可动态替换 50% 50% 为点击点坐标）\nconst p = (t % 2.8) / 2.8;\nconst easeIO = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;\nlet r = 0;\nif (p >= 0.12 && p <= 0.45) r = 85 * easeIO((p - 0.12) / 0.33);\nelse if (p > 0.45 && p <= 0.72) r = 85;\nelse if (p > 0.72 && p <= 0.92) r = 85 * (1 - easeIO((p - 0.72) / 0.20));\ntopLayer.style.clipPath = `circle(${r.toFixed(2)}% at 50% 50%)`;"
+    },
+    {
+      "id": "mo-slat-blinds",
+      "name": "百叶遮罩错峰揭示",
+      "category": "转场",
+      "date": "2027-01-03",
+      "batch": 28,
+      "summary": "借鉴 Codrops 滚动驱动 SVG/CSS 百叶遮罩技巧：将画面切分为 6 道平行窄条，配合微重叠（scaleX 1.03）消除亚像素裂缝，按交错延迟展开揭示底层新色块或主标题，极富编辑出版节奏感。",
+      "params": "6 条竖向百叶 · scaleX(0→1.03) 错峰延迟 0.07s · 周期 2.8s cubic-bezier(.77,0,.175,1)",
+      "use": "点击器格纸切屏、丹麦彩格卡片切换、提词器多张幻灯稿转场、Before/After 揭示",
+      "html": "<div class=\"mo-slat-blinds\"><div class=\"mo-slat-blinds-under\">READY</div><div class=\"mo-slat-blinds-slats\"><span class=\"mo-slat-blinds-s mo-slat-blinds-s1\"></span><span class=\"mo-slat-blinds-s mo-slat-blinds-s2\"></span><span class=\"mo-slat-blinds-s mo-slat-blinds-s3\"></span><span class=\"mo-slat-blinds-s mo-slat-blinds-s4\"></span><span class=\"mo-slat-blinds-s mo-slat-blinds-s5\"></span><span class=\"mo-slat-blinds-s mo-slat-blinds-s6\"></span></div></div>",
+      "css": ".mo-slat-blinds{position:relative;width:220px;height:122px;border-radius:12px;overflow:hidden;border:1px solid #D8DCE2;background:#F7F6F2;font:900 26px/1 'Inter','Segoe UI',sans-serif;letter-spacing:.1em}.mo-slat-blinds-under{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#1C1F24}.mo-slat-blinds-slats{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr)}.mo-slat-blinds-s{background:#D92B2B;transform-origin:left center;animation:mo-slat-blinds-wipe 2.8s cubic-bezier(.77,0,.175,1) infinite}.mo-slat-blinds-s2{animation-delay:.07s;background:#E03A3A}.mo-slat-blinds-s3{animation-delay:.14s;background:#D92B2B}.mo-slat-blinds-s4{animation-delay:.21s;background:#C82323}.mo-slat-blinds-s5{animation-delay:.28s;background:#D92B2B}.mo-slat-blinds-s6{animation-delay:.35s;background:#B91E1E}@keyframes mo-slat-blinds-wipe{0%,12%{transform:scaleX(1.03)}48%,70%{transform:scaleX(0)}92%,100%{transform:scaleX(1.03)}}",
+      "gsap": "// 确定性 renderAt(t)（t 为秒，周期 2.8s；slats 为 6 个百叶元素数组）\nconst p = (t % 2.8) / 2.8;\nconst easeIO = x => x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;\nslats.forEach((el, i) => {\n  const d = i * 0.025;\n  let sx = 1.03;\n  if (p >= 0.12 + d && p <= 0.48 + d) sx = 1.03 * (1 - easeIO((p - 0.12 - d) / 0.36));\n  else if (p > 0.48 + d && p <= 0.70 + d) sx = 0;\n  else if (p > 0.70 + d && p <= 0.92 + d) sx = 1.03 * easeIO(Math.min(1, (p - 0.70 - d) / 0.22));\n  el.style.transform = `scaleX(${sx.toFixed(3)})`;\n});"
+    },
+    {
+      "id": "mo-wave-array",
+      "name": "多轨声波线阵共振",
+      "category": "数据",
+      "date": "2027-01-03",
+      "batch": 28,
+      "summary": "用 5 条相位错开的精密 SVG 正弦曲线呈现优雅的声学共振波场，无需 Canvas 也能在 Playwright 逐帧截屏下保持超锐矢量线条与丝滑确定性起伏，自带精致水珠微浮。",
+      "params": "5 条矢量正弦路径 · 相位差 0.55 rad · 振幅 8–22px · 周期 2.4s 确定性公式",
+      "use": "扬声器声波排水频谱可视化、提词器声控音量反馈、屏幕控制白噪音氛围",
+      "html": "<div class=\"mo-wave-array\"><svg class=\"mo-wave-array-svg\" viewBox=\"0 0 220 122\" fill=\"none\"><path class=\"mo-wave-array-p mo-wave-array-p1\" d=\"M0,61 Q55,31 110,61 T220,61\" stroke=\"#037CC2\" stroke-width=\"1.4\"/><path class=\"mo-wave-array-p mo-wave-array-p2\" d=\"M0,61 Q55,39 110,61 T220,61\" stroke=\"#2D9CE0\" stroke-width=\"1.4\"/><path class=\"mo-wave-array-p mo-wave-array-p3\" d=\"M0,61 Q55,47 110,61 T220,61\" stroke=\"#58C7FF\" stroke-width=\"1.6\"/><path class=\"mo-wave-array-p mo-wave-array-p4\" d=\"M0,61 Q55,75 110,61 T220,61\" stroke=\"#2D9CE0\" stroke-width=\"1.2\" opacity=\".7\"/><path class=\"mo-wave-array-p mo-wave-array-p5\" d=\"M0,61 Q55,88 110,61 T220,61\" stroke=\"#037CC2\" stroke-width=\"1.2\" opacity=\".55\"/></svg><span class=\"mo-wave-array-hz\">165 Hz</span></div>",
+      "css": ".mo-wave-array{position:relative;width:220px;height:122px;border-radius:12px;overflow:hidden;background:radial-gradient(60% 70% at 50% 50%,rgba(3,124,194,.35),transparent 72%),#0B121D;border:1px solid rgba(88,199,255,.22);display:flex;align-items:center;justify-content:center}.mo-wave-array-svg{position:absolute;inset:0;width:100%;height:100%}.mo-wave-array-p{transform-origin:50% 50%;animation:mo-wave-array-osc 2.4s ease-in-out infinite}.mo-wave-array-p2{animation-delay:-.35s}.mo-wave-array-p3{animation-delay:-.7s}.mo-wave-array-p4{animation-delay:-1.05s}.mo-wave-array-p5{animation-delay:-1.4s}.mo-wave-array-hz{position:relative;padding:4px 10px;border-radius:999px;background:rgba(11,18,29,.78);border:1px solid rgba(88,199,255,.45);color:#EEF4F9;font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em}@keyframes mo-wave-array-osc{0%,100%{transform:scaleY(.45) translateY(-2px)}50%{transform:scaleY(1.35) translateY(2px)}}",
+      "gsap": "// 确定性 renderAt(t)（t 为秒，周期 2.4s，实时重算 5 条精密正弦路径）\nconst W = 220, H = 122, mid = H / 2;\npaths.forEach((p, idx) => {\n  const phase = t * Math.PI * 2 / 2.4 + idx * 0.55;\n  const amp = 10 + idx * 3.5;\n  let d = '';\n  for (let x = 0; x <= W; x += 5) {\n    const env = Math.sin((x / W) * Math.PI);\n    const y = mid + Math.sin(x * 0.045 + phase) * amp * env;\n    d += (x === 0 ? 'M' : 'L') + x + ',' + y.toFixed(1);\n  }\n  p.setAttribute('d', d);\n});"
     }
     ];
 
@@ -7574,6 +8018,30 @@ ${s.css || ""}`;
       "prompt": "sleek translucent frosted bottom-sheet UI card sliding smoothly upward into frame while the upper camera viewfinder subtly pans upward to keep the mountain horizon centered, crisp modern mobile app motion",
       "params": "Bottom Sheet: translateY(100%→0%) 0.5s cubic-bezier(.22,1,.36,1)；主体补偿 Pan: translateY(0→-24px) 同步曲线；配合 blur(14px) 磨砂玻璃透底",
       "use": "水印相机实况坐标与海拔条弹出、屏幕控制时段设置展开、工具类 App 核心信息揭示"
+    },
+    {
+      "id": "lt-ambient-sky",
+      "name": "天色氛围渐变",
+      "en": "Contextual Daylight Sky Gradient",
+      "category": "光影",
+      "date": "2027-01-03",
+      "batch": 28,
+      "summary": "用环境背景色温直接传达时间、天气与情绪：例如从晴空蔚蓝（#4E9BE8）平滑过渡到暖阳雾白（#DCEBFA）与晨曦杏橙（#F6A66D），让用户在读文字之前就感知到当前时刻的户外光线氛围。",
+      "prompt": "luminous contextual daylight sky gradient backdrop transitioning smoothly from clear azure blue (#4E9BE8) through misty cloud white (#DCEBFA) to soft warm apricot horizon blush (#F6A66D), airy atmospheric commercial lighting",
+      "params": "linear-gradient(180deg, #4E9BE8 0%, #DCEBFA 54%, #F6A66D 100%)；随时间 t 做 ±8% 色相/停点平滑偏移（3–6s 慢节奏），避免高饱和断层",
+      "use": "水印相机实况天气与时段水印、屏幕控制晨昏专注氛围、情侣倒数日天气情绪卡"
+    },
+    {
+      "id": "cam-slat-wipe",
+      "name": "百叶分条切屏",
+      "en": "Geometric Slat Mask Wipe",
+      "category": "运镜",
+      "date": "2027-01-03",
+      "batch": 28,
+      "summary": "替代平庸淡入淡出的高阶几何转场：将镜头切换拆解为 5–8 道平行竖条或横条遮罩，以错峰节奏利落展开/合拢露出下一场景，既有平面杂志感又便于与卡点音效同步。",
+      "prompt": "clean editorial geometric slat mask wipe transition, 6 parallel vertical blinds opening sequentially with crisp staggered timing and zero subpixel seams to reveal the next bright scene",
+      "params": "5–8 道平行分条 · 单条微重叠 scaleX(1.03) 防裂缝 · stagger 0.05–0.08s · 缓动 cubic-bezier(.77,0,.175,1) · 配合清脆纸张/快门轻音效",
+      "use": "多卡片功能总览转场、点击器格纸开场、提词器台词卡换页、Before/After 对比揭示"
     }
     ];
 
@@ -9053,6 +9521,46 @@ window.renderAt = t => {
         "codeSnippet": ":root{--bg:#F0F6FC;--sky:#D8EAFA;--blue:#1A73E8;--pine:#20A464;--navy:#0E2439}\n.sl-sheet{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);border-radius:20px 20px 0 0;border:1px solid rgba(255,255,255,.95);color:var(--navy);font:600 12px/1.45 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}\n.sl-dot{width:8px;height:8px;border-radius:50%;background:var(--pine)}"
       },
       "image": "assets/research_270102_70.jpg"
+    },
+    {
+      "id": "ref-fabulous-ritual-270103",
+      "title": "Fabulous · 晨曦仪式感彩卡轴（屏幕控制深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-03",
+      "batch": 28,
+      "products": [
+        "screen"
+      ],
+      "url": "https://www.thefabulous.co/",
+      "summary": "拆解行为习惯应用 Fabulous（Google Material Design Award 得主）的分时段色彩心理学与单任务仪式卡：晨光蔚蓝（#EAF4FB）过渡日出琥珀金（#F6C85F）与暖珊瑚橙（#F28C5E），配合圆角步骤卡「Morning Calm → Focus · 45 min → Evening Rest」，温和推进戒刷屏与专注自律。",
+      "prompts": {
+        "overview": "【参考对象】The Fabulous 习惯养成应用（Google Material Design Award 得主）的分时段色彩情绪与仪式感步骤卡片语言（概念样图见 image 字段）\n【适用产品】屏幕控制（Screen Control）——晨间开机专注、戒刷屏时段仪式、晚间休息过渡\n\n一、Design & Motion Tokens\n- 色彩体系：晨光蔚蓝底 #EAF4FB | 日出琥珀金 #F6C85F | 暖珊瑚橙 #F28C5E | 深海蓝主字 #225072 | 纯白仪式卡 #FFFFFF | 完成薄荷绿 #4CAF7D\n- 字体层级：海报主标 Plus Jakarta Sans / Inter ExtraBold 58px（-0.02em）| 眉标大写 13px 字距 0.18em（暖珊瑚色）| 卡内标题 17px SemiBold，辅标 13px 中性灰\n- 材质与构图：斜向柔和天色渐变（lt-ambient-sky）贯穿全画幅；Android 居中挖孔直屏手机正面居中，屏内竖排 3 张极简圆角白卡，第 1 张已打卡打勾，第 2 张带琥珀金细描边与圆环进度条，第 3 张柔和低对比预览晚间状态；手机两侧轻盈悬浮磨砂计时胶囊（45m）与日出咖啡线描胶囊\n- 动效参数：天色渐变随时间轻缓位移（4.0s ease-in-out），三张仪式卡自上而下错峰上浮（mo-stagger-up，每张延迟 0.12s），圆环进度条平滑扫过（mo-progress-fill，0.9s cubic-bezier(.22,1,.36,1)）\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.0s｜晨光破晓：蔚蓝→琥珀→珊瑚天色柔和铺开（lt-ambient-sky），主标「Calm Routine」轻柔淡入\n- 2.0–5.0s｜卡片落位：直屏手机平稳上浮，3 张纯白仪式卡错峰弹出（mo-stagger-up）\n- 5.0–10.5s｜节奏打卡：Morning Calm 右侧绿点轻弹打勾（mo-spring-pop），焦点下移至 Focus · 45 min，琥珀金进度环平稳填满至 75%，悬浮 45m 胶囊同步轻呼吸\n- 10.5–13.0s｜微推细节：镜头微推突出清爽无压的仪式卡片层级（cam-push-in）\n- 13.0–15.0s｜柔和收束：全景定格 ≥2s，传递松弛有序的专注体验（rh-hold）\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（本地化主标与三段仪式文案）、Slot-B（真实专注时长数字，如 45m）、Slot-C（目标端真实 App UI 替换屏面）\n- 音效：清透温暖的晨间钢琴与轻微风铃泛音，绿点完成瞬间配柔和木质轻咔嗒声\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（样图为 Android 居中挖孔直屏，投 iOS 须改用灵动岛外观）\n- 严禁出现 Fabulous 等第三方品牌商标或插画角色抄袭\n- 严禁承诺「治疗成瘾/100% 戒掉手机」等医疗或绝对化话术",
+        "imagePrompt": "Vertical 9:16 bright uplifting behavioral-wellness mobile app key visual inspired by warm sunrise routine journeys. Airy sky-blue morning backdrop (#EAF4FB) blending smoothly into warm amber-gold (#F6C85F) and soft coral-peach glow (#F28C5E). Centered flat-screen Android punch-hole phone showing Screen Control UI with three stacked white rounded ritual cards: Morning Calm (sun icon, green check dot), active Focus · 45 min (amber border, smooth progress ring), faded Evening Rest (moon icon). Two translucent white pills float beside phone: clock 45m and minimal cup/sun icons. Deep calm navy headline Calm Routine, coral eyebrow FOCUS · FLOW. Zero logos.",
+        "videoPrompt": "按「Fabulous · 晨曦仪式感彩卡轴（ref-fabulous-ritual-270103）」制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #EAF4FB / #F6C85F / #F28C5E / #225072 / #FFFFFF / #4CAF7D 晨光温润色板。\n2. 动效组合：mo-stagger-up、mo-spring-pop、mo-progress-fill；光影术语：lt-ambient-sky、cam-push-in、rh-hold。\n3. 三尺寸独立构图：9:16 顶标 + 天色渐变 + 居中直屏三卡流程 + 悬浮胶囊；16:9 左 42% 标题与三段节奏摘要 + 右 58% 直屏仪式卡动态演示；1:1 居中聚焦 Active 专注圆环卡与 45m 胶囊。\n4. 进度环与天色偏移全部由 renderAt(t) 确定性驱动；无第三方商标与医疗化承诺。",
+        "codeSnippet": ":root{--sky:#EAF4FB;--amber:#F6C85F;--coral:#F28C5E;--navy:#225072;--card:#FFFFFF;--ok:#4CAF7D}\n.fab-bg{background:linear-gradient(155deg,var(--sky) 0%,#FDF5E3 45%,var(--amber) 76%,var(--coral) 100%)}\n.fab-card{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 10px 24px rgba(34,80,114,.08)}\n.fab-card.active{border:2px solid var(--amber)}"
+      },
+      "image": "assets/research_270103_02.jpg"
+    },
+    {
+      "id": "ref-mercury-sky-270103",
+      "title": "Mercury Weather · 天光渐变实况水印卡（水印相机深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-03",
+      "batch": 28,
+      "products": [
+        "watermark"
+      ],
+      "url": "https://mercuryweather.app/",
+      "summary": "拆解 App Store Editors' Choice 气象应用 Mercury Weather 的「天色即背景」与精炼曲线图表语言：晴空蔚蓝（#4E9BE8）过渡雾白（#DCEBFA）与晨曦杏橙（#F6A66D），配合底部半透明磨砂天气坐标水印卡，清爽通透地呈现时间、日期、地点、气温与全天趋势线。",
+      "prompts": {
+        "overview": "【参考对象】Mercury Weather（Triple Glazed Studios，App Store Editors' Choice）的动态天色渐变背景与极简横向气温曲线卡片（概念样图见 image 字段）\n【适用产品】水印相机（Timestamp Camera）——海滨/旅行/城市通勤/户外打卡的轻盈通透时间地点气象水印\n\n一、Design & Motion Tokens\n- 色彩体系：晴空蔚蓝 #4E9BE8 | 暖阳雾白 #DCEBFA | 晨曦杏橙 #F6A66D | 曜蓝主字 #102A43 | 磨砂白卡 rgba(255,255,255,.78)\n- 字体层级：海报主标 Inter ExtraBold 58px 纯白（-0.02em）| 磨砂胶囊眉标 13px 大写字距 0.18em | 底栏水印日期/地点 12–13px Medium、时间 09:42 Bold 26px tabular-nums、气温 16°C SemiBold\n- 材质与构图：全画幅无边界日光天色渐变（lt-ambient-sky）；Android 居中挖孔直屏手机内嵌晴朗海滨木栈道实拍取景，底部圆角磨砂白水印卡以左「日期+时间+地点」右「晴天图标+气温+极简全天曲线」黄金两栏排布，下方居中洁白快门圆钮\n- 动效参数：背景天色缓慢柔和渐变位移；快门瞬间白闪 0.12s，磨砂水印卡从下轻弹上滑（cam-bottom-sheet-snap，0.48s cubic-bezier(.22,1,.36,1)），右侧温度曲线自左向右平滑描出（mo-stroke-draw）\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.0s｜天光铺展：晴空蓝→雾白→杏橙天色柔和显现（lt-ambient-sky），纯白主标「Sky Stamp」轻入\n- 2.0–5.0s｜实拍对齐：直屏手机平稳入场，海滨木栈道日光画面清晰透亮，状态栏显示 09:42\n- 5.0–10.5s｜水印压印：轻触快门圆钮，磨砂实况水印卡轻盈上滑落位，等宽印出 2027.01.03 / 09:42 / HARBOR WALK / 16°C，右侧气温曲线描线展开（mo-stroke-draw）\n- 10.5–13.0s｜细节微推：轻推至底栏磨砂卡，彰显高可读半透明质感与天气曲线（cam-push-in）\n- 13.0–15.0s｜晴朗定格：完整成片定格 ≥2s（rh-hold）\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（目标市场真实晴日户外实拍，无第三方水印）、Slot-B（本地化日期格式、12h/24h 时间、°C/°F 与真实地名占位）、Slot-C（本地化主标与按钮）\n- 音效：轻盈清新的海边原声木吉他 + 细微海风环境声，快门落位配清脆相机咔嗒声\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（样图为 Android 居中挖孔直屏，投 iOS 须改用灵动岛外观）\n- 样图中 2027.01.03 / 09:42 / HARBOR WALK / 16°C 仅作版式占位，且状态栏时间 09:42 与水印一致；实投须按目标地区真实本地化\n- 严禁出现 Mercury Weather 等第三方商标；严禁承诺「100% 防伪/司法认证」等违规话术",
+        "imagePrompt": "Vertical 9:16 crisp bright daylight atmospheric sky-gradient key visual for a Timestamp Camera app inspired by clean weather telemetry interfaces. Smooth gradient backdrop from azure sky blue (#4E9BE8) through misty white (#DCEBFA) to warm apricot horizon (#F6A66D). Centered flat-screen Android punch-hole phone displaying sunlit coastal harbor promenade photo viewfinder with translucent frosted white watermark card reading '2027.01.03', '09:42', 'HARBOR WALK', sun icon, '16°C' and thin temperature curve line. Status bar top-left reads '09:42' matching watermark. White headline 'Sky Stamp', translucent pill 'TIME · PLACE'. Zero logos.",
+        "videoPrompt": "按「Mercury Weather · 天光渐变实况水印卡（ref-mercury-sky-270103）」制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #4E9BE8 / #DCEBFA / #F6A66D / #102A43 / rgba(255,255,255,.78) 天光色板。\n2. 动效组合：mo-stroke-draw、mo-tap-ripple、mo-blur-in；运镜光影：lt-ambient-sky、cam-bottom-sheet-snap、cam-push-in、rh-hold。\n3. 三尺寸独立构图：9:16 顶标 + 天光背景 + 居中直屏磨砂水印卡；16:9 左 40% 标题与字段说明 + 右 60% 横幅取景与实况曲线条；1:1 居中突出海景取景与清晰磨砂水印卡。\n4. 曲线绘制与天色过渡均由 renderAt(t) 确定性驱动；实投须本地化日期/温度单位/地名且保证状态栏与水印时间一致。",
+        "codeSnippet": ":root{--sky-top:#4E9BE8;--sky-mid:#DCEBFA;--sky-low:#F6A66D;--navy:#102A43}\n.mw-sky{background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 54%,var(--sky-low) 100%)}\n.mw-card{background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.92);border-radius:16px;color:var(--navy);font-variant-numeric:tabular-nums}"
+      },
+      "image": "assets/research_270103_04.jpg"
     }
     ];
 
@@ -9252,6 +9760,22 @@ window.renderAt = t => {
         "动效：mo-var-stretch 可变字宽弹性拉伸、mo-iris-reveal 圆形虹膜遮罩揭示",
         "术语：lt-sunrise-horizon 晨曦地平线暖光渐变、cam-bottom-sheet-snap 底栏卡片上滑聚焦",
         "样图：assets/research_270102_67.jpg, assets/research_270102_68.jpg, assets/research_270102_69.jpg, assets/research_270102_70.jpg, assets/research_270102_71.jpg, assets/research_270102_72.jpg"
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "title": "【2027-01-03｜第28期｜视觉动效定时调研】",
+      "summary": "轮换全新来源 rOtring 德国精密绘图 / The Fabulous（Material Design Award）/ HAY 丹麦当代家居色彩 / Mercury Weather（App Store Editors' Choice）/ Pitch 演示协作 / Sennheiser 经典钴蓝声场，动效借鉴 Codrops 滚动百叶遮罩与 SVG 多轨正弦线阵（与往期 27 期严格去重）。遵循色彩多样性硬规则：5 亮彩/日光/撞色 + 1 精致深曜钴蓝声学舱，全部标注 batch: 28（自动取消第 27 期「新」角标），6 张 9:16 概念样图全部一次生成、导入并逐张 read_file 审图通过。",
+      "items": [
+        "sty-rotring-drafting 红环精密绘图·德系机械点按（点击器主，9:16 样图概念参考/实投 16:9）",
+        "ref-fabulous-ritual-270103 Fabulous·晨曦仪式感彩卡轴（屏幕控制，生产级深拆）",
+        "sty-hay-danish 丹麦彩格家居·奶油黄茄红撞色（情侣倒数日主）",
+        "ref-mercury-sky-270103 Mercury Weather·天光渐变实况水印卡（水印相机，生产级深拆）",
+        "sty-pitch-deck Pitch 演示画布·柔雾彩晕口播卡（提词器主）",
+        "sty-sennheiser-cobalt 森海钴蓝声场·精密波形舱（扬声器清洁主，本期唯一暗色 1/6）",
+        "动效：mo-slat-blinds 百叶遮罩错峰揭示、mo-wave-array 多轨声波线阵共振",
+        "术语：lt-ambient-sky 天色氛围渐变、cam-slat-wipe 百叶分条切屏",
+        "样图：assets/research_270103_01.jpg, assets/research_270103_02.jpg, assets/research_270103_03.jpg, assets/research_270103_04.jpg, assets/research_270103_05.jpg, assets/research_270103_06.jpg"
       ]
     }
     ];
