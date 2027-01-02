@@ -3460,6 +3460,421 @@ ${s.css || ""}`;
       },
       "image": "assets/research_270102_24.jpg",
       "css": ".bo-wall{background:#F3F0EA}.bo-disc{border-radius:50%;background:repeating-radial-gradient(circle,#D4D8DD 0 2px,#C6CBD2 2px 4px);box-shadow:0 20px 50px rgba(38,42,48,.15)}.bo-oak{background:repeating-linear-gradient(90deg,#C29B6B 0 6px,#AE8759 6px 8px)}"
+    },
+    {
+      "id": "sty-worklouder-pad",
+      "name": "模块化彩块 · 创作者按键台",
+      "en": "Modular Creator Pad",
+      "category": "现代科技",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 20,
+      "products": [
+        "clicker",
+        "prompter"
+      ],
+      "palette": [
+        {
+          "hex": "#F6F7F9",
+          "role": "瓷白底"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "纯白机身"
+        },
+        {
+          "hex": "#FF6B2C",
+          "role": "电光橙强调"
+        },
+        {
+          "hex": "#FFD43B",
+          "role": "阳光黄键帽"
+        },
+        {
+          "hex": "#3B82F6",
+          "role": "钴蓝键帽"
+        },
+        {
+          "hex": "#16181D",
+          "role": "炭黑墨字"
+        }
+      ],
+      "fonts": "几何无衬线粗体 Inter Bold 72–96px（紧凑字距 -0.02em），键帽参数与毫秒读数统一使用 JetBrains Mono 等宽 tabular-nums",
+      "texture": "亮白瓷感桌面 + 日光柔和斜影；低矮方正机械键帽（纯色哑光注塑、微圆角与底部薄投影）配半透明白框旋钮模块；UI 卡片极简细灰边，告别暗黑电竞风",
+      "phone": "Android 居中挖孔直屏纯白银框手机，正面清晰展示点位圆标 1/2/3、Interval: 100 ms、Repeat: 12 与电光橙 START 圆角键；下方与侧边散落蓝/黄/橙/白模块键帽",
+      "layout": {
+        "v": "（点击器概念样图为 9:16 参考，实投仅用 16:9）上眉标与巨字，中直屏手机，左下角透光小键盘与彩块键帽呼应",
+        "h": "左 46% 大标题 + 三枚联动彩色参数键帽（间隔/次数/开始），右 54% 手机正面清晰演示 1-2-3 顺序点位与执行态",
+        "s": "居中直屏手机，左黄蓝键帽与右橙色旋钮呈对角平衡"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "白瓷桌面日光斜影展开，蓝/黄/橙三枚键帽按节拍弹性落位（mo-spring-pop）"
+        ],
+        [
+          "2–5s",
+          "直屏手机滑入，按压蓝/黄/橙实体键帽依次同步点亮屏内 1/2/3 触控点位"
+        ],
+        [
+          "5–12s",
+          "旋钮微转联动调整 Interval 100 ms 与 Repeat 12 参数，真实演示开始运行"
+        ],
+        [
+          "12–16s",
+          "高亮呈现核心卖点胶囊标签（多点序列 / 自由间隔 / 一键启停）"
+        ],
+        [
+          "16–18s",
+          "电光橙 START 按键轻压回弹收束 + 图标与产品名，停稳 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-spring-pop",
+        "mo-tap-ripple",
+        "mo-stagger-up",
+        "mo-number-roll"
+      ],
+      "terms": [
+        "cam-desk-slide",
+        "lt-architectural-shadow",
+        "lt-soft-shadow",
+        "rh-beat-sync"
+      ],
+      "avoid": "点击器实际投放严格仅做 16:9 横版；严禁任何游戏、点赞、刷量、领金币等暗示；只演示真实自动化参数配置；不要做成暗黑 RGB 键盘。",
+      "summary": "借鉴 Work Louder 模块化彩块创作者键盘：亮白瓷底 + 蓝黄橙哑光键帽 + 半透旋钮机身，把自动化点击器做出精致桌面潮玩生产力质感。",
+      "scenes": "点击器 16:9 横版功能演示、提词器快捷键遥控、年轻效率工具投放",
+      "imgDesc": "Bright crisp studio desk flat-lay poster inspired by Work Louder x Figma modular creator keypads on light ceramic off-white (#F6F7F9) with soft daylight shadows. Chunky matte cobalt blue (#3B82F6), sunny yellow (#FFD43B), electric orange (#FF6B2C), and white low-profile keycaps with a mini translucent rotary-dial keypad frame. Centered matte white-silver flat punch-hole Android smartphone displaying an Auto Clicker utility UI with numbered dots 1-2-3, 'Interval: 100 ms', 'Repeat: 12', and orange 'START' button. Bold charcoal headline 'TAP. BUILD.' with orange eyebrow pill 'MODULAR AUTO'.",
+      "source": {
+        "name": "Work Louder",
+        "url": "https://worklouder.cc/"
+      },
+      "preview": {
+        "bg": "linear-gradient(160deg,#FFFFFF 0%,#F0F2F5 100%)",
+        "ink": "#16181D",
+        "label": "MODULAR · PAD",
+        "title": "TAP. BUILD.",
+        "sub": "蓝黄橙键帽 + 半透旋钮台",
+        "ctaText": "START",
+        "cta": "background:#FF6B2C;color:#FFFFFF;border-radius:10px",
+        "phone": "background:#FFFFFF;border:2px solid #D1D5DB;border-radius:16px;color:#3B82F6;box-shadow:0 16px 34px rgba(22,24,29,.12)",
+        "font": "display",
+        "deco": "grid",
+        "dc": "rgba(22,24,29,.04)"
+      },
+      "image": "assets/research_270102_25.jpg",
+      "css": ".wl-board{background:#F6F7F9}.wl-key{border-radius:10px;box-shadow:0 5px 0 rgba(22,24,29,.14),0 12px 20px rgba(22,24,29,.08)}.wl-orange{background:#FF6B2C}.wl-yellow{background:#FFD43B}.wl-blue{background:#3B82F6}"
+    },
+    {
+      "id": "sty-polaroid-spectrum",
+      "name": "宝丽来虹带 · 即时显影纪念相纸",
+      "en": "Polaroid Spectrum Frame",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 20,
+      "products": [
+        "couple",
+        "watermark"
+      ],
+      "palette": [
+        {
+          "hex": "#FAF7F2",
+          "role": "暖奶白亚麻底"
+        },
+        {
+          "hex": "#E4002B",
+          "role": "宝丽来红"
+        },
+        {
+          "hex": "#FF6900",
+          "role": "落日橙"
+        },
+        {
+          "hex": "#FFD100",
+          "role": "暖阳黄"
+        },
+        {
+          "hex": "#00A651",
+          "role": "青翠绿"
+        },
+        {
+          "hex": "#0071BC",
+          "role": "晴空蓝"
+        },
+        {
+          "hex": "#141414",
+          "role": "碳黑瑞士字"
+        }
+      ],
+      "fonts": "瑞士现代无衬线粗体（FF Real / Inter Bold，字距 -0.02em），标题黑字高对比干净利落；天数读数粗体居中，日期印用细体大写",
+      "texture": "细腻暖白亚麻棉纸纹理 + 贯穿画面的经典 70 年代五色彩虹竖带 + 柔焦自然窗影；右下斜放一张带厚白边的海边情侣牵手拍立得相纸",
+      "phone": "奶白磨砂 Android 居中挖孔直屏手机压在五色虹带中央，屏内显示拍立得画框卡片「365 DAYS / TOGETHER / JAN 02」与 Day 1→Day 365 暖光进度轴",
+      "layout": {
+        "v": "五色虹带纵贯全屏，上方碳黑大字标题，中部直屏手机，右下斜叠实体显影相片",
+        "h": "左五色虹带横穿 + 大字倒数日与 2 张显影拍立得，右直屏手机居中清晰展示组件",
+        "s": "居中虹带 + 手机与相片卡微错位叠放"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "五色虹带由上至下顺滑刷出，窗影柔和显现，标题「365 Days.」清晰落位"
+        ],
+        [
+          "2–5s",
+          "直屏手机浮现，相片卡自屏幕槽口轻吐显影（mo-polaroid-eject + lt-instant-develop）"
+        ],
+        [
+          "5–12s",
+          "底部时间轴从 Day 1 滑动至 Day 365，关键纪念日照片同步切换显影"
+        ],
+        [
+          "12–16s",
+          "右下海边拍立得微旋展开，展示桌面小组件与纪念日提醒卖点"
+        ],
+        [
+          "16–18s",
+          "品牌图标与温暖红色/碳黑 CTA 停稳 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-polaroid-eject",
+        "mo-number-roll",
+        "mo-blur-in",
+        "mo-stagger-up"
+      ],
+      "terms": [
+        "lt-instant-develop",
+        "lt-architectural-shadow",
+        "cam-desk-slide",
+        "rh-hold"
+      ],
+      "avoid": "五色虹带保持纯净饱和与均等比例，不要混杂渐变污浊底色；文字只用碳黑保证可读性；情侣合照保持自然阳光剪影，避免过度甜腻贴纸堆砌。",
+      "summary": "致敬 Polaroid 经典五色虹带与即时显影白边相纸，把情侣倒数日的每一天拍成值得装框珍藏的复古日光纪念册。",
+      "scenes": "情侣倒数日周年庆投放、小组件桌面展示、水印相机复古旅行相册",
+      "imgDesc": "Bright joyful retro-modern editorial poster inspired by Polaroid Now+ rainbow stripe campaigns on warm cream linen paper (#FAF7F2) with a vertical 5-color spectrum ribbon (#E4002B, #FF6900, #FFD100, #00A651, #0071BC) and sunlit window shadows. Centered matte cream-white flat punch-hole Android smartphone showing Couple Countdown UI '365 DAYS / TOGETHER / JAN 02', with a slightly tilted white-bordered instant seaside couple Polaroid card beside the bottom right. Bold Swiss black headline '365 Days.' and eyebrow 'MEMORY COUNTDOWN'.",
+      "source": {
+        "name": "Polaroid",
+        "url": "https://www.polaroid.com/"
+      },
+      "preview": {
+        "bg": "linear-gradient(90deg,#FAF7F2 0 38%,#E4002B 38% 42.8%,#FF6900 42.8% 47.6%,#FFD100 47.6% 52.4%,#00A651 52.4% 57.2%,#0071BC 57.2% 62%,#FAF7F2 62%)",
+        "ink": "#141414",
+        "label": "MEMORY · 365",
+        "title": "365 Days.",
+        "sub": "五色虹带 + 即时显影相纸",
+        "ctaText": "Save Day",
+        "cta": "background:#141414;color:#FFFFFF;border-radius:6px",
+        "phone": "background:#FAF7F2;border:2px solid #D6D3CD;border-radius:14px;color:#E4002B;box-shadow:0 18px 36px rgba(20,20,20,.16)",
+        "font": "display",
+        "deco": "noise",
+        "dc": "rgba(20,20,20,.03)"
+      },
+      "image": "assets/research_270102_27.jpg",
+      "css": ".pol-stripe{background:linear-gradient(90deg,#E4002B 0 20%,#FF6900 20% 40%,#FFD100 40% 60%,#00A651 60% 80%,#0071BC 80%)}.pol-frame{background:#FFFFFF;padding:12px 12px 44px;box-shadow:0 14px 32px rgba(20,20,20,.14)}"
+    },
+    {
+      "id": "sty-craft-editorial",
+      "name": "Craft 文档卡片 · 杂志级口播手卡",
+      "en": "Craft Editorial Cards",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 20,
+      "products": [
+        "prompter",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#FBFBF9",
+          "role": "暖纸白画布"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "卡片纯白"
+        },
+        {
+          "hex": "#E7E5E0",
+          "role": "海盐细灰边"
+        },
+        {
+          "hex": "#1A1A18",
+          "role": "墨石墨主字"
+        },
+        {
+          "hex": "#5B5FEF",
+          "role": "靛紫页眉签"
+        },
+        {
+          "hex": "#0EA5A4",
+          "role": "晨露青高亮"
+        }
+      ],
+      "fonts": "主标题用优雅人文衬线（Georgia / Playfair / 思源宋体 Medium，58–76px），眉标与提词正文用高易读无衬线（Inter Regular/Medium，120 WPM 标识等宽）",
+      "texture": "出版级纸感微边框卡片错层堆叠（1px solid #E7E5E0 + 柔雾底影），用克制的靛紫书签块与淡晨露青当前行高亮条指引视线，极度克制耐看",
+      "phone": "拉丝银框 Android 居中挖孔直屏手机正面居中，屏内显示极简清爽提词手卡（红点录音标 / 120 WPM / 晨露青当前朗读行高亮）",
+      "layout": {
+        "v": "上衬线大标题与靛紫眉标，中直屏手机压在 4 张错落文稿卡片之上",
+        "h": "左 46% 衬线标题与 3 张分章节口播卡片错峰滑入，右 54% 手机实时滚动高亮台词",
+        "s": "卡片呈扇形衬底，直屏手机居中聚焦当前朗读句"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "白纸画布上三张手稿卡片错峰扇开（mo-stagger-up），衬线标题轻盈淡入"
+        ],
+        [
+          "2–5s",
+          "直屏手机入场，顶部红点与「120 WPM」微闪提示准备就绪"
+        ],
+        [
+          "5–12s",
+          "提词正文匀速滚动，当前行随节奏切换晨露青软高亮条（mo-marker-highlight）"
+        ],
+        [
+          "12–16s",
+          "卡片切出「多语脚本 / 语速微调 / 悬浮窗提词」三枚精致图标条"
+        ],
+        [
+          "16–18s",
+          "靛紫/墨石墨简洁 CTA 按钮定格 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-stagger-up",
+        "mo-marker-highlight",
+        "mo-blur-in",
+        "mo-card-stack"
+      ],
+      "terms": [
+        "cam-desk-slide",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "避免高对比深黑演播室压迫感，不要在背景卡片堆满真实可读杂乱长文（用抽象占位横线）；高亮色块饱和度保持清淡通透，保证字色超高对比。",
+      "summary": "汲取 Craft.do 杂志级文档卡片美学：暖纸白留白、细灰边框卡片叠层与晨露青读行高亮，把提词器拍出知识创作者的高级出版感。",
+      "scenes": "提词器知识口播/教程创作者投放、阅读类与专注文档工具形象片",
+      "imgDesc": "Bright refined editorial studio poster inspired by Craft.do document card aesthetics on warm alabaster paper (#FBFBF9). Layered soft rounded white paper cards with hairline stone-grey borders (#E7E5E0), subtle indigo-purple tab (#5B5FEF) and calm teal bar (#0EA5A4). Centered brushed silver flat punch-hole Android smartphone displaying a clean Teleprompter script UI with '120 WPM', red rec dot, and 'Welcome back today' softly highlighted in pale teal. Elegant serif ink-charcoal headline 'Speak Clearly.' and eyebrow 'SCRIPT CARDS'.",
+      "source": {
+        "name": "Craft.do",
+        "url": "https://www.craft.do/"
+      },
+      "preview": {
+        "bg": "linear-gradient(180deg,#FBFBF9,#F2F1EC)",
+        "ink": "#1A1A18",
+        "label": "SCRIPT · CARDS",
+        "title": "Speak Clearly.",
+        "sub": "杂志白卡 + 晨露青读行高亮",
+        "ctaText": "Read Script",
+        "cta": "background:#5B5FEF;color:#FFFFFF;border-radius:8px",
+        "phone": "background:#FFFFFF;border:1.5px solid #D6D3CD;border-radius:16px;color:#0EA5A4;box-shadow:0 18px 36px rgba(26,26,24,.10)",
+        "font": "serif",
+        "deco": "dots",
+        "dc": "rgba(91,95,239,.12)"
+      },
+      "image": "assets/research_270102_29.jpg",
+      "css": ".cr-card{background:#FFFFFF;border:1px solid #E7E5E0;border-radius:16px;box-shadow:0 14px 30px -10px rgba(26,26,24,.08)}.cr-active-line{background:rgba(14,165,164,.14);border-radius:8px;padding:4px 10px}"
+    },
+    {
+      "id": "sty-endel-resonant",
+      "name": "生成式声景 · 极简几何波环",
+      "en": "Endel Generative Wave",
+      "category": "暗场科技",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 20,
+      "products": [
+        "cleaner",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#0B0D14",
+          "role": "深曜靛黑底"
+        },
+        {
+          "hex": "#F1F5F9",
+          "role": "冰白细线字"
+        },
+        {
+          "hex": "#38BDF8",
+          "role": "脉冲青波环"
+        },
+        {
+          "hex": "#818CF8",
+          "role": "极光紫雾"
+        },
+        {
+          "hex": "#94A3B8",
+          "role": "冷雾灰辅字"
+        }
+      ],
+      "fonts": "超洁净现代无衬线 Inter Light/Medium 68–88px（大留白呼吸排版），频率读数 165 Hz 使用等宽 tabular-nums",
+      "texture": "深邃午夜靛黑画布上悬浮极细 SVG 椭圆共振线组与轨道微粒，以冰青→极光紫柔和渐变描边；边缘散落几颗微距晶莹水珠暗示声波排水物理情境（本期唯一暗色）",
+      "phone": "钛黑哑光 Android 居中挖孔直屏手机融入声波中心，屏内与屏外同心圆环无缝共振，简洁展示「165 Hz / SOUND WAVE / PLAY」",
+      "layout": {
+        "v": "上极简冰白大字，中直屏手机居中嵌于左右展开的几何椭圆声波场",
+        "h": "全宽生成式声波星环铺底，左频率标题与排水步骤，右居中直屏实时脉冲",
+        "s": "同心椭圆光环向四角扩散，手机居中锚定"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "深曜靛黑画布上单道细线椭圆轻缓苏醒，标题「Sound Out.」模糊渐显（mo-blur-in）"
+        ],
+        [
+          "2–5s",
+          "直屏手机浮现，屏内「165 Hz」圆环与屏外生成式声波无缝连通（mo-generative-orbit）"
+        ],
+        [
+          "5–12s",
+          "按 4-4-6 呼吸节律（rh-breath-cadence）切换频率波形，微水珠轻柔向两侧脱离"
+        ],
+        [
+          "12–16s",
+          "演示清洁模式与音频检测双卡片，克制不浮夸"
+        ],
+        [
+          "16–18s",
+          "冰青细描边 PLAY / 立即体验胶囊按钮稳稳停留 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-generative-orbit",
+        "mo-blur-in",
+        "mo-number-roll",
+        "mo-shimmer-cta"
+      ],
+      "terms": [
+        "rh-breath-cadence",
+        "lt-glow",
+        "cam-push-in",
+        "rh-hold"
+      ],
+      "avoid": "严禁做出“100%瞬间修好扬声器/绝对排水”等夸大承诺，仅可视化低频声波辅助原理；保持极细 1px 优雅线条，切忌霓虹灯污染和刺眼频闪。",
+      "summary": "本期唯一暗色：灵感源自 Endel 生成式声景艺术，以深曜靛黑 + 冰青紫极细几何椭圆波环与微水珠，把扬声器清洁做成美术馆级声音装置。",
+      "scenes": "扬声器清洁高端科技形象片、助眠专注声景展示、音频工具差异化投放",
+      "imgDesc": "Calm luxury dark ambient poster inspired by Endel generative audio visualizers (Protey Temen) on deep midnight indigo-black (#0B0D14). Ultra-fine concentric elliptical cyan (#38BDF8) to aurora violet (#818CF8) geometric wave lines with tiny glistening micro water droplets. Centered matte titanium-black flat punch-hole Android smartphone showing a minimalist Speaker Cleaner UI with concentric rings, '165 Hz', 'SOUND WAVE', and 'PLAY'. Serene off-white headline 'Sound Out.' and cyan eyebrow 'ACOUSTIC PULSE'.",
+      "source": {
+        "name": "Endel",
+        "url": "https://endel.io/"
+      },
+      "preview": {
+        "bg": "radial-gradient(65% 55% at 50% 58%,rgba(56,189,248,.16),rgba(129,140,248,.08) 45%,transparent 75%),#0B0D14",
+        "ink": "#F1F5F9",
+        "label": "ACOUSTIC · 165Hz",
+        "title": "Sound Out.",
+        "sub": "极简生成式几何波环",
+        "ctaText": "PLAY",
+        "cta": "border:1px solid #38BDF8;background:rgba(56,189,248,.12);color:#F1F5F9;border-radius:999px",
+        "phone": "background:#0F121B;border:1.5px solid rgba(241,245,249,.22);border-radius:18px;color:#38BDF8;box-shadow:0 0 36px rgba(56,189,248,.22)",
+        "font": "display",
+        "deco": "spot",
+        "dc": "rgba(129,140,248,.20)"
+      },
+      "image": "assets/research_270102_30.jpg",
+      "css": ".en-stage{background:#0B0D14;color:#F1F5F9}.en-ring{fill:none;stroke:url(#enGrad);stroke-width:1.2;opacity:.75}"
     }
     ];
   styles.forEach(s => { s.prompts = Object.assign(buildStylePrompts(s), s.prompts || {}); });
@@ -3786,6 +4201,32 @@ ${s.css || ""}`;
       "html": "<div class=\"mo-journal-stamp\"><div class=\"mo-journal-stamp-photo\"><span class=\"mo-journal-stamp-meta\">KYOTO · 14:20</span><i class=\"mo-journal-stamp-ring\"></i><div class=\"mo-journal-stamp-seal\"><span>01.02</span><small>VERIFIED</small></div></div></div>",
       "css": ".mo-journal-stamp{width:220px;height:120px;background:#FDFBF7;border:1px solid #E7E2D6;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.mo-journal-stamp-photo{position:relative;width:154px;height:86px;background:linear-gradient(160deg,#BAE6FD 0%,#E0F2FE 55%,#FDE68A 100%);border-radius:6px;border:5px solid #FFFFFF;box-shadow:0 8px 20px rgba(31,41,55,.12);display:flex;align-items:flex-end;padding:6px 8px;box-sizing:border-box}.mo-journal-stamp-meta{font:700 8px/1 'JetBrains Mono',monospace;color:#1F2937;background:rgba(255,255,255,.88);padding:3px 5px;border-radius:3px}.mo-journal-stamp-seal{position:absolute;right:8px;bottom:6px;width:44px;height:44px;border-radius:50%;border:2px solid #D97706;color:#D97706;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Inter,sans-serif;background:rgba(253,251,247,.32);animation:mo-journal-stamp-hit 2.2s cubic-bezier(.22,1,.36,1) infinite}.mo-journal-stamp-seal span{font-size:10px;font-weight:800;line-height:1}.mo-journal-stamp-seal small{font-size:5px;letter-spacing:.1em;margin-top:2px}.mo-journal-stamp-ring{position:absolute;right:8px;bottom:6px;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(217,119,6,.55);pointer-events:none;animation:mo-journal-stamp-ring 2.2s ease-out infinite}@keyframes mo-journal-stamp-hit{0%,15%{opacity:0;transform:scale(1.75) rotate(-22deg)}34%{opacity:.95;transform:scale(.93) rotate(-6deg)}44%,84%{opacity:.9;transform:scale(1) rotate(-8deg)}94%,100%{opacity:0;transform:scale(1) rotate(-8deg)}}@keyframes mo-journal-stamp-ring{0%,30%{opacity:0;transform:scale(.85)}35%{opacity:.65;transform:scale(1)}62%,100%{opacity:0;transform:scale(1.55)}}",
       "gsap": "// renderAt(t) 确定性写法：\nconst el = document.querySelector('.mo-journal-stamp-seal');\nconst p = Math.min(1, Math.max(0, (t - 0.35) / 0.28));\nconst s = p < 0.7 ? 1.75 - (0.82 * (p / 0.7) ** 2) : 0.93 + 0.07 * ((p - 0.7) / 0.3);\nconst r = -22 + 14 * Math.min(1, p * 1.25);\nel.style.opacity = String(Math.min(0.92, p * 3));\nel.style.transform = `scale(${s}) rotate(${r}deg)`;"
+    },
+    {
+      "id": "mo-polaroid-eject",
+      "name": "相纸吐出显影",
+      "category": "产品展示",
+      "date": "2027-01-02",
+      "batch": 20,
+      "summary": "复刻宝丽来即时相机吐片与显影过程：白边相纸从槽口平滑滑出并带微阻尼回弹，同时画面从乳白雾面逐秒褪去露出清晰暖彩纪念日照片。",
+      "params": "translateY(-64%→0%) · filter blur(4px→0) brightness(1.5→1) · 2.8s cubic-bezier(.22,1,.36,1) 循环",
+      "use": "情侣倒数日纪念卡片出场、水印相机拍照成片预览、旅行相册回忆转场",
+      "html": "<div class=\"mo-polaroid-eject\"><div class=\"mo-polaroid-eject-slot\"></div><div class=\"mo-polaroid-eject-card\"><div class=\"mo-polaroid-eject-photo\"></div><span>DAY 365</span></div></div>",
+      "css": ".mo-polaroid-eject{position:relative;width:220px;height:122px;background:#FAF7F2;border:1px solid #E5E0D5;border-radius:12px;display:flex;justify-content:center;overflow:hidden}.mo-polaroid-eject-slot{position:absolute;top:14px;width:128px;height:10px;border-radius:5px;background:linear-gradient(90deg,#E4002B 0 20%,#FF6900 20% 40%,#FFD100 40% 60%,#00A651 60% 80%,#0071BC 80%);box-shadow:0 3px 6px rgba(20,20,20,.18);z-index:3}.mo-polaroid-eject-card{position:absolute;top:19px;width:82px;height:90px;background:#FFFFFF;padding:6px 6px 22px;box-sizing:border-box;border-radius:3px;box-shadow:0 10px 20px rgba(20,20,20,.16);display:flex;flex-direction:column;align-items:center;justify-content:space-between;animation:mo-polaroid-eject-slide 3s cubic-bezier(.22,1,.36,1) infinite}.mo-polaroid-eject-photo{width:100%;height:56px;border-radius:2px;background:linear-gradient(155deg,#38BDF8 0%,#FDE68A 62%,#FB7185 100%);animation:mo-polaroid-eject-dev 3s ease-out infinite}.mo-polaroid-eject-card span{font:800 8px/1 Inter,sans-serif;color:#141414;letter-spacing:.08em;margin-top:6px}@keyframes mo-polaroid-eject-slide{0%,10%{transform:translateY(-78%);opacity:.2}40%,85%{transform:translateY(4px);opacity:1}100%{transform:translateY(-78%);opacity:.2}}@keyframes mo-polaroid-eject-dev{0%,28%{filter:brightness(1.7) saturate(.1) contrast(.75)}68%,88%{filter:brightness(1) saturate(1.1) contrast(1.04)}100%{filter:brightness(1.7) saturate(.1) contrast(.75)}}",
+      "gsap": "// renderAt(t) 确定性写法：\nconst s = Math.min(1, Math.max(0, (t - 0.2) / 0.9));\nconst ease = 1 - Math.pow(1 - s, 3);\ncard.style.transform = `translateY(${-78 + 82 * ease}%)`;\nconst d = Math.min(1, Math.max(0, (t - 0.7) / 1.1));\nphoto.style.filter = `brightness(${1.7 - 0.7 * d}) saturate(${0.1 + d}) contrast(${0.75 + 0.29 * d})`;"
+    },
+    {
+      "id": "mo-generative-orbit",
+      "name": "生成式几何声波环",
+      "category": "背景",
+      "date": "2027-01-02",
+      "batch": 20,
+      "summary": "借鉴 Endel 自适应声景视觉：三层冰青与极光紫细线椭圆波环按相位差缓慢偏心呼吸与逆向旋转，中心频率值稳稳悬浮，低噪且极具科技生命力。",
+      "params": "rotate 360°（12s / 18s 逆向）· scale 0.94→1.08 · opacity .45→.9 · 低认知负荷呼吸循环",
+      "use": "扬声器清洁 165Hz 声波发射、屏幕控制静心声景背景、科技感产品片头",
+      "html": "<div class=\"mo-generative-orbit\"><div class=\"mo-generative-orbit-ring mo-generative-orbit-r1\"></div><div class=\"mo-generative-orbit-ring mo-generative-orbit-r2\"></div><div class=\"mo-generative-orbit-ring mo-generative-orbit-r3\"></div><span class=\"mo-generative-orbit-label\">165 Hz</span></div>",
+      "css": ".mo-generative-orbit{position:relative;width:220px;height:122px;background:#0B0D14;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #1E293B}.mo-generative-orbit-ring{position:absolute;border-radius:50%;border:1.2px solid rgba(56,189,248,.65)}.mo-generative-orbit-r1{width:144px;height:76px;animation:mo-generative-orbit-spin1 6s linear infinite}.mo-generative-orbit-r2{width:128px;height:86px;border-color:rgba(129,140,248,.65);animation:mo-generative-orbit-spin2 8s linear infinite reverse}.mo-generative-orbit-r3{width:64px;height:64px;border-color:rgba(241,245,249,.7);box-shadow:0 0 18px rgba(56,189,248,.28);animation:mo-generative-orbit-pulse 3s ease-in-out infinite}.mo-generative-orbit-label{position:relative;z-index:2;font:600 11px/1 'JetBrains Mono',monospace;color:#F1F5F9;letter-spacing:.08em}@keyframes mo-generative-orbit-spin1{to{transform:rotate(360deg)}}@keyframes mo-generative-orbit-spin2{to{transform:rotate(360deg)}}@keyframes mo-generative-orbit-pulse{0%,100%{transform:scale(.94);opacity:.65}50%{transform:scale(1.08);opacity:1}}",
+      "gsap": "// renderAt(t) 确定性写法：\nr1.style.transform = `rotate(${(t * 60) % 360}deg)`;\nr2.style.transform = `rotate(${(-t * 45) % 360}deg)`;\nconst b = 0.5 - 0.5 * Math.cos((t / 3) * Math.PI * 2);\nr3.style.transform = `scale(${0.94 + 0.14 * b})`;"
     }
     ];
 
@@ -3917,6 +4358,30 @@ ${s.css || ""}`;
       "prompt": "gentle 20-degree tilted editorial desk camera gliding smoothly across tactile paper cards and a front-readable flat smartphone",
       "params": "perspective: 1200px · rotateX(16deg→8deg) + translateY(24px→-12px) · 2.4–3.6s power2.inOut（确保屏内文字始终清晰可读）",
       "use": "情侣倒数日色卡扇、水印相机拍立得日志卡、屏幕控制多日程卡展示"
+    },
+    {
+      "id": "lt-instant-develop",
+      "name": "即时显影渐明",
+      "en": "Instant Film Develop Fade",
+      "category": "光影",
+      "date": "2027-01-02",
+      "batch": 20,
+      "summary": "模拟宝丽来相纸从乳白低对比迷雾中逐秒浮现真实色彩与层次的化学显影过程，赋予照片揭示极强的回忆仪式感。",
+      "prompt": "instant Polaroid photograph slowly developing from milky low-contrast haze into warm rich sunlit colors with soft white border frame",
+      "params": "filter: brightness(1.7→1.0) saturate(0.1→1.1) contrast(0.75→1.04) · 1.0–1.6s ease-out；可叠加 2px→0px 微模糊",
+      "use": "情侣倒数日纪念合照揭示、水印相机快门出片瞬间、品牌故事转场"
+    },
+    {
+      "id": "rh-breath-cadence",
+      "name": "呼吸节拍律动",
+      "en": "4-4-6 Breathing Cadence",
+      "category": "节奏",
+      "date": "2027-01-02",
+      "batch": 20,
+      "summary": "源自 How We Feel 与 Endel 的生理舒缓律动：4s 平滑膨胀、2s 轻悬停、6s 缓慢回落，用低认知负荷节奏取代急促快闪，提升专注/声景类完播率。",
+      "prompt": "calm meditative motion rhythm following a slow breathing cadence, gently expanding and settling with zero jarring cuts or flicker",
+      "params": "12s 周期：吸气 0–33% (sine.out) · 屏息 33–50% · 呼气 50–100% (sine.inOut)；幅度 scale ±0.06–0.12",
+      "use": "屏幕控制专注计时、扬声器清洁低频波环、舒缓生活类工具投放"
     }
     ];
 
@@ -5076,6 +5541,46 @@ window.renderAt = t => {
         "videoPrompt": "按「Day One · 记忆日志 EXIF 邮戳卡（ref-dayone-exif-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #FDFBF7 / #3AA6E8 / #F2EFE9 / #D97706 / #1F2937 色板。\n2. 搭配动效：mo-journal-stamp、mo-blur-in、mo-stagger-up；镜头：cam-desk-slide、lt-architectural-shadow、lt-soft-shadow。\n3. 三尺寸独立构图：9:16 上标题+居中取景手机+右下拍立得叠放；16:9 左 52% 清晰直屏取景器 + 右 48% 滑出 2 张拍立得邮戳卡与卖点标题；1:1 居中并排手机与拍立得。\n4. 正式投放文案与城市/时间水印必须按目标国家真实本地化。\n5. 全部动画通过 renderAt(t) 确定性驱动。",
         "codeSnippet": ":root{--paper:#FDFBF7;--sky:#3AA6E8;--linen:#F2EFE9;--amber:#D97706;--ink:#1F2937}\n.do-stamp{width:76px;height:76px;border-radius:50%;border:2.5px solid var(--amber);color:var(--amber);display:grid;place-items:center;font-family:'JetBrains Mono',monospace}\n.do-meta{background:rgba(255,255,255,.92);border-radius:10px;padding:8px 12px;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:13px}"
       }
+    },
+    {
+      "id": "ref-howwefeel-270102",
+      "title": "How We Feel · 四色情绪气泡专注象限（屏幕控制深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 20,
+      "products": [
+        "screen"
+      ],
+      "url": "https://howwefeel.org/",
+      "image": "assets/research_270102_26.jpg",
+      "summary": "拆解耶鲁情绪智能中心 × Metalab 联合打造的 How We Feel 视觉系统：以日光暖奶油底托起晴朗黄/治愈薄荷绿/静谧天蓝三色柔雾气泡与虚线呼吸环，用「柔和觉察」替代焦虑管控，极具治愈停留力。",
+      "prompts": {
+        "overview": "【参考对象】How We Feel 情绪觉察与呼吸调节 App 视觉动效系统（概念样图 assets/research_270102_26.jpg）\n【适用产品】屏幕控制（Screen Control）——专注计时、柔和戒刷屏、睡眠与情绪放松时段\n\n一、Design & Motion Tokens\n- 色彩体系：日光暖米白底 #FAF8F4 | 晴朗高能黄 #FCD34D | 治愈薄荷绿 #86EFAC | 静谧天蓝 #93C5FD | 深炭墨字 #1C1917 | 柔和描边 #E7E5E0\n- 字体层级：主标题 Inter Medium/SemiBold 64px（字距 -0.02em）| 眉标胶囊 16px Medium 全大写 | 倒计时 25:00 tabular-nums 56px | 按钮 18px\n- 质感与几何：大直径 radial-gradient 柔边气泡（blur 8–24px + mix-blend-mode:multiply 轻微叠色）+ 1px 细白虚线同心呼吸环\n- 动效参数：采用 4-4-6 呼吸节拍（rh-breath-cadence），气泡缓慢缩放 0.96→1.08 与微幅漂移 ±12px，无急促弹跳\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.4s｜Hook 切入：暖米白画面中三枚柔雾彩球缓缓散开，大字「Breathe. Focus.」与薄荷绿「SCREEN CONTROL」胶囊平稳浮现\n- 2.4–5.6s｜主屏揭示：银白居中挖孔直屏 Android 手机入镜，屏内绿蓝融合光球随虚线圆环缓慢呼吸膨胀，25:00 计时器清晰就位\n- 5.6–10.5s｜核心演示：轻触切换专注/休息模式，背景色团由明亮黄平滑过渡为治愈绿蓝，虚线呼吸环同步节奏收缩（mo-breathe-ring + rh-breath-cadence）\n- 10.5–13.0s｜情绪收益：屏外浮起简短标签「Less Scroll / Calm Mind / Better Sleep」，克制留白不拥挤\n- 13.0–15.0s｜结尾定格：手机柔和居中微收，简洁胶囊 CTA 按钮停稳 2 秒\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（真实专注计时器截图）、Slot-B（应用拦截或白名单截图）、Slot-C（本地化主标题与计时文案）\n- 音效：极轻环境钢琴与柔风白噪 BGM（72–84 BPM），模式切换配温润玻璃轻叩拟音\n\n四、投放合规红线\n- 不承诺医学治疗焦虑、抑郁或“100%戒除手机成瘾”，仅表达专注时段规划与舒缓辅助体验\n- 概念样图为 Android 居中挖孔直屏，投 iOS 须替换为灵动岛对应机型\n- 保持所有文字高对比可读，避免彩球过于透明导致屏幕边缘发虚",
+        "imagePrompt": "Vertical 9:16 bright airy modern wellness mobile app poster inspired by How We Feel aesthetic. Warm cream daylight background (#FAF8F4) with smooth translucent floating gradient mood orbs drifting calmly: sunny yellow (#FCD34D), soft mint green (#86EFAC), and serene sky blue (#93C5FD), paired with delicate white dashed breathing rings. Clean charcoal sans-serif headline 'Breathe. Focus.' and soft-green pill badge 'SCREEN CONTROL'. Centered sleek silver-white flat punch-hole Android smartphone showing a Screen Control focus timer UI with a glowing green-blue orb, 'CALM FOCUS', '25:00', and 'Pause' capsule button. High negative space, tranquil diffused lighting, crisp typography, zero gibberish, no watermark.",
+        "videoPrompt": "按「How We Feel · 四色情绪气泡专注象限（ref-howwefeel-270102）」风格制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #FAF8F4 / #FCD34D / #86EFAC / #93C5FD / #1C1917 柔和日光色板，绝不混入暗黑底色。\n2. 动效组合：mo-breathe-ring、mo-blur-in、mo-progress-fill；术语：rh-breath-cadence、lt-soft-pastel-bloom、cam-slow-drift。\n3. 三尺寸独立构图：9:16 上标题+三色光球环绕居中手机；16:9 左 45% 标题与呼吸环视觉锚点 + 右 55% 直屏演示；1:1 居中光球与手机双层构图。\n4. 所有气泡位移、缩放与计时环 Dashoffset 必须由 renderAt(t) 依据 Math.sin 确定性计算，禁止实时定时器。\n5. 手机外观严格匹配当前投放系统（Android 居中挖孔直屏 / iOS 灵动岛）。",
+        "codeSnippet": ":root{--bg:#FAF8F4;--y:#FCD34D;--g:#86EFAC;--b:#93C5FD;--ink:#1C1917}\n.hwf-orb{position:absolute;border-radius:50%;filter:blur(18px);opacity:.72}\n.hwf-ring{fill:none;stroke:rgba(255,255,255,.85);stroke-dasharray:4 6;stroke-width:1.4}\n/* renderAt(t) 4-4-6 呼吸节奏 */\nconst phase = (t % 12) / 12;\nconst breath = phase < 0.333 ? phase/0.333 : phase < 0.5 ? 1 : 1 - (phase-0.5)/0.5;\norb.style.transform = `scale(${0.95 + 0.12 * breath})`;"
+      }
+    },
+    {
+      "id": "ref-strava-overlay-270102",
+      "title": "Strava · 活力橙轨迹实拍叠层卡（水印相机深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 20,
+      "products": [
+        "watermark"
+      ],
+      "url": "https://www.strava.com/",
+      "image": "assets/research_270102_28.jpg",
+      "summary": "借鉴 Strava 标志性的半透明实拍数据分享卡：在明亮日光户外山野背景上嵌入极细等高线与活力橙 #FC4C02 轨迹线，直屏取景器底部挂载高对比毛玻璃时间戳卡，信息硬核通透、一眼截停。",
+      "prompts": {
+        "overview": "【参考对象】Strava 运动实拍透明数据叠层卡片与 GPS 轨迹线视觉系统（概念样图 assets/research_270102_28.jpg）\n【适用产品】水印相机（Timestamp Camera）——徒步旅行、外勤巡检、户外打卡与实时时间地点留档\n\n一、Design & Motion Tokens\n- 色彩体系：晨光山谷灰蓝背景 #EDF2F7 | 活力标志橙 #FC4C02 | 纯白高对比数据字 #FFFFFF | 石板炭灰标题 #1F2937 | 半透深磨砂底 rgba(15,23,42,.48)\n- 字体层级：主标题 Inter ExtraBold 64px 全大写紧凑排版 | 叠卡大时刻 JetBrains Mono 44px tabular-nums | 日期与位置标识 16px Medium\n- 质感与构图：实拍景观 + 极细白色等高线叠加 + 贯穿背景的 3px 活力橙矢量轨迹弧线；屏内底部挂载 backdrop-filter:blur(14px) 透明数据卡\n- 动效参数：轨迹描线 stroke-dashoffset 1.2s power2.out；时间/日期数字快闪落定 0.35s；快门白闪 0.10s\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.2s｜Hook 切入：明亮高山晨光中细等高线淡入，活力橙轨迹线快速横穿画面勾出锚点，大字「PROOF ON PHOTO.」与橙色「GPS STAMP」胶囊弹出\n- 2.2–5.5s｜取景器揭示：石墨灰居中挖孔直屏 Android 手机入镜，取景器实拍阳光山道，底部自动挂载透明磨砂时间戳卡片（14:32 / 2027-01-02 / TRAIL VIEW）\n- 5.5–9.5s｜快门落印：点击白色快门键，微快门闪白后橙色小轨迹动画描线落定，呈现时间与路线同步记录\n- 9.5–12.8s｜模板对比：快速横滑切换「徒步坐标 / 工程留档 / 极简时间」3 套高清透明叠层模板\n- 12.8–15.0s｜结尾定格：手机稳居中心，活力橙 CTA 按钮与产品图标停稳 ≥2s\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（目标市场户外/工程高清实拍图）、Slot-B（真实水印相机 UI 截图）、Slot-C（按国家/地区真实本地化的时间格式、海拔单位与地名）\n- 音效：明快干净的户外独立鼓点 BGM（112 BPM），轨迹划过配轻风 whoosh，快门配真实单反咔嚓\n\n四、投放合规红线\n- 概念样图中的 TRAIL VIEW / 14:32 / 2027-01-02 与占位横线仅作版式示意，正式投放必须按目标地区真实填充当地日期格式与合理坐标\n- 不承诺“100%防篡改/法院绝对采信/永久免费”等绝对化用语\n- 严格隔离 iOS/Android 机型外观（当前概念样图为 Android 居中挖孔直屏）",
+        "imagePrompt": "Vertical 9:16 bright sunlit outdoor editorial mobile app poster inspired by Strava transparent GPS share cards. Crisp morning sky-blue alpine mountain trail background (#EDF2F7) with subtle white contour hairlines and a dynamic glowing vibrant orange (#FC4C02) vector route curve sweeping behind the lower edge. Bold slate-charcoal headline 'PROOF ON PHOTO.' with orange pill badge 'GPS STAMP'. Centered matte graphite flat punch-hole Android smartphone showing a Timestamp Camera viewfinder with a frosted translucent bottom watermark card reading '14:32', '2027-01-02', 'TRAIL VIEW', and a tiny orange route icon. Crisp daylight, razor-sharp typography, zero gibberish, no watermark.",
+        "videoPrompt": "按「Strava · 活力橙轨迹实拍叠层卡（ref-strava-overlay-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #EDF2F7 / #FC4C02 / #FFFFFF / #1F2937 色板，确保户外亮光主调与橙色高辨识度。\n2. 动效组合：mo-route-trace、mo-number-roll、mo-stagger-up；术语：cam-push-in、lt-soft-shadow、rh-beat-sync。\n3. 三尺寸独立构图：9:16 上标题+居中取景直屏+横穿橙轨迹；16:9 左 42% 巨字与等高线轨迹卡 + 右 58% 清晰直屏；1:1 取景框与叠卡放大居中。\n4. 正式投放需按地区替换真实日期格式与当地风景/工程素材，禁止虚构夸大防伪承诺。\n5. 轨迹 stroke-dashoffset 与快门闪光全部由 renderAt(t) 确定性驱动。",
+        "codeSnippet": ":root{--sky:#EDF2F7;--orange:#FC4C02;--ink:#1F2937;--glass:rgba(15,23,42,.50)}\n.stv-overlay{background:var(--glass);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:16px 20px;color:#fff}\n.stv-route{fill:none;stroke:var(--orange);stroke-width:3.5;stroke-linecap:round}\n/* renderAt(t) */\nconst p = Math.min(1, Math.max(0, (t - 0.5) / 1.1));\nroute.style.strokeDashoffset = String(pathLen * (1 - p));"
+      }
     }
     ];
 
@@ -5147,6 +5652,22 @@ window.renderAt = t => {
         "动效：mo-swatch-fan 色卡扇展开弹开、mo-journal-stamp 日志邮戳盖章回弹",
         "术语：lt-brushed-metal 拉丝阳极氧化金属高光、cam-desk-slide 桌面微倾俯滑",
         "样图：assets/research_270102_19–24.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并审图通过）"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "title": "【2027-01-02｜第20期｜视觉动效定时调研】",
+      "summary": "第 20 期定时调研（轮换全新来源：Work Louder、How We Feel、Polaroid、Strava、Craft.do、Endel；严守色彩多样性：5 亮彩/暖白/日光 + 1 深曜靛黑声景，batch: 20，网页自动为本期亮起「新」角标并取消第 19 期角标）：新增 4 套视觉风格 + 2 条 S 级生产级深拆 + 2 个可运行动效积木 + 2 条光影/节奏术语，覆盖全部 6 款产品。",
+      "items": [
+        "sty-worklouder-pad 模块化彩块·创作者按键台（点击器，9:16 样图参考/实际投放 16:9）",
+        "ref-howwefeel-270102 How We Feel·四色情绪气泡专注象限（屏幕控制，生产级深拆）",
+        "sty-polaroid-spectrum 宝丽来虹带·即时显影纪念相纸（情侣倒数日）",
+        "ref-strava-overlay-270102 Strava·活力橙轨迹实拍叠层卡（水印相机，生产级深拆）",
+        "sty-craft-editorial Craft 文档卡片·杂志级口播手卡（提词器）",
+        "sty-endel-resonant 生成式声景·极简几何波环（扬声器清洁，本期唯一暗色）",
+        "动效：mo-polaroid-eject 相纸吐出显影、mo-generative-orbit 生成式几何声波环",
+        "术语：lt-instant-develop 即时显影渐明、rh-breath-cadence 呼吸节拍律动",
+        "样图：assets/research_270102_25–30.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并逐张审图通过）"
       ]
     }
     ];
