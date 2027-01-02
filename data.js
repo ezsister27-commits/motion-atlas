@@ -4283,6 +4283,410 @@ ${s.css || ""}`;
       },
       "image": "assets/research_270102_36.jpg",
       "css": ".hp-pool{background:linear-gradient(160deg,#4BD0DE,#1A99AE);color:#12344D}.hp-cta{background:#FF6A4A;color:#FFFFFF;border-radius:999px}"
+    },
+    {
+      "id": "sty-nomos-bauhaus",
+      "name": "德国包豪斯彩环 · 精密表盘",
+      "en": "NOMOS Bauhaus Precision Dial",
+      "category": "印刷版画",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 22,
+      "products": [
+        "clicker",
+        "prompter"
+      ],
+      "palette": [
+        {
+          "hex": "#F6F3EC",
+          "role": "素描纸暖白底"
+        },
+        {
+          "hex": "#1B1E23",
+          "role": "精密炭黑刻线"
+        },
+        {
+          "hex": "#1D4ED8",
+          "role": "包豪斯钴蓝分环"
+        },
+        {
+          "hex": "#E03131",
+          "role": "朱红秒针与主按钮"
+        },
+        {
+          "hex": "#F4C430",
+          "role": "柠檬黄辅助弧段"
+        }
+      ],
+      "fonts": "主标题几何无衬线 Inter Bold 64px（字距 -0.02em）；核心间隔读数 tabular-nums 56px SemiBold；眉标 15px 全大写钴蓝",
+      "texture": "哑光德国素描纸微颗粒质感 + 极细铅笔制图十字准星 + 包豪斯红蓝黄三原色外圈分钟刻度环",
+      "phone": "Android 居中挖孔直屏（拉丝银直边机身，9:16 样图仅作视觉风格参考；点击器实际投放严格仅做 16:9 横版，投 iOS 须改用灵动岛外观）",
+      "layout": {
+        "v": "9:16（概念参考）上 1/4 钴蓝眉标与炭黑大字，居中包豪斯表盘叠放直屏，屏内显示 1-2-3 环形点位与 120 ms 间隔",
+        "h": "16:9（点击器实投主力尺寸）左 44% 包豪斯彩环大字卖点与 120 ms 读数徽章，右 56% 高清直屏正面演示多点位定时流程",
+        "s": "1:1 紧密居中圆盘构图，手机嵌入红蓝黄刻度环中央，左右留出匀称素描纸呼吸空间"
+      },
+      "timeline": [
+        [
+          "0–2.0s",
+          "暖白素描纸上细刻线飞速描画成圆（mo-highlight-box），红蓝黄三段弧圈顺次亮起"
+        ],
+        [
+          "2.0–5.5s",
+          "直屏落位中央，屏内 120 ms 环形刻度环就位，1 / 2 / 3 号点位圆标依次弹出（mo-spring-pop）"
+        ],
+        [
+          "5.5–10.5s",
+          "点击朱红 START 胶囊键，表盘秒针按精准节拍步进（mo-clock-tick），同步高亮依次执行的点位"
+        ],
+        [
+          "10.5–13.0s",
+          "展示间隔调节滑动与多步骤保存面板，突出稳定、清晰、低干扰的效率气质"
+        ],
+        [
+          "13.0–15.0s",
+          "朱红 START 按钮 + 图标产品名定格停留 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-clock-tick",
+        "mo-highlight-box",
+        "mo-spring-pop",
+        "mo-tap-ripple"
+      ],
+      "terms": [
+        "cam-overhead-flatlay",
+        "lt-soft-shadow",
+        "cam-static-lock",
+        "rh-hold"
+      ],
+      "avoid": "点击器严禁游戏外挂、社媒点赞、刷量领金币等暗示；实投必须使用 16:9 横版；避免高饱和杂乱色块破坏包豪斯克制精密感。",
+      "summary": "借鉴 NOMOS Glashütte Tangente 包豪斯百年纪念表盘：素描纸暖白底 + 红蓝黄三原色精密分钟刻度环 + 纤细几何指针，把点击器的毫秒节拍拍出德国制表般的秩序高级感。",
+      "scenes": "点击器 16:9 横版效率投放、定时自动化工具演示、提词器匀速节奏参考",
+      "imgDesc": "Vertical 9:16 Bauhaus-inspired NOMOS Glashutte precision dial poster on matte warm cream sketch paper (#F6F3EC) with fine charcoal drafting marks and a crisp circular minute-track ring segmented in cobalt blue (#1D4ED8), vermilion red (#E03131), and lemon yellow (#F4C430). Top headline 'Tap. On Time.' and eyebrow 'AUTO CLICK · PRECISION'. Centered brushed-silver flat punch-hole Android smartphone showing a clean dial ring UI with numbered dots 1-2-3, '120 ms', 'INTERVAL', and vermilion 'START' pill button. Diffused daylight, zero gaming hints.",
+      "source": {
+        "name": "NOMOS Glashütte (Tangente Bauhaus)",
+        "url": "https://nomos-glashuette.com/"
+      },
+      "preview": {
+        "bg": "#F6F3EC",
+        "ink": "#1B1E23",
+        "label": "BAUHAUS · 120ms",
+        "title": "Tap. On Time.",
+        "sub": "德国包豪斯彩环精密表盘",
+        "ctaText": "START",
+        "cta": "background:#E03131;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFFFFF;border:1.5px solid #1B1E23;border-radius:16px;color:#1D4ED8;box-shadow:0 12px 28px rgba(27,30,35,.14)",
+        "font": "display",
+        "deco": "dots",
+        "dc": "rgba(29,78,216,.14)"
+      },
+      "image": "assets/research_270102_37.jpg",
+      "css": ".nb-dial{background:#F6F3EC;border:1.5px solid #1B1E23;border-radius:50%;color:#1B1E23}.nb-cta{background:#E03131;color:#FFFFFF;border-radius:999px}"
+    },
+    {
+      "id": "sty-hobonichi-grid",
+      "name": "巴川纸格纹 · 日式手账年历",
+      "en": "Hobonichi Techo Grid Spread",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 22,
+      "products": [
+        "couple",
+        "watermark"
+      ],
+      "palette": [
+        {
+          "hex": "#FAF8F3",
+          "role": "巴川纸米白底"
+        },
+        {
+          "hex": "#D8CEC0",
+          "role": "3.7mm 细灰茶方格"
+        },
+        {
+          "hex": "#E56B6F",
+          "role": "珊瑚莓红纪念标"
+        },
+        {
+          "hex": "#4EA8A1",
+          "role": "青瓷薄荷书签带"
+        },
+        {
+          "hex": "#2F3A4A",
+          "role": "钢笔蓝黑主墨字"
+        }
+      ],
+      "fonts": "主标题与恋爱天数使用优雅衬线 Georgia / 思源宋体 Bold；标签与时间轴使用干净无衬线 Inter Medium",
+      "texture": "摊开的超薄巴川纸 3.7mm 细方格跨页 + 柔焦晨光窗影斜投 + 底部露出一角编织青瓷丝带书签与珊瑚爱心贴纸",
+      "phone": "Android 居中挖孔直屏（香槟银直边机身，平置在摊开手账中缝右侧/中央；投 iOS 须改用灵动岛外观）",
+      "layout": {
+        "v": "9:16 俯拍摊开手账跨页，顶部留白排钢笔蓝黑衬线标题，居中直屏展示 365 天纪念卡与底部书签进度轴",
+        "h": "16:9 左页手账格纹展示恋爱大事记与书签标签，右页平放直屏演示桌面小组件换肤与倒数日提醒",
+        "s": "1:1 紧框手账方格跨页中心，直屏 + 爱心贴纸 + 书签丝带形成三角呼应"
+      },
+      "timeline": [
+        [
+          "0–2.2s",
+          "晨光窗影缓慢斜掠过摊开的 3.7mm 方格巴川纸（lt-architectural-shadow），钢笔字标题淡入"
+        ],
+        [
+          "2.2–5.5s",
+          "直屏平稳落位中缝之上，屏内同款格纹皮肤无缝融合，珊瑚红小爱心弹跳落定"
+        ],
+        [
+          "5.5–10.2s",
+          "「365」恋爱天数由数字滚动轻柔落定（mo-number-roll），底部青瓷书签沿日期标尺平滑滑动"
+        ],
+        [
+          "10.2–13.0s",
+          "轻切展示桌面纪念日小组件、双人备忘与即将到来节点提醒"
+        ],
+        [
+          "13.0–15.0s",
+          "珊瑚红胶囊 CTA 与手账画面停稳 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-number-roll",
+        "mo-blur-in",
+        "mo-spring-pop",
+        "mo-marker-highlight"
+      ],
+      "terms": [
+        "cam-overhead-flatlay",
+        "lt-architectural-shadow",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "避免杂乱涂鸦与过重手写草书导致可读性下降；保持方格线淡雅柔和（透明度 ≤0.45）；不使用高饱和荧光色破坏日式纸品治愈感。",
+      "summary": "致敬日本经典手账 Hobonichi Techo 巴川纸 3.7mm 方格内页：晨光窗影 + 钢笔蓝黑衬线 + 珊瑚莓红爱心与青瓷丝带书签，把情侣倒数日做成值得一年年翻阅的温柔纸品。",
+      "scenes": "情侣倒数日核心情感片、桌面小组件种草、日常打卡与纪念日留档",
+      "imgDesc": "Vertical 9:16 sunlit Japanese Hobonichi Techo Tomoe River 3.7mm grid planner flat-lay poster on cream paper (#FAF8F3) with faint warm-taupe grid lines (#D8CEC0), diagonal window sunlight shadow, coral heart sticker (#E56B6F), and celadon-teal bookmark ribbon (#4EA8A1). Top typography 'COUPLE COUNTDOWN' and serif headline 'Every Day Counts.' in blue-black ink (#2F3A4A). Centered champagne-silver flat punch-hole Android smartphone displaying a matching grid countdown UI with '365', 'DAYS TOGETHER', and coral 'ANNIVERSARY' pill.",
+      "source": {
+        "name": "Hobonichi Techo (1101.com)",
+        "url": "https://www.1101.com/store/techo/en/"
+      },
+      "preview": {
+        "bg": "#FAF8F3",
+        "ink": "#2F3A4A",
+        "label": "TECHO · 365 DAYS",
+        "title": "Every Day Counts.",
+        "sub": "巴川纸格纹 · 日式手账年历",
+        "ctaText": "ANNIVERSARY",
+        "cta": "background:#E56B6F;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FAF8F3;border:1.5px solid #D8CEC0;border-radius:16px;color:#2F3A4A;box-shadow:0 12px 28px rgba(47,58,74,.14)",
+        "font": "serif",
+        "deco": "grid",
+        "dc": "rgba(216,206,192,.55)"
+      },
+      "image": "assets/research_270102_39.jpg",
+      "css": ".hb-grid{background-color:#FAF8F3;background-image:linear-gradient(#D8CEC0 1px,transparent 1px),linear-gradient(90deg,#D8CEC0 1px,transparent 1px);background-size:18px 18px}.hb-tag{background:#E56B6F;color:#fff;border-radius:999px}"
+    },
+    {
+      "id": "sty-instax-pastel",
+      "name": "马卡龙拍立得 · 晴彩糖果日期印",
+      "en": "Instax Pastel Candy Stamp",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 22,
+      "products": [
+        "watermark",
+        "couple"
+      ],
+      "palette": [
+        {
+          "hex": "#FDF0F3",
+          "role": "樱花奶白桌面底"
+        },
+        {
+          "hex": "#7AC7F5",
+          "role": "晴空马卡龙蓝机身"
+        },
+        {
+          "hex": "#A6E3C6",
+          "role": "薄荷冰绿胶带"
+        },
+        {
+          "hex": "#C7B6F5",
+          "role": "芋泥淡紫胶带"
+        },
+        {
+          "hex": "#FF7A59",
+          "role": "胶片橙红 LED 日期印"
+        },
+        {
+          "hex": "#232730",
+          "role": "深石板标题字"
+        }
+      ],
+      "fonts": "主标题圆润几何粗无衬线 Inter ExtraBold 60px；日期与时间采用等宽复古 LED 数码体 tabular-nums；地点标签 13px Medium",
+      "texture": "高明度粉奶油漫射桌面 + 左上角一角马卡龙天蓝圆润拍立得机身 + 右侧薄荷绿与芋泥紫斜贴纸胶带 + 白框即时相纸质感",
+      "phone": "Android 居中挖孔直屏（银白直边机身，取景框内套嵌白边拍立得相框与橙红 LED 日期印；投 iOS 须改用灵动岛外观）",
+      "layout": {
+        "v": "9:16 桌面俯拍，左上角露拍立得相机圆角，顶部橙红胶囊标 + 粗黑标题，居中直屏实时取景并叠放即时日期相框",
+        "h": "16:9 左 45% 标题、日期印局部放大贴片与胶带装饰，右 55% 高清直屏展示拍照即出水印成片",
+        "s": "1:1 紧凑方幅突出白框实拍与底部橙红 LED 时间戳细节"
+      },
+      "timeline": [
+        [
+          "0–2.0s",
+          "明快日光粉白桌面中，左上天蓝相机机身与右侧薄荷/淡紫胶带轻快滑入（mo-stagger-up）"
+        ],
+        [
+          "2.0–5.2s",
+          "居中直屏开启晴朗公园实时取景，白边拍立得相框弹性套住风景"
+        ],
+        [
+          "5.2–9.0s",
+          "轻点底部圆快门键，微快门闪白后底部橙红 LED 日期印 2027.01.02 / 14:20 咔嗒落印（mo-journal-stamp）"
+        ],
+        [
+          "9.0–12.8s",
+          "快速切换「日常打卡 / 旅行回忆 / 极简时间」3 套高颜值清爽相框模板"
+        ],
+        [
+          "12.8–15.0s",
+          "橙红胶囊 CTA 按钮 + 图标停稳 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-journal-stamp",
+        "mo-polaroid-eject",
+        "mo-spring-pop",
+        "mo-stagger-up"
+      ],
+      "terms": [
+        "cam-overhead-flatlay",
+        "lt-soft-pastel-bloom",
+        "lt-instant-develop",
+        "rh-hold"
+      ],
+      "avoid": "概念样图中的「2027.01.02 / 14:20 / CITY PARK」仅作版式占位，正式投放必须按目标市场真实本地化城市名与日期制式；严禁「100%防伪造/法院绝对采信/免费」承诺。",
+      "summary": "灵感源自 Fujifilm Instax Mini 马卡龙拍立得系列：樱花奶白桌面 + 晴空蓝圆润相机角 + 薄荷/淡紫纸胶带 + 白边即时相纸与橙红 LED 日期印，让年轻向水印相机一眼明亮出片。",
+      "scenes": "水印相机年轻旅行/生活打卡投放、校园与城市漫步记录、情侣日常拍立得模板",
+      "imgDesc": "Vertical 9:16 joyful sunlit pastel tabletop poster inspired by Fujifilm Instax Mini on soft blush-cream surface (#FDF0F3) with a sky-blue rounded instant camera peeking top-left (#7AC7F5) and diagonal mint (#A6E3C6) and lilac (#C7B6F5) paper tape accents. Orange-coral pill 'TIMESTAMP CAMERA' and bold slate headline 'Snap & Stamp.'. Centered white-silver flat punch-hole Android smartphone showing a sunny city park viewfinder inside a white instant-film frame with orange-red LED date stamp '2027.01.02', '14:20', and 'CITY PARK'.",
+      "source": {
+        "name": "Fujifilm Instax Official",
+        "url": "https://www.instax.com/"
+      },
+      "preview": {
+        "bg": "linear-gradient(155deg,#FDF0F3 0%,#F7F6FC 60%,#ECFBF5 100%)",
+        "ink": "#232730",
+        "label": "INSTAX · STAMP",
+        "title": "Snap & Stamp.",
+        "sub": "马卡龙拍立得 · 晴彩糖果日期印",
+        "ctaText": "CAPTURE",
+        "cta": "background:#FF7A59;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFFFFF;border:2px solid #FFFFFF;border-radius:18px;color:#FF7A59;box-shadow:0 14px 30px rgba(35,39,48,.14)",
+        "font": "display",
+        "deco": "dots",
+        "dc": "rgba(122,199,245,.25)"
+      },
+      "image": "assets/research_270102_40.jpg",
+      "css": ".ix-bg{background:#FDF0F3;color:#232730}.ix-stamp{font-family:'JetBrains Mono',monospace;color:#FF7A59;letter-spacing:.08em}"
+    },
+    {
+      "id": "sty-fluted-acoustic",
+      "name": "长虹玻璃声学台 · 织物同心波",
+      "en": "Fluted Glass & Acoustic Wave",
+      "category": "现代科技",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 22,
+      "products": [
+        "cleaner",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#F4F6F8",
+          "role": "矿石暖白墙底"
+        },
+        {
+          "hex": "#1E5EFF",
+          "role": "钴蓝声学主强调"
+        },
+        {
+          "hex": "#48C4CF",
+          "role": "水润青蓝折射色"
+        },
+        {
+          "hex": "#DCE1E7",
+          "role": "Kvadrat 燕麦白声学织物"
+        },
+        {
+          "hex": "#182230",
+          "role": "深石板建筑主字"
+        }
+      ],
+      "fonts": "主标题建筑几何无衬线 Inter Bold 64px（-0.025em）；核心频率 165 Hz 使用 tabular-nums ExtraBold 48px；眉标 15px 水青大写",
+      "texture": "2026–2027 流行建筑长虹压花玻璃砖（纵向半透竖棱折射背后钴蓝与水青渐变）+ 底部 Kvadrat 粗纺燕麦白声学织物台面 + 晶莹反光水珠",
+      "phone": "Android 居中挖孔直屏（矿石白银直边机身，底部扬声器孔向下溅出数枚晶莹水珠；投 iOS 须改用灵动岛外观）",
+      "layout": {
+        "v": "9:16 垂直长虹玻璃折射光幕满铺，居中直屏展示 Uni-Q 同心蓝青声波环与 165 Hz，底部声学织物台面承接溅落水珠",
+        "h": "16:9 左 46% 竖棱玻璃折射蓝青渐变托起清晰标题与频率徽章，右 54% 高清直屏与水珠排出现场",
+        "s": "1:1 紧凑方幅展示长虹竖棱背景 + 同心波环直屏 + 下沿晶莹水珠"
+      },
+      "timeline": [
+        [
+          "0–2.0s",
+          "阳光穿过竖向长虹玻璃折射出流动钴蓝青波带（mo-fluted-refract），直击进水闷音痛点"
+        ],
+        [
+          "2.0–5.5s",
+          "矿石白直屏稳稳入镜，屏内呈现精致同心声波圆环与清晰 165 Hz 读数"
+        ],
+        [
+          "5.5–10.2s",
+          "点击钴蓝 CLEAN 胶囊键，同心声波环向外连续扩张，底部扬声器边缘振出 4–5 枚通透晶莹水珠"
+        ],
+        [
+          "10.2–13.0s",
+          "展示低频/中频柔和切换与振动模式卡片，全程通透洁净零暗黑压抑"
+        ],
+        [
+          "13.0–15.0s",
+          "矿石白极简屏 + 钴蓝 CLEAN 按钮停稳 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-fluted-refract",
+        "mo-bubble-pop",
+        "mo-tap-ripple",
+        "mo-number-roll"
+      ],
+      "terms": [
+        "lt-fluted-glass",
+        "lt-caustic-rim",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "严禁做出「100%瞬间修好进水硬件」「专业级绝对防水」等夸大承诺，仅展示低频声波辅助排出表面水珠的原理；避免玻璃折射过强导致标题或按钮边缘发花。",
+      "summary": "融合 2026–2027 建筑长虹玻璃砖趋势与 KEF LSX II（Kvadrat 织物 + Uni-Q 同心点声源）工业美学：阳光竖棱玻璃折射蓝青色光 + 矿石白织物台面 + 晶莹排落水珠，清澈高级且极有物理真实感。",
+      "scenes": "扬声器清洁高端现代科技向投放、音频硬件联感短片、明亮清爽工具类片头",
+      "imgDesc": "Vertical 9:16 sunlit architectural gallery poster featuring translucent vertical fluted/ribbed glass block panels refracting cobalt blue (#1E5EFF) and aqua cyan (#48C4CF) light against mineral warm white (#F4F6F8) above a woven off-white Kvadrat acoustic textile surface. Eyebrow 'SPEAKER CLEANER' and headline 'Clear Sound.'. Centered mineral-white flat punch-hole Android smartphone displaying concentric cobalt-and-aqua Uni-Q wave rings, '165 Hz', 'WATER EJECT', and cobalt 'CLEAN' pill, with crystal-clear water droplets gently ejected from the bottom speaker edge.",
+      "source": {
+        "name": "KEF LSX II (Kvadrat Acoustic Design)",
+        "url": "https://kef.com/"
+      },
+      "preview": {
+        "bg": "linear-gradient(120deg,#F4F6F8 0%,#DCEBFA 48%,#B9E9EE 100%)",
+        "ink": "#182230",
+        "label": "ACOUSTIC · 165Hz",
+        "title": "Clear Sound.",
+        "sub": "长虹玻璃声学台 · 织物同心波",
+        "ctaText": "CLEAN",
+        "cta": "background:#1E5EFF;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFFFFF;border:1.5px solid #DCE1E7;border-radius:18px;color:#1E5EFF;box-shadow:0 16px 34px rgba(24,34,48,.14)",
+        "font": "display",
+        "deco": "scan",
+        "dc": "rgba(30,94,255,.10)"
+      },
+      "image": "assets/research_270102_42.jpg",
+      "css": ".fl-glass{background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 6px,rgba(72,196,207,.16) 6px 12px);backdrop-filter:blur(10px)}.fl-cta{background:#1E5EFF;color:#fff;border-radius:999px}"
     }
     ];
   styles.forEach(s => { s.prompts = Object.assign(buildStylePrompts(s), s.prompts || {}); });
@@ -4661,6 +5065,32 @@ ${s.css || ""}`;
       "html": "<div class=\"mo-enamel-sheen\"><div class=\"mo-enamel-sheen-card\"><span class=\"mo-enamel-sheen-heart\"></span><strong>520</strong><small>DAYS TOGETHER</small><i class=\"mo-enamel-sheen-gloss\"></i></div></div>",
       "css": ".mo-enamel-sheen{width:220px;height:122px;background:#FAF6F0;border:1px solid #EAE2D3;border-radius:12px;display:flex;align-items:center;justify-content:center;perspective:600px;overflow:hidden}.mo-enamel-sheen-card{position:relative;width:136px;height:86px;border-radius:16px;background:#FFFDF9;border:2px solid #C9A25B;box-shadow:0 12px 24px rgba(92,75,59,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;animation:mo-enamel-sheen-tilt 2.8s ease-in-out infinite}.mo-enamel-sheen-heart{width:18px;height:18px;border-radius:50%;background:#E58C9E;border:2px solid #C9A25B;margin-bottom:4px;box-shadow:inset 0 2px 3px rgba(255,255,255,.7)}.mo-enamel-sheen-card strong{font:700 22px/1 Georgia,serif;color:#5C4B3B}.mo-enamel-sheen-card small{font:600 7px/1 Inter,sans-serif;letter-spacing:.12em;color:#8E7B67;margin-top:4px}.mo-enamel-sheen-gloss{position:absolute;top:-20%;left:-50%;width:42%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.78),transparent);transform:skewX(-24deg);pointer-events:none;animation:mo-enamel-sheen-pass 2.8s ease-in-out infinite}@keyframes mo-enamel-sheen-tilt{0%,100%{transform:rotateY(-8deg)}50%{transform:rotateY(8deg)}}@keyframes mo-enamel-sheen-pass{0%,18%{transform:translateX(-40%) skewX(-24deg);opacity:0}35%{opacity:1}72%,100%{transform:translateX(380%) skewX(-24deg);opacity:0}}",
       "gsap": "// renderAt(t) 确定性写法：\nconst phase = (t % 2.8) / 2.8;\nconst angle = -8 + 16 * (0.5 - 0.5 * Math.cos(phase * Math.PI * 2));\ncard.style.transform = `rotateY(${angle.toFixed(2)}deg)`;\nconst p = Math.min(1, Math.max(0, (phase - 0.18) / 0.54));\ngloss.style.transform = `translateX(${-40 + 420 * p}%) skewX(-24deg)`;\ngloss.style.opacity = String(p > 0 && p < 1 ? Math.sin(p * Math.PI) : 0);"
+    },
+    {
+      "id": "mo-tide-wave",
+      "name": "潮汐双层波曲线扫移",
+      "category": "背景",
+      "date": "2027-01-02",
+      "batch": 22,
+      "summary": "借鉴 Tide Guide 2026 Apple Design Award 视觉：双层清透海蓝 SVG 潮汐曲线错相平缓横移，一颗暖琥珀太阳标点沿浪峰节奏轻盈起伏，传递松弛专注的海岸呼吸感。",
+      "params": "SVG 双层 sine wave translateX 0→-50% · 4.8s / 7.2s linear · 暖琥珀锚点 y 正弦微浮 ±10px · 柔和低对比海洋色板",
+      "use": "屏幕控制专注计时背景、睡眠/放松节奏引导、扬声器清洁柔和波形衬底",
+      "html": "<div class=\"mo-tide-wave\"><svg class=\"mo-tide-wave-s1\" viewBox=\"0 0 440 80\" preserveAspectRatio=\"none\"><path d=\"M0 44 Q55 18 110 44 T220 44 T330 44 T440 44 V80 H0 Z\" fill=\"rgba(56,189,248,.34)\"/></svg><svg class=\"mo-tide-wave-s2\" viewBox=\"0 0 440 80\" preserveAspectRatio=\"none\"><path d=\"M0 48 Q55 72 110 48 T220 48 T330 48 T440 48\" fill=\"none\" stroke=\"#0D7399\" stroke-width=\"2.5\"/></svg><i class=\"mo-tide-wave-sun\"></i><span class=\"mo-tide-wave-num\">25:00</span></div>",
+      "css": ".mo-tide-wave{position:relative;width:220px;height:122px;background:linear-gradient(180deg,#EAF6FB 0%,#D3EDF7 100%);border:1px solid #C6E3EE;border-radius:12px;overflow:hidden;display:flex;align-items:flex-start;justify-content:center}.mo-tide-wave-num{position:relative;z-index:3;margin-top:18px;font:800 24px/1 Inter,sans-serif;color:#123044;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.mo-tide-wave-s1,.mo-tide-wave-s2{position:absolute;left:0;bottom:0;width:440px;height:68px}.mo-tide-wave-s1{animation:mo-tide-wave-pan 4.8s linear infinite}.mo-tide-wave-s2{animation:mo-tide-wave-pan 7.2s linear infinite reverse}.mo-tide-wave-sun{position:absolute;left:103px;bottom:28px;width:14px;height:14px;border-radius:50%;background:#FFB347;border:2.5px solid #FFFFFF;box-shadow:0 0 14px rgba(255,179,71,.75);z-index:4;animation:mo-tide-wave-bob 3.6s ease-in-out infinite}@keyframes mo-tide-wave-pan{from{transform:translateX(0)}to{transform:translateX(-220px)}}@keyframes mo-tide-wave-bob{0%,100%{transform:translateY(4px)}50%{transform:translateY(-12px)}}",
+      "gsap": "// renderAt(t) 确定性写法：\ns1.style.transform = `translateX(${-((t / 4.8) % 1) * 220}px)`;\ns2.style.transform = `translateX(${(((t / 7.2) % 1) - 1) * 220}px)`;\nconst y = -4 - 8 * Math.sin((t / 3.6) * Math.PI * 2);\nsun.style.transform = `translateY(${y.toFixed(2)}px)`;"
+    },
+    {
+      "id": "mo-fluted-refract",
+      "name": "长虹玻璃竖棱声波折射",
+      "category": "装饰",
+      "date": "2027-01-02",
+      "batch": 22,
+      "summary": "复刻 2026–2027 建筑长虹玻璃砖视觉：钴蓝与水青柔光色团在纵向半透明玻璃竖棱后方缓慢左右漂移并扩散声波环，光线经竖棱切割出清澈明亮的现代折射质感。",
+      "params": "repeating-linear-gradient 竖棱间隔 10–12px + blur(10px) · 后景光团 translateX ±36px 周期 4s · 中心声波环 scale 0.6→1.45",
+      "use": "扬声器清洁高级声学背景、现代科技产品片头过场、屏幕控制通透氛围底板",
+      "html": "<div class=\"mo-fluted-refract\"><i class=\"mo-fluted-refract-orb\"></i><span class=\"mo-fluted-refract-ring\"></span><div class=\"mo-fluted-refract-ribs\"></div><b class=\"mo-fluted-refract-tag\">165 Hz</b></div>",
+      "css": ".mo-fluted-refract{position:relative;width:220px;height:122px;background:#F4F6F8;border:1px solid #DCE1E7;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}.mo-fluted-refract-orb{position:absolute;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#48C4CF 0%,#1E5EFF 58%,transparent 74%);filter:blur(12px);opacity:.78;animation:mo-fluted-refract-drift 4s ease-in-out infinite}.mo-fluted-refract-ring{position:absolute;width:64px;height:64px;border-radius:50%;border:2px solid rgba(30,94,255,.55);animation:mo-fluted-refract-pulse 2.2s ease-out infinite}.mo-fluted-refract-ribs{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.58) 0 3px,rgba(255,255,255,.06) 3px 8px,rgba(24,34,48,.08) 8px 10px);backdrop-filter:blur(2px);pointer-events:none}.mo-fluted-refract-tag{position:relative;z-index:2;font:700 12px/1 'JetBrains Mono',monospace;color:#182230;background:rgba(255,255,255,.88);padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(24,34,48,.12)}@keyframes mo-fluted-refract-drift{0%,100%{transform:translateX(-34px)}50%{transform:translateX(34px)}}@keyframes mo-fluted-refract-pulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.65);opacity:0}}",
+      "gsap": "// renderAt(t) 确定性写法：\nconst x = -34 * Math.cos((t / 4) * Math.PI * 2);\norb.style.transform = `translateX(${x.toFixed(2)}px)`;\nconst p = (t % 2.2) / 2.2;\nring.style.transform = `scale(${(0.55 + 1.1 * p).toFixed(3)})`;\nring.style.opacity = String((1 - p).toFixed(3));"
     }
     ];
 
@@ -4840,6 +5270,30 @@ ${s.css || ""}`;
       "prompt": "subtle handheld product tilt rotating a brushed-gold keepsake card ±10 degrees toward warm sunlight while a soft specular reflection glides smoothly across the glossy enamel rim",
       "params": "perspective: 900–1200px · rotateY(-10deg↔10deg) · 周期 2.8–4.0s sine.inOut · 高光斜带同步 translateX -40%→380%",
       "use": "情侣倒数日纪念徽章、水印相机拍立得/邮戳成片、会员权益与礼品卡特写"
+    },
+    {
+      "id": "lt-fluted-glass",
+      "name": "长虹玻璃竖棱折射",
+      "en": "Fluted Ribbed Glass Refraction",
+      "category": "光影",
+      "date": "2027-01-02",
+      "batch": 22,
+      "summary": "源自 2026–2027 室内建筑压花玻璃砖趋势：纵向排列的半透明玻璃竖棱把后方的钴蓝、水青或柔彩色光团折射成律动竖向光带，兼顾明亮度、私密呼吸感与高级工业质感。",
+      "prompt": "sunlit architectural vertical fluted ribbed glass block panels softly refracting luminous cobalt blue and aqua cyan gradients with delicate crisp specular vertical ridges",
+      "params": "repeating-linear-gradient(90deg, rgba(255,255,255,.58) 0 3px, rgba(255,255,255,.06) 3px 8px, rgba(24,34,48,.08) 8px 10px) · 叠加 backdrop-filter: blur(2px–6px)；避免置于核心正文正后方干扰清晰度",
+      "use": "扬声器清洁高级声学背景、现代科技产品过渡幕布、明亮清爽工具类主视觉"
+    },
+    {
+      "id": "cam-horizon-glide",
+      "name": "海岸地平线横移",
+      "en": "Horizon Curve Glide",
+      "category": "运镜",
+      "date": "2027-01-02",
+      "batch": 22,
+      "summary": "如海面观测镜般沿水平曲线匀速轻柔横滑，同步让暖色进度锚点在波峰上缓缓爬升，营造开阔、低认知负荷且充满生命节奏感的叙事运镜。",
+      "prompt": "calm horizontal horizon tracking glide following a smooth ocean-blue sine curve while a glowing amber sun anchor dot travels serenely along the crest line",
+      "params": "translateX(0→-180px) 线性平滑横移 + 锚点按正弦高度随动；周期 4.5–7.2s，禁止急停急拉",
+      "use": "屏幕控制专注时长推进、情绪/睡眠曲线演示、旅行水印轨迹开篇"
     }
     ];
 
@@ -6079,6 +6533,46 @@ window.renderAt = t => {
         "videoPrompt": "按「Komoot · 户外观测海拔水印图（ref-komoot-trail-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #EBF4FB / #4D8A0C / #1F3510 / #E04F26 色板，保持户外日光清透明亮感。\n2. 动效组合：mo-route-trace、mo-number-roll、mo-stagger-up；术语：cam-push-in、lt-soft-shadow、rh-beat-sync、rh-hold。\n3. 三尺寸独立构图：9:16 全屏山野背景贯穿居中直屏与底部海拔水印卡；16:9 左 44% 清晰大字与放大海拔曲线徽章 + 右 56% 高清直屏取景；1:1 居中直屏叠加微缩海拔卡片。\n4. 正式投放须按地区本地化日期格式与公/英制海拔单位，严禁夸大防伪承诺。\n5. 曲线 stroke-dashoffset、定位针弹性缩放与快门闪光全部由 renderAt(t) 确定性驱动。",
         "codeSnippet": ":root{--trail:#4D8A0C;--forest:#1F3510;--pin:#E04F26;--card:rgba(255,255,255,.90)}\n.km-wm{background:var(--card);backdrop-filter:blur(12px);border-radius:16px;padding:14px 18px;color:var(--forest);box-shadow:0 10px 24px rgba(31,53,16,.12)}\n.km-elev{fill:none;stroke:var(--trail);stroke-width:3;stroke-linecap:round}\n/* renderAt(t) */\nconst p = Math.min(1, Math.max(0, (t - 0.8) / 1.2));\nelevPath.style.strokeDashoffset = String(len * (1 - p));"
       }
+    },
+    {
+      "id": "ref-tideguide-270102",
+      "title": "Tide Guide · 随天光渐变的潮汐专注曲线（屏幕控制深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 22,
+      "products": [
+        "screen"
+      ],
+      "url": "https://tideguide.com/",
+      "image": "assets/research_270102_38.jpg",
+      "summary": "拆解 2026 Apple Design Award（Visuals & Graphics）获奖应用 Tide Guide（Condor Digital）的海岸光色设计系统：晨雾海天蓝渐变底 + 丝滑双层潮汐曲线 + 暖琥珀太阳时间锚点，把屏幕控制做出通透舒缓、零焦虑感的自然节律体验。",
+      "prompts": {
+        "overview": "【参考对象】Tide Guide: Charts & Tables（2026 Apple Design Award Visuals & Graphics 获奖应用，Condor Digital）（概念样图 assets/research_270102_38.jpg）\n【适用产品】屏幕控制（Screen Control）——番茄专注计时、每日屏幕时段规划、舒缓戒刷屏提醒\n\n一、Design & Motion Tokens\n- 色彩体系：晨雾天蓝底 #EAF6FB | 海沫浅青浪 #CBEBF5 | 深海潮汐线 #0D7399 | 晴空水蓝面 #38BDF8 | 破晓琥珀太阳锚点 #FFB347 | 航海深蓝主字 #123044\n- 字体层级：主标题 Inter Bold 62px（-0.025em）| 眉标胶囊 14px SemiBold 全大写 | 倒计时 25:00 tabular-nums 60px Bold | 悬浮微卡 18px Medium | 主按钮 18px\n- 质感与构图：极简通透晨雾渐变底 + 细如海图经纬的水平曲线线条 + 屏内右下方伸出半透磨砂白卡「TODAY · 2h」\n- 动效参数：双层波浪曲线平滑横移 4.8s/7.2s（mo-tide-wave）；琥珀锚点随波峰正弦起伏；无突兀跳变\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.2s｜Hook 切入：晨雾海天渐变轻轻展开，两条纤细潮汐线横向 glide（cam-horizon-glide），「SCREEN CONTROL / Calm Rhythm.」平静浮现\n- 2.2–5.5s｜主屏揭示：银白居中挖孔直屏 Android 手机平稳入镜，屏内大字 25:00 与海蓝潮汐曲线清晰就位\n- 5.5–10.5s｜核心演示：轻触「Start Focus」，琥珀太阳标点沿潮汐线向前缓缓滑行，右侧同步浮出半透玻璃微卡「TODAY · 2h」（mo-stagger-up），直观传达温柔积累的专注进度\n- 10.5–13.0s｜天光演变：简短展示清晨/午后/傍晚三种柔和天光色温主题预览，绝不插入压抑暗黑弹窗\n- 13.0–15.0s｜结尾定格：手机柔和居中微收，深青蓝胶囊按钮停留 ≥2s\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（真实专注计时器截图）、Slot-B（应用限额/今日屏幕统计截图）、Slot-C（本地化主标题与时长标签）\n- 音效：舒缓清透的钢琴与极轻海风环境白噪 BGM（72–80 BPM），开始专注配温润木琴轻敲\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（当前概念样图为 Android 居中挖孔直屏，投 iOS 须改为对应灵动岛外观）\n- 严禁承诺「治疗手机成瘾/100%戒掉刷屏/永久免费」等夸大用语，仅表达柔和时间管理与专注辅助体验\n- 确保曲线不穿过核心倒计时数字，保持极高对比可读",
+        "imagePrompt": "Vertical 9:16 bright airy coastal daylight poster inspired by Tide Guide (2026 Apple Design Award Visuals & Graphics winner). Soft gradient from morning mist sky blue (#EAF6FB) to translucent seafoam aqua (#CBEBF5) with delicate horizontal nautical tide curves and glowing warm amber sun dots (#FFB347). Deep navy badge 'SCREEN CONTROL' and headline 'Calm Rhythm.'. Centered pale-silver flat punch-hole Android smartphone showing a calm focus timer UI ('CALM FOCUS', '25:00', flowing ocean-blue wave curve with glowing amber dot, deep-teal 'Start Focus' pill). Frosted white glass chip 'TODAY · 2h' peeking on right edge. Serene diffused daylight, razor-sharp typography, zero gibberish.",
+        "videoPrompt": "按「Tide Guide · 随天光渐变的潮汐专注曲线（ref-tideguide-270102）」风格制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #EAF6FB / #CBEBF5 / #0D7399 / #38BDF8 / #FFB347 / #123044 海岸天光色板。\n2. 动效组合：mo-tide-wave、mo-blur-in、mo-stagger-up；术语：cam-horizon-glide、lt-soft-shadow、rh-breath-cadence、rh-hold。\n3. 三尺寸独立构图：9:16 上标题+潮汐横贯居中直屏+右侧悬浮微卡；16:9 左 44% 清晰大字与天光潮汐锚点 + 右 56% 高清直屏；1:1 居中直屏与水平波纹对称平衡。\n4. 潮汐曲线平移、太阳标点起伏与倒计时数值全部由 renderAt(t) 确定性驱动，严禁实时定时器。\n5. 手机外观严格匹配投放系统（Android 居中挖孔直屏 / iOS 灵动岛）。",
+        "codeSnippet": ":root{--sky:#EAF6FB;--sea:#CBEBF5;--tide:#0D7399;--wave:#38BDF8;--sun:#FFB347;--ink:#123044}\n.tg-chip{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border:1px solid rgba(18,48,68,.08);border-radius:12px;padding:8px 14px;color:var(--ink)}\n/* renderAt(t) */\nwaveLayer.style.transform = `translateX(${-((t / 6) % 1) * 360}px)`;\nsunDot.style.transform = `translateY(${(-8 * Math.sin(t * 1.4)).toFixed(2)}px)`;"
+      }
+    },
+    {
+      "id": "ref-riverside-studio-270102",
+      "title": "Riverside · 紫光柔雾声控提词间（提词器深拆·本期唯一暗色）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 22,
+      "products": [
+        "prompter"
+      ],
+      "url": "https://www.riverside.com/",
+      "image": "assets/research_270102_41.jpg",
+      "summary": "本期唯一暗色方向：拆解创作者录制标杆 Riverside 的现代演播室美学——深靛黑背景 + 柔和电光紫径向棚光 + 翡翠绿录制状态灯 + 紫雾高亮当前口播句 + 细长紫色实时声波，直观讲清「跟着读、不卡顿、稳稳录完一条」的创作者专业感。",
+      "prompts": {
+        "overview": "【参考对象】Riverside 播客与短视频云演播室视觉系统（概念样图 assets/research_270102_41.jpg）\n【适用产品】提词器（Teleprompter）——口播录屏、声控跟读自动滚动、创作者一镜到底脚本录制\n\n一、Design & Motion Tokens\n- 色彩体系：深靛演播室底 #0F111A | 柔和电光紫光晕 #8B5CF6 | 在线录制绿指示灯 #22C55E | 纯白主提词字 #F8FAFC | 柔灰后续脚本 #94A3B8 | 录制红圈键 #EF4444\n- 字体层级：主标题 Inter Bold 62px（-0.02em）| 顶部胶囊 14px Medium | 提词器正文 34–38px SemiBold 行高 1.42 | 状态提示 13px 大写等宽\n- 质感与构图：深靛背景中心柔和径向紫光（严控低不透明度防脏噪）+ 两侧极细竖向电平刻线 + 屏内紫雾圆角胶囊包裹正在朗读的当前句\n- 动效参数：紫雾高亮条随音频节拍逐行推进（mo-karaoke-fill）；声波条随音量起伏（mo-eq-bars）；绿色 REC 点 1.6s 柔和呼吸\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.0s｜Hook 切入：深靛演播室中翡翠绿点微亮「REC · TELEPROMPTER」，大字「Speak With Flow.」清晰利落淡入（mo-blur-in）\n- 2.0–5.2s｜主屏揭示：哑光石墨灰居中挖孔直屏 Android 手机入镜，屏内顶部绿色「AUTO SCROLL」指示灯点亮\n- 5.2–10.5s｜声控演示：紫雾胶囊稳稳锁定当前句「Ready to record」，随口播推进顺滑切换至下一句「clear audio every take.」，底部紫色细波纹同步跳跃响应声音节奏\n- 10.5–13.0s｜核心收益：简短展示语速/字号调节与镜前倒计时，强调一镜到底顺畅体验\n- 13.0–15.0s｜结尾定格：手机稳居中央，紫色轮廓光微收，CTA 按钮停留 ≥2s\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（目标语种真实口播台词，每行短促易读）、Slot-B（真实提词器录屏截图）、Slot-C（本地化卖点短标题与按钮）\n- 音效：干脆现代的低频电子节奏 BGM（98 BPM），切换录制键配真实广播室清脆「嘀」声，脚本滚动段落可配极轻人声气口\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（当前概念样图为 Android 居中挖孔直屏，投 iOS 须改为对应灵动岛外观）\n- 严禁承诺「100%爆款/永久免费/零失误」等绝对化用语，仅表达顺滑滚动与辅助口播录制体验\n- 避免高饱和廉价赛博霓虹光斑，确保暗底上脚本白字对比度 ≥7:1",
+        "imagePrompt": "Vertical 9:16 sleek modern broadcast studio poster inspired by Riverside.fm (sole refined dark style). Deep studio indigo-obsidian background (#0F111A) with a soft radial violet glow (#8B5CF6) and subtle vertical audio-level hairlines on side edges. Pill badge with emerald green dot (#22C55E) reading 'REC · TELEPROMPTER', crisp white headline 'Speak With Flow.'. Centered matte graphite flat punch-hole Android smartphone showing a high-contrast teleprompter UI: 'AUTO SCROLL', active spoken phrase 'Ready to record' inside a soft translucent violet pill, muted slate upcoming lines 'clear audio every take.', slim purple-white waveform bar, and red-ringed record button. Crisp rim lighting, zero gibberish.",
+        "videoPrompt": "按「Riverside · 紫光柔雾声控提词间（ref-riverside-studio-270102）」风格制作提词器投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #0F111A / #8B5CF6 / #22C55E / #F8FAFC / #94A3B8 色板，严控紫光饱和度保持高端播客棚气质。\n2. 动效组合：mo-karaoke-fill、mo-eq-bars、mo-blur-in；术语：lt-rim、lt-glow、cam-push-in、rh-hold。\n3. 三尺寸独立构图：9:16 上标题+居中直屏与紫雾背光；16:9 左 42% 标题+电平装饰 + 右 58% 高清直屏口播演示；1:1 居中直屏高亮当前行特写。\n4. 紫雾高亮行位移、绿色呼吸点与声波柱高度全部由 renderAt(t) 确定性驱动。\n5. 手机外观严格匹配当前投放系统（Android 居中挖孔直屏 / iOS 灵动岛）。",
+        "codeSnippet": ":root{--bg:#0F111A;--violet:#8B5CF6;--live:#22C55E;--ink:#F8FAFC;--muted:#94A3B8}\n.rv-active{background:rgba(139,92,246,.32);border:1px solid rgba(139,92,246,.45);border-radius:999px;padding:4px 16px;color:var(--ink)}\n.rv-dot{width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 10px rgba(34,197,94,.7)}\n/* renderAt(t) */\nconst glow = 0.72 + 0.28 * Math.sin(t * 3.8);\nliveDot.style.opacity = String(glow.toFixed(2));"
+      }
     }
     ];
 
@@ -6182,6 +6676,22 @@ window.renderAt = t => {
         "动效：mo-clock-tick 机械表针咔嗒跳格、mo-enamel-sheen 珐琅金边流光扫过",
         "术语：lt-pool-caustics 泳池焦散波光网、cam-tilt-card 卡片微倾迎光转",
         "样图：assets/research_270102_31–36.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并逐张审图通过）"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "title": "【2027-01-02｜第22期｜视觉动效定时调研】",
+      "summary": "第 22 期定时调研（轮换全新来源：NOMOS Glashütte、Tide Guide 2026 Apple Design Award、Hobonichi Techo、Fujifilm Instax、Riverside、KEF LSX II / 长虹玻璃砖 2026–2027 趋势；严守色彩多样性：5 亮彩/暖白/马卡龙/日光 + 1 精致深靛紫演播室，batch: 22，网页自动为本期亮起「新」角标并取消第 21 期角标）：新增 4 套视觉风格 + 2 条 S 级生产级深拆 + 2 个可运行动效积木 + 2 条光影/运镜术语，6 张 9:16 概念样图全部生成并逐张审图通过。",
+      "items": [
+        "sty-nomos-bauhaus 德国包豪斯彩环·精密表盘（点击器，9:16 样图参考/实际投放 16:9）",
+        "ref-tideguide-270102 Tide Guide·随天光渐变的潮汐专注曲线（屏幕控制，生产级深拆）",
+        "sty-hobonichi-grid 巴川纸格纹·日式手账年历（情侣倒数日）",
+        "sty-instax-pastel 马卡龙拍立得·晴彩糖果日期印（水印相机）",
+        "ref-riverside-studio-270102 Riverside·紫光柔雾声控提词间（提词器，生产级深拆，本期唯一暗色）",
+        "sty-fluted-acoustic 长虹玻璃声学台·织物同心波（扬声器清洁）",
+        "动效：mo-tide-wave 潮汐双层波曲线扫移、mo-fluted-refract 长虹玻璃竖棱声波折射",
+        "术语：lt-fluted-glass 长虹玻璃竖棱折射、cam-horizon-glide 海岸地平线横移",
+        "样图：assets/research_270102_37–42.jpg（6 张均为 756×1344 标准 9:16 竖版，全部审图通过）"
       ]
     }
     ];
