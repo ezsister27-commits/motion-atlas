@@ -5087,6 +5087,404 @@ ${s.css || ""}`;
       },
       "image": "assets/research_270102_48.jpg",
       "css": ".dv-stage{background:radial-gradient(circle at 50% 58%,rgba(56,217,232,.22),transparent 58%),var(--c1)}.dv-ring{border:2px solid var(--c2);box-shadow:0 0 24px rgba(56,217,232,.55),inset 0 0 20px rgba(217,182,117,.35);border-radius:50%}"
+    },
+    {
+      "id": "sty-ikea-blueprint",
+      "name": "宜家平板图解 · 钴蓝明黄线稿",
+      "en": "Scandinavian Flat-Pack Manual",
+      "category": "印刷版画",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 24,
+      "products": [
+        "clicker",
+        "prompter"
+      ],
+      "palette": [
+        {
+          "hex": "#FAFAFA",
+          "role": "图纸雾白底"
+        },
+        {
+          "hex": "#0058A3",
+          "role": "钴蓝步骤主色"
+        },
+        {
+          "hex": "#FFDB00",
+          "role": "明黄启动强调"
+        },
+        {
+          "hex": "#111318",
+          "role": "墨黑等距线稿"
+        },
+        {
+          "hex": "#E5E7EB",
+          "role": "细灰网格底纹"
+        }
+      ],
+      "fonts": "几何无衬线粗体（Inter / Futura 风格 700–800，略收紧字距，全大写短口号），步骤号与参数使用 tabular-nums 清晰等宽",
+      "texture": "哑光雾白方格图纸 + 纯黑等宽向量线稿 + 弧形虚线动作箭头 + 2× 圆形放大泡与尺寸标尺线；零渐变、零阴影堆砌，靠极简图解逻辑瞬间讲清操作",
+      "phone": "Android 居中挖孔直屏哑光黑边框居中放置，屏内显示极简白底 STEP 01 / STEP 02 / INTERVAL 120ms 与 1/2 蓝色圆点靶心，底部明黄 START 胶囊键",
+      "layout": {
+        "v": "（点击器实投仅做 16:9，本竖版仅作概念风格参考）上 1/4 眉标与黑体大字，下 3/4 居中直屏四周分布 01/02/03 彩标与 2× 放大泡",
+        "h": "左 44% 钴蓝编号步骤图解与大字标题（STEP 01 → 02 → 03），右 56% 居中直屏联动弧形虚线箭头与放大泡",
+        "s": "直屏居中缩至 70%，左右两侧各 1 枚 2× 放大泡对称压线"
+      },
+      "timeline": [
+        [
+          "0.0–1.8s",
+          "网格图纸与尺寸标尺线利落描出（mo-stroke-draw），大字「TAP. SET. GO.」干净定格"
+        ],
+        [
+          "1.8–4.8s",
+          "Android 直屏入画，步骤 01 钴蓝圆标弹出并引出弧形虚线指向屏内靶心 1（cam-step-callout）"
+        ],
+        [
+          "4.8–9.8s",
+          "步骤 02 虚线接入靶心 2，右上角 2× 放大泡清晰放大准星点击与 INTERVAL 120ms 参数"
+        ],
+        [
+          "9.8–13.0s",
+          "步骤 03 明黄圆标点亮，左下角 2× 对勾泡弹出反馈，串联流畅操作闭环"
+        ],
+        [
+          "13.0–15.0s",
+          "底部明黄 START 按钮按压脉冲（mo-squishy-press）+ 产品图标停稳 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-stroke-draw",
+        "mo-squishy-press",
+        "mo-stagger-up",
+        "mo-tap-ripple"
+      ],
+      "terms": [
+        "cam-step-callout",
+        "cam-static-lock",
+        "rh-hold"
+      ],
+      "avoid": "严禁出现「IKEA」商标字样或蓝黄椭圆 Logo；点击器正式投放严格仅做 16:9 横版，严禁暗示游戏外挂/刷赞/领金币；仅用钴蓝与明黄双主色，勿混入杂色。",
+      "summary": "借鉴北欧无字拼装说明书的视觉秩序：雾白网格纸 + 纯黑矢量虚线箭头 + 2× 放大泡 + 钴蓝/明黄步骤圆标，零阅读门槛一秒看懂点击器配置流程。",
+      "scenes": "点击器 16:9 横版步骤教学、提词器极简操作说明、多语言无文字障碍高转化买量素材",
+      "imgDesc": "Vertical 9:16 Scandinavian flat-pack wordless instruction manual graphic style poster on matte off-white gridded paper (#FAFAFA). Cobalt-blue eyebrow 'MANUAL · GUIDE' and bold dark headline 'TAP. SET. GO.'. Centered punch-hole Android smartphone showing clean Auto Clicker UI ('STEP 01', 'STEP 02', 'INTERVAL 120ms', targets 1 and 2, sunny yellow 'START' pill). Pure-black dashed vector arrows, circular 2x crosshair and checkmark zoom callout bubbles, numbered cobalt-blue and yellow step badges. Zero brand logos.",
+      "source": {
+        "name": "IKEA 平板拼装说明书无字图解系统",
+        "url": "https://www.ikea.com/"
+      },
+      "preview": {
+        "bg": "#FAFAFA",
+        "ink": "#111318",
+        "label": "MANUAL · 01-03",
+        "title": "TAP. SET. GO.",
+        "sub": "雾白方格线稿 · 钴蓝明黄步骤泡",
+        "ctaText": "START",
+        "cta": "background:#FFDB00;color:#111318;border-radius:999px;font-weight:800",
+        "phone": "background:#FFFFFF;border:2px solid #111318;border-radius:14px;color:#0058A3;box-shadow:none",
+        "font": "display",
+        "deco": "grid",
+        "dc": "rgba(0,88,163,.09)"
+      },
+      "image": "assets/research_270102_49.jpg",
+      "css": ".ik-grid{background-color:var(--c1);background-image:linear-gradient(var(--c5) 1px,transparent 1px),linear-gradient(90deg,var(--c5) 1px,transparent 1px);background-size:24px 24px}.ik-step{background:var(--c2);color:#fff;border-radius:50%;font-weight:800}.ik-cta{background:var(--c3);color:var(--c4);border-radius:999px;font-weight:800}"
+    },
+    {
+      "id": "sty-retro-album",
+      "name": "温暖胶片周记 · 奶油复古相册墙",
+      "en": "Warm Analog Weekly Photo Journal",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 24,
+      "products": [
+        "couple",
+        "watermark"
+      ],
+      "palette": [
+        {
+          "hex": "#F9F6F0",
+          "role": "阳光亚麻奶油底"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "哑光相纸白框"
+        },
+        {
+          "hex": "#1F1A17",
+          "role": "深烘浓缩咖啡字"
+        },
+        {
+          "hex": "#D96F42",
+          "role": "赤陶暖橘标签"
+        },
+        {
+          "hex": "#8DA399",
+          "role": "鼠尾草纸片点缀"
+        }
+      ],
+      "fonts": "温润人文衬线标题（Playfair / Georgia / 思源宋体 500–600），天数大数字与 MON–THU 标签用干净人文无衬线",
+      "texture": "真实亚麻奶油纸微肌理 + 午后斜射柔和窗影与叶影 + 四周轻微 ±3° 倾角的哑光纯白小方相片、赤陶棉线日期签与鼠尾草纸签，毫无算法喧嚣的松弛私密质感",
+      "phone": "Android 居中挖孔直屏暖银浅框置于视觉中央，屏内纯白极简 UI 展示双人咖啡手部合照圆角图、520 Days Together 与 MON–THU 一周迷你相片条",
+      "layout": {
+        "v": "上 1/4 叶影留白与衬线主标，下 3/4 居中直屏四周错落平铺 3 张白框方片与赤陶日期签",
+        "h": "左 46% 衬线温暖标题与斜铺相片组，右 54% 正面直屏展示恋爱天数与周记相片条",
+        "s": "直屏居中偏右，左侧紧贴海边日落白框照片与日期签形成温馨三角"
+      },
+      "timeline": [
+        [
+          "0.0–2.0s",
+          "阳光亚麻底上窗边叶影轻轻飘移（lt-dappled），衬线标题「Every Day Together.」柔润淡入（mo-blur-in）"
+        ],
+        [
+          "2.0–5.2s",
+          "居中 Android 直屏安静落位，屏内「520 Days」由数字轻滚定格（mo-number-roll）"
+        ],
+        [
+          "5.2–9.8s",
+          "四周三张生活小方片依次如相册翻落般轻旋贴合（mo-card-stack），屏内 MON–THU 相片条逐格点亮"
+        ],
+        [
+          "9.8–13.0s",
+          "赤陶棉线日期签「OCT 18」轻微回弹落位，串联日常纪念仪式感"
+        ],
+        [
+          "13.0–15.0s",
+          "画面微缓定格，呈现温暖留白与清爽 CTA ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-card-stack",
+        "mo-number-roll",
+        "mo-blur-in",
+        "mo-stagger-up"
+      ],
+      "terms": [
+        "lt-dappled",
+        "cam-overhead-flatlay",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "严禁混入过度饱和的霓虹粉或强对比黑框；相片素材必须自然真实且无第三方水印；切勿承诺「永不分手」等绝对化情绪文案。",
+      "summary": "灵感源自低压力私密相册应用 Retro：阳光亚麻奶油底 + 柔和叶影 + 白框方形周记相片 + 赤陶纸签，把情侣倒数日拍出温柔耐久的生活感。",
+      "scenes": "情侣倒数日周记小组件、恋爱日常照片墙、水印相机温暖旅行日记归档",
+      "imgDesc": "Vertical 9:16 warm nostalgic analog weekly photo journal flatlay on sunlit cream linen paper (#F9F6F0) with soft afternoon leaf shadow. Terracotta eyebrow 'WEEKLY JOURNAL' and espresso serif headline 'Every Day Together.'. Centered punch-hole Android smartphone showing Couple Countdown UI with coffee hands photo, '520 Days Together', and MON-THU mini photo strip. Three tilted matte white square prints, terracotta tag 'OCT 18', sage paper tab. Zero logos.",
+      "source": {
+        "name": "Retro · 温暖私密周记相册 App",
+        "url": "https://retro.app/"
+      },
+      "preview": {
+        "bg": "#F9F6F0",
+        "ink": "#1F1A17",
+        "label": "WEEKLY JOURNAL",
+        "title": "520 Days.",
+        "sub": "亚麻奶油纸 · 白框周记相片",
+        "ctaText": "Save Memory",
+        "cta": "background:#D96F42;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFFFFF;border:1.5px solid #DFD7CA;border-radius:18px;color:#1F1A17;box-shadow:0 16px 32px rgba(31,26,23,.12)",
+        "font": "serif",
+        "deco": "noise",
+        "dc": "rgba(217,111,66,.08)"
+      },
+      "image": "assets/research_270102_51.jpg",
+      "css": ".ra-desk{background:var(--c1);color:var(--c3)}.ra-print{background:var(--c2);padding:8px 8px 20px;box-shadow:0 12px 26px rgba(31,26,23,.11);transform:rotate(-3deg)}.ra-tag{background:var(--c4);color:#fff;border-radius:6px}"
+    },
+    {
+      "id": "sty-moleskine-ivory",
+      "name": "象牙笔记本 · 经典猩红丝带提词册",
+      "en": "Classic Ivory Ruled Script Notebook",
+      "category": "印刷版画",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 24,
+      "products": [
+        "prompter",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#F6F2E8",
+          "role": "经典象牙纸底"
+        },
+        {
+          "hex": "#C8282B",
+          "role": "猩红丝带书签"
+        },
+        {
+          "hex": "#FFF1A8",
+          "role": "黄油当前行高亮"
+        },
+        {
+          "hex": "#181818",
+          "role": "石墨深黑正文"
+        },
+        {
+          "hex": "#E2DDD2",
+          "role": "雅致横格细线"
+        }
+      ],
+      "fonts": "经典书籍衬线标题（Georgia / 思源宋体 / Caslon 风格 500–600），屏内口播台词选用高可读大字号衬线正文，行高 ≥1.5",
+      "texture": "真实精装象牙纸横格纹理 + 左侧深炭布纹书脊窄边 + 右上角垂直垂落的猩红缎面丝带书签 + 右下角斜入的哑光黑钢笔尖与午后柔和窗影，散发经典出版物的沉静专业感",
+      "phone": "Android 居中挖孔直屏哑光石墨窄边框正面平放，屏内同款象牙横格纸底呈现口播稿，黄油色高亮带稳稳托起当前读行，配猩红 1.0x 语速胶囊与圆润录制键",
+      "layout": {
+        "v": "左窄炭黑书脊、右上猩红丝带垂直垂落，上留白排标题，中下居中直屏与右下笔尖平衡",
+        "h": "模拟展开的精装笔记本跨页：左页排书卷气主标与丝带书签，右页居中直屏展示跟读台词",
+        "s": "直屏居中占画高 74%，猩红丝带自顶部轻垂点亮右上角"
+      },
+      "timeline": [
+        [
+          "0.0–1.8s",
+          "猩红丝带书签自画面顶边轻柔滑落并微摆定格（mo-ribbon-reveal），衬线主标「Read With Grace.」随之显现"
+        ],
+        [
+          "1.8–4.8s",
+          "居中 Android 直屏平稳落于横格书页上，首句台词「Welcome back,」干净呈现"
+        ],
+        [
+          "4.8–10.5s",
+          "黄油色读行高亮条丝滑扫过「Keep your eyes steady」（mo-marker-highlight），随后柔和上移引导至下一句"
+        ],
+        [
+          "10.5–13.0s",
+          "轻触切换猩红 1.0x → 1.2x 语速胶囊与字号微调，直观展现从容控速能力"
+        ],
+        [
+          "13.0–15.0s",
+          "猩红圆润录制键微脉冲提醒，标题与品牌 CTA 静稳留白 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-ribbon-reveal",
+        "mo-marker-highlight",
+        "mo-blur-in",
+        "mo-stagger-up"
+      ],
+      "terms": [
+        "cam-overhead-flatlay",
+        "lt-architectural-shadow",
+        "rh-hold"
+      ],
+      "avoid": "严禁出现「Moleskine」商标压纹或标志；横格线对比度需保持极低（≤0.25）避免干扰口播正文；禁止塞入过多装饰文具破坏出版级留白。",
+      "summary": "致敬百年经典象牙精装笔记本美学：暖象牙横格纸 + 猩红缎面丝带书签 + 黄油色高亮当前读行，把提词器拍出知识创作者与专栏作家的优雅从容感。",
+      "scenes": "提词器知识口播、书评/课程创作者录制、屏幕控制阅读与写作专注时段",
+      "imgDesc": "Vertical 9:16 classic ivory hardcover ruled notebook key visual (#F6F2E8) with charcoal cloth spine on left edge and scarlet satin bookmark ribbon (#C8282B) dropping from top right. Scarlet eyebrow 'SCRIPT NOTEBOOK' and refined dark serif headline 'Read With Grace.'. Centered punch-hole Android smartphone showing Teleprompter UI on ruled ivory paper with butter-yellow (#FFF1A8) highlighted line 'Keep your eyes steady', '1.0x' pill, scarlet record button. Matte black pen tip at bottom right. Zero brand logos.",
+      "source": {
+        "name": "Moleskine Classic 象牙笔记本装帧美学",
+        "url": "https://www.moleskine.com/"
+      },
+      "preview": {
+        "bg": "repeating-linear-gradient(180deg,transparent 0 22px,rgba(226,221,210,.75) 23px),#F6F2E8",
+        "ink": "#181818",
+        "label": "SCRIPT · 1.0x",
+        "title": "Read Grace.",
+        "sub": "象牙横格纸 · 猩红丝带书签",
+        "ctaText": "Record",
+        "cta": "background:#C8282B;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#F6F2E8;border:2px solid #181818;border-radius:16px;color:#C8282B;box-shadow:0 16px 34px rgba(24,24,24,.14)",
+        "font": "serif",
+        "deco": "spot",
+        "dc": "rgba(255,241,168,.45)"
+      },
+      "image": "assets/research_270102_53.jpg",
+      "css": ".mk-page{background:repeating-linear-gradient(180deg,transparent 0 27px,var(--c5) 28px),var(--c1);border-left:14px solid var(--c4)}.mk-line{background:var(--c3);padding:4px 10px;border-radius:4px;color:var(--c4)}.mk-ribbon{background:var(--c2);width:18px}"
+    },
+    {
+      "id": "sty-ue-boom-mesh",
+      "name": "防水织网音箱 · 钴蓝珊瑚波纹爆水",
+      "en": "Waterproof Acoustic Mesh Splash",
+      "category": "高燃排版",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 24,
+      "products": [
+        "cleaner",
+        "hotspot"
+      ],
+      "palette": [
+        {
+          "hex": "#E8F6FA",
+          "role": "日光晴空水蓝底"
+        },
+        {
+          "hex": "#0066CC",
+          "role": "电光钴蓝织网色"
+        },
+        {
+          "hex": "#FF4A5A",
+          "role": "波普珊瑚红按钮"
+        },
+        {
+          "hex": "#FFD426",
+          "role": "活力柠檬黄波带"
+        },
+        {
+          "hex": "#0E2239",
+          "role": "深海军蓝主标题"
+        }
+      ],
+      "fonts": "紧致厚重几何无衬线（Poppins / Inter ExtraBold 800），165 Hz 关键频率等宽加粗，+ / − 巨型符号作为高识别图形视觉锤",
+      "texture": "晴朗日光浅青背景 + 同心白色扩张波环 + 斜切嵌入的钴蓝编织防水音箱织物网布（lt-fabric-weave）+ 波普珊瑚红巨型 + / − 符号与柠檬黄流线弧 + 高速凝固的晶莹飞溅水花",
+      "phone": "Android 居中挖孔直屏正面对齐，屏内干净白底托起钴蓝 165 Hz 圆环、对称声波条与珊瑚红 EJECT WATER 胶囊按钮，机身底部四周高速溅起清透水浪",
+      "layout": {
+        "v": "上 1/4 晴空标题与 + 徽章，下 3/4 居中直屏四周斜切钴蓝织网色块与飞溅水花弧",
+        "h": "左 42% 深蓝大字标题、巨型 + / − 徽章与 165 Hz 频率标，右 58% 直屏底部水花爆开与织网背景",
+        "s": "直屏居中放大声波圆环，四角斜切钴蓝织网与黄波带形成强力运动感"
+      },
+      "timeline": [
+        [
+          "0.0–1.6s",
+          "柠檬黄弧带与钴蓝织网斜角快切入画（mo-color-wipe），大字「Clear the Wave.」高能定格"
+        ],
+        [
+          "1.6–4.5s",
+          "居中 Android 直屏浮现，同心白波环向外展开，屏内 165 Hz 进度环快速就位（mo-progress-fill）"
+        ],
+        [
+          "4.5–9.8s",
+          "按下珊瑚红 EJECT WATER 按钮触发波纹涟漪（mo-tap-ripple），对称声波柱律动，底部晶莹水珠黏连聚散并向两侧飞溅（mo-gooey-merge）"
+        ],
+        [
+          "9.8–12.8s",
+          "珊瑚红巨型 + / − 符号随低频共振弹性弹跳，直观传达音量恢复与通透感"
+        ],
+        [
+          "12.8–15.0s",
+          "水花散尽露清透亮面机身，按钮与标题稳停 ≥2s"
+        ]
+      ],
+      "motions": [
+        "mo-gooey-merge",
+        "mo-progress-fill",
+        "mo-color-wipe",
+        "mo-tap-ripple"
+      ],
+      "terms": [
+        "lt-fabric-weave",
+        "lt-caustic-rim",
+        "cam-snap-zoom",
+        "rh-beat-sync"
+      ],
+      "avoid": "严禁出现「Ultimate Ears / UE BOOM」等第三方商标；严禁承诺「100%防水/彻底修好进水硬件」等违规夸大话术，仅表达声波辅助振动排出表面水珠；保持全亮日光感，切勿做成压抑暗黑赛博风。",
+      "summary": "借鉴户外防水音箱的明快工业基因：晴空浅青 + 钴蓝编织网布 + 波普珊瑚红 + / − 徽章 + 柠檬黄波带与高速爆溅水花，让扬声器清洁焕发清爽阳光运动力。",
+      "scenes": "扬声器清洁高频点击爽感首帧、户外夏日防水场景投放、个人热点高活跃信号活力版",
+      "imgDesc": "Vertical 9:16 bright outdoor waterproof acoustic speaker app key visual on luminous aqua-sky background (#E8F6FA) with concentric white wave rings. Tactile cobalt-blue (#0066CC) woven speaker fabric mesh panels framing corners, giant matte coral-red (#FF4A5A) '+' and '−' pop-art symbols, sweeping lemon-yellow (#FFD426) wave arc. Centered punch-hole Android smartphone showing Speaker Cleaner UI ('165 Hz', blue soundwave bars, coral 'EJECT WATER' pill) with sparkling high-speed water droplets bursting around bottom speaker. Zero logos.",
+      "source": {
+        "name": "Ultimate Ears 户外防水织网音箱美学",
+        "url": "https://www.ultimateears.com/"
+      },
+      "preview": {
+        "bg": "linear-gradient(135deg,#E8F6FA 0%,#D3EFF8 100%)",
+        "ink": "#0E2239",
+        "label": "WATERPROOF · 165 Hz",
+        "title": "Clear Wave.",
+        "sub": "钴蓝织网 · 珊瑚波普 · 日光爆水",
+        "ctaText": "EJECT WATER",
+        "cta": "background:#FF4A5A;color:#FFFFFF;border-radius:999px;font-weight:800",
+        "phone": "background:#FFFFFF;border:2px solid #0066CC;border-radius:18px;color:#0066CC;box-shadow:0 16px 32px rgba(0,102,204,.2)",
+        "font": "display",
+        "deco": "dots",
+        "dc": "rgba(0,102,204,.16)"
+      },
+      "image": "assets/research_270102_54.jpg",
+      "css": ".ue-mesh{background-color:var(--c2);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(0,0,0,.18) 0 2px,transparent 2px 6px)}.ue-cta{background:var(--c3);color:#fff;border-radius:999px}"
     }
     ];
   styles.forEach(s => { s.prompts = Object.assign(buildStylePrompts(s), s.prompts || {}); });
@@ -5517,6 +5915,32 @@ ${s.css || ""}`;
       "html": "<div class=\"mo-stroke-draw\"><svg viewBox=\"0 0 220 122\" class=\"mo-stroke-draw-svg\"><rect x=\"18\" y=\"14\" width=\"184\" height=\"94\" rx=\"14\" fill=\"none\" stroke=\"#2E6BF5\" stroke-width=\"2.5\" pathLength=\"100\" class=\"mo-stroke-draw-frame\"/><path d=\"M 88 62 L 104 78 L 136 44\" fill=\"none\" stroke=\"#CC4541\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"100\" class=\"mo-stroke-draw-check\"/></svg></div>",
       "css": ".mo-stroke-draw{position:relative;width:220px;height:122px;border-radius:12px;background:#FCFAF7;border:1px solid #E8E2D9;display:flex;align-items:center;justify-content:center;overflow:hidden}.mo-stroke-draw-svg{width:100%;height:100%}.mo-stroke-draw-frame{stroke-dasharray:100;stroke-dashoffset:100;animation:mo-stroke-draw-go 2.8s cubic-bezier(.22,1,.36,1) infinite}.mo-stroke-draw-check{stroke-dasharray:100;stroke-dashoffset:100;animation:mo-stroke-draw-ok 2.8s cubic-bezier(.22,1,.36,1) infinite}@keyframes mo-stroke-draw-go{0%{stroke-dashoffset:100;opacity:.3}45%,82%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}@keyframes mo-stroke-draw-ok{0%,30%{stroke-dashoffset:100}62%,82%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}",
       "gsap": "// renderAt(t) 确定性写法（SVG 需设置 pathLength='100'）：\nconst pFrame = Math.min(1, Math.max(0, t / 0.8));\nframe.style.strokeDashoffset = String(((1 - (1 - Math.pow(1 - pFrame, 3))) * 100).toFixed(2));\nconst pCheck = Math.min(1, Math.max(0, (t - 0.5) / 0.5));\ncheck.style.strokeDashoffset = String(((1 - pCheck) * 100).toFixed(2));"
+    },
+    {
+      "id": "mo-gooey-merge",
+      "name": "液态水珠粘连融合",
+      "category": "强调",
+      "date": "2027-01-02",
+      "batch": 24,
+      "summary": "源自 Codrops 经典 SVG feGaussianBlur + feColorMatrix 阈值滤镜技法：两颗水蓝液滴互相靠近分离时自动拉出真实的表面张力液桥，极具物理灵动感与视觉解压感。",
+      "params": "feGaussianBlur stdDeviation=7 · feColorMatrix alpha 20 -8 · 水滴往复 translateX ±30px · 2.4s ease-in-out",
+      "use": "扬声器清洁水珠聚集甩出、情侣倒数日双心靠近合体、屏幕控制专注色块吸附",
+      "html": "<div class=\"mo-gooey-merge\"><svg class=\"mo-gooey-merge-defs\" width=\"0\" height=\"0\"><defs><filter id=\"mo-gooey-merge-filter\"><feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"7\" result=\"blur\"/><feColorMatrix in=\"blur\" mode=\"matrix\" values=\"1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8\" result=\"goo\"/><feComposite in=\"SourceGraphic\" in2=\"goo\" operator=\"atop\"/></filter></defs></svg><div class=\"mo-gooey-merge-stage\"><i class=\"mo-gooey-merge-dot mo-gooey-merge-a\"></i><i class=\"mo-gooey-merge-dot mo-gooey-merge-b\"></i></div><span class=\"mo-gooey-merge-tag\">165 Hz</span></div>",
+      "css": ".mo-gooey-merge{position:relative;width:220px;height:122px;background:linear-gradient(135deg,#E8F6FA,#D3EFF8);border:1px solid #C0E2EE;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.mo-gooey-merge-defs{position:absolute;pointer-events:none}.mo-gooey-merge-stage{position:relative;width:150px;height:76px;display:flex;align-items:center;justify-content:center;filter:url(#mo-gooey-merge-filter)}.mo-gooey-merge-dot{position:absolute;border-radius:50%;background:#0066CC}.mo-gooey-merge-a{width:46px;height:46px;animation:mo-gooey-merge-left 2.4s ease-in-out infinite}.mo-gooey-merge-b{width:36px;height:36px;background:#0088E8;animation:mo-gooey-merge-right 2.4s ease-in-out infinite}.mo-gooey-merge-tag{position:absolute;bottom:10px;right:12px;font:800 10px/1 'JetBrains Mono',monospace;color:#0E2239;background:rgba(255,255,255,.85);padding:4px 8px;border-radius:999px}@keyframes mo-gooey-merge-left{0%,100%{transform:translateX(-12px) scale(1)}50%{transform:translateX(-34px) scale(.92)}}@keyframes mo-gooey-merge-right{0%,100%{transform:translateX(12px) scale(1)}50%{transform:translateX(36px) scale(.86)}}",
+      "gsap": "// renderAt(t) 确定性写法（SVG #mo-gooey-merge-filter 自动完成液桥融合）：\nconst wave = 0.5 - 0.5 * Math.cos(((t % 2.4) / 2.4) * Math.PI * 2);\ndotA.style.transform = `translateX(${(-12 - 22 * wave).toFixed(2)}px) scale(${(1 - 0.08 * wave).toFixed(3)})`;\ndotB.style.transform = `translateX(${(12 + 24 * wave).toFixed(2)}px) scale(${(1 - 0.14 * wave).toFixed(3)})`;"
+    },
+    {
+      "id": "mo-ribbon-reveal",
+      "name": "丝带书签滑落揭示",
+      "category": "入场",
+      "date": "2027-01-02",
+      "batch": 24,
+      "summary": "仿精装书刊猩红缎面丝带书签从画幅顶边优雅滑落并轻柔回弹落定，同步擦亮当前横格台词的黄油色高亮带，极具出版级仪式感与柔和叙事气质。",
+      "params": "ribbon clip-path inset(0 0 100%→0% 0) 0.7s cubic-bezier(.22,1,.36,1) · 高亮条 scaleX 0→1 延后 0.35s",
+      "use": "提词器开场与章节切换、情侣倒数日年度纪念章、屏幕控制阅读专注页",
+      "html": "<div class=\"mo-ribbon-reveal\"><div class=\"mo-ribbon-reveal-lines\"><span>Welcome back,</span><mark>Keep your eyes</mark><span>and speak calm.</span></div><i class=\"mo-ribbon-reveal-tape\"></i></div>",
+      "css": ".mo-ribbon-reveal{position:relative;width:220px;height:122px;background:repeating-linear-gradient(180deg,transparent 0 19px,#E2DDD2 20px),#F6F2E8;border:1px solid #DDD6C8;border-left:8px solid #181818;border-radius:12px;overflow:hidden;display:flex;align-items:center;padding:0 18px;box-sizing:border-box}.mo-ribbon-reveal-lines{display:flex;flex-direction:column;gap:8px;font:600 13px/1.2 Georgia,serif;color:#181818;z-index:1}.mo-ribbon-reveal-lines span{opacity:.55}.mo-ribbon-reveal-lines mark{position:relative;background:transparent;color:#181818;padding:2px 6px;margin-left:-6px;overflow:hidden;width:fit-content}.mo-ribbon-reveal-lines mark::before{content:'';position:absolute;inset:0;background:#FFF1A8;z-index:-1;transform-origin:left center;animation:mo-ribbon-reveal-mark 2.8s cubic-bezier(.22,1,.36,1) infinite}.mo-ribbon-reveal-tape{position:absolute;top:0;right:20px;width:16px;height:86px;background:linear-gradient(90deg,#B01E21,#D93336 55%,#A31B1E);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);transform-origin:top center;box-shadow:2px 4px 10px rgba(24,24,24,.18);animation:mo-ribbon-reveal-drop 2.8s cubic-bezier(.22,1,.36,1) infinite}@keyframes mo-ribbon-reveal-drop{0%{transform:translateY(-92px)}28%,82%{transform:translateY(0)}100%{transform:translateY(-92px)}}@keyframes mo-ribbon-reveal-mark{0%,22%{transform:scaleX(0)}52%,82%{transform:scaleX(1)}100%{transform:scaleX(0)}}",
+      "gsap": "// renderAt(t) 确定性写法：\nconst drop = Math.min(1, Math.max(0, t / 0.72));\nconst easeOut = 1 - Math.pow(1 - drop, 3);\ntape.style.transform = `translateY(${(-92 * (1 - easeOut)).toFixed(2)}px)`;\nconst mk = Math.min(1, Math.max(0, (t - 0.45) / 0.5));\nmarkBg.style.transform = `scaleX(${(1 - Math.pow(1 - mk, 3)).toFixed(3)})`;"
     }
     ];
 
@@ -5744,6 +6168,30 @@ ${s.css || ""}`;
       "prompt": "refined slow pull-out camera reveal starting from a full-bleed sunlit architectural photograph and smoothly receding to unveil wide warm museum-white gallery matting borders with crisp monospace EXIF metadata and a single crimson dot accent below",
       "params": "scale: 1.18 → 0.80 · 0.9–1.3s cubic-bezier(.22,1,.36,1) · 外白边 opacity 与 padding 同步展开，收尾留 ≥1.2s 静止观赏",
       "use": "水印相机画廊级 EXIF 样张揭示、情侣倒数日年度纪念照收束、高端极简品牌片转场"
+    },
+    {
+      "id": "cam-step-callout",
+      "name": "图解放大泡转场",
+      "en": "Exploded Zoom Callout",
+      "category": "运镜",
+      "date": "2027-01-02",
+      "batch": 24,
+      "summary": "借鉴北欧无字装配说明书经典的 2× 圆形放大泡视觉语法：主画面与手机保持静止清晰，一条弧形虚线自操作靶心拉出圆形 2× 放大细节泡，无需多写解释文字就能一秒看懂点击位置或水印信息。",
+      "prompt": "clean editorial vector exploded 2x circular magnification callout bubble emerging smoothly along a curved dashed leader line from a tapped point on a crisp front-facing smartphone UI, Scandinavian instruction manual precision",
+      "params": "虚线 stroke-dashoffset L→0（0.45s power2.out）→ 放大泡 scale 0.3→1.06→1.00（0.35s back.out(1.7)）· 圆形直径占画宽 18–24%",
+      "use": "点击器多点触控靶心图解、水印相机 GPS/时间戳细节放大、扬声器排水孔特写引导"
+    },
+    {
+      "id": "lt-fabric-weave",
+      "name": "声学编织网布漫反射",
+      "en": "Acoustic Woven Mesh Sheen",
+      "category": "光影",
+      "date": "2027-01-02",
+      "batch": 24,
+      "summary": "模拟户外防水蓝牙音箱高密度编织防泼水织网的日光触感：斜向交错十字经纬纹理承载一道缓慢掠过的柔和漫反射暖白高光，使亮彩科技背景摆脱塑料平涂感，更具真实物理声学份量。",
+      "prompt": "directional crisp daylight raking softly across a high-density woven cobalt-blue waterproof speaker fabric mesh texture, highlighting fine braided cross-hatch threads and glistening specular water droplets",
+      "params": "双层 ±45° repeating-linear-gradient 间距 6px 模拟编织纹 + 叠加斜向 rgba(255,255,255,.22) 漫射高光扫过（周期 4.2s）",
+      "use": "扬声器清洁亮彩工业风背景、户外防水设备场景、个人热点信号装备纹理衬底"
     }
     ];
 
@@ -7063,6 +7511,46 @@ window.renderAt = t => {
         "videoPrompt": "按「Leica · 红标画廊级 EXIF 白边卡（ref-leica-gallery-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #FAF9F7 / #E2001A / #D6D8DC / #18181A / #71717A 画廊极简色板，红点严禁大面积铺开。\n2. 动效组合：mo-stroke-draw、mo-blur-in、mo-typewriter；术语：cam-aperture-pull、lt-soft-shadow、rh-hold。\n3. 三尺寸独立构图：9:16 上标题+居中直屏宽白边相框；16:9 左 40% 极简标题与 EXIF 规格说明 + 右 60% 横向双张白边成片并列；1:1 居中正方形画廊白边成片特写。\n4. 拉镜 scale 收束与 EXIF 字符逐个显现全部由 renderAt(t) 确定性驱动。\n5. 严格隔离手机系统外观且不得包含任何第三方相机品牌 Logo。",
         "codeSnippet": ":root{--paper:#FAF9F7;--red:#E2001A;--silver:#D6D8DC;--ink:#18181A;--muted:#71717A}\n.lc-frame{background:#fff;padding:18px 18px 28px;box-shadow:0 20px 44px rgba(24,24,26,.09)}\n.lc-exif{display:flex;align-items:center;justify-content:space-between;font:500 12px/1 'JetBrains Mono',monospace;color:var(--ink);margin-top:14px}\n.lc-dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}"
       }
+    },
+    {
+      "id": "ref-structured-270102",
+      "title": "Structured · 蜜桃珊瑚竖向时间轴（屏幕控制深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 24,
+      "products": [
+        "screen"
+      ],
+      "url": "https://structured.app/",
+      "image": "assets/research_270102_50.jpg",
+      "summary": "拆解全球高口碑可视化日程工具 Structured 的柔和日光色彩系统：云白到蜜桃粉雾再到晴蓝的呼吸感渐变 + 左侧竖向虚线时间轴 + 四色低饱和日程圆点（珊瑚专注/天蓝深工/薰衣草休息/薄荷睡眠）与悬浮微胶囊，温柔消除焦虑并讲清「一天的时间去哪了」。",
+      "prompts": {
+        "overview": "【参考对象】Structured 可视化日程规划 App 的低饱和粉彩时间轴视觉系统（概念样图 assets/research_270102_50.jpg）\n【适用产品】屏幕控制（Screen Control）——时段屏蔽规划、番茄专注日程、睡前 Quiet Mode 习惯引导\n\n一、Design & Motion Tokens\n- 色彩体系：云雾白底 #FDFBF9 | 蜜桃柔粉晕 #FDE2DA | 晴雾浅蓝晕 #DCEEFB | 珊瑚红专注主色 #F48C72 | 天蓝深工圆点 #7CC0F2 | 薰衣草休息圆点 #B794F4 | 薄荷睡眠圆点 #75D1A2 | 深炭黑标题 #1F242D\n- 字体层级：海报主标 Inter ExtraBold 60px（-0.025em）| 眉标大写 13px 字距 0.14em 珊瑚色 | 时间戳 14px tabular-nums 中灰 | 日程项 20px Bold | 悬浮胶囊 16px SemiBold\n- 材质与构图：通透无硬框大柔光背景 + 极细 1.5px 虚线竖轴串联四枚 22px 糖果圆点 + 两枚轻微 ±6° 倾角的纯白悬浮胶囊（25 MIN / QUIET）带大面积浅柔阴影\n- 动效参数：虚线时间轴自上而下 stroke-dashoffset 描出（mo-stroke-draw）；四枚时间节点错峰弹性落位 stagger 0.14s（mo-spring-pop）；悬浮胶囊正弦微浮 ±5px（mo-phone-float）\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.0s｜Hook 切入：柔和云白蜜桃天光背景静静展开，深炭黑大字「Shape Your Day.」轻盈淡入（mo-blur-in），无刺眼红警或恐吓说教\n- 2.0–5.2s｜主屏揭示：银白边框居中挖孔直屏 Android 手机平稳入镜，屏内竖向虚线时间轴逐段向下延伸描线\n- 5.2–10.5s｜日程排布：09:00 Focus（珊瑚）、11:00 Deep Work（天蓝）、14:00 Break（薰衣草）、22:00 Sleep（薄荷）四枚圆点错峰弹出；左右两枚倾斜纯白胶囊「25 MIN」「QUIET」轻盈飞入贴合\n- 10.5–13.0s｜状态触发：点击底部柔和珊瑚「START FOCUS」胶囊，屏幕轻轻切换至专注进行态提示\n- 13.0–15.0s｜结尾定格：手机稳居中心，柔和胶囊与品牌 CTA 静稳停留 ≥2s\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（真实屏幕控制定时屏蔽/专注时间表截图）、Slot-B（目标语言短日程标签，严格保持 2–3 个单词短促易读）、Slot-C（按地区切换 12h/24h 时间格式）\n- 音效：温暖轻松的原声电钢琴与软木打击乐 BGM（84 BPM），每个日程圆点弹出配一枚柔和上升的马林巴木琴音\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（概念样图为 Android 居中挖孔直屏与原生信号栏，投 iOS 须改用对应灵动岛与系统状态栏）\n- 严禁出现「治疗拖延症/医学改善专注/100%戒断手机/永久免费」等违规承诺\n- 悬浮胶囊严禁遮挡核心时间轴文字与操作按钮",
+        "imagePrompt": "Vertical 9:16 calm daylight visual day-planner mobile app advertising poster inspired by soft pastel vertical timeline UI. Soft gradient backdrop from cloud white (#FDFBF9) through pale blush peach (#FDE2DA) into whisper sky mist (#DCEEFB). Coral eyebrow 'VISUAL TIMELINE' and clean dark charcoal headline 'Shape Your Day.'. Centered slim silver-white flat punch-hole Android smartphone showing a crisp minimalist Screen Control timeline UI: vertical dotted axis with pastel dots '09:00 Focus', '11:00 Deep Work', '14:00 Break', '22:00 Sleep', and coral pill 'START FOCUS'. Two tilted white floating reminder pills '25 MIN' and 'QUIET'. Zero gibberish, zero logos.",
+        "videoPrompt": "按「Structured · 蜜桃珊瑚竖向时间轴（ref-structured-270102）」风格制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 严格锁定 #FDFBF9 / #FDE2DA / #DCEEFB / #F48C72 / #7CC0F2 / #B794F4 / #75D1A2 / #1F242D 柔彩日光色板，禁止混入暗黑科技背景。\n2. 动效组合：mo-stroke-draw、mo-spring-pop、mo-stagger-up、mo-blur-in；术语：lt-soft-pastel-bloom、lt-soft-shadow、cam-static-lock、rh-hold。\n3. 三尺寸独立构图：9:16 上标题+居中直屏与双侧斜倾悬浮胶囊；16:9 左 44% 清晰大字与放大时间轴图示 + 右 56% 高清直屏；1:1 居中直屏压缩上下留白并保留双胶囊平衡。\n4. 虚线时间轴描线进度、圆点错峰缩放与胶囊浮动偏移全部由 renderAt(t) 确定性计算，严禁实时定时器。\n5. 手机外观严格匹配投放系统（Android 居中挖孔直屏 / iOS 灵动岛）。",
+        "codeSnippet": ":root{--bg:#FDFBF9;--peach:#FDE2DA;--mist:#DCEEFB;--coral:#F48C72;--sky:#7CC0F2;--lav:#B794F4;--mint:#75D1A2;--ink:#1F242D}\n.st-wrap{background:radial-gradient(circle at 80% 18%,var(--peach),transparent 52%),radial-gradient(circle at 20% 88%,var(--mist),transparent 56%),var(--bg)}\n.st-pill{background:#fff;border-radius:999px;padding:10px 18px;box-shadow:0 14px 28px rgba(31,36,45,.09);color:var(--ink)}\n/* renderAt(t) */\nconst p = Math.min(1, Math.max(0, (t - 0.6) / 1.4));\naxisLine.style.strokeDashoffset = String(len * (1 - p));"
+      }
+    },
+    {
+      "id": "ref-notboring-cam-270102",
+      "title": "Not Boring Camera · 3D 复古拟物彩壳相机（水印相机深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 24,
+      "products": [
+        "watermark"
+      ],
+      "url": "https://notbor.ing/",
+      "image": "assets/research_270102_52.jpg",
+      "summary": "拆解 Apple 2026 年度 iPhone 应用得主 (Not Boring) Camera 的反同质化美学：哑光荔枝纹复古翡翠绿机身皮肤 + 拉丝奶油取景框 + 立体橘橙快门键与悬浮滚花拨盘，把冰冷的水印工具做出让人忍不住想按下快门的潮玩相机触感。",
+      "prompts": {
+        "overview": "【参考对象】(Not Boring) Camera（Not Boring Software，2026 App Store 年度设计标杆）的 3D 复古拟物机身与彩壳定制美学（概念样图 assets/research_270102_52.jpg；本图已严格隔离为 Android 居中挖孔直屏外观且不含任何第三方商标）\n【适用产品】水印相机（Timestamp Camera）——旅行实景打卡、日常纪实水印、户外/街拍时间温度地点留档\n\n一、Design & Motion Tokens\n- 色彩体系：暖奶油影棚底 #F4F1EA | 复古翡翠绿荔枝纹机身 #1E6B52 | 拉丝暖奶油金属取景框 #E7E1D4 | 高光橘橙快门键 #FF6B2B | 深炭墨黑主标题 #1A1D21\n- 字体层级：海报主标 Inter ExtraBold 60px（-0.03em）| 眉标大写 14px 翡翠绿字距 0.14em | 取景器水印 JetBrains Mono 13px tabular-nums（日期 / 时间 / 地点 / 温度）\n- 材质与构图：微皮革颗粒纹理 + 内凹高光斜角取景框 + 立体光泽圆形橘橙快门键；屏幕两侧轻巧悬浮 1 枚微缩橘橙快门帽与 1 枚翡翠绿滚花曝光拨盘增加三维空气感\n- 动效参数：拨盘阻尼旋转 0°→45°（cubic-bezier(.34,1.56,.64,1)）；快门按下 scale 1→0.88→1 配 0.10s 白闪；水印文字按打字机节奏清晰落印（mo-typewriter）\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.0s｜Hook 切入：暖奶油棚拍背景中，翡翠绿滚花拨盘与橘橙快门帽先后弹跳现身（mo-spring-pop），大字「Stamp the Moment.」沉稳落位\n- 2.0–5.2s｜机身入画：Android 居中挖孔直屏手机现身，屏内呈现立体感十足的翡翠绿荔枝纹拟物相机界面与海岸日光取景画面\n- 5.2–10.5s｜快门高潮：手指轻按底部橘橙圆形快门键（scale 按压回弹 + 机械快门音），画面微闪，取景框左下角清透落印等宽白色水印「2027.01.02 14:20 / COAST VIEW 21°C」（mo-typewriter + mo-journal-stamp）\n- 10.5–13.0s｜彩壳快切：演示轻拨滚花拨盘在「翡翠绿 / 钴海蓝 / 琥珀橙」三款活力复古相机边框间顺滑切换，增强视觉愉悦感\n- 13.0–15.0s｜结尾定格：成片取景稳稳居正，简洁 CTA 停留 ≥2s\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（目标国家/地区真实晴朗街景/海岸/工地实拍照片）、Slot-B（真实本地化日期制式、24h/12h 时间、地名与公/英制温度）、Slot-C（本地化主标题与按钮文案）\n- 音效：复古轻快的独立放克/轻电吉他律动 BGM（108 BPM），核心节点配真实的机械单反快门「咔嚓」与金属滚花拨盘「咔嗒咔嗒」微拟音\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（当前概念样图为 Android 居中挖孔直屏，投 iOS 须改用对应灵动岛外观）\n- 严禁出现「Not Boring」或任何第三方相机品牌名称/Logo；样图日期/时间/地点/温度仅为版式占位，实投须按地区真实本地化且确保状态栏一致\n- 严禁宣传「100%法律防伪/永不篡改」等夸大承诺",
+        "imagePrompt": "Vertical 9:16 joyful tactile 3D skeuomorphic retro-modern Timestamp Camera app poster on warm cream studio backdrop (#F4F1EA). Emerald eyebrow 'TACTILE CAMERA' and bold charcoal headline 'Stamp the Moment.'. Centered punch-hole Android smartphone showing a rich leather-grained emerald-green (#1E6B52) camera UI with brushed cream inner frame (#E7E1D4) and glossy tangerine-orange (#FF6B2B) round shutter button. Viewfinder displays a sunlit coastal boardwalk stamped with crisp white monospace text '2027.01.02 14:20' and 'COAST VIEW 21°C'. Floating miniature tangerine shutter cap and emerald knurled dial disc beside the phone. Zero brand logos, zero gibberish.",
+        "videoPrompt": "按「Not Boring Camera · 3D 复古拟物彩壳相机（ref-notboring-cam-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #F4F1EA / #1E6B52 / #E7E1D4 / #FF6B2B / #1A1D21 复古翡翠撞橘橙色板。\n2. 动效组合：mo-spring-pop、mo-typewriter、mo-journal-stamp、mo-tap-ripple；术语：cam-tilt-card、lt-brushed-metal、lt-soft-shadow、rh-hold。\n3. 三尺寸独立构图：9:16 上标题+居中拟物机身与两侧微缩悬浮拨盘；16:9 左 44% 复古大字与放大的拨盘/快门帽特写 + 右 56% 高清直屏取景；1:1 居中取景框突出橘橙快门键与时间戳。\n4. 拨盘旋转、快门按压缩放、闪光透明度与水印字符输出全部由 renderAt(t) 确定性驱动。\n5. 严格隔离手机系统外观，实投文案须完全本地化且不含第三方品牌商标。",
+        "codeSnippet": ":root{--bg:#F4F1EA;--emerald:#1E6B52;--bezel:#E7E1D4;--orange:#FF6B2B;--ink:#1A1D21}\n.nbc-shutter{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FF8B57,var(--orange) 70%,#D94B14);box-shadow:0 6px 0 #B33C0E,0 14px 24px rgba(26,29,33,.22)}\n.nbc-wm{font:600 13px/1.35 'JetBrains Mono',monospace;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45)}\n/* renderAt(t) */\nconst deg = Math.min(45, Math.max(0, (t - 1.5) * 35));\ndial.style.transform = `rotate(${deg.toFixed(1)}deg)`;"
+      }
     }
     ];
 
@@ -7198,6 +7686,22 @@ window.renderAt = t => {
         "动效：mo-offset-orbit 路径曲线巡航、mo-stroke-draw SVG 描线自绘",
         "术语：lt-golden-arc 太阳弧晨昏渐变、cam-aperture-pull 画廊白边拉镜",
         "样图：assets/research_270102_43–48.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并逐张审图通过）"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "title": "【2027-01-02｜第24期｜视觉动效定时调研】",
+      "summary": "第 24 期定时调研（轮换全新来源：IKEA 无字平板说明书、Structured 可视化日程轴、Retro 温暖周记相册、Not Boring Camera 2026 App Store 年度标杆、Moleskine 象牙笔记本、Ultimate Ears 户外防水织网音箱，动效借鉴 Codrops SVG gooey 液桥滤波与出版丝带书签；全亮彩 6/6，0 暗色，batch: 24，网页自动为本期亮起「新」角标并取消第 23 期角标）：新增 4 套视觉风格 + 2 条 S 级生产级深拆 + 2 个可运行动效积木 + 2 条运镜/光影术语，6 张 9:16 概念样图全部一次生成并逐张审图通过。",
+      "items": [
+        "sty-ikea-blueprint 宜家平板图解·钴蓝明黄线稿（点击器，9:16 样图参考/实际投放 16:9）",
+        "ref-structured-270102 Structured·蜜桃珊瑚竖向时间轴（屏幕控制，生产级深拆）",
+        "sty-retro-album 温暖胶片周记·奶油复古相册墙（情侣倒数日）",
+        "ref-notboring-cam-270102 Not Boring Camera·3D 复古拟物彩壳相机（水印相机，生产级深拆）",
+        "sty-moleskine-ivory 象牙笔记本·经典猩红丝带提词册（提词器）",
+        "sty-ue-boom-mesh 防水织网音箱·钴蓝珊瑚波纹爆水（扬声器清洁）",
+        "动效：mo-gooey-merge 液态水珠粘连融合、mo-ribbon-reveal 丝带书签滑落揭示",
+        "术语：cam-step-callout 图解放大泡转场、lt-fabric-weave 声学编织网布漫反射",
+        "样图：assets/research_270102_49–54.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并逐张审图通过）"
       ]
     }
     ];
