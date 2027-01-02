@@ -5882,6 +5882,425 @@ ${s.css || ""}`;
       },
       "image": "assets/research_270102_60.jpg",
       "css": ".cd-dome{border:1px solid rgba(255,255,255,.85);border-radius:50% 50% 18px 18px;background:radial-gradient(circle at 50% 35%,rgba(45,212,191,.18),rgba(14,165,233,.1) 55%,rgba(255,255,255,.38) 100%);box-shadow:inset 0 2px 18px rgba(255,255,255,.9),0 24px 48px rgba(14,165,233,.12)}.cd-cta{background:linear-gradient(90deg,var(--c4),var(--c3));color:#fff;border-radius:999px}"
+    },
+    {
+      "id": "sty-mondaine-sbb",
+      "name": "瑞士铁路时钟 · 红圆盘节拍表",
+      "en": "Swiss Railway Precision Dial",
+      "category": "印刷版画",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 26,
+      "products": [
+        "clicker",
+        "prompter"
+      ],
+      "palette": [
+        {
+          "hex": "#EAECEF",
+          "role": "站台雾灰瓷砖底"
+        },
+        {
+          "hex": "#FAFAFA",
+          "role": "哑光纯白表盘"
+        },
+        {
+          "hex": "#141414",
+          "role": "墨黑矩形刻度"
+        },
+        {
+          "hex": "#E30613",
+          "role": "铁路信号红圆盘指针"
+        },
+        {
+          "hex": "#D5D9DF",
+          "role": "拉丝银金属边框"
+        }
+      ],
+      "fonts": "瑞士新无衬线（Helvetica Neue / Inter Bold 700）主标题 64–76px；频率读数 120 等宽加粗 tabular-nums；标签全大写字距 0.14em",
+      "texture": "明亮晨光斜射的站台哑光白灰瓷砖网格背景（#EAECEF）+ 巨大极简瑞士铁路时钟表盘底图（无数字、仅粗黑长短矩形刻度与红圆盘信号指针），零多余装饰与噪点",
+      "phone": "拉丝银金属边框 Android 居中挖孔直屏直板机正面居中，纯白界面中央呈现同心圆黑刻度表盘、红色圆盘指针、加粗 tabular-nums 读数 120 TAP/MIN 及单枚信号红圆按钮 START",
+      "layout": {
+        "v": "上 1/4 大写无衬线主标 PRECISION，下 3/4 巨大白色圆表盘托起居中直屏手机，右侧探出红圆盘指针形成视觉呼应（注：点击器 9:16 仅作概念参考）",
+        "h": "左 42% 瑞士网格左对齐主标与节拍参数说明卡；右 58% 大表盘半出画托起直屏手机，红指针随节拍精准停顿步进（实投 16:9 必选）",
+        "s": "表盘圆环居正中框住手机，单枚红按钮与外圈红圆盘形成极简几何平衡"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "站台晨光渐亮，外圈黑刻度依次落位，红圆盘指针停于 12 点位蓄力，主标 PRECISION 利落切入（mo-mask-wipe）"
+        ],
+        [
+          "2–5s",
+          "直屏手机正面居中落位，屏内表盘与外盘刻度同频对齐，显示 120 TAP / MIN"
+        ],
+        [
+          "5–11s",
+          "轻触信号红 START 圆按钮触发细红点击涟漪（mo-tap-ripple），红圆盘指针按 Stop2go 律动疾走并在 12 点位短暂停顿蓄力再跳格（mo-stop2go-hand）"
+        ],
+        [
+          "11–14s",
+          "数字从 60 稳步滚动定格至 120（mo-number-roll），强调稳定可预期节拍"
+        ],
+        [
+          "14–16s",
+          "画面收稳，信号红按钮与 PRECISION 标题定格停留 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-stop2go-hand",
+        "mo-tap-ripple",
+        "mo-number-roll",
+        "mo-mask-wipe"
+      ],
+      "terms": [
+        "cam-static-lock",
+        "lt-soft-shadow",
+        "rh-hold",
+        "rh-beat-sync"
+      ],
+      "avoid": "点击器实际投放严格仅做 16:9 横版（本 9:16 样图仅作视觉风格概念参考）；严禁出现 Mondaine / SBB 等第三方商标 Logo；严禁任何游戏挂机、社媒刷赞、抢票或领金币暗示；严禁「免费/最快/100%」等夸大承诺。",
+      "summary": "致敬 1944 年瑞士联邦铁路车站钟设计语言：站台雾灰瓷砖 + 纯白极简表盘 + 墨黑矩形刻度 + 标志性信号红圆盘指针，把点击器的毫秒稳态做出传世工业美学。",
+      "scenes": "自动点击器精准定时与节拍演示（实投 16:9）、提词器匀速控速辅助视觉",
+      "imgDesc": "Vertical 9:16 bright daylight studio product poster inspired by 1944 Swiss Federal Railway clock design. Cool-gray ceramic station tile background (#EAECEF), large matte-white minimalist clock dial with sharp black baton ticks (#141414) and iconic signal-red paddle hand (#E30613). Centered silver punch-hole Android smartphone displaying auto-clicker dial UI ('120 TAP / MIN', red circle 'START'). Header 'PRECISION'. Zero brand logos.",
+      "source": {
+        "name": "Mondaine Official Swiss Railways Clock",
+        "url": "https://www.mondaine.com/"
+      },
+      "preview": {
+        "bg": "linear-gradient(180deg,#F2F4F7 0%,#E5E8EC 100%)",
+        "ink": "#141414",
+        "label": "SWISS RAIL · STOP2GO",
+        "title": "PRECISION",
+        "sub": "纯白表盘 · 信号红圆盘指针",
+        "ctaText": "START",
+        "cta": "background:#E30613;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FAFAFA;border:2px solid #D5D9DF;border-radius:18px;color:#141414;box-shadow:0 16px 34px rgba(20,20,20,.14)",
+        "font": "display",
+        "deco": "grid",
+        "dc": "rgba(20,20,20,.08)"
+      },
+      "image": "assets/research_270102_61.jpg",
+      "prompts": {
+        "overview": "瑞士铁路时钟 · 红圆盘节拍表（sty-mondaine-sbb）｜适配点击器（主，实投 16:9）/ 提词器｜色板 #EAECEF / #FAFAFA / #141414 / #E30613 / #D5D9DF｜无任何第三方品牌 Logo，聚焦稳态定时与精准节拍表达。",
+        "imagePrompt": "Vertical 9:16 bright daylight studio product poster inspired by iconic 1944 Swiss Federal Railway station clock design. Clean matte cool-gray ceramic station tile background (#EAECEF) with crisp soft sunlight shadow. Large matte-white clock dial behind a centered flat-edge brushed-silver punch-hole Android smartphone, bold black rectangular baton ticks (#141414), vibrant signal-red circular paddle hand (#E30613). Screen shows '120', 'TAP / MIN', and red round 'START' button with tiny tap ripple ring. Header 'PRECISION'. Zero trademarks or logos.",
+        "videoPrompt": "按「瑞士铁路时钟 · 红圆盘节拍表（sty-mondaine-sbb）」制作自动点击器 16:9 横版投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #EAECEF/#FAFAFA/#141414/#E30613/#D5D9DF；左 42% 瑞士网格左对齐标题与参数卡，右 58% 大表盘托起 Android 居中挖孔直屏；使用 mo-stop2go-hand + mo-tap-ripple + mo-number-roll，配合清脆机械滴答音效。严禁任何游戏/刷量暗示及第三方商标。",
+        "codeSnippet": ":root{--tile:#EAECEF;--dial:#FAFAFA;--ink:#141414;--red:#E30613;--bezel:#D5D9DF}\n.sbb-hand{width:3px;height:42%;background:var(--red);transform-origin:bottom center;position:relative}\n.sbb-hand::after{content:'';position:absolute;top:-7px;left:-6.5px;width:16px;height:16px;border-radius:50%;background:var(--red)}"
+      }
+    },
+    {
+      "id": "sty-papier-stripes",
+      "name": "英伦条纹信笺 · 纪念日礼盒本",
+      "en": "Heritage Stripe Stationery",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 26,
+      "products": [
+        "couple",
+        "watermark"
+      ],
+      "palette": [
+        {
+          "hex": "#FCF9F2",
+          "role": "100gsm 暖象牙棉纸底"
+        },
+        {
+          "hex": "#6D8F73",
+          "role": "鼠尾草绿竖条纹"
+        },
+        {
+          "hex": "#D97A73",
+          "role": "陶土玫瑰粉条纹"
+        },
+        {
+          "hex": "#EFC563",
+          "role": "黄油暖黄条纹"
+        },
+        {
+          "hex": "#263B59",
+          "role": "英伦经典海军蓝"
+        }
+      ],
+      "fonts": "优雅编辑衬线（Playfair Display / Georgia Regular & Bold）主标 58–72px；纪念日大数字 84px tabular-nums 海军蓝；小标大写 12px 字距 0.16em",
+      "texture": "真实细腻的 100gsm 暖象牙未涂布棉纸肌理（#FCF9F2）叠加英伦复古宽窄垂直彩条纹（鼠尾草绿/陶土粉/黄油黄/海军蓝）+ 拉丝烫金双细线礼盒边（#C5A059）+ 午后斜射窗影，手机底角微微探出米白缎面书签丝带",
+      "phone": "香槟银金属边框 Android 居中挖孔直屏直板机正面居中，屏内顶部延续同款竖彩条纹页眉，主体为象牙双金线信笺卡：衬线标题 OUR DAYS、陶土粉手绘细线爱心、超大海军蓝 520 DAYS TOGETHER 与胶囊卡 NEXT DATE · 14 FEB",
+      "layout": {
+        "v": "满幅英伦竖条纹象牙棉纸配金箔细边框，居中直屏手机，右下角轻探一条米白缎面丝带",
+        "h": "左 40% 象牙纯白金线框承载情侣标题与倒数日参数，右 60% 满版复古彩条衬托直屏手机与斜射窗影",
+        "s": "金线矩形内框居中，竖条纹上下贯通贯穿，手机置中留白通透"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "午后暖阳斜影扫过象牙棉纸，四色复古竖条纹自上而下优雅展开（mo-mask-wipe）"
+        ],
+        [
+          "2–5s",
+          "金线礼盒框勾勒入场（mo-stroke-draw），居中 Android 直屏手机柔和浮现，丝带书签轻垂滑落"
+        ],
+        [
+          "5–10s",
+          "陶土粉手绘爱心自绘成形，数字优雅滚动定格于 520 DAYS TOGETHER（mo-number-roll）"
+        ],
+        [
+          "10–13s",
+          "底部象牙胶囊卡提示下一纪念日 NEXT DATE · 14 FEB，背景光影微缓流动"
+        ],
+        [
+          "13–15s",
+          "镜头微推收稳，保持温暖精致的礼盒静止画面 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-stroke-draw",
+        "mo-number-roll",
+        "mo-mask-wipe",
+        "mo-ribbon-reveal"
+      ],
+      "terms": [
+        "cam-overhead-flatlay",
+        "lt-architectural-shadow",
+        "lt-golden-hour",
+        "rh-hold"
+      ],
+      "avoid": "严禁出现 Papier 或其他文具品牌商标；保持柔和复古低饱和度英伦色调，切勿加刺眼霓虹荧光或杂乱贴纸；日期与天数实投需随目标地区习惯本地化。",
+      "summary": "借鉴伦敦精品文具品牌 Papier 标志性复古竖条纹美学：暖象牙棉纸 + 鼠尾草绿/陶土粉/黄油黄/海军蓝竖条 + 烫金细框与缎面丝带，把情侣倒数日拍成值得珍藏的精装礼盒本。",
+      "scenes": "情侣倒数日品牌调性片与纪念日卡片展示、水印相机温暖文艺旅拍边框方向",
+      "imgDesc": "Vertical 9:16 editorial flat-lay poster on tactile ivory cotton paper (#FCF9F2) with vintage vertical heritage stripes in sage green (#6D8F73), dusty terracotta rose (#D97A73), buttercream yellow (#EFC563), and classic navy (#263B59). Thin brushed gold foil border (#C5A059), warm diagonal window sunlight. Centered champagne-silver punch-hole Android phone with matching striped header, serif 'OUR DAYS', hand-drawn rose heart, '520 DAYS TOGETHER', 'NEXT DATE · 14 FEB' pill, cream ribbon peeking underneath. Zero logos.",
+      "source": {
+        "name": "Papier London Stationery",
+        "url": "https://www.papier.com/"
+      },
+      "preview": {
+        "bg": "repeating-linear-gradient(90deg,#FCF9F2 0 18px,#6D8F73 18px 32px,#FCF9F2 32px 50px,#D97A73 50px 64px,#FCF9F2 64px 82px,#EFC563 82px 96px,#FCF9F2 96px 114px,#263B59 114px 128px)",
+        "ink": "#263B59",
+        "label": "HERITAGE STATIONERY",
+        "title": "OUR DAYS",
+        "sub": "复古彩条棉纸 · 烫金细线",
+        "ctaText": "520 DAYS",
+        "cta": "background:#FCF9F2;color:#263B59;border:1.5px solid #C5A059;border-radius:999px",
+        "phone": "background:#FCF9F2;border:2px solid #C5A059;border-radius:18px;color:#263B59;box-shadow:0 16px 34px rgba(38,59,89,.18)",
+        "font": "serif"
+      },
+      "image": "assets/research_270102_63.jpg",
+      "prompts": {
+        "overview": "英伦条纹信笺 · 纪念日礼盒本（sty-papier-stripes）｜适配情侣倒数日（主）/ 水印相机｜色板 #FCF9F2 / #6D8F73 / #D97A73 / #EFC563 / #263B59｜拉丝金边 #C5A059，无第三方商标，温暖礼盒感极强。",
+        "imagePrompt": "Vertical 9:16 bright luxury stationery editorial flat-lay poster on 100gsm ivory cotton paper (#FCF9F2) patterned with vintage vertical heritage stripes in sage green (#6D8F73), dusty terracotta rose (#D97A73), buttercream yellow (#EFC563), and classic navy blue (#263B59), framed by hairline brushed gold foil (#C5A059) with soft morning window shadow. Centered champagne-silver punch-hole Android smartphone showing ivory double-gold-bordered countdown UI: serif 'OUR DAYS', fine rose heart line, bold navy '520', 'DAYS TOGETHER', and pill 'NEXT DATE · 14 FEB', cream satin ribbon peeking beneath. Zero logos.",
+        "videoPrompt": "按「英伦条纹信笺 · 纪念日礼盒本（sty-papier-stripes）」制作情侣倒数日投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #FCF9F2/#6D8F73/#D97A73/#EFC563/#263B59 与烫金 #C5A059；搭配 mo-stroke-draw + mo-number-roll + mo-ribbon-reveal；9:16 竖条纹满幅配居中手机，16:9 左象牙信笺文案右彩条手机，1:1 方形礼盒金框居中。",
+        "codeSnippet": ":root{--paper:#FCF9F2;--sage:#6D8F73;--rose:#D97A73;--butter:#EFC563;--navy:#263B59;--gold:#C5A059}\n.ps-stripes{background:repeating-linear-gradient(90deg,var(--paper) 0 36px,var(--sage) 36px 64px,var(--paper) 64px 100px,var(--rose) 100px 128px,var(--paper) 128px 164px,var(--butter) 164px 192px,var(--paper) 192px 228px,var(--navy) 228px 256px)}"
+      }
+    },
+    {
+      "id": "sty-grammarly-mint",
+      "name": "薄荷绿校准线 · 清透口播校对稿",
+      "en": "Mint Editorial Coach",
+      "category": "现代科技",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 26,
+      "products": [
+        "prompter",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#FFFFFF",
+          "role": "纯白精稿纸底"
+        },
+        {
+          "hex": "#F9FAFB",
+          "role": "微灰卡片叠层"
+        },
+        {
+          "hex": "#E3E6E8",
+          "role": "1px 细灰框线"
+        },
+        {
+          "hex": "#027E6F",
+          "role": "深翡翠主强调绿"
+        },
+        {
+          "hex": "#19CFA3",
+          "role": "活力薄荷校准线"
+        },
+        {
+          "hex": "#232627",
+          "role": "柔炭黑正文墨色"
+        }
+      ],
+      "fonts": "高可读人性化无衬线（Inter SemiBold / Medium）口播正文 44–56px；辅句浅灰 #6B6F76；语速指标 130 WPM 等宽 tabular-nums；页眉大写字距 0.14em",
+      "texture": "极致清透的纯白桌面编辑纸层叠构图（#FFFFFF / #F9FAFB），配 1px 细灰几何参考线框与晨光斜影；右上角轻探一张半透明薄荷绿勾选校准卡，视觉轻盈知性、零阅读负担",
+      "phone": "银白边框 Android 居中挖孔直屏直板机正面居中，顶部薄荷绿分段阅读进度条，上下灰化占位辅句 Take a steady breath.，中央高对比炭黑主句 Speak with calm clarity. 配平滑薄荷绿下划线与深翡翠胶囊徽章 PACE，底部极简翡翠绿录制圆环与 130 WPM",
+      "layout": {
+        "v": "上部极简双行页眉 TELEPROMPTER / 01 PACE & FLOW，中部叠层白纸托起居中直屏手机，右上角探出薄荷绿勾标卡片",
+        "h": "左 42% 纸白编辑栏呈现标题与薄荷绿校准下划线卖点；右 58% 层叠文稿托起直屏手机展示口播跟读与录制态",
+        "s": "方形细框构图，手机与后置薄荷对勾卡形成简洁错层"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "层叠白纸随晨光错峰微浮入场（mo-stagger-up），右上角薄荷绿校准卡轻盈滑出"
+        ],
+        [
+          "2–5s",
+          "直屏手机居中就位，顶部薄荷进度条平稳推进，上下辅句柔和退灰"
+        ],
+        [
+          "5–11s",
+          "中央主句逐词点亮清晰聚焦，下方薄荷绿校准下划线从左至右丝滑划过（mo-marker-highlight），右侧 PACE 徽章轻弹提示"
+        ],
+        [
+          "11–14s",
+          "底部翡翠绿录制环呼吸脉动，显示稳定语速 130 WPM（mo-progress-fill）"
+        ],
+        [
+          "14–16s",
+          "画面收稳保持干净通透留白 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-marker-highlight",
+        "mo-progress-fill",
+        "mo-stagger-up",
+        "mo-karaoke-fill"
+      ],
+      "terms": [
+        "cam-push-in",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "严禁出现 Grammarly 品牌 Logo 或名称；严禁「AI 一键生成爆款/100% 不忘词」等夸大承诺；样图上下灰色辅句均用 Take a steady breath. 作版式占位，实投须替换为本地化真实口播短句。",
+      "summary": "借鉴 Grammarly 清爽智能的编辑校对语言：纯白叠层纸稿 + 1px 细灰框 + 深翡翠/活力薄荷绿实时校准下划线，把提词器拍出理性、清透、毫不紧张的口播助教质感。",
+      "scenes": "提词器知识博主/职场口播/英语跟读投放片、屏幕控制纯净阅读专注场景",
+      "imgDesc": "Vertical 9:16 ultra-clean white editorial concept poster (#FFFFFF, #F9FAFB, #E3E6E8). Layered matte paper sheets with a translucent mint-green checkmark card peeking behind a centered silver punch-hole Android smartphone. Crisp teleprompter UI showing muted gray upper/lower context lines 'Take a steady breath.', active bold charcoal line 'Speak with calm clarity.' underlined in vivid mint green (#19CFA3) with teal pill badge 'PACE' (#027E6F), top progress bar, bottom teal record ring and '130 WPM'. Header 'TELEPROMPTER'. Zero logos.",
+      "source": {
+        "name": "Grammarly Editorial Brand UI",
+        "url": "https://www.grammarly.com/"
+      },
+      "preview": {
+        "bg": "linear-gradient(180deg,#FFFFFF 0%,#F4F6F7 100%)",
+        "ink": "#232627",
+        "label": "01 / PACE & FLOW",
+        "title": "Speak Clearly.",
+        "sub": "纯白叠纸 · 薄荷绿校准下划线",
+        "ctaText": "130 WPM",
+        "cta": "background:#027E6F;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFFFFF;border:1.5px solid #E3E6E8;border-radius:18px;color:#027E6F;box-shadow:0 16px 34px rgba(2,126,111,.12)",
+        "font": "display",
+        "deco": "grid",
+        "dc": "rgba(2,126,111,.05)"
+      },
+      "image": "assets/research_270102_65.jpg",
+      "prompts": {
+        "overview": "薄荷绿校准线 · 清透口播校对稿（sty-grammarly-mint）｜适配提词器（主）/ 屏幕控制｜色板 #FFFFFF / #F9FAFB / #E3E6E8 / #027E6F / #19CFA3 / #232627｜无第三方商标，清透理性极易读。",
+        "imagePrompt": "Vertical 9:16 ultra-clean daylight editorial paper poster on pure white (#FFFFFF) with subtle soft-gray (#F9FAFB) layered sheets and hairline borders (#E3E6E8). Translucent mint-green rounded check card peeking top-right behind a centered silver punch-hole Android smartphone. Teleprompter UI: muted gray lines 'Take a steady breath.', active bold dark charcoal line 'Speak with calm clarity.' with smooth mint-green (#19CFA3) underline and deep teal (#027E6F) 'PACE' pill badge, top mint progress bar, bottom teal record ring and '130 WPM'. Minimal header 'TELEPROMPTER / 01 / PACE & FLOW'. Zero logos.",
+        "videoPrompt": "按「薄荷绿校准线 · 清透口播校对稿（sty-grammarly-mint）」制作提词器投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #FFFFFF/#F9FAFB/#E3E6E8/#027E6F/#19CFA3/#232627；使用 mo-marker-highlight + mo-karaoke-fill + mo-progress-fill；实投须将占位句替换为目标语种真实口播台词。无第三方 Logo。",
+        "codeSnippet": ":root{--bg:#FFFFFF;--surface:#F9FAFB;--line:#E3E6E8;--teal:#027E6F;--mint:#19CFA3;--ink:#232627}\n.gm-active{position:relative;display:inline-block;color:var(--ink);font-weight:700}\n.gm-active::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:4px;border-radius:99px;background:var(--mint)}"
+      }
+    },
+    {
+      "id": "sty-frutiger-aqua",
+      "name": "清澈水润球 · 日光玻璃排水风",
+      "en": "Frutiger Aero Aqua Revival",
+      "category": "现代科技",
+      "tier": "S",
+      "date": "2027-01-02",
+      "batch": 26,
+      "products": [
+        "cleaner",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#0EA5E9",
+          "role": "晴空蔚蓝主底"
+        },
+        {
+          "hex": "#7DD3FC",
+          "role": "天光冰蓝高光"
+        },
+        {
+          "hex": "#4ADE80",
+          "role": "鲜活嫩草地平线"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "玻璃高光弧与气泡"
+        },
+        {
+          "hex": "#0C4A6E",
+          "role": "深海湖蓝对比字"
+        }
+      ],
+      "fonts": "人文主义清爽无衬线（Frutiger / Inter Bold 700）主标 68–80px 纯白微柔影；核心频率 165 Hz 加粗 tabular-nums；胶囊按键洁白居中",
+      "texture": "2026–2027 强势复兴的 Frutiger Aero 乐观自然未来美学：蔚蓝晴空渐变 + 透明高光丝带光斑 + 悬浮水晶折射泡泡 + 底部鲜活嫩草绿弧形地平线辉光，整体通透干净、零暗沉浊感",
+      "phone": "亮银白色直边 Android 居中挖孔直屏直板机正面居中，屏内清透天蓝水光同心波纹环配 4 枚晶莹水滴矢量、加粗纯白 165 Hz SOUND EJECT 与高光液态玻璃胶囊按钮 CLEAN；底部双侧扬声器孔对称喷涌晶莹水珠",
+      "layout": {
+        "v": "上 1/4 纯白加粗主标 CLEAR SOUND 悬于晴空之上，中部直屏手机居中环绕透明玻璃气泡与光带，底缘嫩草绿弧线托起对称飞溅水珠",
+        "h": "左 40% 晴空大字标题与高光玻璃参数徽章，右 60% 直屏手机居中搭配舒展水波光带与对称飞散水滴",
+        "s": "手机居正中，两侧晶莹玻璃球平衡留白，底缘嫩绿弧光锚定构图"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "晴空日光渐变渐亮，透明玻璃气泡与柔光光斑轻盈浮升（mo-bubble-pop）"
+        ],
+        [
+          "2–5s",
+          "银白直屏手机稳稳入镜，屏内液态玻璃同心波纹环由内向外柔和绽放"
+        ],
+        [
+          "5–11s",
+          "轻点高光玻璃胶囊 CLEAN，频率显示 165 Hz（mo-number-roll），屏内声波环脉冲扩散，晶莹水珠从底部扬声器孔对称飞散而出"
+        ],
+        [
+          "11–14s",
+          "水珠散尽化成清透光晕，底部嫩草绿弧光轻亮示意排水完成"
+        ],
+        [
+          "14–16s",
+          "纯白 CLEAR SOUND 标题与洁净手机画面定格 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-bubble-pop",
+        "mo-number-roll",
+        "mo-conic-sweep",
+        "mo-liquid-displace"
+      ],
+      "terms": [
+        "lt-aero-glass-bubble",
+        "lt-caustic-rim",
+        "lt-sunbeam-prism",
+        "rh-hold"
+      ],
+      "avoid": "严禁出现复古 Windows Vista / 苹果旧版 Aqua 图标与任何第三方商标；严禁承诺「100% 排水/彻底修好进水硬件」等违规话术，仅展示低频声波辅助振出表面水珠；保持高明度晴空水润感，避免低质廉价拟物。",
+      "summary": "把握 2026–2027 设计圈 Frutiger Aero 复兴浪潮：蔚蓝晴空 + 晶莹高光玻璃泡泡 + 鲜活嫩草绿弧光 + 对称飞溅水珠，把扬声器声波排水做得清新透亮、一眼解压。",
+      "scenes": "扬声器声波排水年轻化/爽感爆款主投方向、屏幕控制清澈治愈氛围片",
+      "imgDesc": "Vertical 9:16 bright optimistic Frutiger Aero revival poster: clear sky-blue gradient (#0EA5E9 to #7DD3FC), floating translucent glossy glass bubbles, airy sunlight bokeh flares, luminous lush meadow-green horizon glow curve (#4ADE80) at bottom. Centered glossy silver-white punch-hole Android smartphone with liquid-glass UI showing concentric aqua wave ring, water drops, '165 Hz', 'SOUND EJECT', glossy 'CLEAN' pill. Sparkling crystal water droplets eject symmetrically from bottom speaker edge. White header 'CLEAR SOUND'. Zero logos.",
+      "source": {
+        "name": "CARI · Frutiger Aero Aesthetic Archive",
+        "url": "https://cari.institute/aesthetics/frutiger-aero"
+      },
+      "preview": {
+        "bg": "linear-gradient(180deg,#0EA5E9 0%,#7DD3FC 78%,#4ADE80 100%)",
+        "ink": "#FFFFFF",
+        "label": "FRUTIGER AERO · 165 Hz",
+        "title": "CLEAR SOUND",
+        "sub": "晴空蔚蓝 · 水润玻璃泡泡",
+        "ctaText": "CLEAN",
+        "cta": "background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.28));color:#FFFFFF;border:1px solid rgba(255,255,255,.85);border-radius:999px",
+        "phone": "background:linear-gradient(180deg,#5CC8F9,#0B84D8);border:2px solid rgba(255,255,255,.85);border-radius:18px;color:#FFFFFF;box-shadow:0 18px 38px rgba(12,74,110,.28)",
+        "font": "display"
+      },
+      "image": "assets/research_270102_66.jpg",
+      "prompts": {
+        "overview": "清澈水润球 · 日光玻璃排水风（sty-frutiger-aqua）｜适配扬声器清洁（主）/ 屏幕控制｜色板 #0EA5E9 / #7DD3FC / #4ADE80 / #FFFFFF / #0C4A6E｜无旧版系统图标与第三方商标，晴透解压。",
+        "imagePrompt": "Vertical 9:16 bright optimistic glossy concept poster inspired by modern Frutiger Aero revival. Clear sunny sky-blue gradient (#0EA5E9 to #7DD3FC), floating translucent glossy glass spheres, luminous meadow-green horizon curve glow (#4ADE80), delicate bokeh sunlight flares. Centered glossy silver-white punch-hole Android smartphone displaying liquid-glass interface: concentric aqua sound wave ring, crisp vector droplets, bold '165 Hz', 'SOUND EJECT', glossy pill 'CLEAN'. Crystal-clear water droplets symmetrically eject from bottom speaker grille. Crisp white heading 'CLEAR SOUND'. Zero logos.",
+        "videoPrompt": "按「清澈水润球 · 日光玻璃排水风（sty-frutiger-aqua）」制作扬声器清洁投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #0EA5E9/#7DD3FC/#4ADE80/#FFFFFF/#0C4A6E；组合 mo-bubble-pop + mo-liquid-displace + mo-number-roll；配合轻快清澈水滴与 165Hz 柔和正弦扫频音效。严禁任何 100% 承诺。",
+        "codeSnippet": ":root{--sky:#0EA5E9;--ice:#7DD3FC;--grass:#4ADE80;--white:#FFFFFF;--deep:#0C4A6E}\n.fa-pill{background:linear-gradient(180deg,rgba(255,255,255,.65) 0%,rgba(255,255,255,.18) 52%,rgba(14,165,233,.45) 100%);border:1px solid rgba(255,255,255,.88);box-shadow:inset 0 2px 2px rgba(255,255,255,.9),0 10px 24px rgba(12,74,110,.25);border-radius:999px}"
+      }
     }
     ];
   styles.forEach(s => { s.prompts = Object.assign(buildStylePrompts(s), s.prompts || {}); });
@@ -6364,6 +6783,32 @@ ${s.css || ""}`;
       "html": "<div class=\"mo-liquid-displace\"><svg class=\"mo-liquid-displace-defs\" width=\"0\" height=\"0\"><defs><filter id=\"mo-liquid-displace-f\"><feTurbulence type=\"fractalNoise\" baseFrequency=\"0.028 0.04\" numOctaves=\"2\" seed=\"3\" result=\"noise\"><animate attributeName=\"baseFrequency\" dur=\"3.6s\" values=\"0.022 0.034;0.036 0.052;0.022 0.034\" repeatCount=\"indefinite\"/></feTurbulence><feDisplacementMap in=\"SourceGraphic\" in2=\"noise\" scale=\"7\" xChannelSelector=\"R\" yChannelSelector=\"G\"/></filter></defs></svg><div class=\"mo-liquid-displace-ring\"></div><span class=\"mo-liquid-displace-txt\">165 Hz</span></div>",
       "css": ".mo-liquid-displace{position:relative;width:220px;height:122px;background:linear-gradient(180deg,#EEF6FA,#DCEEF7);border:1px solid #CBE4F1;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.mo-liquid-displace-defs{position:absolute;pointer-events:none}.mo-liquid-displace-ring{width:78px;height:78px;border-radius:50%;border:10px solid transparent;background:linear-gradient(135deg,#2DD4BF,#0EA5E9) border-box;-webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;filter:url(#mo-liquid-displace-f);animation:mo-liquid-displace-wave 3.6s ease-in-out infinite}.mo-liquid-displace-txt{position:absolute;font:800 12px/1 'JetBrains Mono',monospace;color:#1E293B;letter-spacing:.08em}@keyframes mo-liquid-displace-wave{0%,100%{transform:scale(.95)}50%{transform:scale(1.08)}}",
       "gsap": "// 确定性 renderAt(t)（t 为秒，避免依赖 SMIL 实时钟）\nconst w = 0.5 - 0.5 * Math.cos(t * Math.PI * 2 / 3.6);\nturbulence.setAttribute('baseFrequency', `${(0.022 + 0.014 * w).toFixed(4)} ${(0.034 + 0.018 * w).toFixed(4)}`);\nring.style.transform = `scale(${(0.95 + 0.13 * w).toFixed(4)})`;"
+    },
+    {
+      "id": "mo-conic-sweep",
+      "name": "锥形渐变光环扫边",
+      "category": "强调",
+      "date": "2027-01-02",
+      "batch": 26,
+      "summary": "借鉴 Codrops 2026 CSS @property + conic-gradient 技巧：注册可插值角度变量 --mo-conic-sweep-ang，让亮彩渐层描边绕圆环/圆角卡片平滑高速旋转，零 WebGL 即可做出高质感进度环与焦点流光框。",
+      "params": "@property <angle> 0deg→360deg · 周期 2.4s linear（或 renderAt 直接写角度）· 渐变绕环扫掠",
+      "use": "Streaks 风专注习惯进度环、CTA 按钮描边扫光、点击器节拍环、扬声器声波环",
+      "html": "<div class=\"mo-conic-sweep\"><div class=\"mo-conic-sweep-ring\"><div class=\"mo-conic-sweep-inner\">DAY 14</div></div></div>",
+      "css": "@property --mo-conic-sweep-ang{syntax:'<angle>';initial-value:0deg;inherits:false}.mo-conic-sweep{width:220px;height:122px;background:#F5F7FA;border:1px solid #E5E7EB;border-radius:12px;display:flex;align-items:center;justify-content:center}.mo-conic-sweep-ring{width:88px;height:88px;border-radius:22px;padding:4px;background:conic-gradient(from var(--mo-conic-sweep-ang),#FF5E3A 0deg,#F59E0B 90deg,#16A34A 180deg,#2563EB 270deg,#FF5E3A 360deg);display:flex;align-items:center;justify-content:center;animation:mo-conic-sweep-rot 2.4s linear infinite;box-shadow:0 10px 22px rgba(37,99,235,.14)}.mo-conic-sweep-inner{width:100%;height:100%;border-radius:18px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font:800 13px/1 'Inter',sans-serif;color:#18181B;letter-spacing:.04em}@keyframes mo-conic-sweep-rot{to{--mo-conic-sweep-ang:360deg}}",
+      "gsap": "// 确定性 renderAt(t)（t 为秒，周期 2.4s，兼容无 @property 插值环境）\nconst deg = ((t % 2.4) / 2.4) * 360;\nringEl.style.background = `conic-gradient(from ${deg.toFixed(1)}deg, #FF5E3A 0deg, #F59E0B 90deg, #16A34A 180deg, #2563EB 270deg, #FF5E3A 360deg)`;"
+    },
+    {
+      "id": "mo-stop2go-hand",
+      "name": "Stop2go 机械停顿秒针",
+      "category": "数据",
+      "date": "2027-01-02",
+      "batch": 26,
+      "summary": "复刻瑞士联邦铁路（SBB）车站钟经典 Stop2go 运动规律：红圆盘指针在前 78% 周期内匀速扫满一圈，到 12 点位干脆停顿蓄力并触发微弹性过冲回正，极具精密秩序感与记忆点。",
+      "params": "扫动 0–78%（0deg→360deg）· 停顿 78–100%（12 点位 360deg 蓄力脉冲）· 演示周期 2.6s",
+      "use": "点击器精准节拍表盘、专注计时器、提词器节奏引导、打卡完成瞬间",
+      "html": "<div class=\"mo-stop2go-hand\"><div class=\"mo-stop2go-hand-dial\"><span class=\"mo-stop2go-hand-t mo-stop2go-hand-t12\"></span><span class=\"mo-stop2go-hand-t mo-stop2go-hand-t3\"></span><span class=\"mo-stop2go-hand-t mo-stop2go-hand-t6\"></span><span class=\"mo-stop2go-hand-t mo-stop2go-hand-t9\"></span><div class=\"mo-stop2go-hand-needle\"></div><div class=\"mo-stop2go-hand-dot\"></div></div></div>",
+      "css": ".mo-stop2go-hand{width:220px;height:122px;background:#EAECEF;border:1px solid #D5D9DF;border-radius:12px;display:flex;align-items:center;justify-content:center}.mo-stop2go-hand-dial{position:relative;width:88px;height:88px;border-radius:50%;background:#FAFAFA;border:2px solid #D5D9DF;box-shadow:0 8px 18px rgba(20,20,20,.12)}.mo-stop2go-hand-t{position:absolute;background:#141414}.mo-stop2go-hand-t12{width:3px;height:10px;left:50%;top:5px;transform:translateX(-50%)}.mo-stop2go-hand-t6{width:3px;height:10px;left:50%;bottom:5px;transform:translateX(-50%)}.mo-stop2go-hand-t3{width:10px;height:3px;right:5px;top:50%;transform:translateY(-50%)}.mo-stop2go-hand-t9{width:10px;height:3px;left:5px;top:50%;transform:translateY(-50%)}.mo-stop2go-hand-needle{position:absolute;left:50%;bottom:50%;width:2.5px;height:30px;margin-left:-1.25px;background:#E30613;transform-origin:50% 100%;animation:mo-stop2go-hand-spin 2.6s linear infinite}.mo-stop2go-hand-needle::before{content:'';position:absolute;top:-5px;left:-4.25px;width:11px;height:11px;border-radius:50%;background:#E30613}.mo-stop2go-hand-dot{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#E30613;transform:translate(-50%,-50%)}@keyframes mo-stop2go-hand-spin{0%{transform:rotate(0deg)}78%{transform:rotate(360deg)}86%{transform:rotate(363deg)}92%,100%{transform:rotate(360deg)}}",
+      "gsap": "// 确定性 renderAt(t)（t 为秒，周期 2.6s：0–78% 匀速扫圆，78–100% 停顿蓄力）\nconst p = (t % 2.6) / 2.6;\nlet deg = 0;\nif (p <= 0.78) deg = (p / 0.78) * 360;\nelse if (p <= 0.86) deg = 360 + 3 * Math.sin(((p - 0.78) / 0.08) * Math.PI);\nelse deg = 360;\nneedleEl.style.transform = `rotate(${deg.toFixed(1)}deg)`;"
     }
     ];
 
@@ -6639,6 +7084,30 @@ ${s.css || ""}`;
       "prompt": "smooth camera glide tracking along a curved dashed Bezier flow path connecting numbered UI nodes 01, 02, and 03 on a bright dot-grid whiteboard canvas, gentle micro-pause at each node before pulling back to reveal the complete workflow",
       "params": "关键帧节点间位移 0.65s power2.inOut + 节点停顿 hold 0.35s + 末尾拉远 scale 1.35→1.00（0.8s power3.out）",
       "use": "点击器 16:9 横版自动化路径演示、提词器多段落脚本导览、多功能步骤拆解"
+    },
+    {
+      "id": "cam-ordinary-parallax",
+      "name": "多层 Z 轴预备视差",
+      "en": "Anticipated Multi-Plane Parallax",
+      "category": "运镜",
+      "date": "2027-01-02",
+      "batch": 26,
+      "summary": "借鉴顶级动效工作室 Ordinary Folk 核心运镜法则：将画面拆成前/中/远 3 个非等距 Z 轴景深平面，每次推进前先做 10% 反向微蓄力，再以强初速度冲出并接长尾指数衰减缓停，带来手工动画般的呼吸与重量感。",
+      "prompt": "editorial multi-plane 3D parallax camera move with subtle anticipation wind-up, foreground shapes racing past while a centered smartphone stays crisp, smooth exponential deceleration settle, Ordinary Folk motion style",
+      "params": "背景 0.25× / 手机主体 0.55× / 前景浮块 1.0× 位移；蓄力 0.14s 反向回缩 4–6% → 主位移 0.65s cubic-bezier(.16,1,.3,1)；停稳后叠加 ±3px 低频微漂移",
+      "use": "全产品高质量片头与功能转场、Bento 卡片错层揭示、Streaks 彩盘空间感展示"
+    },
+    {
+      "id": "lt-aero-glass-bubble",
+      "name": "高光水润玻璃球",
+      "en": "Frutiger Aero Glossy Orb",
+      "category": "光影",
+      "date": "2027-01-02",
+      "batch": 26,
+      "summary": "2026–2027 Frutiger Aero 复兴标志性光影质感：高通透玻璃球体表面带锐利白色新月高光弧，内部叠加天蓝与青绿双色径向焦散折射，传递阳光、清澈、毫无浊感的乐观未来质感。",
+      "prompt": "luminous crystal-clear Frutiger Aero glossy glass bubble sphere floating in bright sunny sky blue air, sharp curved white specular crescent highlight on top-left, soft aqua and meadow-green internal caustic glow, ultra-clean refraction",
+      "params": "radial-gradient(circle at 30% 26%, rgba(255,255,255,.95) 0 14%, rgba(125,211,252,.35) 42%, rgba(14,165,233,.52) 82%, rgba(74,222,128,.32) 100%) + inset 0 2px 4px rgba(255,255,255,.9) + border 1px solid rgba(255,255,255,.75)",
+      "use": "扬声器清洁排水清澈氛围、屏幕控制晴透呼吸球、年轻化亮彩品牌片背景装饰"
     }
     ];
 
@@ -8038,6 +8507,46 @@ window.renderAt = t => {
         "videoPrompt": "按「Hasselblad · 北欧中画幅取景台（ref-hasselblad-optics-270102）」风格制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #121315 / #1E2126 / #F06A1A / #F2F3F5 / #8A8F98 北欧钛灰橙点色板。\n2. 动效组合：mo-stroke-draw、mo-typewriter、mo-tap-ripple、mo-blur-in；术语：cam-push-in、lt-rim、rh-hold。\n3. 三尺寸独立构图：9:16 上标题+居中直屏配左右 1px 取景框；16:9 左 40% 标题与等宽光学参数 + 右 60% 大幅直屏实拍与右置信号橙快门点；1:1 居中取景框突出清晰水印与橙点。\n4. 取景框收紧、快门白闪与时间戳字符输出均由 renderAt(t) 确定性驱动。\n5. 严格隔离手机系统外观，严禁任何第三方相机品牌 Logo。",
         "codeSnippet": ":root{--bg:#121315;--panel:#1E2126;--orange:#F06A1A;--white:#F2F3F5;--silver:#8A8F98}\n.hb-bracket{border:1px solid rgba(138,143,152,.55);border-radius:4px}\n.hb-dot{width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:0 0 18px rgba(240,106,26,.55)}\n.hb-wm{font:500 13px/1.45 'JetBrains Mono',monospace;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px rgba(0,0,0,.55)}"
       }
+    },
+    {
+      "id": "ref-streaks-rings-270102",
+      "title": "Streaks · 极简彩环专注自律卡（屏幕控制深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 26,
+      "products": [
+        "screen"
+      ],
+      "url": "https://streaks.app/",
+      "image": "assets/research_270102_62.jpg",
+      "summary": "Apple Design Award 获奖应用亮色版深拆：洁净浅雾白底（#F5F7FA）+ 2×2 纯白圆角任务卡 + 高对比翡翠绿/橘红/钴蓝/琥珀厚圆环，未完成时轻盈通透、达成即实色填满弹跳打勾，清爽零焦虑。",
+      "prompts": {
+        "overview": "【参考对象】Streaks 亮色主题高对比任务圆环设计语言（概念样图 assets/research_270102_62.jpg）\n【适用产品】屏幕控制（Screen Control）——专注时段、睡前断网、阅读替代与休息习惯打卡\n\n一、Design & Motion Tokens\n- 色彩体系：浅雾白底 #F5F7FA | 纯白卡片 #FFFFFF | 橘红专注环 #FF5E3A | 翡翠自律绿 #16A34A | 钴蓝阅读环 #2563EB | 琥珀休息环 #F59E0B | 深炭黑标题 #18181B\n- 字体层级：顶标 Inter ExtraBold 58px；屏内 DAY 14 粗体 tabular-nums 32px；卡片标签全大写 13px 字距 0.08em\n- 材质与构图：浅雾白无缝摄影台面 + 悬浮半透明亚克力彩色小圆片（绿/橘/蓝）与哑光白圆角方块实物投影，营造触手可及的清爽桌搭感；屏内严格 2×2 对称大圆角卡片，零多余文字噪点\n- 动效参数：外圈彩色亚克力片以 3 层 Z 轴预备视差轻移入场（cam-ordinary-parallax）；进度环用锥形渐变或 stroke-dashoffset 平稳扫满（mo-conic-sweep），达成瞬间实色填充并弹性缩放 0.9→1.08→1.00 弹白勾\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.0s｜清爽开场：浅雾白台面晨光微斜，顶部 DAILY FOCUS 利落淡入，彩盘从四周轻盈汇入\n- 2.0–5.0s｜任务盘展开：居中银白 Android 直屏手机呈现 2×2 卡片（FOCUS / SLEEP / READ / BREAK），四色进度环错峰绘出（mo-progress-fill）\n- 5.0–10.5s｜正反馈闭环：FOCUS 橘环推进合拢，SLEEP 绿圆瞬间填满实色弹跳出现纯白对勾，DAY 数字跳升至 14（mo-number-roll）\n- 10.5–13.0s｜微推细节：缓慢推进突出高对比度清晰进度环与完成态对勾（cam-push-in）\n- 13.0–15.0s｜静稳收束：拉回全景搭配漂浮彩盘定格 ≥2s（rh-hold）\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（4 项本地化短词标签，如专注/睡眠/阅读/休息）、Slot-B（连续天数变量）、Slot-C（顶部主标与品牌 CTA）\n- 音效：明快干净的木琴/马林巴轻节奏（108 BPM），圆环合拢时配一声温润清脆的陶瓷「叮」与软弹提示音\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（样图为 Android 居中挖孔直屏，投 iOS 须改用灵动岛外观）\n- 严禁出现 Streaks 商标或第三方图标版权素材；严禁「治疗手机成瘾/100%戒断」等医疗化夸大承诺",
+        "imagePrompt": "Vertical 9:16 bright daylight studio concept poster on soft alabaster-white (#F5F7FA). Centered flat-edge white/silver punch-hole Android smartphone surrounded by matte ceramic-white rounded square tokens and translucent green (#16A34A), tangerine (#FF5E3A), and cobalt blue (#2563EB) acrylic disks casting soft ambient shadows. Clean white app UI showing 2x2 grid of thick colored habit completion rings: FOCUS (tangerine ring), SLEEP (emerald solid circle with white checkmark), READ (cobalt blue ring), BREAK (amber ring), header 'DAY 14 / SCREEN CONTROL'. Top outside heading 'DAILY FOCUS'. Zero logos or trademarks.",
+        "videoPrompt": "按「Streaks · 极简彩环专注自律卡（ref-streaks-rings-270102）」制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #F5F7FA / #FFFFFF / #FF5E3A / #16A34A / #2563EB / #F59E0B / #18181B 亮彩极简色板。\n2. 动效组合：mo-conic-sweep、mo-progress-fill、mo-spring-pop、mo-number-roll；运镜术语：cam-ordinary-parallax、lt-soft-shadow、rh-hold。\n3. 三尺寸独立构图：9:16 顶标+居中直屏配四周悬浮彩片；16:9 左 40% 主标与连续天数大卡 + 右 60% 居中直屏与立体彩片视差；1:1 居中紧致呈现 2×2 四色彩环卡片。\n4. 所有圆环扫满与打勾弹跳均由 renderAt(t) 确定性驱动；严格隔离系统外观，无任何第三方商标。",
+        "codeSnippet": ":root{--bg:#F5F7FA;--card:#FFFFFF;--focus:#FF5E3A;--sleep:#16A34A;--read:#2563EB;--break:#F59E0B;--ink:#18181B}\n.sk-card{background:var(--card);border-radius:20px;border:1px solid #E8ECF2;box-shadow:0 8px 20px rgba(24,24,27,.05)}\n.sk-done{background:var(--sleep);color:#fff;border-radius:50%;transform:scale(1)}"
+      }
+    },
+    {
+      "id": "ref-peakvisor-ar-270102",
+      "title": "PeakVisor · 晴空山峰 AR 海拔实况卡（水印相机深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-02",
+      "batch": 26,
+      "products": [
+        "watermark"
+      ],
+      "url": "https://peakvisor.com/",
+      "image": "assets/research_270102_64.jpg",
+      "summary": "晴空自然日光户外实拍深拆：高原天蓝渐变（#2E86DE）+ 洁白雪峰矢量轮廓线框 + 太阳弧刻度线 + 唯一户外橙峰顶锚点（#FF6B2B），底部悬浮轻磨砂经纬/海拔/日期水印条，明亮通透又极具工程专业可信度。",
+      "prompts": {
+        "overview": "【参考对象】PeakVisor 户外 AR 山峰轮廓与海拔坐标叠层 UI 语言（概念样图 assets/research_270102_64.jpg）\n【适用产品】水印相机（Timestamp Camera）——徒步登山、户外踏勘、公路旅行、工程外勤地点海拔水印\n\n一、Design & Motion Tokens\n- 色彩体系：高原晴天蓝 #2E86DE | 浅冰天际蓝 #BEE3F8 | 雪脊白线框 #F8FAFC | 户外坐标橙 #FF6B2B | 磨砂底黑 #0F172A（rgba 28% 半透）\n- 字体层级：顶标大写 Inter Medium 18px 字距 0.2em；峰顶海拔 2,480 m 等宽 tabular-nums 18px；底栏水印条 13px JetBrains Mono\n- 材质与构图：外景晴空雪山实拍铺满画布，屏内实时叠绘极细 1.5px 白色山脊等高轮廓线与顶部弧形太阳刻度线，仅用一个户外橙小坐标钉点亮核心峰顶，底部轻磨砂胶囊栏整合地名/纬度/日期，零臃肿黑框遮挡风景\n- 动效参数：白色山脊矢量折线沿山体轮廓自左向右描线贴合（mo-stroke-draw）；橙色坐标钉弹性落位并轻脉冲（mo-spring-pop）；太阳刻度弧轻微平移跟随镜头微推\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.0s｜晴空破镜：高原晴蓝天际渐亮，顶部细白太阳弧与 FIELD STAMP 轻盈浮出\n- 2.0–5.0s｜取景对齐：钛银直屏 Android 手机正中入场，屏内雪山实景与外部天空无缝贯通，给人通透 AR 穿透感\n- 5.0–10.5s｜山脊锚定：白色山脊折线丝滑描边锁住真实峰脊（mo-stroke-draw），户外橙峰顶针落定并弹出读数 2,480 m；底部轻磨砂条逐项显现 ALPINE RIDGE | N 46.5° | 2027.01.02（mo-typewriter）\n- 10.5–13.0s｜慢推定格：镜头轻缓推进聚焦底栏清晰水印与雪峰橙标（cam-push-in）\n- 13.0–15.0s｜静稳留白：拉回全景定格 ≥2s，展现明亮出片的户外实拍成片感（rh-hold）\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（目标市场真实高海拔/景区/户外日景实拍照片）、Slot-B（完全本地化的占位地名、经纬坐标与日期格式）、Slot-C（海拔单位 m/ft 按市场切换）\n- 音效：清冽大气的户外原声吉他 + 轻风环境铺底，描线对齐时配轻脆电子定位「哔」声与快门咔嚓\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（样图为 Android 居中挖孔直屏，投 iOS 须改用灵动岛外观）\n- 样图中 ALPINE RIDGE / N 46.5° / 2027.01.02 / 2,480 m 仅作版式占位，实投须按目标地区真实本地化且确保状态栏与水印时间一致\n- 严禁出现 PeakVisor 等第三方品牌商标；严禁承诺「100% 法律效力/永不伪造/军工级精准」等违规措辞",
+        "imagePrompt": "Vertical 9:16 bright high-altitude alpine daylight poster (#2E86DE sky to #BEE3F8 horizon) with sunlit snow-dusted mountain peaks, faint crisp white vector ridge line and solar arc floating in sky. Centered matte titanium-silver punch-hole Android smartphone displaying matching live camera viewfinder with ultra-clean white geometric ridge outline tracing peaks, vibrant orange (#FF6B2B) summit pin '2,480 m', subtle sun arc, and frosted-glass bottom watermark bar 'ALPINE RIDGE | N 46.5° | 2027.01.02'. Minimal top label 'FIELD STAMP'. Zero logos.",
+        "videoPrompt": "按「PeakVisor · 晴空山峰 AR 海拔实况卡（ref-peakvisor-ar-270102）」制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #2E86DE / #BEE3F8 / #F8FAFC / #FF6B2B / #0F172A 晴空户外色板。\n2. 动效组合：mo-stroke-draw、mo-spring-pop、mo-typewriter、cam-push-in；光影术语：lt-golden-hour、cam-ordinary-parallax、rh-hold。\n3. 三尺寸独立构图：9:16 晴空贯通+居中手机展示山脊线与底部磨砂水印条；16:9 左 38% 清爽蓝天文案与海拔参数卡 + 右 62% 宽幅雪山取景手机；1:1 居中突出橙标峰顶与底栏坐标条。\n4. 描线贴合与坐标弹出全部由 renderAt(t) 确定性驱动；实投须本地化全部地名/经纬/日期/单位。",
+        "codeSnippet": ":root{--sky:#2E86DE;--horizon:#BEE3F8;--ridge:#F8FAFC;--pin:#FF6B2B;--bar:rgba(15,23,42,.34)}\n.pv-bar{background:var(--bar);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.32);border-radius:999px;color:#fff;font:500 12px/1 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}\n.pv-pin{background:var(--pin);color:#fff;border-radius:999px;box-shadow:0 6px 16px rgba(255,107,43,.45)}"
+      }
     }
     ];
 
@@ -8205,6 +8714,22 @@ window.renderAt = t => {
         "动效：mo-magnetic-snap 磁吸靶心吸附、mo-liquid-displace 水波折射抖动",
         "术语：lt-glass-caustic-dome 玻璃穹顶折射光、cam-bezier-follow 节点路径滑翔跟随",
         "样图：assets/research_270102_55–60.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并逐张审图通过）"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "title": "【2027-01-02｜第26期｜视觉动效定时调研】",
+      "summary": "轮换全新来源 Mondaine 瑞士铁路时钟 / Streaks（Apple Design Award）/ Papier 英伦条纹文具 / PeakVisor AR 户外 / Grammarly 编辑UI / CARI Frutiger Aero 复兴，动效借鉴 Codrops CSS @property conic-gradient 与 SBB Stop2go 律动，运镜借鉴 Ordinary Folk 多层 Z 轴预备视差。严格遵循色彩多样性规则（全亮彩 6/6，0 暗色），新增 4 套视觉风格 + 2 条 S 级生产级深拆（6 款产品各 1 条主适配，全部标注 batch: 26）+ 2 个可运行动效积木 + 2 条运镜/光影术语，共 10 条。6 张 9:16 概念样图全部一次生成并审图通过。",
+      "items": [
+        "sty-mondaine-sbb 瑞士铁路时钟·红圆盘节拍表（点击器，9:16 样图概念参考/实际投放 16:9）",
+        "ref-streaks-rings-270102 Streaks·极简彩环专注自律卡（屏幕控制，生产级深拆）",
+        "sty-papier-stripes 英伦条纹信笺·纪念日礼盒本（情侣倒数日）",
+        "ref-peakvisor-ar-270102 PeakVisor·晴空山峰 AR 海拔实况卡（水印相机，生产级深拆）",
+        "sty-grammarly-mint 薄荷绿校准线·清透口播校对稿（提词器）",
+        "sty-frutiger-aqua 清澈水润球·日光玻璃排水风（扬声器清洁）",
+        "动效：mo-conic-sweep 锥形渐变光环扫边、mo-stop2go-hand Stop2go 机械停顿秒针",
+        "术语：cam-ordinary-parallax 多层 Z 轴预备视差、lt-aero-glass-bubble 高光水润玻璃球",
+        "样图：assets/research_270102_61–66.jpg（6 张均为 756×1344 标准 9:16 竖版，全部一次生成并逐张审图通过）"
       ]
     }
     ];
