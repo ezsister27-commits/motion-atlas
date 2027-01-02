@@ -7135,7 +7135,424 @@ ${s.css || ""}`;
         "codeSnippet": ":root{--bg:#0B121D;--cobalt:#037CC2;--cyan:#58C7FF;--ink:#EEF4F9;--muted:#7B8FA6}\n.sc-ring{border:2px solid var(--cyan);border-radius:50%;box-shadow:0 0 28px rgba(88,199,255,.35),inset 0 0 18px rgba(3,124,194,.25);color:var(--ink)}"
       },
       "image": "assets/research_270103_06.jpg"
+    },
+    {
+      "id": "sty-nuphy-coast",
+      "name": "低矮磨砂键帽 · 奶油抹茶轻轴",
+      "en": "Low-Profile Tactile Keycap Pastel",
+      "category": "现代科技",
+      "tier": "S",
+      "date": "2027-01-03",
+      "batch": 29,
+      "products": [
+        "clicker",
+        "prompter"
+      ],
+      "palette": [
+        {
+          "hex": "#F4F2EC",
+          "role": "温润象牙桌面底"
+        },
+        {
+          "hex": "#84B395",
+          "role": "抹茶轻绿路径"
+        },
+        {
+          "hex": "#F28C6B",
+          "role": "杏桃珊瑚功能键"
+        },
+        {
+          "hex": "#5B8FB9",
+          "role": "晴空石板蓝眉标"
+        },
+        {
+          "hex": "#262A2E",
+          "role": "深岩灰主字"
+        }
+      ],
+      "fonts": "几何无衬线粗体（Inter / Plus Jakarta Sans ExtraBold 60–88px，字距 -0.02em）+ 等宽参数读数（JetBrains Mono tabular-nums，150 ms / x12 / 01–03）",
+      "texture": "明亮温润象牙白桌面基底，搭配低矮球面磨砂 PBT 键帽道具（奶油白、抹茶绿、杏桃橙、石板蓝无字符纯色键帽），柔和棚拍漫射接触阴影，轻盈清爽的桌搭触感美学",
+      "phone": "Android 居中挖孔直屏手机正面居中平置，屏幕呈现米白干净浅色界面：01→02→03 三枚抹茶绿圆环靶点以细绿线相连，底部圆角控制胶囊显示 150 ms | x12 与杏桃橙圆形播放键",
+      "layout": {
+        "v": "9:16 概念样图参考：顶部石板蓝眉标 + 深岩灰主标，中部直屏手机正面居中，下方散落低矮磨砂彩色键帽道具",
+        "h": "16:9 实际投放主构图：左 42% 标题 + 彩色键帽参数模块（150 ms / x12 / 01–03 步进说明），右 58% 象牙桌面直屏操作演示与周围键帽轻视差",
+        "s": "1:1 方版：居中直屏路径演示，四角点缀抹茶/杏桃/石板蓝磨砂键帽"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "象牙白桌面柔光展开，底部三色磨砂键帽错峰轻弹落位（mo-spring-pop）"
+        ],
+        [
+          "2–5s",
+          "直屏手机平稳浮现，01→02→03 点位圆环与细绿折线顺序描出（mo-stroke-draw）"
+        ],
+        [
+          "5–11s",
+          "等宽参数滚动就位（150 ms / x12，mo-number-roll），杏桃橙圆形开始键触发轻涟漪（mo-tap-ripple）"
+        ],
+        [
+          "11–14s",
+          "绿色路径节点平稳循环演示一次，体现轻快节律与无感自动化效率"
+        ],
+        [
+          "14–16s",
+          "画面收束至全景清晰构图与 CTA，定格 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-spring-pop",
+        "mo-stroke-draw",
+        "mo-number-roll",
+        "mo-tap-ripple"
+      ],
+      "terms": [
+        "cam-overhead-flatlay",
+        "lt-soft-shadow",
+        "cam-parallax",
+        "rh-hold"
+      ],
+      "avoid": "点击器实际投放严格仅做 16:9 横版（9:16 样图仅作工作台视觉概念参考）；严禁任何游戏挂机、社媒点赞、领金币或刷量暗示；键帽与界面严禁出现 NuPhy 等第三方商标。",
+      "summary": "奶油象牙底 + 低矮球面磨砂抹茶/杏桃/石板蓝键帽 + 极简折线点位卡，把点击器做出清爽治愈的轻量化桌搭机械感。",
+      "scenes": "点击器 16:9 日常效率主投、提词器快捷键遥控说明、年轻职场人群轻量化工具片",
+      "imgDesc": "Vertical 9:16 bright tactile editorial key visual for an Auto Clicker productivity app on warm ivory desk (#F4F2EC). Centered flat-screen punch-hole Android smartphone showing pins 01, 02, 03 connected by thin matcha green lines (#84B395), bottom pill 150 ms, x12, apricot orange play button (#F28C6B). Blank matte low-profile pastel PBT keycaps around the phone bottom. Slate blue eyebrow TACTILE · FLOW and charcoal headline SMOOTH TAPS. Zero logos, zero gaming hints.",
+      "source": {
+        "name": "NuPhy Air75 COAST Low-Profile Keycap Design",
+        "url": "https://nuphy.com/"
+      },
+      "preview": {
+        "bg": "#F4F2EC",
+        "ink": "#262A2E",
+        "label": "TACTILE · FLOW",
+        "title": "SMOOTH TAPS",
+        "sub": "奶油抹茶低矮磨砂键帽",
+        "ctaText": "150 ms",
+        "cta": "background:#F28C6B;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FAF9F5;border:2px solid #262A2E;border-radius:16px;color:#84B395;box-shadow:0 14px 28px rgba(38,42,46,.12)",
+        "font": "display",
+        "deco": "dots",
+        "dc": "rgba(91,143,185,.12)"
+      },
+      "prompts": {
+        "overview": "低矮磨砂键帽 · 奶油抹茶轻轴（sty-nuphy-coast）｜适配点击器（主，实投 16:9 / 9:16 样图仅作概念参考）、提词器｜色板 #F4F2EC / #84B395 / #F28C6B / #5B8FB9 / #262A2E｜柔和治愈的低矮球面 PBT 键帽桌搭语言，差异化跳出暗黑极客风点击器。",
+        "imagePrompt": "Vertical 9:16 bright tactile editorial product key visual for an Auto Clicker productivity app. Warm ivory desk (#F4F2EC) with soft studio daylight shadows. Centered flat-screen Android punch-hole phone showing clean light UI with pins '01', '02', '03' connected by thin matcha green lines (#84B395), bottom pill reading '150 ms | x12' and coral-apricot circular play button (#F28C6B). Unbranded blank matte low-profile spherical PBT keycaps in matcha, apricot, slate blue, and cream around the lower edges. Eyebrow 'TACTILE · FLOW', headline 'SMOOTH TAPS'. Zero logos, zero gaming hints.",
+        "videoPrompt": "按「低矮磨砂键帽 · 奶油抹茶轻轴（sty-nuphy-coast）」制作点击器 16:9 横版投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #F4F2EC / #84B395 / #F28C6B / #5B8FB9 / #262A2E；左 42% 排主标与参数卡，右 58% 演示 01/02/03 折线路径；组合 mo-spring-pop + mo-stroke-draw + mo-number-roll + mo-tap-ripple；严禁游戏/刷量/点赞暗示及第三方商标。",
+        "codeSnippet": ":root{--bg:#F4F2EC;--matcha:#84B395;--apricot:#F28C6B;--slate:#5B8FB9;--ink:#262A2E}\n.np-pin{width:40px;height:40px;border-radius:50%;border:2px solid var(--matcha);background:#FAF9F5;color:var(--ink);font:700 13px/1 'JetBrains Mono',monospace;box-shadow:0 0 0 6px rgba(132,179,149,.18)}\n.np-keycap{border-radius:10px;box-shadow:inset 0 2px 4px rgba(255,255,255,.55),0 6px 14px rgba(38,42,46,.14)}"
+      },
+      "image": "assets/research_270103_07.jpg"
+    },
+    {
+      "id": "sty-appointed-linen",
+      "name": "亚麻布纹手账 · 烫金纪念册",
+      "en": "Woven Linen Bookcloth Keepsake",
+      "category": "温暖生活",
+      "tier": "S",
+      "date": "2027-01-03",
+      "batch": 29,
+      "products": [
+        "couple",
+        "watermark"
+      ],
+      "palette": [
+        {
+          "hex": "#F5EFE6",
+          "role": "天然亚麻棉布底"
+        },
+        {
+          "hex": "#E4B4B4",
+          "role": "暮粉布纹耳标"
+        },
+        {
+          "hex": "#6E8BA4",
+          "role": "丹宁蓝里程碑点"
+        },
+        {
+          "hex": "#C29B48",
+          "role": "哑光黄铜烫金"
+        },
+        {
+          "hex": "#3B312B",
+          "role": "浓缩棕主字"
+        }
+      ],
+      "fonts": "优雅古典衬线标题（Playfair Display / Libre Baskerville 58–80px）+ 简洁等距无衬线大写副标（12–14px，字距 0.16em）；数字 365 使用衬线粗体呈现纪念册烫印质感",
+      "texture": "晨光斜照下的天然燕麦亚麻棉布精装封面肌理（lt-bookcloth-emboss），左侧露出复古黄铜双线圈装订环与暮粉织物标签，右下点缀黄铜回形针与一枝浅奶油干花，高端实体文具温度感",
+      "phone": "Android 居中挖孔直屏手机端正平置精装亚麻手账中央，屏内延续暖棉纸底：顶部黄铜细线爱心、居中大号浓缩棕 365 与 DAYS TOGETHER、暮粉与丹宁蓝圆点里程碑进度条及圆角描边 OUR STORY 胶囊",
+      "layout": {
+        "v": "9:16 概念样图参考：左侧黄铜双线圈纵向收边，上部烫金眉标 + 衬线主标，中部直屏手机平放亚麻封面，右下干花与黄铜夹点缀",
+        "h": "16:9 横版构图：左侧 45% 展示亚麻手账页与 365 天里程碑叙事，右侧 55% 直屏小组件与纪念日列表演示",
+        "s": "1:1 方版：以直屏 365 爱心卡片为中心，左侧露出装订环与暮粉布标，构图饱满平衡"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "晨光斜影掠过亚麻布纹封面，黄铜烫金眉标与 365 DAYS 柔和显影（lt-bookcloth-emboss）"
+        ],
+        [
+          "2–5s",
+          "直屏手机平稳落位，细线黄铜爱心轻柔描出（mo-stroke-draw）"
+        ],
+        [
+          "5–10.5s",
+          "数字由 360 轻快滚动定格 365（mo-number-roll），暮粉/丹宁蓝里程碑圆点依次点亮（mo-stagger-up）"
+        ],
+        [
+          "10.5–13.5s",
+          "轻推突出布纹与屏内纸感一致性（cam-push-in）"
+        ],
+        [
+          "13.5–16s",
+          "OUR STORY 描边按钮微亮，全景温柔定格 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-stroke-draw",
+        "mo-number-roll",
+        "mo-stagger-up",
+        "mo-blur-in"
+      ],
+      "terms": [
+        "lt-bookcloth-emboss",
+        "cam-overhead-flatlay",
+        "cam-push-in",
+        "rh-hold"
+      ],
+      "avoid": "避免过多杂乱文具道具破坏高端留白；衬线字体在非拉丁语种（如日/韩/泰/阿语）须替换当地优雅衬线或清晰无衬线；严禁出现 Appointed 等第三方品牌标志。",
+      "summary": "天然亚麻棉布封面 + 复古黄铜双线圈与暮粉布标 + 浓缩棕衬线烫印数字，把情侣倒数日拍出实体典藏纪念册质感。",
+      "scenes": "情侣倒数日周年庆/桌面小组件推广、水印相机旅行纪念册风、高审美礼赠情绪片",
+      "imgDesc": "Vertical 9:16 sunlit flat-lay editorial key visual for a Couple Countdown app on oatmeal woven linen bookcloth (#F5EFE6) with antique brass wire-o spiral binding on left and blush pink cloth tab (#E4B4B4). Headline LOVE · JOURNAL and 365 DAYS in espresso serif (#3B312B). Centered flat-screen punch-hole Android phone showing brass thin-line heart, 365 DAYS TOGETHER, blush and chambray blue (#6E8BA4) milestone dot strip, OUR STORY pill. Brass paper clip and tiny dried baby's breath sprig in corner. Zero logos.",
+      "source": {
+        "name": "Appointed Woven Bookcloth Planner Palette",
+        "url": "https://appointed.co/"
+      },
+      "preview": {
+        "bg": "#F5EFE6",
+        "ink": "#3B312B",
+        "label": "LOVE · JOURNAL",
+        "title": "365 DAYS",
+        "sub": "亚麻布纹 × 黄铜烫金纪念册",
+        "ctaText": "OUR STORY",
+        "cta": "background:transparent;border:1.5px solid #C29B48;color:#3B312B;border-radius:999px",
+        "phone": "background:#FAF6F0;border:2px solid #3B312B;border-radius:16px;color:#C29B48;box-shadow:0 16px 32px rgba(59,49,43,.14)",
+        "font": "serif",
+        "deco": "noise"
+      },
+      "prompts": {
+        "overview": "亚麻布纹手账 · 烫金纪念册（sty-appointed-linen）｜适配情侣倒数日（主）、水印相机｜色板 #F5EFE6 / #E4B4B4 / #6E8BA4 / #C29B48 / #3B312B｜天然亚麻棉布、黄铜线圈与哑光烫金压凹的高端极简文具风。",
+        "imagePrompt": "Vertical 9:16 sunlit tabletop flat-lay editorial key visual for a Couple Countdown app. Natural oatmeal woven linen bookcloth planner (#F5EFE6) with morning window shadow, antique brass double-loop wire binding on the left edge, blush pink cloth tab (#E4B4B4). Brass eyebrow 'LOVE · JOURNAL', espresso serif headline '365 DAYS' (#3B312B). Centered flat-screen Android punch-hole phone showing warm cream UI with thin brass heart, '365', 'DAYS TOGETHER', blush and chambray blue (#6E8BA4) milestone dot row, outlined pill 'OUR STORY'. Minimal brass clip and tiny dried baby's breath sprig. Zero logos.",
+        "videoPrompt": "按「亚麻布纹手账 · 烫金纪念册（sty-appointed-linen）」制作情侣倒数日投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #F5EFE6 / #E4B4B4 / #6E8BA4 / #C29B48 / #3B312B；9:16 顶标 + 左侧线圈 + 居中直屏；16:9 左叙事卡右直屏；1:1 聚焦 365 与里程碑点列；动效组合 mo-stroke-draw + mo-number-roll + mo-stagger-up；配 lt-bookcloth-emboss 晨光斜影与柔缓钢琴声。",
+        "codeSnippet": ":root{--linen:#F5EFE6;--blush:#E4B4B4;--chambray:#6E8BA4;--brass:#C29B48;--espresso:#3B312B}\n.ap-linen{background:repeating-linear-gradient(0deg,rgba(59,49,43,.025) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(59,49,43,.02) 0 1px,transparent 1px 3px),var(--linen)}\n.ap-foil{color:var(--brass);text-shadow:0 1px 0 rgba(255,255,255,.55)}"
+      },
+      "image": "assets/research_270103_09.jpg"
+    },
+    {
+      "id": "sty-ulysses-sheet",
+      "name": "极简白纸稿笺 · 柔灰打字机聚焦",
+      "en": "Minimalist Sheet Typewriter Focus",
+      "category": "现代科技",
+      "tier": "S",
+      "date": "2027-01-03",
+      "batch": 29,
+      "products": [
+        "prompter",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#F7F9FC",
+          "role": "雪雾稿纸底"
+        },
+        {
+          "hex": "#2B83E2",
+          "role": "晴空钢笔蓝"
+        },
+        {
+          "hex": "#E8EFF7",
+          "role": "浅冰蓝聚焦条"
+        },
+        {
+          "hex": "#8A99AB",
+          "role": "失焦辅句灰"
+        },
+        {
+          "hex": "#1C2530",
+          "role": "石墨正文黑"
+        }
+      ],
+      "fonts": "清爽原生无衬线 / 人文正文体（Inter / SF Pro / 思源黑体 Regular-SemiBold），正文行距 1.8，当前高亮句加大字重并居中锚定，失焦上下句降至 45% 不透明度",
+      "texture": "极致克制的雪雾白稿笺背景与顶部极淡天蓝漫射光，手机后方微微斜叠两张极简纯白纸角，营造原生写作软件级无干扰沉浸感",
+      "phone": "Android 居中挖孔直屏手机纯净悬浮，屏内顶部一条晴空蓝细速度进度条，中央启用打字机居中聚焦条（浅冰蓝圆角底 + 3px 晴空蓝左竖线），加粗高亮当前句，上下辅句柔和退灰，底部简洁蓝色播放键与 1.0x",
+      "layout": {
+        "v": "9:16 概念样图参考：顶部晴空蓝眉标 + 石墨主标，居中直屏手机与后方轻叠双层白纸角，呼吸留白充足",
+        "h": "16:9 横版构图：左 40% 主标与无干扰提词卖点卡（语速 1.0x / 居中聚焦），右 60% 大幅直屏稿笺实时滚动演示",
+        "s": "1:1 方版：聚焦手机中部三行台词对比与浅冰蓝高亮聚焦条"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "雪雾纸底与淡蓝顶光轻入，后方白纸角轻柔展开（mo-blur-in）"
+        ],
+        [
+          "2–5s",
+          "直屏手机浮现，顶部速度条平滑推进，三行稿件就位"
+        ],
+        [
+          "5–12s",
+          "打字机居中滚动逐句切换高亮（mo-typewriter-scroll），当前句保持在浅冰蓝聚焦条内清晰可读"
+        ],
+        [
+          "12–14s",
+          "轻点底部 1.0x 播放控件显示平稳滚动反馈（mo-tap-ripple）"
+        ],
+        [
+          "14–16s",
+          "全景安静停稳 ≥2s，凸显清晰、不焦虑的口播阅读体验（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-typewriter-scroll",
+        "mo-blur-in",
+        "mo-tap-ripple",
+        "mo-progress-fill"
+      ],
+      "terms": [
+        "cam-push-in",
+        "lt-soft-shadow",
+        "rh-hold"
+      ],
+      "avoid": "严禁堆砌工具栏按钮、广告贴纸或高饱和渐变背景；当前句与上下失焦句须保持明确视觉对比但不刺眼；严禁出现 Ulysses 等第三方品牌商标。",
+      "summary": "雪雾稿纸白 + 晴空钢笔蓝左竖线聚焦条 + 打字机居中失焦排版，为提词器带来原生写作软件级的宁静专业感。",
+      "scenes": "提词器口播/录制/稿件编辑主投、屏幕控制安静阅读模式、创作者高效工具片",
+      "imgDesc": "Vertical 9:16 serene minimalist native software key visual for a Teleprompter app on snow-white sheet (#F7F9FC). Layered crisp white paper sheet corners peek diagonally behind a flat-screen punch-hole Android phone. Screen shows thin cerulean progress bar (#2B83E2), centered ice-blue active highlight strip (#E8EFF7) with left blue accent bar reading Speak calmly and clearly. in graphite ink (#1C2530), dimmed slate lines (#8A99AB) One steady line at a time. above and below, bottom cerulean play button and 1.0x. Eyebrow TYPEWRITER · MODE, headline STAY STEADY. Zero logos.",
+      "source": {
+        "name": "Ulysses Distraction-Free Sheet & Typewriter Mode",
+        "url": "https://ulysses.app/"
+      },
+      "preview": {
+        "bg": "linear-gradient(180deg,#ECF4FD 0%,#F7F9FC 65%)",
+        "ink": "#1C2530",
+        "label": "TYPEWRITER · MODE",
+        "title": "STAY STEADY",
+        "sub": "雪雾稿笺 × 打字机居中聚焦",
+        "ctaText": "1.0x",
+        "cta": "background:#2B83E2;color:#FFFFFF;border-radius:999px",
+        "phone": "background:#FFFFFF;border:1.5px solid #D3DFEC;border-radius:16px;color:#2B83E2;box-shadow:0 16px 34px rgba(28,37,48,.1)",
+        "font": "display"
+      },
+      "prompts": {
+        "overview": "极简白纸稿笺 · 柔灰打字机聚焦（sty-ulysses-sheet）｜适配提词器（主）、屏幕控制｜色板 #F7F9FC / #2B83E2 / #E8EFF7 / #8A99AB / #1C2530｜源自原生写作软件的打字机居中聚焦模式与极致留白美学，零视觉干扰。",
+        "imagePrompt": "Vertical 9:16 serene minimalist editorial software key visual for a Teleprompter app. Snow-white sheet backdrop (#F7F9FC) with faint soft sky glow from top. Two minimal white paper sheet corners subtly layered diagonally behind a centered flat-screen Android punch-hole smartphone. Screen displays thin cerulean-blue top progress bar (#2B83E2), centered ice-blue rounded focus strip (#E8EFF7) with 3px cerulean left bar reading 'Speak calmly and clearly.' in bold graphite ink (#1C2530), dimmed slate lines (#8A99AB) reading 'One steady line at a time.' above and below, bottom cerulean play icon and '1.0x'. Eyebrow 'TYPEWRITER · MODE', headline 'STAY STEADY'. Zero logos.",
+        "videoPrompt": "按「极简白纸稿笺 · 柔灰打字机聚焦（sty-ulysses-sheet）」制作提词器投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #F7F9FC / #2B83E2 / #E8EFF7 / #8A99AB / #1C2530；9:16 居中直屏叠纸角；16:9 左卖点卡右稿笺滚动；1:1 聚焦居中高亮条；核心动效 mo-typewriter-scroll 逐句定格切换，严禁出现第三方商标。",
+        "codeSnippet": ":root{--sheet:#F7F9FC;--blue:#2B83E2;--focus:#E8EFF7;--muted:#8A99AB;--ink:#1C2530}\n.ul-line{color:var(--muted);padding:12px 16px;border-radius:10px;border-left:3px solid transparent;transition:none}\n.ul-line.active{background:var(--focus);border-left-color:var(--blue);color:var(--ink);font-weight:700}"
+      },
+      "image": "assets/research_270103_11.jpg"
+    },
+    {
+      "id": "sty-vifa-nordic",
+      "name": "北欧羊毛织网 · 冰蓝沙黄声学",
+      "en": "Nordic Wool Acoustic Aluminum",
+      "category": "现代科技",
+      "tier": "S",
+      "date": "2027-01-03",
+      "batch": 29,
+      "products": [
+        "cleaner",
+        "screen"
+      ],
+      "palette": [
+        {
+          "hex": "#F2F0EA",
+          "role": "卵石灰展馆底"
+        },
+        {
+          "hex": "#3A7CA5",
+          "role": "峡湾海蓝织网"
+        },
+        {
+          "hex": "#E7C85B",
+          "role": "北欧沙黄按键"
+        },
+        {
+          "hex": "#CBD0D4",
+          "role": "哑光拉丝铝框"
+        },
+        {
+          "hex": "#22333B",
+          "role": "松墨深灰主字"
+        }
+      ],
+      "fonts": "克制现代北欧无衬线（Inter / Plus Jakarta Sans Bold 60–84px），声学频率数字 165 Hz 采用 tabular-nums 等宽对齐，按钮大写轻字距 0.08em",
+      "texture": "明亮卵石灰展馆墙面背景与柔和北欧侧逆光，机身旁置入圆润哑光拉丝铝框搭配细密编织的峡湾蓝/沙黄混纺声学羊毛网布（lt-fabric-weave），手机底边飞溅清透晶莹的日光折射微水珠",
+      "phone": "Android 居中挖孔直屏手机纯净正面展示：白底清爽声学界面，多层纤细峡湾蓝同心声波弧环绕大字 165 Hz / WATER EJECT，底部沙黄色圆角胶囊按钮 PLAY WAVE",
+      "layout": {
+        "v": "9:16 概念样图参考：顶部峡湾蓝眉标 + 松墨主标，左后方斜衬拉丝铝织网音箱角，居中直屏 + 底边透明水珠甩出",
+        "h": "16:9 横版构图：左 42% 声波频率说明与 PLAY WAVE 交互卡，右 58% 织网音箱 × 直屏排水动效全景",
+        "s": "1:1 方版：聚焦 165 Hz 同心声波弧、织网纹理与底边水珠细节"
+      },
+      "timeline": [
+        [
+          "0–2s",
+          "卵石灰北欧日光柔和铺开，拉丝铝织网音箱微推显露纤维肌理（lt-fabric-weave）"
+        ],
+        [
+          "2–5s",
+          "直屏手机平稳落位，165 Hz 读数与多层峡湾蓝同心声波弧展开（mo-wave-array）"
+        ],
+        [
+          "5–11s",
+          "轻按沙黄色 PLAY WAVE 胶囊（mo-tap-ripple），声波弧由内向外脉冲震荡，底边清透水珠折射飞出（lt-caustic-rim）"
+        ],
+        [
+          "11–13.5s",
+          "微推至底边水珠与声波节奏细节（cam-push-in）"
+        ],
+        [
+          "13.5–16s",
+          "回归平静通透全景定格 ≥2s（rh-hold）"
+        ]
+      ],
+      "motions": [
+        "mo-wave-array",
+        "mo-tap-ripple",
+        "mo-number-roll",
+        "mo-blur-in"
+      ],
+      "terms": [
+        "lt-fabric-weave",
+        "lt-caustic-rim",
+        "cam-push-in",
+        "rh-hold"
+      ],
+      "avoid": "严禁退回黑底霓虹声波或游戏电音感；水珠须呈现自然清透的物理飞溅而非夸大洪水特效；严禁出现 Vifa/Kvadrat 等第三方商标及「100% 瞬间排水」承诺。",
+      "summary": "北欧卵石灰展馆 + 峡湾海蓝与沙黄混纺羊毛织网拉丝铝 + 清透日光水珠飞溅，为扬声器清洁打造博物馆级高端工业设计感。",
+      "scenes": "扬声器清洁声波排水核心卖点片、高客单价地区品牌质感投放、屏幕控制白噪音扩展",
+      "imgDesc": "Vertical 9:16 Scandinavian industrial design key visual for a Speaker Cleaner app on pebble off-white surface (#F2F0EA). Matte brushed aluminum frame (#CBD0D4) wrapped in fjord-blue (#3A7CA5) and sand-yellow (#E7C85B) woven wool acoustic fabric peeking behind a flat-screen punch-hole Android phone. Screen displays concentric fjord-blue wave arcs around 165 Hz, WATER EJECT, and sand-yellow pill PLAY WAVE. Crystal-clear glistening water droplets arc gently outward from bottom speaker edge. Eyebrow NORDIC · ACOUSTIC, headline CLEAR SOUND. Zero logos.",
+      "source": {
+        "name": "Vifa Copenhagen Nordic Wool Acoustic Design",
+        "url": "https://vifa.dk/"
+      },
+      "preview": {
+        "bg": "#F2F0EA",
+        "ink": "#22333B",
+        "label": "NORDIC · ACOUSTIC",
+        "title": "CLEAR SOUND",
+        "sub": "北欧羊毛织网 × 冰蓝沙黄声学",
+        "ctaText": "PLAY WAVE",
+        "cta": "background:#E7C85B;color:#22333B;border-radius:999px",
+        "phone": "background:#FFFFFF;border:2px solid #CBD0D4;border-radius:16px;color:#3A7CA5;box-shadow:0 14px 28px rgba(34,51,59,.12)",
+        "font": "display",
+        "deco": "dots",
+        "dc": "rgba(58,124,165,.1)"
+      },
+      "prompts": {
+        "overview": "北欧羊毛织网 · 冰蓝沙黄声学（sty-vifa-nordic）｜适配扬声器清洁（主）、屏幕控制｜色板 #F2F0EA / #3A7CA5 / #E7C85B / #CBD0D4 / #22333B｜北欧工业设计拉丝铝与混纺羊毛声学织网肌理，明亮克制且质感出众。",
+        "imagePrompt": "Vertical 9:16 Scandinavian industrial design product photography for a Speaker Cleaner water-eject app. Bright pebble off-white surface (#F2F0EA) with soft daylight. Softly rounded matte brushed aluminum speaker frame (#CBD0D4) covered in woven fjord-blue (#3A7CA5) and warm sand-yellow (#E7C85B) wool textile peeking behind a straight-on flat-screen Android punch-hole smartphone. Screen shows minimal light UI with concentric fjord-blue sound-wave arcs, '165 Hz', 'WATER EJECT', and rounded sand-yellow button 'PLAY WAVE'. Crystal-clear glistening micro water droplets arc gracefully from bottom edge. Eyebrow 'NORDIC · ACOUSTIC', headline 'CLEAR SOUND'. Zero logos.",
+        "videoPrompt": "按「北欧羊毛织网 · 冰蓝沙黄声学（sty-vifa-nordic）」制作扬声器清洁投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：:root 锁定 #F2F0EA / #3A7CA5 / #E7C85B / #CBD0D4 / #22333B；9:16 顶标 + 织网音箱角 + 直屏飞溅水珠；16:9 左频谱参数右全景；1:1 聚焦 165 Hz 弧环与水珠；动效组合 mo-wave-array + mo-tap-ripple + mo-number-roll；严禁第三方商标及 100% 绝对化承诺。",
+        "codeSnippet": ":root{--pebble:#F2F0EA;--fjord:#3A7CA5;--sand:#E7C85B;--alu:#CBD0D4;--pine:#22333B}\n.vf-mesh{background:repeating-linear-gradient(45deg,rgba(58,124,165,.22) 0 2px,rgba(231,200,91,.18) 2px 4px),#5686A4}\n.vf-btn{background:var(--sand);color:var(--pine);border-radius:999px;font-weight:800;letter-spacing:.08em}"
+      },
+      "image": "assets/research_270103_12.jpg"
     }
+    
     ];
   styles.forEach(s => { s.prompts = Object.assign(buildStylePrompts(s), s.prompts || {}); });
 
@@ -7695,7 +8112,34 @@ ${s.css || ""}`;
       "html": "<div class=\"mo-wave-array\"><svg class=\"mo-wave-array-svg\" viewBox=\"0 0 220 122\" fill=\"none\"><path class=\"mo-wave-array-p mo-wave-array-p1\" d=\"M0,61 Q55,31 110,61 T220,61\" stroke=\"#037CC2\" stroke-width=\"1.4\"/><path class=\"mo-wave-array-p mo-wave-array-p2\" d=\"M0,61 Q55,39 110,61 T220,61\" stroke=\"#2D9CE0\" stroke-width=\"1.4\"/><path class=\"mo-wave-array-p mo-wave-array-p3\" d=\"M0,61 Q55,47 110,61 T220,61\" stroke=\"#58C7FF\" stroke-width=\"1.6\"/><path class=\"mo-wave-array-p mo-wave-array-p4\" d=\"M0,61 Q55,75 110,61 T220,61\" stroke=\"#2D9CE0\" stroke-width=\"1.2\" opacity=\".7\"/><path class=\"mo-wave-array-p mo-wave-array-p5\" d=\"M0,61 Q55,88 110,61 T220,61\" stroke=\"#037CC2\" stroke-width=\"1.2\" opacity=\".55\"/></svg><span class=\"mo-wave-array-hz\">165 Hz</span></div>",
       "css": ".mo-wave-array{position:relative;width:220px;height:122px;border-radius:12px;overflow:hidden;background:radial-gradient(60% 70% at 50% 50%,rgba(3,124,194,.35),transparent 72%),#0B121D;border:1px solid rgba(88,199,255,.22);display:flex;align-items:center;justify-content:center}.mo-wave-array-svg{position:absolute;inset:0;width:100%;height:100%}.mo-wave-array-p{transform-origin:50% 50%;animation:mo-wave-array-osc 2.4s ease-in-out infinite}.mo-wave-array-p2{animation-delay:-.35s}.mo-wave-array-p3{animation-delay:-.7s}.mo-wave-array-p4{animation-delay:-1.05s}.mo-wave-array-p5{animation-delay:-1.4s}.mo-wave-array-hz{position:relative;padding:4px 10px;border-radius:999px;background:rgba(11,18,29,.78);border:1px solid rgba(88,199,255,.45);color:#EEF4F9;font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:.08em}@keyframes mo-wave-array-osc{0%,100%{transform:scaleY(.45) translateY(-2px)}50%{transform:scaleY(1.35) translateY(2px)}}",
       "gsap": "// 确定性 renderAt(t)（t 为秒，周期 2.4s，实时重算 5 条精密正弦路径）\nconst W = 220, H = 122, mid = H / 2;\npaths.forEach((p, idx) => {\n  const phase = t * Math.PI * 2 / 2.4 + idx * 0.55;\n  const amp = 10 + idx * 3.5;\n  let d = '';\n  for (let x = 0; x <= W; x += 5) {\n    const env = Math.sin((x / W) * Math.PI);\n    const y = mid + Math.sin(x * 0.045 + phase) * amp * env;\n    d += (x === 0 ? 'M' : 'L') + x + ',' + y.toFixed(1);\n  }\n  p.setAttribute('d', d);\n});"
+    },
+    {
+      "id": "mo-confetti-burst",
+      "name": "彩纸粒子轻爆庆祝",
+      "category": "反馈",
+      "date": "2027-01-03",
+      "batch": 29,
+      "summary": "借鉴专注工具 Llama Life 的低压力正向反馈：任务完成瞬间从卡片右上角轻量炸开 8 枚固定轨道的几何彩纸，带柔和重力下落与微旋转，全部由确定性数学公式驱动，零随机闪烁。",
+      "params": "8 枚几何彩纸（方/圆/菱）· 固定方向角扩散 · 抛物线重力落回 · 周期 2.6s 确定性公式",
+      "use": "屏幕控制专注倒计时完成、情侣倒数日里程碑解锁、点击器任务循环完成轻反馈",
+      "html": "<div class=\"mo-confetti-burst\"><div class=\"mo-confetti-burst-card\">Done ✓</div><span class=\"mo-confetti-burst-p mo-confetti-burst-p1\"></span><span class=\"mo-confetti-burst-p mo-confetti-burst-p2\"></span><span class=\"mo-confetti-burst-p mo-confetti-burst-p3\"></span><span class=\"mo-confetti-burst-p mo-confetti-burst-p4\"></span><span class=\"mo-confetti-burst-p mo-confetti-burst-p5\"></span><span class=\"mo-confetti-burst-p mo-confetti-burst-p6\"></span><span class=\"mo-confetti-burst-p mo-confetti-burst-p7\"></span><span class=\"mo-confetti-burst-p mo-confetti-burst-p8\"></span></div>",
+      "css": ".mo-confetti-burst{position:relative;width:220px;height:122px;border-radius:12px;background:#FFF9EC;border:1px solid #F0E4CC;display:flex;align-items:center;justify-content:center;overflow:hidden}.mo-confetti-burst-card{position:relative;z-index:2;padding:10px 20px;border-radius:999px;background:#45C49E;color:#fff;font:800 14px/1 'Inter','Segoe UI',sans-serif;box-shadow:0 8px 18px rgba(69,196,158,.28);animation:mo-confetti-burst-pop 2.6s cubic-bezier(.22,1,.36,1) infinite}.mo-confetti-burst-p{position:absolute;left:50%;top:50%;width:9px;height:5px;border-radius:2px;opacity:0;animation:mo-confetti-burst-fly 2.6s cubic-bezier(.16,1,.3,1) infinite}.mo-confetti-burst-p1{background:#FFD166;--dx:-68px;--dy:-38px;--rot:160deg}.mo-confetti-burst-p2{background:#FF7B6B;--dx:-44px;--dy:-48px;--rot:-140deg;width:7px;height:7px;border-radius:50%}.mo-confetti-burst-p3{background:#8C7BFF;--dx:46px;--dy:-44px;--rot:190deg}.mo-confetti-burst-p4{background:#45C49E;--dx:72px;--dy:-30px;--rot:-120deg;width:8px;height:8px}.mo-confetti-burst-p5{background:#FF7B6B;--dx:-64px;--dy:28px;--rot:110deg}.mo-confetti-burst-p6{background:#FFD166;--dx:62px;--dy:32px;--rot:-165deg;width:7px;height:7px;border-radius:50%}.mo-confetti-burst-p7{background:#8C7BFF;--dx:-16px;--dy:-52px;--rot:210deg}.mo-confetti-burst-p8{background:#45C49E;--dx:20px;--dy:-48px;--rot:-195deg}@keyframes mo-confetti-burst-pop{0%,10%{transform:scale(.92)}20%{transform:scale(1.08)}32%,100%{transform:scale(1)}}@keyframes mo-confetti-burst-fly{0%,12%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg)}24%{opacity:1}78%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 18px)) scale(1) rotate(var(--rot))}100%{opacity:0;transform:translate(calc(-50% + var(--dx)*1.08),calc(-50% + var(--dy) + 34px)) scale(.8) rotate(var(--rot))}}",
+      "gsap": "// 确定性 renderAt(t)（t 为秒，周期 2.6s；零随机、逐帧可复现）\nconst SEEDS = [[-68,-38,160],[-44,-48,-140],[46,-44,190],[72,-30,-120],[-64,28,110],[62,32,-165],[-16,-52,210],[20,-48,-195]];\nconst p = (t % 2.6) / 2.6;\nparticles.forEach((el, i) => {\n  const [dx, dy, rot] = SEEDS[i];\n  const u = Math.max(0, Math.min(1, (p - 0.12) / 0.78));\n  const ease = 1 - Math.pow(1 - u, 3);\n  const x = dx * ease;\n  const y = dy * ease + 34 * u * u;\n  const op = p < 0.12 ? 0 : (u < 0.2 ? u / 0.2 : Math.max(0, 1 - (u - 0.65) / 0.35));\n  el.style.opacity = op.toFixed(2);\n  el.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) rotate(${(rot * u).toFixed(1)}deg)`;\n});"
+    },
+    {
+      "id": "mo-typewriter-scroll",
+      "name": "打字机居中逐行聚焦",
+      "category": "排版",
+      "date": "2027-01-03",
+      "batch": 29,
+      "summary": "借鉴原生写作应用 Ulysses 的 Typewriter Mode：口播文稿垂直平缓上推，始终把当前朗读句锁在画面正中的浅冰蓝聚焦带内，上下邻句自动退灰失焦，兼顾专业感与低眼压阅读。",
+      "params": "步进位移 34px/行 · 聚焦带 #E8EFF7 + 3px 左蓝标 · 周期 3.6s 平滑定格缓动",
+      "use": "提词器逐句朗读滚动、专注清单步骤推进、教学文案步骤高亮",
+      "html": "<div class=\"mo-typewriter-scroll\"><div class=\"mo-typewriter-scroll-band\"></div><div class=\"mo-typewriter-scroll-list\"><div class=\"mo-typewriter-scroll-line mo-typewriter-scroll-l1\">Take a slow breath.</div><div class=\"mo-typewriter-scroll-line mo-typewriter-scroll-l2\">Speak calmly now.</div><div class=\"mo-typewriter-scroll-line mo-typewriter-scroll-l3\">Keep your rhythm.</div></div></div>",
+      "css": ".mo-typewriter-scroll{position:relative;width:220px;height:122px;border-radius:12px;background:#F7F9FC;border:1px solid #D8E2EE;overflow:hidden;display:flex;align-items:center;justify-content:center;font:600 13px/34px 'Inter','Segoe UI',sans-serif}.mo-typewriter-scroll-band{position:absolute;left:14px;right:14px;top:50%;height:34px;transform:translateY(-50%);background:#E8EFF7;border-left:3px solid #2B83E2;border-radius:8px;z-index:1}.mo-typewriter-scroll-list{position:relative;z-index:2;width:100%;padding:0 24px;text-align:left;animation:mo-typewriter-scroll-move 3.6s cubic-bezier(.22,1,.36,1) infinite}.mo-typewriter-scroll-line{height:34px;color:#8A99AB;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mo-typewriter-scroll-l1{animation:mo-typewriter-scroll-c1 3.6s steps(1) infinite}.mo-typewriter-scroll-l2{animation:mo-typewriter-scroll-c2 3.6s steps(1) infinite}.mo-typewriter-scroll-l3{animation:mo-typewriter-scroll-c3 3.6s steps(1) infinite}@keyframes mo-typewriter-scroll-move{0%,28%{transform:translateY(34px)}34%,62%{transform:translateY(0)}68%,96%{transform:translateY(-34px)}100%{transform:translateY(34px)}}@keyframes mo-typewriter-scroll-c1{0%,32%{color:#1C2530;font-weight:700}33%,100%{color:#8A99AB;font-weight:500}}@keyframes mo-typewriter-scroll-c2{0%,32%{color:#8A99AB;font-weight:500}33%,66%{color:#1C2530;font-weight:700}67%,100%{color:#8A99AB;font-weight:500}}@keyframes mo-typewriter-scroll-c3{0%,66%{color:#8A99AB;font-weight:500}67%,99%{color:#1C2530;font-weight:700}100%{color:#8A99AB;font-weight:500}}",
+      "gsap": "// 确定性 renderAt(t)（t 为秒，3 行循环周期 3.6s，当前行自动锁中）\nconst p = (t % 3.6) / 3.6;\nconst step = p < 0.33 ? 0 : (p < 0.67 ? 1 : 2);\nconst local = (p * 3) % 1;\nconst ease = local > 0.85 ? 1 - Math.pow(1 - (local - 0.85) / 0.15, 3) : 0;\nconst next = (step + 1) % 3;\nconst y = (1 - step) * 34 + ((1 - next) * 34 - (1 - step) * 34) * ease;\nlistEl.style.transform = `translateY(${y.toFixed(1)}px)`;\nlines.forEach((el, i) => {\n  const on = i === step;\n  el.style.color = on ? '#1C2530' : '#8A99AB';\n  el.style.fontWeight = on ? '700' : '500';\n});"
     }
+    
     ];
 
   /* ------------------------------------------------------------------
@@ -8042,7 +8486,32 @@ ${s.css || ""}`;
       "prompt": "clean editorial geometric slat mask wipe transition, 6 parallel vertical blinds opening sequentially with crisp staggered timing and zero subpixel seams to reveal the next bright scene",
       "params": "5–8 道平行分条 · 单条微重叠 scaleX(1.03) 防裂缝 · stagger 0.05–0.08s · 缓动 cubic-bezier(.77,0,.175,1) · 配合清脆纸张/快门轻音效",
       "use": "多卡片功能总览转场、点击器格纸开场、提词器台词卡换页、Before/After 对比揭示"
+    },
+    {
+      "id": "lt-film-border-warm",
+      "name": "暖日光胶片边框柔晕",
+      "en": "Warm Daylight Film Frame Glow",
+      "category": "光影",
+      "date": "2027-01-03",
+      "batch": 29,
+      "summary": "借鉴 Portra 式暖日光彩色负片扫描质感：奶油米白相纸留边配合柔和琥珀高光滚落（highlight rolloff）、细腻胶片颗粒与底栏等宽日期印记，赋予实拍图温润怀旧的杂志纪实感。",
+      "prompt": "warm daylight analog color-negative film aesthetic with creamy highlight rolloff, subtle fine organic grain, sunlit amber warmth (#E8A848), olive-teal shadows (#4B7F78), framed inside a clean matte ivory film border (#FDF8EE) with crisp dark tabular date stamp",
+      "params": "纸边留白 4–6%（#FDF8EE）· 胶片颗粒 opacity 0.06 · 高光暖调 #E8A848 · 阴影青橄榄 #4B7F78 · 底栏等宽 tabular-nums 日期印",
+      "use": "水印相机旅行与日常日光实况水印、情侣倒数日纪念照片框、温暖纪实品牌开篇"
+    },
+    {
+      "id": "lt-bookcloth-emboss",
+      "name": "亚麻布纹烫金压凹",
+      "en": "Bookcloth Linen Foil Emboss",
+      "category": "光影",
+      "date": "2027-01-03",
+      "batch": 29,
+      "summary": "用斜射自然晨光勾勒天然燕麦亚麻棉布的经纬织纹，搭配微凹的哑光黄铜烫金字体与轻微白色下沿高光，呈现精装纪念册般触手可及的静谧高级感。",
+      "prompt": "macro natural oatmeal woven linen bookcloth texture (#F5EFE6) illuminated by soft raking morning window light, crisp debossed antique brass foil-stamped typography (#C29B48) catching delicate metallic sheen, museum-grade tactile editorial stationery lighting",
+      "params": "斜射晨光 30° · 经纬织纹 opacity 0.03 · 烫金字 #C29B48 配 0 1px 0 rgba(255,255,255,.55) 内沿高光 · 极浅接触投影",
+      "use": "情侣倒数日精装纪念页、提词器优雅书稿封面、高净值地区礼赠氛围视觉"
     }
+    
     ];
 
   /* ------------------------------------------------------------------
@@ -9561,7 +10030,48 @@ window.renderAt = t => {
         "codeSnippet": ":root{--sky-top:#4E9BE8;--sky-mid:#DCEBFA;--sky-low:#F6A66D;--navy:#102A43}\n.mw-sky{background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 54%,var(--sky-low) 100%)}\n.mw-card{background:rgba(255,255,255,.78);backdrop-filter:blur(16px) saturate(140%);border:1px solid rgba(255,255,255,.92);border-radius:16px;color:var(--navy);font-variant-numeric:tabular-nums}"
       },
       "image": "assets/research_270103_04.jpg"
+    },
+    {
+      "id": "ref-llamalife-270103",
+      "title": "Llama Life · 糖果时间盒彩纸专注卡（屏幕控制深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-03",
+      "batch": 29,
+      "products": [
+        "screen"
+      ],
+      "url": "https://llamalife.co/",
+      "summary": "拆解专注工具 Llama Life 极具亲和力的「单任务时间盒 + 轻量彩纸奖励」设计：暖奶油纸底（#FFF9EC）搭配珊瑚桃当前任务条（#FF7B6B）、薄荷绿进度环（#45C49E）与深李紫排版（#2B2540），把枯燥的自律戒刷屏转化成零压力、轻快愉悦的日常节奏。",
+      "prompts": {
+        "overview": "【参考对象】Llama Life 专注时间盒应用的低压力正向反馈 UI 与单任务卡片视觉语言（概念样图见 image 字段）\n【适用产品】屏幕控制（Screen Control）——专注计时、单任务推进、温和戒刷屏\n\n一、Design & Motion Tokens\n- 色彩体系：暖奶油纸底 #FFF9EC | 珊瑚桃当前任务 #FF7B6B | 薄荷绿进度环 #45C49E | 柔紫眉标 #8C7BFF | 柠檬黄彩纸 #FFD166 | 深李紫墨字 #2B2540\n- 字体层级：海报主标 Inter ExtraBold 60px（-0.02em）| 大写柔紫眉标 13px 字距 0.18em | 计时核心数字 44px Bold tabular-nums | 卡内任务文案 18px SemiBold\n- 材质与构图：明亮奶油白画幅留足呼吸空间；Android 居中挖孔直屏手机正面居中，屏内仅聚焦一张珊瑚桃任务条（Reading · 25 min）+ 大号薄荷绿圆环倒计时（18:20）+ 两枚低干扰排队胶囊（Draft Notes / Evening Rest），右上与左上飘散 4 色极简几何彩纸，手机右侧轻浮 Done 绿点胶囊\n- 动效参数：任务卡片轻弹上浮（mo-spring-pop，0.45s），薄荷绿倒计时环确定性平滑递减（mo-progress-fill），完成瞬间从卡片周围触发 8 枚固定轨道几何彩纸（mo-confetti-burst）\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.0s｜轻松破题：奶油底铺开，柔紫眉标与「ONE TASK」利落入场（mo-stagger-up）\n- 2.0–5.0s｜单任务锚定：直屏手机浮入，珊瑚桃「Reading · 25 min」任务条轻弹高亮，排队卡保持低对比\n- 5.0–10.5s｜专注推进：薄荷绿圆环顺时针推进，18:20 数字平稳倒数（mo-number-roll），零杂乱弹窗\n- 10.5–13.0s｜正向庆祝：右缘「Done」胶囊亮起绿点，几何彩纸轻量爆开庆祝（mo-confetti-burst）\n- 13.0–15.0s｜温暖定格：回归清爽全景停稳 ≥2s（rh-hold）\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（本地化主标与三项生活任务词）、Slot-B（真实专注时长数字，如 25 min / 18:20）、Slot-C（目标端真实 App UI 替换屏面）\n- 音效：温暖清脆的马林巴/尤克里里轻节奏，Done 彩纸触发配清亮木质「叮」声，轻快不喧闹\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（样图为 Android 居中挖孔直屏，投 iOS 须改用灵动岛外观）\n- 严禁出现 Llama Life 商标或吉祥物角色抄袭\n- 严禁涉及「治疗 ADHD / 治愈成瘾 / 100% 提效」等医疗或绝对化话术",
+        "imagePrompt": "Vertical 9:16 bright joyful Screen Control focus timer key visual inspired by friendly pastel timeboxing cards. Soft butter-cream backdrop (#FFF9EC). Centered flat-screen Android punch-hole phone displaying coral-peach active task pill 'Reading · 25 min' (#FF7B6B), clean mint-green circular countdown ring (#45C49E) around '18:20', two quiet queued pills 'Draft Notes' and 'Evening Rest', and translucent floating 'Done' pill. Minimal four-color geometric confetti (lemon #FFD166, coral, mint, lavender #8C7BFF) gently bursting near upper corners. Lavender eyebrow 'CALM · FOCUS', deep plum headline 'ONE TASK' (#2B2540). Zero logos, zero medical claims.",
+        "videoPrompt": "按「Llama Life · 糖果时间盒彩纸专注卡（ref-llamalife-270103）」制作屏幕控制投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #FFF9EC / #FF7B6B / #45C49E / #8C7BFF / #FFD166 / #2B2540 明快温和色板。\n2. 动效组合：mo-stagger-up、mo-spring-pop、mo-progress-fill、mo-confetti-burst；术语：lt-soft-shadow、cam-push-in、rh-hold。\n3. 三尺寸独立构图：9:16 顶标 + 居中直屏 + 彩纸爆点；16:9 左 40% 主标与单任务步骤说明 + 右 60% 直屏倒计时与 Done 反馈；1:1 居中聚焦珊瑚任务条、圆环与彩纸。\n4. 彩纸与倒计时圆环全部由 renderAt(t) 确定性驱动；无第三方商标与医疗化承诺。",
+        "codeSnippet": ":root{--cream:#FFF9EC;--coral:#FF7B6B;--mint:#45C49E;--lav:#8C7BFF;--lemon:#FFD166;--plum:#2B2540}\n.ll-active{background:var(--coral);color:#fff;border-radius:16px;padding:14px 20px;box-shadow:0 10px 24px rgba(255,123,107,.24)}\n.ll-pill{background:rgba(255,255,255,.88);border:1px solid #EDE3D0;border-radius:999px;color:var(--plum)}"
+      },
+      "image": "assets/research_270103_08.jpg"
+    },
+    {
+      "id": "ref-kodak-portra-270103",
+      "title": "Kodak Portra · 暖日光胶片边框实况卡（水印相机深拆）",
+      "category": "生产级深拆",
+      "tier": "生产级深拆",
+      "date": "2027-01-03",
+      "batch": 29,
+      "products": [
+        "watermark"
+      ],
+      "url": "https://www.kodak.com/",
+      "summary": "拆解经典暖日光彩色负片（Portra 400）的奶油高光滚落与扫描留白美学：温润米白相纸底（#FDF8EE）承托海滨日光实拍取景，底栏等宽深褐字印出「2027.01.03 · 10:15 · COASTAL RD · ● 19°C」与「FRAME 12A」，将功能性时间戳水印升格为珍藏级旅拍相纸卡片。",
+      "prompts": {
+        "overview": "【参考对象】Kodak Portra 400 暖日光彩色负片扫描质感与奶油白留边印相构图（概念样图见 image 字段，已彻底去商标化）\n【适用产品】水印相机（Timestamp Camera）——海岸/自驾/旅行记录、日常时光印记、高审美生活实况水印\n\n一、Design & Motion Tokens\n- 色彩体系：暖米白相纸底 #FDF8EE | 琥珀日光黄 #E8A848 | 胶片暖橘印 #E06C4A | 青橄榄海景阴影 #4B7F78 | 深褐暗部主字 #2D261F\n- 字体层级：海报主标 Inter ExtraBold 58px 深褐（-0.02em）| 暖橘眉标 13px 大写字距 0.18em | 胶片底栏水印 11–12px 等宽 tabular-nums（日期/时间/地名/温度单行齐整）\n- 材质与构图：全画幅柔和日光窗影扫过哑光微粒棉纸（lt-film-border-warm）；Android 居中挖孔直屏手机正面居中，后方斜露一张空白米白胶片相纸边；屏内为奶油留边海岸公路取景窗，状态栏左上时间 10:15 与水印时间 10:15 严格一致，下方居中洁白圆快门\n- 动效参数：窗影光线慢速柔移；快门瞬间 0.1s 柔和暖白闪光，底栏时间戳沿基线逐项显影（mo-blur-in + mo-stagger-up，间隔 0.08s），相纸卡片微幅回弹落定\n\n二、帧级分镜时间轴（15s，30fps）\n- 0.0–2.0s｜日光入纸：斜射暖金窗影掠过米白相纸底（lt-film-border-warm），「TRUE STAMP」平稳显现\n- 2.0–5.0s｜取景定格：直屏手机平稳上浮，地中海式晴朗海岸公路透亮呈现，状态栏清晰显示 10:15\n- 5.0–10.5s｜快门压印：轻触底部洁白快门圆钮（mo-tap-ripple），暖白快闪后底部奶油边框内依次压印 2027.01.03 / 10:15 / COASTAL RD / ● 19°C 与 FRAME 12A\n- 10.5–13.0s｜微推相纸：轻推至底栏胶片等宽印记，强调清晰度与温度感（cam-push-in）\n- 13.0–15.0s｜温润收束：全景定格 ≥2s（rh-hold）\n\n三、素材槽位与音效卡点\n- 槽位：Slot-A（目标市场晴朗户外实拍图，无人物肖像风险、无第三方水印）、Slot-B（本地化日期格式、12h/24h 时间、°C/°F 与真实地名占位）、Slot-C（本地化主标与 CTA）\n- 音效：温暖慵懒的原声木吉他轻拨弦 + 柔和复古单反机械快门咔嗒声\n\n四、投放合规红线\n- 严格隔离 iOS/Android 机型外观（样图为 Android 居中挖孔直屏，投 iOS 须改用灵动岛外观）\n- 样图中 2027.01.03 / 10:15 / COASTAL RD / 19°C / FRAME 12A 仅作版式占位，且状态栏时间 10:15 与水印一致；实投须按目标地区真实本地化\n- 严禁在成片或画面中出现 Kodak、Portra 等任何第三方商标；严禁承诺「100% 防伪/司法认证」",
+        "imagePrompt": "Vertical 9:16 sunlit nostalgic analog-film key visual for a Timestamp Camera app. Textured warm ivory photo paper backdrop (#FDF8EE) with golden morning window shadow bands. Centered flat-screen Android punch-hole phone, top-left status bar '10:15' matching the photo stamp. Inside screen: sunlit coastal road overlooking calm olive-teal sea (#4B7F78) framed in a clean cream film border, bottom margin printed cleanly with '2027.01.03  10:15  COASTAL RD', terracotta dot (#E06C4A), '19°C', and tiny 'FRAME 12A'. Minimal white shutter circle below. Unbranded cream print peeking behind corner. Eyebrow 'DAYLIGHT · 400', headline 'TRUE STAMP' (#2D261F). Zero third-party brand logos.",
+        "videoPrompt": "按「Kodak Portra · 暖日光胶片边框实况卡（ref-kodak-portra-270103）」制作水印相机投放视频（Playwright + HTML5/CSS/SVG，window.renderAt(t) 逐帧 30fps）：\n1. :root 锁定 #FDF8EE / #E8A848 / #E06C4A / #4B7F78 / #2D261F 暖日光胶片色板。\n2. 动效组合：mo-blur-in、mo-stagger-up、mo-tap-ripple；光影术语：lt-film-border-warm、cam-push-in、rh-hold。\n3. 三尺寸独立构图：9:16 顶标 + 斜影棉纸 + 居中直屏胶片框；16:9 左 40% 标题与字段说明 + 右 60% 横幅胶片取景实拍；1:1 居中聚焦海岸画面与清晰底栏时间戳。\n4. 状态栏与水印时间须完全一致并按目标市场本地化；零第三方商标与绝对化防伪承诺。",
+        "codeSnippet": ":root{--paper:#FDF8EE;--amber:#E8A848;--terra:#E06C4A;--teal:#4B7F78;--ink:#2D261F}\n.kp-frame{background:var(--paper);padding:14px 14px 36px;box-shadow:0 16px 36px rgba(45,38,31,.16)}\n.kp-stamp{display:flex;align-items:center;gap:12px;margin-top:10px;color:var(--ink);font:600 12px/1 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}\n.kp-dot{width:8px;height:8px;border-radius:50%;background:var(--terra)}"
+      },
+      "image": "assets/research_270103_10.jpg"
     }
+    
     ];
 
   /* ------------------------------------------------------------------
@@ -9777,7 +10287,24 @@ window.renderAt = t => {
         "术语：lt-ambient-sky 天色氛围渐变、cam-slat-wipe 百叶分条切屏",
         "样图：assets/research_270103_01.jpg, assets/research_270103_02.jpg, assets/research_270103_03.jpg, assets/research_270103_04.jpg, assets/research_270103_05.jpg, assets/research_270103_06.jpg"
       ]
+    },
+    {
+      "date": "2027-01-03",
+      "title": "【2027-01-03｜第29期｜视觉动效定时调研】",
+      "summary": "轮换全新来源 NuPhy Air75 COAST、Llama Life、Appointed 亚麻精装文具、Kodak Portra 暖日光彩色负片（去商标化美学）、Ulysses 原生写作稿笺与 Vifa Copenhagen 北欧羊毛织网音箱（与往期 28 期严格去重）。遵循色彩多样性硬规则：全亮彩/暖白/日光质感 6/6（0 暗色），全部标注 batch: 29（自动取消第 28 期「新」角标），6 张 9:16 概念样图全部一次生成、导入并逐张 read_file 审图通过。",
+      "items": [
+        "sty-nuphy-coast 低矮磨砂键帽·奶油抹茶轻轴（点击器主，9:16 样图概念参考/实投 16:9）",
+        "ref-llamalife-270103 Llama Life·糖果时间盒彩纸专注卡（屏幕控制，生产级深拆）",
+        "sty-appointed-linen 亚麻布纹手账·烫金纪念册（情侣倒数日主）",
+        "ref-kodak-portra-270103 Kodak Portra·暖日光胶片边框实况卡（水印相机，生产级深拆）",
+        "sty-ulysses-sheet 极简白纸稿笺·柔灰打字机聚焦（提词器主）",
+        "sty-vifa-nordic 北欧羊毛织网·冰蓝沙黄声学（扬声器清洁主）",
+        "动效：mo-confetti-burst 彩纸粒子轻爆庆祝、mo-typewriter-scroll 打字机居中逐行聚焦",
+        "术语：lt-film-border-warm 暖日光胶片边框柔晕、lt-bookcloth-emboss 亚麻布纹烫金压凹",
+        "样图：assets/research_270103_07.jpg, assets/research_270103_08.jpg, assets/research_270103_09.jpg, assets/research_270103_10.jpg, assets/research_270103_11.jpg, assets/research_270103_12.jpg"
+      ]
     }
+    
     ];
 
   /* ------------------------------------------------------------------
